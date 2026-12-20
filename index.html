@@ -780,8 +780,10 @@ function renderWhatsAppModuleOrders(){
   const inbox=document.getElementById(target);if(!inbox)continue;
   const activeHtml=rows.map(x=>{const dt=x.time?new Date(x.time).toLocaleString('id-ID'):safe(x.date||'-');return `<tr><td>${safe(dt)}</td><td>${safe(x.customer||'-')}<br><small>${safe(x.wa||'')}</small></td><td style="white-space:pre-wrap;min-width:240px">${safe(x.message||'')}</td><td><span class="tag">${safe(x.source||'WhatsApp')}</span> · ${safe(x.status||'Pesan Baru')}</td><td><button class="btn small primary" onclick="${handler}('${safe(x.id)}')">${label}</button></td></tr>`;}).join('');
   const historyHtml=history.map(x=>{const dt=x.time?new Date(x.time).toLocaleString('id-ID'):safe(x.date||'-');return `<tr style="opacity:.9"><td>${safe(dt)}</td><td>${safe(x.customer||'-')}<br><small>${safe(x.wa||'')}</small></td><td style="white-space:pre-wrap;min-width:240px">${safe(x.message||'')}</td><td><span class="tag">Sudah Diproses</span> · ${safe(x.status||'')}</td><td><button class="btn small" onclick="editProcessedWhatsAppOrder('${historyKey}','${safe(x.id)}')">Edit</button> <button class="btn small danger" onclick="deleteProcessedWhatsAppOrder('${historyKey}','${safe(x.id)}')">Hapus</button></td></tr>`;}).join('');
-  const heading=history.length?`<tr><td colspan="5" style="background:var(--soft);font-weight:700">RIWAYAT PESAN SELESAI DIPROSES (${history.length})</td></tr>`:''; 
-  inbox.innerHTML=activeHtml+(historyHtml?heading:'')+historyHtml||`<tr><td colspan="5" class="empty">Belum ada pesan WhatsApp baru atau riwayat untuk modul ini.</td></tr>`;
+  const heading=`<tr><td colspan="5" style="background:var(--soft);font-weight:700">RIWAYAT PESAN SELESAI DIPROSES (${history.length}) · EDIT / HAPUS</td></tr>`;
+  const historyContent=historyHtml||`<tr><td colspan="5" class="empty">Belum ada riwayat. Pesan akan muncul di sini setelah tombol proses digunakan.</td></tr>`;
+  inbox.innerHTML=activeHtml+heading+historyContent;
+  
  }
  persist();
 }
