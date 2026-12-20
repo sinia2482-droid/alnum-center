@@ -429,7 +429,7 @@ function showReportDetail(business){
 function countNewOrders(module){
  const pending=(arr)=> (arr||[]).filter(o=>!o.processed).length;
  const isNew=(o)=>{const st=String(o.status||'').toLowerCase();return st==='pesanan baru'||st==='menunggu konfirmasi';};
- if(module==='kids') return pending(DB.kidsWhatsAppOrders)+DB.students.filter(s=>String(s.source||'').toLowerCase().includes('online')&&isNew(s)).length;
+ if(module==='kids') return pending(DB.kidsWhatsAppOrders);
  if(module==='shop') return pending(DB.shopWhatsAppOrders)+DB.shopOrders.filter(isNew).length;
  if(module==='service') return pending(DB.serviceWhatsAppOrders)+DB.serviceOrders.filter(isNew).length;
  return pending(DB.nutritionWhatsAppOrders)+DB.nutritionOrders.filter(isNew).length;
