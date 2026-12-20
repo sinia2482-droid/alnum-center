@@ -257,8 +257,15 @@ function migrateLegacyShopServiceOrders(){const serviceRules=[{re:/paket\s*print
 function money(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0)}function today(){return new Date().toISOString().slice(0,10)}function id(){return Date.now()+Math.floor(Math.random()*1000)}function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function statusTag(s){return `<span class="tag">${safe(s||'Baru')}</span>`}
 function initNav(){
  const nav=document.getElementById('nav');
+ if(!nav)return;
  const groups=[['MENU UTAMA',['dashboard']],['BIDANG USAHA',['kids','service','shop','nutrition']],['PENGELOLAAN',['finance','reports','notifications']],['LAINNYA',['about','settings']]];
- nav.innerHTML=groups.map(([heading,ids])=>'<div class="nav-group-label">'+heading+'</div>'+ids.map(id=>{const item=NAV.find(x=>x[0]===id);if(!item)return '';const icon=item[1].match(/^\\S+/)?.[0]||'📌';const label=item[1].replace(/^\\S+\\s*/,'');return '<button data-page="'+id+'" class="'+(id==='dashboard'?'active':'')+'" onclick="showPage(\\''+id+'\\')"><span class="nav-icon">'+icon+'</span><span class="nav-label">'+label+'</span></button>';}).join('')).join('')+'<div class="nav-group-label">AKUN</div><button class="nav-logout" onclick="logoutAlnum()"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>';
+ const icons={dashboard:'🏠',kids:'👧',service:'🧰',shop:'🛍️',nutrition:'🍎',finance:'💰',reports:'📊',notifications:'🔔',about:'ℹ️',settings:'⚙️'};
+ const labels={dashboard:'Beranda',kids:'ALNUM KIDS',service:'ALNUM DIGITAL',shop:'ALNUM SHOP',nutrition:'ALNUM NUTRITION',finance:'Keuangan',reports:'Laporan',notifications:'Notifikasi',about:'Tentang ALNUM',settings:'Pengaturan'};
+ nav.innerHTML=groups.map(group=>{
+  const heading=group[0];
+  const buttons=group[1].map(id=>'<button type="button" data-page="'+id+'" class="'+(id==='dashboard'?'active':'')+'" onclick="showPage(\''+id+'\')"><span class="nav-icon">'+icons[id]+'</span><span class="nav-label">'+labels[id]+'</span></button>').join('');
+  return '<div class="nav-group-label">'+heading+'</div>'+buttons;
+ }).join('')+'<div class="nav-group-label">AKUN</div><button type="button" class="nav-logout" onclick="logoutAlnum()"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>';
  renderManagerPhoto();
 }
 function showPage(id){
