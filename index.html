@@ -1040,7 +1040,7 @@ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{t
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA belum aktif:',err)));}
 
-/* ALNUM mobile navigation recovery — run in the main application document */
+/* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
  if(window.__alnumNavRecoveryInstalled)return;
  window.__alnumNavRecoveryInstalled=true;
@@ -1055,10 +1055,14 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
   if(!page)return;
   event.preventDefault();
   event.stopImmediatePropagation();
-  if(typeof showPage==='function')showPage(page);
-  else {
+  let changed=false;
+  try{
+   if(typeof showPage==='function'){showPage(page);changed=true;}
+  }catch(error){console.warn('ALNUM menu fallback:',error);}
+  if(!changed || !document.getElementById(page)?.classList.contains('active')){
    document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===page));
    document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===page));
+   try{if(typeof renderAll==='function')renderAll();}catch(error){console.warn('ALNUM page render:',error);}
   }
   document.body.classList.remove('side-menu-open');
   const sidebar=document.querySelector('.app-sidebar');
