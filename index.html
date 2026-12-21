@@ -708,7 +708,64 @@ function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'appli
  r.onerror=()=>{alert('File backup tidak dapat dibaca.');e.target.value='';};
  r.readAsText(f);
 }
-function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelanggan','Rincian','Total','Uang Diterima','Sisa Belum Dibayar','Metode Pembayaran','Status Pesanan']];[['ALNUM SHOP',DB.shopOrders],['ALNUM SERVICE',DB.serviceOrders],['ALNUM NUTRITION',DB.nutritionOrders]].forEach(([b,arr])=>(arr||[]).forEach(o=>rows.push(['Pesanan',b,o.date,o.no,o.customer,o.detail||o.service||o.product,o.total||0,o.paidAmount||0,Math.max(0,(+o.total||0)-(+o.paidAmount||0)),o.paymentMethod||o.payment||'',o.status||''])));(DB.payments||[]).forEach(p=>rows.push(['Pembayaran Siswa','ALNUM KIDS',p.date,'',p.student,[p.kind,p.month].filter(Boolean).join(' - '),p.amount||0,p.amount||0,0,'', 'Tercatat']));(DB.receipts||[]).forEach(r=>rows.push(['Bukti Pembayaran Pesanan',r.business||'',r.date,r.orderNo,r.customer,'',r.amount||0,r.amount||0,0,r.method||'','Diterima']));(DB.expenses||[]).forEach(e=>rows.push(['Pengeluaran',e.business||'Operasional Umum',e.date,'','',((e.category||'')+(e.note?' - '+e.note:'')),e.amount||0,0,0,'','Tercatat']));let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='laporan-keuangan-lengkap-alnum-center.csv';a.click();URL.revokeObjectURL(a.href)}function printSection(id){let el=document.getElementById(id),w=window.open('','_blank');if(!w)return alert('Izinkan pop-up untuk mencetak.');w.document.write('<html><head><title>Cetak ALNUM CENTER</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none}\n/* Perapian menu samping: tanpa judul ALNUM CENTER; tombol ☰ tetap satu ketukan. */\n.layout>aside .sidebar-brand{display:none!important}\n.side-menu-toggle{flex:0 0 auto;min-width:44px;min-height:44px;font-size:20px!important;background:#fff!important;color:#17306e!important;border:2px solid #ffd21c!important}\n</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');w.document.close();w.print()}
+function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelanggan','Rincian','Total','Uang Diterima','Sisa Belum Dibayar','Metode Pembayaran','Status Pesanan']];[['ALNUM SHOP',DB.shopOrders],['ALNUM SERVICE',DB.serviceOrders],['ALNUM NUTRITION',DB.nutritionOrders]].forEach(([b,arr])=>(arr||[]).forEach(o=>rows.push(['Pesanan',b,o.date,o.no,o.customer,o.detail||o.service||o.product,o.total||0,o.paidAmount||0,Math.max(0,(+o.total||0)-(+o.paidAmount||0)),o.paymentMethod||o.payment||'',o.status||''])));(DB.payments||[]).forEach(p=>rows.push(['Pembayaran Siswa','ALNUM KIDS',p.date,'',p.student,[p.kind,p.month].filter(Boolean).join(' - '),p.amount||0,p.amount||0,0,'', 'Tercatat']));(DB.receipts||[]).forEach(r=>rows.push(['Bukti Pembayaran Pesanan',r.business||'',r.date,r.orderNo,r.customer,'',r.amount||0,r.amount||0,0,r.method||'','Diterima']));(DB.expenses||[]).forEach(e=>rows.push(['Pengeluaran',e.business||'Operasional Umum',e.date,'','',((e.category||'')+(e.note?' - '+e.note:'')),e.amount||0,0,0,'','Tercatat']));let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='laporan-keuangan-lengkap-alnum-center.csv';a.click();URL.revokeObjectURL(a.href)}function printSection(id){let el=document.getElementById(id),w=window.open('','_blank');if(!w)return alert('Izinkan pop-up untuk mencetak.');w.document.write('<html><head><title>Cetak ALNUM CENTER</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none}\n/* Perapian menu samping: tanpa judul ALNUM CENTER; tombol ☰ tetap satu ketukan. */\n.layout>aside .sidebar-brand{display:none!important}\n.side-menu-toggle{flex:0 0 auto;min-width:44px;min-height:44px;font-size:20px!important;background:#fff!important;color:#17306e!important;border:2px solid #ffd21c!important}\n
+/* V69 — penyegaran warna profesional ALNUM CENTER */
+:root{
+ --brand:#245fbd;--brand2:#17458f;--bg:#f3f6fb;
+ --kids-pink:#e84393;--kids-yellow:#ffca3a;--kids-purple:#8067d8;
+ --kids-mint:#36b89a;--kids-blue:#45a3e8;
+}
+body{background:linear-gradient(135deg,#f2f7ff 0%,#f8f5ff 48%,#fff8f1 100%)}
+.brand-header{background:linear-gradient(115deg,#123b83 0%,#1769c2 58%,#328fd1 100%)!important;border-bottom:5px solid #ffcf40!important}
+.brand-logo-wrap{border-color:#ffcf40!important;box-shadow:0 5px 18px #092b5a55!important}
+.layout>aside{background:linear-gradient(180deg,#123b83 0%,#175fb2 58%,#247fc4 100%)!important}
+.layout>aside nav button{transition:background .18s ease,transform .18s ease,box-shadow .18s ease}
+.layout>aside nav button:hover{transform:translateX(2px);box-shadow:0 4px 12px #082d6333}
+.layout>aside nav button.active{background:linear-gradient(100deg,#ffda55,#ffe99a)!important;color:#17366b!important;box-shadow:0 3px 10px #071f4933}
+.page{box-shadow:0 8px 28px #1b3e6b0b}
+.page h2{border:1px solid #ffffff;background:linear-gradient(110deg,#ffffffed,#f4f8ffed);box-shadow:0 4px 14px #254b7a12}
+.page .card,.page .tile{border:1px solid #e4eaf4;box-shadow:0 5px 16px #1b3e6b0d!important;transition:transform .18s ease,box-shadow .18s ease}
+.page .card:hover,.page .tile:hover{transform:translateY(-2px);box-shadow:0 9px 22px #1b3e6b16!important}
+.page .card:nth-child(4n+1){border-top:4px solid #438ee8}
+.page .card:nth-child(4n+2){border-top:4px solid #28ad91}
+.page .card:nth-child(4n+3){border-top:4px solid #f3b83e}
+.page .card:nth-child(4n+4){border-top:4px solid #a17add}
+.page .tile:nth-child(4n+1){border-left:4px solid #438ee8}
+.page .tile:nth-child(4n+2){border-left:4px solid #28ad91}
+.page .tile:nth-child(4n+3){border-left:4px solid #f3b83e}
+.page .tile:nth-child(4n+4){border-left:4px solid #a17add}
+.btn.primary{background:linear-gradient(110deg,#1559bd,#3186dc)!important;box-shadow:0 3px 9px #1559bd25}
+.btn.green{background:#dff8ed!important;color:#08734f!important}
+.tag{background:#fff0c2!important;color:#795400!important;border:1px solid #ffe09a}
+th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!important}
+.notice{background:linear-gradient(100deg,#eaf4ff,#f0f8ff);border-left:4px solid #3989d5}
+#kids{background:linear-gradient(145deg,#fff0f7 0%,#fff9fc 48%,#fff4d9 100%)!important;border-color:#f5cfe1!important}
+#kids:before{background:linear-gradient(90deg,#e84393,#ffbd59,#8067d8)!important}
+#kids .card:nth-child(4n+1){border-top-color:#e84393}
+#kids .card:nth-child(4n+2){border-top-color:#ffbd59}
+#kids .card:nth-child(4n+3){border-top-color:#8067d8}
+#kids .card:nth-child(4n+4){border-top-color:#36b89a}
+#shop{background:linear-gradient(145deg,#edfff3,#fbfffc 55%,#e7f8ed)!important}
+#service{background:linear-gradient(145deg,#eaf8ff,#fbfdff 55%,#e9f3ff)!important}
+#nutrition{background:linear-gradient(145deg,#f4fbe8,#fdfff9 55%,#eef8dc)!important}
+#finance{background:linear-gradient(145deg,#f0efff,#fcfbff 55%,#ecebff)!important}
+#reports{background:linear-gradient(145deg,#f8efff,#fefcff 55%,#f1eaff)!important}
+.social-shortcuts button{border-bottom:3px solid #dbeafe;transition:transform .18s ease,box-shadow .18s ease}
+.social-shortcuts button:nth-child(4n+1){border-bottom-color:#438ee8}
+.social-shortcuts button:nth-child(4n+2){border-bottom-color:#e84393}
+.social-shortcuts button:nth-child(4n+3){border-bottom-color:#28ad91}
+.social-shortcuts button:nth-child(4n+4){border-bottom-color:#f3b83e}
+.social-shortcuts button:hover{transform:translateY(-3px);box-shadow:0 7px 16px #1b3e6b16}
+.social-composer,.social-post,.social-panel{box-shadow:0 5px 18px #1b3e6b0c}
+.login-card{border-top-color:#ffca3a;background:linear-gradient(155deg,#fff,#f5f9ff)}
+.login-card .btn{background:linear-gradient(110deg,#1559bd,#3186dc)}
+@media(max-width:800px){
+ body{background:#f2f6fc}
+ .layout>aside nav button.active{background:linear-gradient(120deg,#ffe17a,#fff0bd)!important}
+ .page .card,.page .tile{box-shadow:0 3px 12px #1b3e6b0c!important}
+}
+
+</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');w.document.close();w.print()}
 initNav();persist();renderAll();
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
