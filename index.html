@@ -321,6 +321,26 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 }
 
 
+
+/* V71 — pemulihan area klik pada seluruh halaman HP */
+@media(max-width:800px){
+  body:not(.side-menu-open) .side-menu-backdrop{
+    display:none!important;visibility:hidden!important;pointer-events:none!important;
+  }
+  body:not(.side-menu-open) .layout>.app-sidebar{
+    pointer-events:none!important;
+  }
+  body.side-menu-open .layout>.app-sidebar{
+    pointer-events:auto!important;z-index:1101!important;
+  }
+  body.side-menu-open .side-menu-backdrop{
+    pointer-events:auto!important;z-index:1100!important;
+  }
+  header.brand-header{z-index:1102!important}
+  .layout>.main,.layout>.main .page.active{
+    position:relative;z-index:1;
+  }
+}
 </style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button class="btn" onclick="loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
