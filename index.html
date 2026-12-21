@@ -343,6 +343,29 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 }
 </style>
 
+
+<style id="alnum-home-color-restore">
+/* Pemulihan tampilan beranda berwarna — tanpa mengubah fungsi menu/data */
+#dashboard{background:linear-gradient(145deg,#edf5ff 0%,#fff 52%,#f1f4ff 100%)!important;border:1px solid #cfe0fb!important}
+#dashboard:before{background:linear-gradient(90deg,#438ee8,#28ad91,#f3b83e,#a17add)!important}
+#dashboard h2{background:linear-gradient(110deg,#fff,#eef5ff)!important;border:1px solid #d8e6fb!important;color:#17458f!important}
+#dashboard .card{background:#fff!important;border:1px solid #e4eaf4!important;box-shadow:0 5px 16px #1b3e6b12!important}
+#dashboard .card:nth-child(4n+1){border-top:4px solid #438ee8!important}
+#dashboard .card:nth-child(4n+2){border-top:4px solid #28ad91!important}
+#dashboard .card:nth-child(4n+3){border-top:4px solid #f3b83e!important}
+#dashboard .card:nth-child(4n+4){border-top:4px solid #a17add!important}
+#dashboard .tile{background:linear-gradient(145deg,#fff,#f7faff)!important;border:1px solid #e4eaf4!important;box-shadow:0 5px 16px #1b3e6b10!important}
+#dashboard .tile:nth-child(4n+1){border-left:4px solid #438ee8!important}
+#dashboard .tile:nth-child(4n+2){border-left:4px solid #28ad91!important}
+#dashboard .tile:nth-child(4n+3){border-left:4px solid #f3b83e!important}
+#dashboard .tile:nth-child(4n+4){border-left:4px solid #a17add!important}
+#dashboard .social-shortcuts button:nth-child(4n+1){border-bottom:3px solid #438ee8!important}
+#dashboard .social-shortcuts button:nth-child(4n+2){border-bottom:3px solid #e84393!important}
+#dashboard .social-shortcuts button:nth-child(4n+3){border-bottom:3px solid #28ad91!important}
+#dashboard .social-shortcuts button:nth-child(4n+4){border-bottom:3px solid #f3b83e!important}
+#dashboard .social-post,#dashboard .social-composer,#dashboard .social-panel{border-color:#e1e9f5!important;box-shadow:0 5px 18px #1b3e6b10!important}
+@media(max-width:800px){#dashboard{background:linear-gradient(145deg,#edf5ff,#fff 60%,#f6f0ff)!important}#dashboard .card,#dashboard .tile{box-shadow:0 3px 12px #1b3e6b10!important}}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button class="btn" onclick="loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
