@@ -755,6 +755,20 @@ function processNutritionWhatsAppOrder(orderId){
  if(!DB.nutritionProducts.length)return alert('Tambahkan produk terlebih dahulu di Persediaan ALNUM NUTRITION.');
  modal('Proses Pesanan WhatsApp · ALNUM NUTRITION',[{name:'customer',label:'Nama Pelanggan',value:item.customer||'',required:true},{name:'wa',label:'Nomor WhatsApp',value:item.wa||'',required:true},{name:'product',label:'Pilih Produk dari Persediaan',type:'select',value:DB.nutritionProducts[0]?.id,options:DB.nutritionProducts.map(p=>({value:p.id,label:p.name+' · Stok '+p.stock}))},{name:'requestNote',label:'Pesan asli pelanggan',type:'textarea',value:item.message||''},{name:'qty',label:'Jumlah',type:'number',min:1,value:1},{name:'total',label:'Perkiraan Total (Rp)',type:'number',min:0,value:0},{name:'payment',label:'Pembayaran',type:'select',options:['Belum Dibayar','Tunai','Transfer','QRIS']},{name:'fulfillment',label:'Pengambilan',type:'select',options:['Diambil di ALNUM CENTER','Dikirim']},{name:'status',label:'Status Pesanan',type:'select',options:['Pesanan Baru','Menunggu Konfirmasi','Menunggu Pembayaran','Sedang Diproses','Siap Diambil']}],d=>{const p=DB.nutritionProducts.find(x=>String(x.id)===String(d.product)),qty=+d.qty||1;if(!p)throw new Error('Pilih produk yang tersedia di Persediaan ALNUM NUTRITION.');if(qty>(+p.stock||0))throw new Error('Stok tidak mencukupi. Stok tersedia: '+(+p.stock||0));const order={id:id(),no:'NUT-'+Date.now().toString().slice(-6),date:today(),customer:d.customer,wa:d.wa,product:p.name,productId:p.id,requestNote:d.requestNote||'',qty,total:+d.total||(+p.price||0)*qty,payment:d.payment,fulfillment:d.fulfillment,status:d.status,paidAmount:0,paymentStatus:'Belum Lunas',source:'WhatsApp',sourceWhatsAppId:item.remote_id||item.id,stockAdjusted:false};DB.nutritionOrders.push(order);if(!DB.nutritionCustomers.some(c=>c.wa===d.wa))DB.nutritionCustomers.push({id:id(),name:d.customer,wa:d.wa,note:'Dari WhatsApp'});item.processed=true;item.processed_order_id=order.id;item.status='Diteruskan ke Pesanan ALNUM NUTRITION';removeWhatsAppInboxItem('nutritionWhatsAppOrders',item);persist();renderWhatsAppModuleOrders();renderDashboard();});
 }
+function deleteWhatsAppInboxOrder(moduleKey,orderId){
+ const allowed=['kidsWhatsAppOrders','shopWhatsAppOrders','serviceWhatsAppOrders','nutritionWhatsAppOrders'];
+ if(!allowed.includes(moduleKey))return;
+ const item=(DB[moduleKey]||[]).find(x=>String(x.id)===String(orderId));
+ if(!item)return;
+ if(!confirm('Hapus pesan ini dari Kotak Masuk? Data pesanan atau pendaftaran yang sudah tersimpan tidak ikut terhapus.'))return;
+ const remoteId=item.remote_id||item.id;
+ if(!Array.isArray(DB.processedWhatsAppMessageIds))DB.processedWhatsAppMessageIds=[];
+ if(!DB.processedWhatsAppMessageIds.some(x=>String(x)===String(remoteId)))DB.processedWhatsAppMessageIds.push(remoteId);
+ DB[moduleKey]=DB[moduleKey].filter(x=>String(x.id)!==String(orderId));
+ persist();
+ renderWhatsAppModuleOrders();
+ renderDashboard();
+}
 function editProcessedWhatsAppOrder(moduleKey,orderId){
  const allowed=['kidsWhatsAppHistory','shopWhatsAppHistory','serviceWhatsAppHistory','nutritionWhatsAppHistory'];if(!allowed.includes(moduleKey))return;
  const item=(DB[moduleKey]||[]).find(x=>String(x.id)===String(orderId));if(!item)return;
@@ -779,7 +793,7 @@ function renderWhatsAppModuleOrders(){
   const rows=DB[key].slice().reverse(),history=DB[historyKey].slice().reverse();
   const inbox=document.getElementById(target);
   if(inbox){
-   inbox.innerHTML=rows.length?rows.map(x=>{const dt=x.time?new Date(x.time).toLocaleString('id-ID'):safe(x.date||'-');return `<tr><td>${safe(dt)}</td><td>${safe(x.customer||'-')}<br><small>${safe(x.wa||'')}</small></td><td style="white-space:pre-wrap;min-width:240px">${safe(x.message||'')}</td><td><span class="tag">${safe(x.source||'WhatsApp')}</span> · ${safe(x.status||'Pesan Baru')}</td><td><button class="btn small primary" onclick="${handler}('${safe(x.id)}')">${label}</button></td></tr>`;}).join(''):'<tr><td colspan="5" class="empty">Belum ada pesan WhatsApp baru.</td></tr>';
+   inbox.innerHTML=rows.length?rows.map(x=>{const dt=x.time?new Date(x.time).toLocaleString('id-ID'):safe(x.date||'-');return `<tr><td>${safe(dt)}</td><td>${safe(x.customer||'-')}<br><small>${safe(x.wa||'')}</small></td><td style="white-space:pre-wrap;min-width:240px">${safe(x.message||'')}</td><td><span class="tag">${safe(x.source||'WhatsApp')}</span> · ${safe(x.status||'Pesan Baru')}</td><td><button class="btn small primary" onclick="${handler}('${safe(x.id)}')">${label}</button> <button class="btn small danger" onclick="deleteWhatsAppInboxOrder('${key}','${safe(x.id)}')">Hapus</button></td></tr>`;}).join(''):'<tr><td colspan="5" class="empty">Belum ada pesan WhatsApp baru.</td></tr>';
   }
   const historyBody=document.getElementById(historyTarget);
   if(historyBody){
