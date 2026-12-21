@@ -1,7 +1,7 @@
 {
   "id": "./",
   "name": "ALNUM CENTER",
-  "short_name": "ALNUM CENTER",
+  "short_name": "ALNUM",
   "description": "Pusat Usaha dan Layanan Terpadu · Belajar, Berkembang, Bersama",
   "lang": "id-ID",
   "start_url": "./",
@@ -12,10 +12,10 @@
   "theme_color": "#075bd6",
   "icons": [
     {
-      "src": "./icon-v2.svg",
+      "src": "./icon-v2.svg?v=3",
       "sizes": "any",
       "type": "image/svg+xml",
-      "purpose": "any"
+      "purpose": "any maskable"
     }
   ]
 }
