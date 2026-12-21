@@ -343,24 +343,6 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 }
 </style>
 
-<style id="alnum-v72-mobile-navigation-recovery">
-/* V72: navigasi HP dibuat terbuka agar tidak ada lapisan yang menghalangi sentuhan */
-@media(max-width:800px){
- .side-menu-backdrop{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
- header.brand-header .side-menu-toggle{display:none!important;pointer-events:none!important}
- .layout{display:flex!important;flex-direction:column!important;align-items:stretch!important;min-height:0!important}
- .layout>.app-sidebar{display:block!important;position:relative!important;inset:auto!important;transform:none!important;translate:none!important;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;z-index:2!important;pointer-events:auto!important;visibility:visible!important;opacity:1!important;padding:9px!important;border:0!important;border-bottom:1px solid #dbe4f0!important;box-shadow:0 3px 12px #102a4d12!important;background:#fff!important}
- .layout>.app-sidebar .sidebar-profile{display:none!important}
- .layout>.app-sidebar .group,.layout>.app-sidebar .nav-group-label{display:none!important}
- .layout>.app-sidebar #nav{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:7px!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;pointer-events:auto!important}
- .layout>.app-sidebar #nav button{display:flex!important;align-items:center!important;justify-content:flex-start!important;width:100%!important;min-width:0!important;min-height:42px!important;padding:8px 9px!important;white-space:normal!important;text-align:left!important;font-size:12px!important;line-height:1.25!important;border:1px solid #e3eaf4!important;border-radius:10px!important;background:#f7faff!important;color:#23436f!important;pointer-events:auto!important;touch-action:manipulation!important}
- .layout>.app-sidebar #nav button.active{background:#e5efff!important;border-color:#8bb7f5!important;color:#124b9b!important}
- .layout>.app-sidebar #nav button .nav-icon{width:27px!important;height:27px!important;flex:0 0 27px!important;font-size:16px!important}
- .layout>.main{position:relative!important;z-index:auto!important;display:block!important;width:100%!important;max-width:none!important;min-width:0!important;flex:1 1 auto!important;margin:0!important;padding:12px 9px 24px!important;pointer-events:auto!important}
- .layout>.main .page{position:relative!important;z-index:auto!important;pointer-events:auto!important}
- .layout>.main .page *{pointer-events:auto}
-}
-</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button class="btn" onclick="loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
