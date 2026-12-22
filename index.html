@@ -267,6 +267,28 @@ header.brand-header .brand-logo-wrap{border-color:#d8e8fb!important}
  .app-rightbar{position:static;display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
  .alnum-global-footer{padding:18px 10px;margin-top:12px}
 }
+
+/* V72 — final layout guard: tiga kolom desktop, menu geser di HP */
+:root{--alnum-navy:#142b4f;--alnum-pale:#eaf2fb}
+@media(min-width:1101px){
+ .layout{display:grid!important;grid-template-columns:250px minmax(0,1fr) 280px!important;gap:16px!important;align-items:start!important}
+ .layout>.app-sidebar{grid-column:1!important;grid-row:1!important;position:sticky!important;top:108px!important;width:auto!important;min-width:0!important;height:calc(100vh - 124px)!important;max-height:calc(100vh - 124px)!important}
+ .layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:auto!important}
+ .layout>.app-rightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:108px!important;display:grid!important;grid-template-columns:1fr!important;align-self:start!important}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .layout{display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;gap:13px!important}
+ .layout>.app-sidebar{grid-column:1!important;grid-row:1 / span 2!important}
+ .layout>.main{grid-column:2!important;grid-row:1!important}
+ .layout>.app-rightbar{grid-column:2!important;grid-row:2!important;position:static!important;grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:800px){
+ .layout{display:block!important;padding:10px!important}
+ .layout>.app-sidebar{position:fixed!important;z-index:1300!important;left:0!important;top:0!important;bottom:0!important;width:278px!important;max-width:84vw!important;height:100dvh!important;max-height:100dvh!important;transform:translateX(-105%);overflow-y:auto!important}
+ body.side-menu-open .layout>.app-sidebar{transform:translateX(0)!important}
+ .layout>.main{width:100%!important;min-width:0!important}
+ .layout>.app-rightbar{position:static!important;display:grid!important;grid-template-columns:1fr!important;margin-top:12px!important}
+}
 </style>
 <meta name="theme-color" content="#075bd6">
 <meta name="mobile-web-app-capable" content="yes">
