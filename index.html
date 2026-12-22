@@ -586,10 +586,10 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 </section></main>
 <aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi"><div class="rightbar-mobile-head"><b>Panel Informasi</b><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
  <section class="right-card"><h3>📌 Ringkasan Aktivitas</h3><p class="right-lead">Pilih untuk melihat aktivitas terbaru ALNUM.</p>
- <button class="right-action" onclick="openAlnumRightPanel('homeActivities')"><span>📚 ALNUM KIDS</span><b>Belajar & kelas</b><i>›</i></button>
- <button class="right-action" onclick="openAlnumRightPanel('homeActivities')"><span>🧰 ALNUM DIGITAL</span><b>Layanan dokumen</b><i>›</i></button>
- <button class="right-action" onclick="openAlnumRightPanel('homeActivities')"><span>🛍️ ALNUM SHOP</span><b>Produk & pesanan</b><i>›</i></button>
- <button class="right-action" onclick="openAlnumRightPanel('homeActivities')"><span>🍎 ALNUM NUTRITION</span><b>Produk nutrisi</b><i>›</i></button></section>
+ <button class="right-action" onclick="closeAlnumRightbar();showPage('kids')"><span>📚 ALNUM KIDS</span><b>Belajar & kelas</b><i>›</i></button>
+ <button class="right-action" onclick="closeAlnumRightbar();showPage('service')"><span>🧰 ALNUM DIGITAL</span><b>Layanan dokumen</b><i>›</i></button>
+ <button class="right-action" onclick="closeAlnumRightbar();showPage('shop')"><span>🛍️ ALNUM SHOP</span><b>Produk & pesanan</b><i>›</i></button>
+ <button class="right-action" onclick="closeAlnumRightbar();showPage('nutrition')"><span>🍎 ALNUM NUTRITION</span><b>Produk nutrisi</b><i>›</i></button></section>
  <section class="right-card"><h3>🗓️ Jadwal</h3><p class="right-lead">Jadwal kegiatan akhir pekan ALNUM KIDS.</p><button class="right-action schedule-action" onclick="openAlnumRightPanel('homeSchedule')"><span>🕗 Sesi 1</span><b>08.00–10.00</b><i>›</i></button><button class="right-action schedule-action" onclick="openAlnumRightPanel('homeSchedule')"><span>🕙 Sesi 2</span><b>10.00–12.00</b><i>›</i></button><button class="right-action schedule-action" onclick="openAlnumRightPanel('homeSchedule')"><span>🕛 Sesi 3</span><b>12.00–14.00</b><i>›</i></button><small>Sabtu dan Minggu · Klik untuk melihat jadwal kelas.</small></section>
  <section class="right-card"><h3>🏢 Bidang Usaha</h3><button class="right-module-link" onclick="showPage('kids')">👧 ALNUM KIDS <span>›</span></button><button class="right-module-link" onclick="showPage('service')">🧰 ALNUM DIGITAL <span>›</span></button><button class="right-module-link" onclick="showPage('shop')">🛍️ ALNUM SHOP <span>›</span></button><button class="right-module-link" onclick="showPage('nutrition')">🍎 ALNUM NUTRITION <span>›</span></button></section>
 </aside></div>
@@ -704,6 +704,48 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
 
 
 
+<style id="alnum-v74-final-header-right-panel-fix">
+@media(max-width:800px){
+header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:8px!important;height:66px!important;min-height:66px!important;padding:6px 9px!important;overflow:visible!important;position:sticky!important;top:0!important;z-index:1600!important}
+header.brand-header .side-menu-toggle{display:inline-flex!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:38px!important;padding:7px!important;align-items:center!important;justify-content:center!important}
+header.brand-header .brand-logo-wrap{display:flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important}
+header.brand-header .brand-copy{display:block!important;flex:1 1 0!important;min-width:0!important;width:auto!important;overflow:hidden!important}
+header.brand-header .brand-copy h1{display:block!important;font-size:clamp(13px,3.8vw,16px)!important;line-height:1.15!important;white-space:nowrap!important;margin:0!important}
+header.brand-header .brand-copy p{display:none!important}
+header.brand-header .right-panel-toggle{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;margin:0 0 0 auto!important;padding:8px 9px!important;min-height:38px!important;font-size:11px!important;white-space:nowrap!important;position:relative!important;z-index:1602!important;pointer-events:auto!important}
+.layout{display:block!important;padding:9px!important;margin:0!important}
+.layout>.app-rightbar{display:flex!important;flex-direction:column!important;gap:12px!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:14px!important;overflow-y:auto!important;background:#f4f7fc!important;z-index:1702!important;transform:translateX(110%)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important;box-shadow:-10px 0 32px #0f172a30!important;border-radius:16px 0 0 16px!important}
+body.right-panel-open .layout>.app-rightbar{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
+.right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:1701!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body.right-panel-open .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.rightbar-mobile-head{display:flex!important;position:sticky!important;top:0!important;background:#f4f7fc!important;z-index:2!important}
+}
+@media(min-width:801px){header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important}.layout>.app-rightbar{min-width:0!important}}
+</style>
+<script id="alnum-v74-right-panel-actions">
+(function(){
+ function setPanel(open){
+  document.body.classList.toggle('right-panel-open',!!open);
+  var b=document.querySelector('.right-panel-toggle');
+  if(b)b.setAttribute('aria-expanded',String(!!open));
+ }
+ window.toggleAlnumRightbar=function(){setPanel(!document.body.classList.contains('right-panel-open'));};
+ window.closeAlnumRightbar=function(){setPanel(false);};
+ window.openAlnumRightPanel=function(targetId){
+  setPanel(false);
+  if(typeof window.showPage==='function')window.showPage('dashboard');
+  window.setTimeout(function(){
+   var target=document.getElementById(targetId);
+   if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.style.outline='2px solid #8bbcf0';window.setTimeout(function(){target.style.outline='';},1300);}
+  },100);
+ };
+ document.addEventListener('click',function(e){
+  var toggle=e.target.closest('.right-panel-toggle');
+  if(toggle){e.preventDefault();e.stopPropagation();window.toggleAlnumRightbar();return;}
+  if(e.target.closest('.rightbar-mobile-head button')||e.target.closest('.right-panel-backdrop')){e.preventDefault();window.closeAlnumRightbar();return;}
+ },true);
+})();
+</script>
 </body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
