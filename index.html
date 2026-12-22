@@ -774,7 +774,7 @@ function exportEmployeeTaskReport(){const rows=employeeTaskReportRows();const da
 function deleteItem(table,i){if(confirm('Hapus data ini?')){DB[table]=DB[table].filter(x=>x.id!=i);persist();renderAll()}}
 function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-alnum-center-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}function restoreData(e){
  const file=e.target.files&&e.target.files[0];if(!file)return;
- if(!confirm('PEMULIHAN AMAN SELURUH DATA\\n\\nData dari backup akan DIGABUNGKAN dengan data yang sekarang untuk seluruh modul. Data yang sudah ada tetap dipertahankan; data cadangan yang belum ada akan ditambahkan. Sebelum proses, aplikasi mengunduh salinan data saat ini. Lanjutkan?')){e.target.value='';return}
+ if(!confirm('PEMULIHAN AMAN SELURUH DATA\n\nData dari backup akan DIGABUNGKAN dengan data yang sekarang untuk seluruh modul. Data yang sudah ada tetap dipertahankan; data cadangan yang belum ada akan ditambahkan. Sebelum proses, aplikasi mengunduh salinan data saat ini. Lanjutkan?')){e.target.value='';return}
  const reader=new FileReader();
  reader.onload=()=>{
   try{
@@ -786,7 +786,7 @@ function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'appli
    link.download='ALNUM_CENTER_SEBELUM_PEMULIHAN_'+stamp+'.json';
    document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
    const clean=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
-   const norm=v=>String(v||'').trim().toLocaleLowerCase('id-ID').replace(/\\s+/g,' ');
+   const norm=v=>String(v||'').trim().toLocaleLowerCase('id-ID').replace(/\s+/g,' ');
    const keysFor=(table,item)=>{
     const keys=[];
     if(clean(item.id))keys.push('id:'+String(item.id));
@@ -822,7 +822,7 @@ function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'appli
    });
    if(!Array.isArray(DB.students)||DB.students.length===0)throw new Error('Daftar siswa tidak berhasil dipulihkan.');
    persist();renderAll();
-   alert('PEMULIHAN SELESAI\\n\\nData baru ditambahkan: '+report.added+'\\nData lama dilengkapi: '+report.completed+'\\nData tetap sama: '+report.unchanged+'\\nBaris dilewati: '+report.skipped+'\\n\\nModul yang diperbarui: '+(report.tables.join('\\n')||'Tidak ada perubahan')+'\\n\\nCadangan sebelum pemulihan telah diunduh. Data yang sudah ada tidak ditimpa.');
+   alert('PEMULIHAN SELESAI\n\nData baru ditambahkan: '+report.added+'\nData lama dilengkapi: '+report.completed+'\nData tetap sama: '+report.unchanged+'\nBaris dilewati: '+report.skipped+'\n\nModul yang diperbarui: '+(report.tables.join('\n')||'Tidak ada perubahan')+'\n\nCadangan sebelum pemulihan telah diunduh. Data yang sudah ada tidak ditimpa.');
   }catch(err){alert('Pemulihan dibatalkan: '+(err&&err.message?err.message:'File cadangan tidak valid.'));}
   finally{e.target.value='';}
  };
