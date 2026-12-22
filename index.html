@@ -746,6 +746,71 @@ body.right-panel-open .right-panel-backdrop{opacity:1!important;visibility:visib
  },true);
 })();
 </script>
+<style id="alnum-v75-header-shortcuts-and-right-drawer">
+@media(max-width:800px){
+ header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:5px!important;width:100%!important;box-sizing:border-box!important;height:68px!important;min-height:68px!important;padding:5px 7px!important;overflow:visible!important;position:sticky!important;top:0!important;z-index:1800!important}
+ header.brand-header .side-menu-toggle{flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:36px!important;padding:3px!important}
+ header.brand-header .brand-logo-wrap{flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important}
+ header.brand-header .brand-copy{flex:0 1 104px!important;width:104px!important;min-width:72px!important;overflow:hidden!important}
+ header.brand-header .brand-copy h1{font-size:13px!important;line-height:1.1!important;white-space:nowrap!important}
+ header.brand-header .brand-copy p{display:none!important}
+ header.brand-header .home-shortcut-row{display:flex!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;gap:3px!important;margin:0 0 0 auto!important;padding:0!important;overflow:visible!important;justify-content:flex-end!important;align-items:center!important}
+ header.brand-header .home-shortcut-row button{display:flex!important;flex:1 1 0!important;min-width:0!important;max-width:44px!important;height:40px!important;padding:3px 1px!important;margin:0!important;gap:1px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;border-radius:8px!important;white-space:nowrap!important;overflow:hidden!important}
+ header.brand-header .home-shortcut-row button span{font-size:15px!important;line-height:16px!important}
+ header.brand-header .home-shortcut-row button b{font-size:7px!important;line-height:9px!important;white-space:nowrap!important}
+ header.brand-header .right-panel-toggle{display:none!important}
+ .home-shortcut-row:not(header .home-shortcut-row){display:none!important}
+}
+@media(min-width:801px){
+ header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:14px!important}
+ header.brand-header .home-shortcut-row{display:flex!important;margin-left:auto!important;gap:8px!important;align-items:center!important}
+ header.brand-header .home-shortcut-row button{min-width:64px!important}
+ header.brand-header .right-panel-toggle{display:inline-flex!important}
+}
+.app-rightbar{
+ position:fixed!important;z-index:1902!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+ width:min(88vw,360px)!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;
+ display:flex!important;flex-direction:column!important;gap:12px!important;overflow-y:auto!important;
+ margin:0!important;padding:14px!important;background:#f4f7fc!important;
+ box-shadow:-10px 0 32px #0f172a30!important;border-radius:16px 0 0 16px!important;
+ transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;
+ transition:transform .22s ease,visibility .22s ease!important;
+}
+body.right-panel-open .app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+.right-panel-backdrop{position:fixed!important;inset:0!important;z-index:1901!important;display:block!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body.right-panel-open .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+</style>
+<script id="alnum-v75-dom-position-fix">
+(function(){
+ var header=document.querySelector('header.brand-header');
+ var shortcuts=document.querySelector('.home-shortcut-row');
+ var drawer=document.getElementById('alnumRightbar');
+ var backdrop=document.querySelector('.right-panel-backdrop');
+ if(header&&shortcuts&&shortcuts.parentElement!==header){
+  header.appendChild(shortcuts);
+ }
+ /* Drawer dipindahkan langsung ke body agar selalu menempel pada tepi kanan layar,
+    tidak terpengaruh posisi atau overflow dari .layout. */
+ if(drawer&&drawer.parentElement!==document.body)document.body.appendChild(drawer);
+ if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+ function setOpen(open){
+  document.body.classList.toggle('right-panel-open',!!open);
+  var btn=document.querySelector('.right-panel-toggle');
+  if(btn)btn.setAttribute('aria-expanded',String(!!open));
+ }
+ window.toggleAlnumRightbar=function(){setOpen(!document.body.classList.contains('right-panel-open'));};
+ window.closeAlnumRightbar=function(){setOpen(false);};
+ var oldOpen=window.openAlnumRightPanel;
+ window.openAlnumRightPanel=function(targetId){
+  setOpen(false);
+  if(typeof window.showPage==='function')window.showPage('dashboard');
+  window.setTimeout(function(){
+   var el=document.getElementById(targetId);
+   if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid #8bbcf0';window.setTimeout(function(){el.style.outline='';},1300);}
+  },100);
+ };
+})();
+</script>
 </body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
