@@ -693,125 +693,7 @@ function renderKids(){let q=(document.getElementById('kidSearch')?.value||'').to
 function renderStudentCards(){const host=document.getElementById('studentCardList');if(!host)return;const q=(document.getElementById('cardSearch')?.value||'').toLowerCase();const rows=DB.students.filter(s=>(s.name||'').toLowerCase().includes(q));host.innerHTML=rows.map(s=>`<div class="tile"><b>${safe(s.name)}</b><p>${safe(pname(s.program))} · ${safe(s.status||'Aktif')}</p><div class="actions"><button class="btn small" onclick="viewStudentCard(${s.id})">Lihat Kartu Siswa</button><button class="btn small" onclick="viewPaymentCard(${s.id})">Lihat Kartu Pembayaran</button></div></div>`).join('')||'<div class="empty">Belum ada siswa yang cocok.</div>'}
 function studentPayments(s){return DB.payments.filter(p=>p.student===s.name).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')))}
 function cardShell(title,body){return `<div class="alnum-print-card"><div class="card-brand"><div class="brand-mark">✦</div><div><b>ALNUM CENTER</b><small>ALNUM KIDS · Belajar Cerdas Ceria Berprestasi</small></div></div><h2>${title}</h2>${body}<footer>Jln Daeng Hayo Pattunmuang Lr 8 Antang Makassar · WhatsApp 085242684224</footer></div>`}
-function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)return;const html=kind==='student'?studentCardHTML(s):paymentCardHTML(s);const w=window.open('','_blank');if(!w){alert('Izinkan pop-up untuk mencetak kartu.');return;}w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${kind==='student'?'Kartu Siswa':'Kartu Pembayaran'} - ${safe(s.name)}</title><style>body{font-family:Arial,sans-serif;background:#f3f7ff;padding:24px;color:#142d55}.alnum-print-card{max-width:760px;margin:0 auto;background:white;border:2px solid #1556b5;border-radius:18px;padding:24px;box-shadow:0 8px 24px #173b7520}.card-brand{display:flex;gap:12px;align-items:center;border-bottom:4px solid #ffd43b;padding-bottom:12px}.brand-mark{font-size:34px;color:#1556b5}.card-brand b{font-size:25px;color:#104a9e}.card-brand small{display:block;color:#52647e;margin-top:4px}.alnum-print-card h2{text-align:center;color:#104a9e;margin:18px 0}.student-layout{display:flex;gap:20px;align-items:flex-start}.student-photo{width:125px;height:150px;object-fit:cover;border:3px solid #e1edff;border-radius:12px}.details{flex:1}.details p{margin:8px 0;padding:8px;background:#f3f7ff;border-radius:7px}.paytable{width:100%;border-collapse:collapse;margin:12px 0}.paytable th,.paytable td{border:1px solid #cbd8eb;padding:9px;text-align:left}.paytable th{background:#1556b5;color:white}.total{background:#fff2bf;font-weight:bold}footer{border-top:3px solid #ffd43b;margin-top:20px;padding-top:12px;text-align:center;font-size:12px;color:#465a78}@media print{body{background:white;padding:0}.alnum-print-card{box-shadow:none;max-width:none}}@media(max-width:520px){.student-layout{display:block}.student-photo{margin-bottom:12px}}</style></head><body>${html}<script>window.onload=()=>window.print()<\/script>
-
-
-
-
-
-
-
-
-
-
-<style id="alnum-v74-final-header-right-panel-fix">
-@media(max-width:800px){
-header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:8px!important;height:66px!important;min-height:66px!important;padding:6px 9px!important;overflow:visible!important;position:sticky!important;top:0!important;z-index:1600!important}
-header.brand-header .side-menu-toggle{display:inline-flex!important;flex:0 0 36px!important;width:36px!important;min-width:36px!important;height:38px!important;padding:7px!important;align-items:center!important;justify-content:center!important}
-header.brand-header .brand-logo-wrap{display:flex!important;flex:0 0 42px!important;width:42px!important;height:42px!important;min-width:42px!important}
-header.brand-header .brand-copy{display:block!important;flex:1 1 0!important;min-width:0!important;width:auto!important;overflow:hidden!important}
-header.brand-header .brand-copy h1{display:block!important;font-size:clamp(13px,3.8vw,16px)!important;line-height:1.15!important;white-space:nowrap!important;margin:0!important}
-header.brand-header .brand-copy p{display:none!important}
-header.brand-header .right-panel-toggle{display:inline-flex!important;flex:0 0 auto!important;align-items:center!important;justify-content:center!important;margin:0 0 0 auto!important;padding:8px 9px!important;min-height:38px!important;font-size:11px!important;white-space:nowrap!important;position:relative!important;z-index:1602!important;pointer-events:auto!important}
-.layout{display:block!important;padding:9px!important;margin:0!important}
-.layout>.app-rightbar{display:flex!important;flex-direction:column!important;gap:12px!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;padding:14px!important;overflow-y:auto!important;background:#f4f7fc!important;z-index:1702!important;transform:translateX(110%)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important;box-shadow:-10px 0 32px #0f172a30!important;border-radius:16px 0 0 16px!important}
-body.right-panel-open .layout>.app-rightbar{transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important}
-.right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:1701!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-body.right-panel-open .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-.rightbar-mobile-head{display:flex!important;position:sticky!important;top:0!important;background:#f4f7fc!important;z-index:2!important}
-}
-@media(min-width:801px){header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important}.layout>.app-rightbar{min-width:0!important}}
-</style>
-<script id="alnum-v74-right-panel-actions">
-(function(){
- function setPanel(open){
-  document.body.classList.toggle('right-panel-open',!!open);
-  var b=document.querySelector('.right-panel-toggle');
-  if(b)b.setAttribute('aria-expanded',String(!!open));
- }
- window.toggleAlnumRightbar=function(){setPanel(!document.body.classList.contains('right-panel-open'));};
- window.closeAlnumRightbar=function(){setPanel(false);};
- window.openAlnumRightPanel=function(targetId){
-  setPanel(false);
-  if(typeof window.showPage==='function')window.showPage('dashboard');
-  window.setTimeout(function(){
-   var target=document.getElementById(targetId);
-   if(target){target.scrollIntoView({behavior:'smooth',block:'center'});target.style.outline='2px solid #8bbcf0';window.setTimeout(function(){target.style.outline='';},1300);}
-  },100);
- };
- document.addEventListener('click',function(e){
-  var toggle=e.target.closest('.right-panel-toggle');
-  if(toggle){e.preventDefault();e.stopPropagation();window.toggleAlnumRightbar();return;}
-  if(e.target.closest('.rightbar-mobile-head button')||e.target.closest('.right-panel-backdrop')){e.preventDefault();window.closeAlnumRightbar();return;}
- },true);
-})();
-</script>
-<style id="alnum-v75-header-shortcuts-and-right-drawer">
-@media(max-width:800px){
- header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:5px!important;width:100%!important;box-sizing:border-box!important;height:68px!important;min-height:68px!important;padding:5px 7px!important;overflow:visible!important;position:sticky!important;top:0!important;z-index:1800!important}
- header.brand-header .side-menu-toggle{flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:36px!important;padding:3px!important}
- header.brand-header .brand-logo-wrap{flex:0 0 36px!important;width:36px!important;height:36px!important;min-width:36px!important}
- header.brand-header .brand-copy{flex:0 1 104px!important;width:104px!important;min-width:72px!important;overflow:hidden!important}
- header.brand-header .brand-copy h1{font-size:13px!important;line-height:1.1!important;white-space:nowrap!important}
- header.brand-header .brand-copy p{display:none!important}
- header.brand-header .home-shortcut-row{display:flex!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;gap:3px!important;margin:0 0 0 auto!important;padding:0!important;overflow:visible!important;justify-content:flex-end!important;align-items:center!important}
- header.brand-header .home-shortcut-row button{display:flex!important;flex:1 1 0!important;min-width:0!important;max-width:44px!important;height:40px!important;padding:3px 1px!important;margin:0!important;gap:1px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;border-radius:8px!important;white-space:nowrap!important;overflow:hidden!important}
- header.brand-header .home-shortcut-row button span{font-size:15px!important;line-height:16px!important}
- header.brand-header .home-shortcut-row button b{font-size:7px!important;line-height:9px!important;white-space:nowrap!important}
- header.brand-header .right-panel-toggle{display:none!important}
- .home-shortcut-row:not(header .home-shortcut-row){display:none!important}
-}
-@media(min-width:801px){
- header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:14px!important}
- header.brand-header .home-shortcut-row{display:flex!important;margin-left:auto!important;gap:8px!important;align-items:center!important}
- header.brand-header .home-shortcut-row button{min-width:64px!important}
- header.brand-header .right-panel-toggle{display:inline-flex!important}
-}
-.app-rightbar{
- position:fixed!important;z-index:1902!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
- width:min(88vw,360px)!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;
- display:flex!important;flex-direction:column!important;gap:12px!important;overflow-y:auto!important;
- margin:0!important;padding:14px!important;background:#f4f7fc!important;
- box-shadow:-10px 0 32px #0f172a30!important;border-radius:16px 0 0 16px!important;
- transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;
- transition:transform .22s ease,visibility .22s ease!important;
-}
-body.right-panel-open .app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
-.right-panel-backdrop{position:fixed!important;inset:0!important;z-index:1901!important;display:block!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-body.right-panel-open .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-</style>
-<script id="alnum-v75-dom-position-fix">
-(function(){
- var header=document.querySelector('header.brand-header');
- var shortcuts=document.querySelector('.home-shortcut-row');
- var drawer=document.getElementById('alnumRightbar');
- var backdrop=document.querySelector('.right-panel-backdrop');
- if(header&&shortcuts&&shortcuts.parentElement!==header){
-  header.appendChild(shortcuts);
- }
- /* Drawer dipindahkan langsung ke body agar selalu menempel pada tepi kanan layar,
-    tidak terpengaruh posisi atau overflow dari .layout. */
- if(drawer&&drawer.parentElement!==document.body)document.body.appendChild(drawer);
- if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
- function setOpen(open){
-  document.body.classList.toggle('right-panel-open',!!open);
-  var btn=document.querySelector('.right-panel-toggle');
-  if(btn)btn.setAttribute('aria-expanded',String(!!open));
- }
- window.toggleAlnumRightbar=function(){setOpen(!document.body.classList.contains('right-panel-open'));};
- window.closeAlnumRightbar=function(){setOpen(false);};
- var oldOpen=window.openAlnumRightPanel;
- window.openAlnumRightPanel=function(targetId){
-  setOpen(false);
-  if(typeof window.showPage==='function')window.showPage('dashboard');
-  window.setTimeout(function(){
-   var el=document.getElementById(targetId);
-   if(el){el.scrollIntoView({behavior:'smooth',block:'center'});el.style.outline='2px solid #8bbcf0';window.setTimeout(function(){el.style.outline='';},1300);}
-  },100);
- };
-})();
-</script>
-</body></html>`);w.document.close();}
+function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)return;const html=kind==='student'?studentCardHTML(s):paymentCardHTML(s);const w=window.open('','_blank');if(!w){alert('Izinkan pop-up untuk mencetak kartu.');return;}w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${kind==='student'?'Kartu Siswa':'Kartu Pembayaran'} - ${safe(s.name)}</title><style>body{font-family:Arial,sans-serif;background:#f3f7ff;padding:24px;color:#142d55}.alnum-print-card{max-width:760px;margin:0 auto;background:white;border:2px solid #1556b5;border-radius:18px;padding:24px;box-shadow:0 8px 24px #173b7520}.card-brand{display:flex;gap:12px;align-items:center;border-bottom:4px solid #ffd43b;padding-bottom:12px}.brand-mark{font-size:34px;color:#1556b5}.card-brand b{font-size:25px;color:#104a9e}.card-brand small{display:block;color:#52647e;margin-top:4px}.alnum-print-card h2{text-align:center;color:#104a9e;margin:18px 0}.student-layout{display:flex;gap:20px;align-items:flex-start}.student-photo{width:125px;height:150px;object-fit:cover;border:3px solid #e1edff;border-radius:12px}.details{flex:1}.details p{margin:8px 0;padding:8px;background:#f3f7ff;border-radius:7px}.paytable{width:100%;border-collapse:collapse;margin:12px 0}.paytable th,.paytable td{border:1px solid #cbd8eb;padding:9px;text-align:left}.paytable th{background:#1556b5;color:white}.total{background:#fff2bf;font-weight:bold}footer{border-top:3px solid #ffd43b;margin-top:20px;padding-top:12px;text-align:center;font-size:12px;color:#465a78}@media print{body{background:white;padding:0}.alnum-print-card{box-shadow:none;max-width:none}}@media(max-width:520px){.student-layout{display:block}.student-photo{margin-bottom:12px}}</style></head><body>${html}<script>window.onload=()=>window.print()<\/script></body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
 function viewStudentCard(id){const s=DB.students.find(x=>x.id==id);if(!s)return;modal('Pratinjau Kartu Siswa',[{name:'info',label:'Kartu dibuat dari biodata siswa. Gunakan tombol cetak untuk mencetak atau menyimpan PDF.'}],()=>{});const box=document.querySelector('#modalRoot .modalbox');if(box){box.querySelector('form').outerHTML=`<div class="card-preview">${studentCardHTML(s)}</div><div class="modalfoot"><button class="btn" onclick="closeModal()">Tutup</button><button class="btn primary" onclick="printStudentCard(${s.id},'student')">Cetak / Simpan PDF</button></div>`;}}
@@ -1480,6 +1362,53 @@ try {
  if(close)close.onclick=function(){document.body.classList.remove('right-panel-open');if(panel)panel.setAttribute('aria-expanded','false');};
  const backdrop=document.querySelector('.right-panel-backdrop');
  if(backdrop)backdrop.onclick=function(){document.body.classList.remove('right-panel-open');if(panel)panel.setAttribute('aria-expanded','false');};
+})();
+</script>
+
+<style id="alnum-clean-header-and-drawer">
+@media(max-width:800px){
+ header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important;gap:4px!important;box-sizing:border-box!important;width:100%!important;min-height:66px!important;height:66px!important;padding:5px 6px!important;overflow:visible!important;position:sticky!important;top:0!important;z-index:1800!important}
+ header.brand-header .side-menu-toggle{display:inline-flex!important;flex:0 0 30px!important;width:30px!important;min-width:30px!important;height:36px!important;padding:3px!important}
+ header.brand-header .brand-logo-wrap{display:flex!important;flex:0 0 34px!important;width:34px!important;height:34px!important;min-width:34px!important}
+ header.brand-header .brand-copy{display:block!important;flex:0 1 90px!important;width:90px!important;min-width:66px!important;overflow:hidden!important}
+ header.brand-header .brand-copy h1{font-size:12px!important;line-height:1.1!important;white-space:nowrap!important}
+ header.brand-header .brand-copy p{display:none!important}
+ header.brand-header .home-shortcut-row{display:flex!important;flex:1 1 auto!important;min-width:0!important;width:auto!important;gap:2px!important;margin-left:auto!important;padding:0!important;justify-content:flex-end!important;align-items:center!important}
+ header.brand-header .home-shortcut-row button{display:flex!important;flex:1 1 0!important;min-width:0!important;max-width:42px!important;height:40px!important;padding:2px 0!important;margin:0!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:1px!important;overflow:hidden!important}
+ header.brand-header .home-shortcut-row button span{font-size:14px!important;line-height:16px!important}
+ header.brand-header .home-shortcut-row button b{font-size:6px!important;line-height:8px!important;white-space:nowrap!important}
+ header.brand-header .right-panel-toggle{display:inline-flex!important;flex:0 0 26px!important;width:26px!important;min-width:26px!important;height:34px!important;padding:2px!important;margin:0!important;font-size:0!important;justify-content:center!important}
+ header.brand-header .right-panel-toggle:after{content:"☷";font-size:17px!important}
+ .home-shortcut-row:not(header .home-shortcut-row){display:none!important}
+ .app-rightbar{position:fixed!important;z-index:1902!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;margin:0!important;padding:14px!important;background:#f4f7fc!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important}
+ body.right-panel-open .app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ .right-panel-backdrop{position:fixed!important;inset:0!important;z-index:1901!important;display:block!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+@media(min-width:801px){
+ header.brand-header{display:flex!important;align-items:center!important;flex-flow:row nowrap!important}
+ header.brand-header .home-shortcut-row{display:flex!important;margin-left:auto!important;gap:8px!important;align-items:center!important}
+ .app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;z-index:1902!important}
+}
+</style>
+<script id="alnum-clean-header-and-drawer-actions">
+(function(){
+ const header=document.querySelector('header.brand-header');
+ const shortcuts=document.querySelector('.home-shortcut-row');
+ const drawer=document.getElementById('alnumRightbar');
+ const backdrop=document.querySelector('.right-panel-backdrop');
+ if(header&&shortcuts&&shortcuts.parentElement!==header)header.appendChild(shortcuts);
+ if(drawer&&drawer.parentElement!==document.body)document.body.appendChild(drawer);
+ if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+ const toggle=document.querySelector('.right-panel-toggle');
+ function setPanel(open){
+  document.body.classList.toggle('right-panel-open',!!open);
+  if(toggle)toggle.setAttribute('aria-expanded',String(!!open));
+ }
+ if(toggle)toggle.onclick=function(e){e.preventDefault();setPanel(!document.body.classList.contains('right-panel-open'));};
+ const close=document.querySelector('.rightbar-mobile-head button');
+ if(close)close.onclick=function(e){e.preventDefault();setPanel(false);};
+ if(backdrop)backdrop.onclick=function(){setPanel(false);};
 })();
 </script>
 </body></html>
