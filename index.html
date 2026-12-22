@@ -439,6 +439,39 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 #dashboard .social-post,#dashboard .social-composer,#dashboard .social-panel{border-color:#e1e9f5!important;box-shadow:0 5px 18px #1b3e6b10!important}
 @media(max-width:800px){#dashboard{background:linear-gradient(145deg,#edf5ff,#fff 60%,#f6f0ff)!important}#dashboard .card,#dashboard .tile{box-shadow:0 3px 12px #1b3e6b10!important}}
 </style>
+
+<style id="alnum-v74-polish">
+/* V74 — penyempurnaan akhir panel kanan, header, dan footer responsif */
+.brand-header{min-height:88px!important;padding:10px 20px!important;gap:14px!important}
+.brand-header .side-menu-toggle{width:52px;min-width:52px;height:52px;display:grid;place-items:center;font-size:24px;border-radius:12px!important;background:#edf4ff!important;color:#123f83!important;box-shadow:0 2px 8px #001c5030}
+.brand-header .brand-logo-wrap{width:68px!important;height:68px!important;flex-basis:68px!important}
+.brand-header:before{content:"ALNUM CENTER\\A Belajar • Berkembang • Bersama";white-space:pre;position:absolute;left:174px;top:50%;transform:translateY(-50%);font-weight:800;font-size:18px;line-height:1.55;letter-spacing:.25px;color:#fff;pointer-events:none}
+.brand-header:before{ text-shadow:0 1px 2px #092c6540 }
+.layout>.app-rightbar{min-width:0;width:100%;box-sizing:border-box}
+.app-rightbar .right-card{min-width:0;box-sizing:border-box;overflow:visible;background:#fff;border:1px solid #dce6f2;border-radius:16px;padding:16px;box-shadow:0 4px 16px #18365b0b}
+.app-rightbar .right-card h3{font-size:15px;line-height:1.35;margin-bottom:8px}
+.app-rightbar .right-lead{font-size:12px;line-height:1.55;margin-bottom:12px}
+.app-rightbar .right-action,.app-rightbar .right-module-link{box-sizing:border-box;min-height:42px;border:1px solid #e3eaf3;background:#f8fbff;border-radius:11px;margin:7px 0;padding:10px 12px}
+.alnum-global-footer{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;column-gap:22px;row-gap:8px;padding:18px 16px}
+.alnum-global-footer b{font-size:15px}
+.alnum-global-footer span,.alnum-global-footer div,.alnum-global-footer small{font-size:11px}
+@media(max-width:800px){
+ .brand-header{min-height:76px!important;padding:8px 12px!important;gap:10px!important}
+ .brand-header .side-menu-toggle{width:48px;min-width:48px;height:48px;font-size:22px}
+ .brand-header .brand-logo-wrap{width:58px!important;height:58px!important;flex-basis:58px!important}
+ .brand-header:before{left:132px;font-size:14px;line-height:1.45;max-width:calc(100% - 145px)}
+ .layout{padding:9px!important}
+ .layout>.main .page{width:100%;min-width:0;box-sizing:border-box}
+ .app-rightbar{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important;margin:12px 0 0!important;width:100%!important}
+ .app-rightbar .right-card{width:100%;padding:14px!important;border-radius:14px!important}
+ .app-rightbar .right-action,.app-rightbar .right-module-link{width:100%;min-width:0}
+ .alnum-global-footer{flex-direction:column;gap:6px;padding:18px 12px;margin-top:12px}
+}
+@media(min-width:801px) and (max-width:1100px){
+ .alnum-global-footer{flex-direction:row}
+ .brand-header:before{left:174px}
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button class="btn" onclick="loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button><div style="margin-top:18px;padding:14px;border:2px dashed #2b8bcb;border-radius:14px;background:#f0f8ff"><b>Data siswa hilang?</b><p style="font-size:13px;margin:7px 0">Pulihkan langsung dari file cadangan tanpa masuk dashboard.</p><label class="btn primary" for="restoreFileLogin" style="display:block;text-align:center;cursor:pointer">📂 Pilih Backup dan Pulihkan Data</label><input id="restoreFileLogin" type="file" accept="application/json,.json" style="display:none" onchange="restoreData(event)"></div></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
