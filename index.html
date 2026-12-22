@@ -827,6 +827,68 @@ header.brand-header:before{content:none!important;display:none!important}
  header.brand-header>.right-panel-toggle{margin-left:auto!important}
 }
 </style>
+
+<style id="alnum-v77-mobile-layout-reset">
+/* V77: reset aturan navigasi HP lama yang masih membuat sidebar menjadi bilah bawah */
+@media(max-width:800px){
+ html,body,#mainApp{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+ body{padding-bottom:0!important}
+ header.brand-header{
+  display:grid!important;
+  grid-template-columns:42px 52px minmax(0,1fr) 58px!important;
+  gap:8px!important;
+  align-items:center!important;
+  min-height:76px!important;
+  height:auto!important;
+  padding:8px 9px!important;
+  overflow:hidden!important;
+ }
+ header.brand-header:before{content:none!important;display:none!important}
+ header.brand-header>.side-menu-toggle{grid-column:1!important;grid-row:1!important;width:42px!important;min-width:42px!important;height:44px!important;margin:0!important}
+ header.brand-header>.brand-logo-wrap{grid-column:2!important;grid-row:1!important;width:52px!important;height:52px!important;min-width:52px!important;margin:0!important}
+ header.brand-header>.brand-copy{grid-column:3!important;grid-row:1!important;min-width:0!important;width:100%!important;margin:0!important;overflow:hidden!important}
+ header.brand-header>.brand-copy h1{font-size:16px!important;line-height:1.2!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ header.brand-header>.brand-copy p{font-size:9px!important;line-height:1.25!important;margin:3px 0 0!important;white-space:normal!important}
+ header.brand-header>.right-panel-toggle{grid-column:4!important;grid-row:1!important;display:inline-flex!important;min-width:58px!important;width:58px!important;padding:8px 5px!important;margin:0!important;font-size:10px!important;justify-content:center!important}
+ .layout{display:block!important;position:relative!important;width:100%!important;min-height:0!important;padding:0!important;margin:0!important}
+ .layout>.app-sidebar,
+ .layout>aside.app-sidebar{
+  display:block!important;position:fixed!important;
+  left:0!important;right:auto!important;top:0!important;bottom:0!important;
+  width:min(280px,84vw)!important;max-width:84vw!important;
+  height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;padding:14px 12px 28px!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  border-radius:0 16px 16px 0!important;
+  z-index:1500!important;
+  transform:translateX(-110%)!important;
+  visibility:hidden!important;
+  box-shadow:8px 0 30px #0f172a33!important;
+ }
+ body.side-menu-open .layout>.app-sidebar,
+ body.side-menu-open .layout>aside.app-sidebar{
+  transform:translateX(0)!important;visibility:visible!important;
+ }
+ .layout>.app-sidebar nav,
+ .layout>aside.app-sidebar nav{
+  display:grid!important;grid-template-columns:1fr!important;
+  align-items:stretch!important;gap:5px!important;
+  height:auto!important;max-height:none!important;
+  overflow:visible!important;padding:0!important;
+ }
+ .layout>.app-sidebar nav button,
+ .layout>aside.app-sidebar nav button{
+  display:flex!important;flex:initial!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  min-height:44px!important;white-space:normal!important;
+  text-align:left!important;justify-content:flex-start!important;
+ }
+ .side-menu-backdrop{z-index:1490!important}
+ .layout>.main{display:block!important;width:100%!important;max-width:none!important;min-width:0!important;margin:0!important;padding:12px 10px 24px!important}
+ .layout>.main .page{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+ .app-rightbar{z-index:1502!important}
+}
+</style>
 </body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
