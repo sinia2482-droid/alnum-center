@@ -479,7 +479,21 @@ function openAlnumPhotoDB(){return new Promise((resolve,reject)=>{if(!('indexedD
 function saveAlnumPhotoDB(data){return openAlnumPhotoDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').put(data,'manager-photo');tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||new Error('Foto gagal disimpan.'))};tx.onabort=()=>{db.close();reject(tx.error||new Error('Penyimpanan foto dibatalkan.'))}}))}
 function readAlnumPhotoDB(){return openAlnumPhotoDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction('assets','readonly'),req=tx.objectStore('assets').get('manager-photo');req.onsuccess=()=>{const value=req.result||'';db.close();resolve(value)};req.onerror=()=>{db.close();reject(req.error||new Error('Foto tidak dapat dibaca.'))}}))}
 async function renderManagerPhoto(){const img=document.getElementById('managerProfilePhoto'),placeholder=document.getElementById('managerProfilePlaceholder'),preview=document.getElementById('managerPhotoSettingsPreview');if(!img&&!placeholder&&!preview)return;let photo='';try{photo=await readAlnumPhotoDB()}catch(e){photo=localStorage.getItem('alnum_manager_photo')||''}if(!photo)photo=localStorage.getItem('alnum_manager_photo')||'';if(img){img.src=photo;img.style.display=photo?'block':'none'}if(placeholder)placeholder.style.display=photo?'none':'grid';if(preview)preview.innerHTML=photo?'<img src="'+photo+'" alt="Foto profil tersimpan" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #dbeafe">':'<span class="sub">Belum ada foto profil tersimpan.</span>'}
-async function saveManagerPhoto(file){if(!file)return;try{const data=await imageToDataURL(file);if(!data)throw new Error('Foto belum dipilih.');const img=document.getElementById('managerProfilePhoto'),placeholder=document.getElementById('managerProfilePlaceholder'),preview=document.getElementById('managerPhotoSettingsPreview');if(img){img.src=data;img.style.display='block'}if(placeholder)placeholder.style.display='none';if(preview)preview.innerHTML='<img src="'+data+'" alt="Foto profil tersimpan" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #dbeafe">';let localSaved=false;try{localStorage.setItem('alnum_manager_photo',data);localSaved=true}catch(storageError){}try{await saveAlnumPhotoDB(data)}catch(dbError){}if(!localSaved&&!data)throw new Error('Foto belum dapat disimpan.');const a=document.getElementById('managerPhotoInput'),b=document.getElementById('managerPhotoSettingsInput');if(a)a.value='';if(b)b.value='';alert('Foto sudah dipasang. Penyimpanan perangkat: '+(localSaved?'berhasil':'perlu diperiksa')+'.')}catch(e){alert((e&&e.message?e.message:'Foto belum dapat diproses.')+' Coba foto JPG/PNG yang lebih kecil.')}}
+async function saveManagerPhoto(file){
+ if(!file)return;
+ try{
+  const data=await imageToDataURL(file);if(!data)throw new Error('Foto belum dipilih.');
+  const img=document.getElementById('managerProfilePhoto'),placeholder=document.getElementById('managerProfilePlaceholder'),preview=document.getElementById('managerPhotoSettingsPreview');
+  if(img){img.src=data;img.style.display='block'}if(placeholder)placeholder.style.display='none';
+  if(preview)preview.innerHTML='<img src="'+data+'" alt="Foto profil tersimpan" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #dbeafe">';
+  const saved=[];
+  try{localStorage.setItem('alnum_manager_photo',data);saved.push('penyimpanan browser');}catch(storageError){}
+  try{await saveAlnumPhotoDB(data);saved.push('database foto perangkat');}catch(dbError){}
+  if(!saved.length)throw new Error('Foto tampil sementara, tetapi gagal disimpan. Periksa ruang penyimpanan browser atau coba foto yang lebih kecil.');
+  const a=document.getElementById('managerPhotoInput'),b=document.getElementById('managerPhotoSettingsInput');if(a)a.value='';if(b)b.value='';
+  alert('Foto berhasil disimpan melalui '+saved.join(' dan ')+'.');
+ }catch(e){alert((e&&e.message?e.message:'Foto belum dapat diproses.')+' Coba foto JPG/PNG yang lebih kecil.');}
+}
 function toggleSideMenu(){document.body.classList.toggle('side-menu-open')}
 function closeSideMenu(){document.body.classList.remove('side-menu-open')}
 function renderAlnumNotifications(){
@@ -759,62 +773,61 @@ function exportEmployeeTaskReport(){const rows=employeeTaskReportRows();const da
 
 function deleteItem(table,i){if(confirm('Hapus data ini?')){DB[table]=DB[table].filter(x=>x.id!=i);persist();renderAll()}}
 function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-alnum-center-'+today()+'.json';a.click();URL.revokeObjectURL(a.href)}function restoreData(e){
- let f=e.target.files[0];if(!f)return;
- if(!confirm('PEMULIHAN AMAN DATA MURID\n\nData murid dari backup akan DIGABUNGKAN dengan data murid yang sekarang. Data pesanan, pembayaran, produk, pemasukan, pengeluaran, dan modul lain TIDAK diganti.\n\nSebelum penggabungan, aplikasi akan mengunduh salinan data saat ini. Lanjutkan?')){e.target.value='';return}
- let r=new FileReader();
- r.onload=()=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ if(!confirm('PEMULIHAN AMAN SELURUH DATA\n\nData dari backup akan DIGABUNGKAN dengan data yang sekarang untuk seluruh modul. Data yang sudah ada tetap dipertahankan; data cadangan yang belum ada akan ditambahkan. Sebelum proses, aplikasi mengunduh salinan data saat ini. Lanjutkan?')){e.target.value='';return}
+ const reader=new FileReader();
+ reader.onload=()=>{
   try{
-   let d=JSON.parse(r.result);
-   if(!d||!Array.isArray(d.students)||d.students.length<1)throw new Error('Backup tidak berisi daftar murid yang valid.');
-   const normName=v=>String(v||'').trim().toLocaleLowerCase('id-ID').replace(/\s+/g,' ');
-   const clean=(v)=>v!==undefined&&v!==null&&String(v).trim()!=='';
-   const current=Array.isArray(DB.students)?DB.students:[];
-   const merged=current.map(x=>({...x}));
-   const byName=new Map(),byId=new Map();
-   merged.forEach((x,i)=>{
-    const n=normName(x.name||x.nama||x.nama_murid||x.student_name||x.full_name);
-    if(n&&!byName.has(n))byName.set(n,i);
-    if(clean(x.id)&&!byId.has(String(x.id)))byId.set(String(x.id),i);
-   });
-   let added=0,updated=0,skipped=0;
-   d.students.forEach((raw,index)=>{
-    if(!raw||typeof raw!=='object'){skipped++;return}
-    const name=String(raw.name||raw.nama||raw.nama_murid||raw.student_name||raw.full_name||'').trim();
-    if(!name){skipped++;return}
-    const id=clean(raw.id)?String(raw.id):'';
-    let pos=(id&&byId.has(id))?byId.get(id):byName.get(normName(name));
-    if(pos===undefined){
-     const item={...raw,name};
-     merged.push(item);pos=merged.length-1;added++;
-    }else{
-     const prior=merged[pos]||{},item={...prior};
-     let changed=false;
-     Object.entries(raw).forEach(([k,v])=>{
-      if(!clean(item[k])&&clean(v)){item[k]=v;changed=true;}
-     });
-     if(!clean(item.name)){item.name=name;changed=true;}
-     merged[pos]=item;if(changed)updated++;
-    }
-    const final=merged[pos];
-    const finalName=normName(final.name||final.nama||final.nama_murid||final.student_name||final.full_name);
-    if(finalName)byName.set(finalName,pos);
-    if(clean(final.id))byId.set(String(final.id),pos);
-   });
-   if(!merged.length)throw new Error('Tidak ada data murid yang dapat digabungkan.');
-   const snapshot=JSON.stringify({app:'ALNUM CENTER',createdAt:new Date().toISOString(),reason:'Cadangan otomatis sebelum penggabungan murid',data:DB},null,2);
-   const blob=new Blob([snapshot],{type:'application/json'});
-   const link=document.createElement('a');
-   const stamp=new Date().toISOString().replace(/[:.]/g,'-');
-   link.href=URL.createObjectURL(blob);link.download='ALNUM_CENTER_CADANGAN_SEBELUM_PULIHKAN_'+stamp+'.json';
+   const backup=JSON.parse(reader.result);
+   if(!backup||typeof backup!=='object'||!Array.isArray(backup.students)||backup.students.length===0)throw new Error('File cadangan tidak berisi daftar siswa yang valid.');
+   const snapshot=JSON.stringify({app:'ALNUM CENTER',createdAt:new Date().toISOString(),reason:'Cadangan otomatis sebelum pemulihan seluruh modul',data:DB},null,2);
+   const link=document.createElement('a'),stamp=new Date().toISOString().replace(/[:.]/g,'-');
+   link.href=URL.createObjectURL(new Blob([snapshot],{type:'application/json'}));
+   link.download='ALNUM_CENTER_SEBELUM_PEMULIHAN_'+stamp+'.json';
    document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(link.href),1500);
-   DB.students=merged;
+   const clean=v=>v!==undefined&&v!==null&&String(v).trim()!=='';
+   const norm=v=>String(v||'').trim().toLocaleLowerCase('id-ID').replace(/\s+/g,' ');
+   const keysFor=(table,item)=>{
+    const keys=[];
+    if(clean(item.id))keys.push('id:'+String(item.id));
+    for(const field of ['sourceWhatsAppId','remote_id','orderNo','no pesanan'])if(clean(item[field]))keys.push(field+':'+String(item[field]));
+    if(table==='students'){const n=norm(item.name||item.nama||item.nama_murid||item.student_name||item.full_name);if(n)keys.push('student:'+n);}
+    if(!keys.length)keys.push('json:'+JSON.stringify(item,Object.keys(item).sort()));
+    return keys;
+   };
+   const report={added:0,completed:0,unchanged:0,skipped:0,tables:[]};
+   Object.entries(backup).forEach(([table,rows])=>{
+    if(!Array.isArray(rows))return;
+    const current=Array.isArray(DB[table])?DB[table].map(x=>x&&typeof x==='object'?{...x}:x):[];
+    const index=new Map();
+    current.forEach((item,i)=>{if(!item||typeof item!=='object')return;keysFor(table,item).forEach(k=>{if(!index.has(k))index.set(k,i);});});
+    let added=0,completed=0,unchanged=0,skipped=0;
+    rows.forEach(raw=>{
+     if(!raw||typeof raw!=='object'){skipped++;return;}
+     const keys=keysFor(table,raw);
+     let pos;
+     for(const k of keys){if(index.has(k)){pos=index.get(k);break;}}
+     if(pos===undefined){
+      current.push({...raw});pos=current.length-1;added++;
+     }else{
+      const prior=current[pos]||{},merged={...prior};let changed=false;
+      Object.entries(raw).forEach(([k,v])=>{if(!clean(merged[k])&&clean(v)){merged[k]=v;changed=true;}});
+      current[pos]=merged;if(changed)completed++;else unchanged++;
+     }
+     keysFor(table,current[pos]).forEach(k=>{if(!index.has(k))index.set(k,pos);});
+    });
+    DB[table]=current;
+    report.added+=added;report.completed+=completed;report.unchanged+=unchanged;report.skipped+=skipped;
+    if(added||completed)report.tables.push(table+': +'+added+' data, '+completed+' dilengkapi');
+   });
+   if(!Array.isArray(DB.students)||DB.students.length===0)throw new Error('Daftar siswa tidak berhasil dipulihkan.');
    persist();renderAll();
-   alert('Penggabungan data murid selesai.\n\nData murid dari backup: '+d.students.length+'\nMurid baru ditambahkan: '+added+'\nData murid lama dilengkapi: '+updated+'\nBaris backup dilewati: '+skipped+'\n\nData pesanan, pembayaran, produk, dan transaksi lain tidak diganti. Cadangan otomatis data sebelum penggabungan sudah diunduh.');
-  }catch(err){alert('Pemulihan tidak dilakukan: '+(err.message||'File backup tidak valid.'));}
+   alert('PEMULIHAN SELESAI\n\nData baru ditambahkan: '+report.added+'\nData lama dilengkapi: '+report.completed+'\nData tetap sama: '+report.unchanged+'\nBaris dilewati: '+report.skipped+'\n\nModul yang diperbarui: '+(report.tables.join('\n')||'Tidak ada perubahan')+'\n\nCadangan sebelum pemulihan telah diunduh. Data yang sudah ada tidak ditimpa.');
+  }catch(err){alert('Pemulihan dibatalkan: '+(err&&err.message?err.message:'File cadangan tidak valid.'));}
   finally{e.target.value='';}
  };
- r.onerror=()=>{alert('File backup tidak dapat dibaca.');e.target.value='';};
- r.readAsText(f);
+ reader.onerror=()=>{alert('File cadangan tidak dapat dibaca.');e.target.value='';};
+ reader.readAsText(file);
 }
 function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelanggan','Rincian','Total','Uang Diterima','Sisa Belum Dibayar','Metode Pembayaran','Status Pesanan']];[['ALNUM SHOP',DB.shopOrders],['ALNUM SERVICE',DB.serviceOrders],['ALNUM NUTRITION',DB.nutritionOrders]].forEach(([b,arr])=>(arr||[]).forEach(o=>rows.push(['Pesanan',b,o.date,o.no,o.customer,o.detail||o.service||o.product,o.total||0,o.paidAmount||0,Math.max(0,(+o.total||0)-(+o.paidAmount||0)),o.paymentMethod||o.payment||'',o.status||''])));(DB.payments||[]).forEach(p=>rows.push(['Pembayaran Siswa','ALNUM KIDS',p.date,'',p.student,[p.kind,p.month].filter(Boolean).join(' - '),p.amount||0,p.amount||0,0,'', 'Tercatat']));(DB.receipts||[]).forEach(r=>rows.push(['Bukti Pembayaran Pesanan',r.business||'',r.date,r.orderNo,r.customer,'',r.amount||0,r.amount||0,0,r.method||'','Diterima']));(DB.expenses||[]).forEach(e=>rows.push(['Pengeluaran',e.business||'Operasional Umum',e.date,'','',((e.category||'')+(e.note?' - '+e.note:'')),e.amount||0,0,0,'','Tercatat']));let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='laporan-keuangan-lengkap-alnum-center.csv';a.click();URL.revokeObjectURL(a.href)}function printSection(id){let el=document.getElementById(id),w=window.open('','_blank');if(!w)return alert('Izinkan pop-up untuk mencetak.');w.document.write('<html><head><title>Cetak ALNUM CENTER</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none}\n/* Perapian menu samping: tanpa judul ALNUM CENTER; tombol ☰ tetap satu ketukan. */\n.layout>aside .sidebar-brand{display:none!important}\n.side-menu-toggle{flex:0 0 auto;min-width:44px;min-height:44px;font-size:20px!important;background:#fff!important;color:#17306e!important;border:2px solid #ffd21c!important}\n
 </style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');w.document.close();w.print()}
