@@ -992,9 +992,13 @@ function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'appli
  reader.onerror=()=>{alert('File cadangan tidak dapat dibaca.');e.target.value='';};
  reader.readAsText(file);
 }
-function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelanggan','Rincian','Total','Uang Diterima','Sisa Belum Dibayar','Metode Pembayaran','Status Pesanan']];[['ALNUM SHOP',DB.shopOrders],['ALNUM SERVICE',DB.serviceOrders],['ALNUM NUTRITION',DB.nutritionOrders]].forEach(([b,arr])=>(arr||[]).forEach(o=>rows.push(['Pesanan',b,o.date,o.no,o.customer,o.detail||o.service||o.product,o.total||0,o.paidAmount||0,Math.max(0,(+o.total||0)-(+o.paidAmount||0)),o.paymentMethod||o.payment||'',o.status||''])));(DB.payments||[]).forEach(p=>rows.push(['Pembayaran Siswa','ALNUM KIDS',p.date,'',p.student,[p.kind,p.month].filter(Boolean).join(' - '),p.amount||0,p.amount||0,0,'', 'Tercatat']));(DB.receipts||[]).forEach(r=>rows.push(['Bukti Pembayaran Pesanan',r.business||'',r.date,r.orderNo,r.customer,'',r.amount||0,r.amount||0,0,r.method||'','Diterima']));(DB.expenses||[]).forEach(e=>rows.push(['Pengeluaran',e.business||'Operasional Umum',e.date,'','',((e.category||'')+(e.note?' - '+e.note:'')),e.amount||0,0,0,'','Tercatat']));let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='laporan-keuangan-lengkap-alnum-center.csv';a.click();URL.revokeObjectURL(a.href)}function printSection(id){let el=document.getElementById(id),w=window.open('','_blank');if(!w)return alert('Izinkan pop-up untuk mencetak.');w.document.write('<html><head><title>Cetak ALNUM CENTER</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none}\n/* Perapian menu samping: tanpa judul ALNUM CENTER; tombol ☰ tetap satu ketukan. */\n.layout>aside .sidebar-brand{display:none!important}\n.side-menu-toggle{flex:0 0 auto;min-width:44px;min-height:44px;font-size:20px!important;background:#fff!important;color:#17306e!important;border:2px solid #ffd21c!important}\n
-
-</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');w.document.close();w.print()}
+function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelanggan','Rincian','Total','Uang Diterima','Sisa Belum Dibayar','Metode Pembayaran','Status Pesanan']];[['ALNUM SHOP',DB.shopOrders],['ALNUM SERVICE',DB.serviceOrders],['ALNUM NUTRITION',DB.nutritionOrders]].forEach(([b,arr])=>(arr||[]).forEach(o=>rows.push(['Pesanan',b,o.date,o.no,o.customer,o.detail||o.service||o.product,o.total||0,o.paidAmount||0,Math.max(0,(+o.total||0)-(+o.paidAmount||0)),o.paymentMethod||o.payment||'',o.status||''])));(DB.payments||[]).forEach(p=>rows.push(['Pembayaran Siswa','ALNUM KIDS',p.date,'',p.student,[p.kind,p.month].filter(Boolean).join(' - '),p.amount||0,p.amount||0,0,'', 'Tercatat']));(DB.receipts||[]).forEach(r=>rows.push(['Bukti Pembayaran Pesanan',r.business||'',r.date,r.orderNo,r.customer,'',r.amount||0,r.amount||0,0,r.method||'','Diterima']));(DB.expenses||[]).forEach(e=>rows.push(['Pengeluaran',e.business||'Operasional Umum',e.date,'','',((e.category||'')+(e.note?' - '+e.note:'')),e.amount||0,0,0,'','Tercatat']));let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='laporan-keuangan-lengkap-alnum-center.csv';a.click();URL.revokeObjectURL(a.href)}function printSection(id){
+ const el=document.getElementById(id),w=window.open('','_blank');
+ if(!w)return alert('Izinkan pop-up untuk mencetak.');
+ const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');
+ w.document.close();w.print();
+}
 initNav();persist();renderAll();
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
@@ -1409,6 +1413,64 @@ try {
  const close=document.querySelector('.rightbar-mobile-head button');
  if(close)close.onclick=function(e){e.preventDefault();setPanel(false);};
  if(backdrop)backdrop.onclick=function(){setPanel(false);};
+})();
+</script>
+
+<style id="alnum-layout-final-v76">
+/* Baris header bersih; navigasi cepat berada tepat di bawah header. */
+header.brand-header{position:sticky!important;top:0!important;z-index:1800!important;display:flex!important;align-items:center!important;flex-wrap:nowrap!important;overflow:visible!important}
+.home-shortcut-row{display:flex!important;position:relative!important;z-index:5!important;grid-template-columns:none!important;gap:9px!important;justify-content:flex-end!important;align-items:center!important;margin:10px 14px 12px auto!important;padding:0 4px!important;width:max-content!important;max-width:calc(100% - 20px)!important}
+.home-shortcut-row button{display:flex!important;flex:0 0 auto!important;min-width:88px!important;min-height:48px!important;flex-direction:row!important;gap:7px!important;padding:8px 11px!important;border:1px solid #dce7f5!important;border-radius:11px!important;background:#fff!important;color:#21436d!important;align-items:center!important;justify-content:center!important;white-space:nowrap!important}
+.home-shortcut-row button span{font-size:18px!important}.home-shortcut-row button b{font-size:11px!important}
+.app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;margin:0!important;padding:16px!important;background:#f4f7fc!important;z-index:2202!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;opacity:1!important;pointer-events:none!important;box-shadow:-12px 0 34px #0f172a35!important;border-radius:16px 0 0 16px!important;transition:transform .22s ease,visibility .22s ease!important}
+body.right-panel-open .app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+.right-panel-backdrop{position:fixed!important;inset:0!important;display:block!important;z-index:2201!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body.right-panel-open .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+.rightbar-mobile-head{display:flex!important;position:sticky!important;top:0!important;align-items:center!important;justify-content:space-between!important;background:#f4f7fc!important;padding:8px 0 12px!important;z-index:2!important}
+@media(max-width:800px){
+ header.brand-header{height:66px!important;min-height:66px!important;padding:5px 8px!important;gap:7px!important}
+ header.brand-header:before{display:none!important;content:none!important}
+ header.brand-header .side-menu-toggle{display:inline-flex!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:38px!important}
+ header.brand-header .brand-logo-wrap{display:flex!important;flex:0 0 38px!important;width:38px!important;height:38px!important;min-width:38px!important}
+ header.brand-header .brand-copy{display:block!important;flex:1 1 auto!important;min-width:0!important;overflow:hidden!important}
+ header.brand-header .brand-copy h1{font-size:14px!important;white-space:nowrap!important}
+ header.brand-header .brand-copy p{display:none!important}
+ header.brand-header .right-panel-toggle{display:inline-flex!important;flex:0 0 34px!important;width:34px!important;min-width:34px!important;height:36px!important;margin-left:auto!important;padding:4px!important;font-size:0!important;align-items:center!important;justify-content:center!important}
+ header.brand-header .right-panel-toggle:after{content:"☷";font-size:19px!important}
+ .home-shortcut-row{width:100%!important;max-width:100%!important;box-sizing:border-box!important;justify-content:space-between!important;gap:5px!important;margin:8px 0 12px!important;padding:0 2px!important;overflow-x:auto!important;scrollbar-width:none!important}
+ .home-shortcut-row::-webkit-scrollbar{display:none!important}
+ .home-shortcut-row button{flex:1 0 auto!important;min-width:0!important;width:25%!important;max-width:25%!important;min-height:50px!important;padding:6px 3px!important;flex-direction:column!important;gap:3px!important;white-space:normal!important}
+ .home-shortcut-row button span{font-size:18px!important;line-height:20px!important}
+ .home-shortcut-row button b{font-size:9px!important;line-height:11px!important;text-align:center!important}
+ .layout{display:block!important;padding:8px!important}
+ .layout>.main{width:100%!important;min-width:0!important;padding:8px 2px 90px!important}
+}
+</style>
+<script id="alnum-layout-final-v76-actions">
+(function(){
+ const shortcuts=document.querySelector('.home-shortcut-row');
+ const main=document.querySelector('.layout>.main');
+ const dashboard=document.getElementById('dashboard');
+ /* Letak empat pintasan di bawah header, sebelum isi dashboard. */
+ if(shortcuts&&main&&shortcuts.parentElement!==main){
+  if(dashboard&&dashboard.parentElement===main)main.insertBefore(shortcuts,dashboard);
+  else main.insertBefore(shortcuts,main.firstChild);
+ }
+ const drawer=document.getElementById('alnumRightbar');
+ const backdrop=document.querySelector('.right-panel-backdrop');
+ if(drawer&&drawer.parentElement!==document.body)document.body.appendChild(drawer);
+ if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+ const toggle=document.querySelector('.right-panel-toggle');
+ const setOpen=open=>{
+  document.body.classList.toggle('right-panel-open',!!open);
+  if(toggle)toggle.setAttribute('aria-expanded',String(!!open));
+ };
+ if(toggle)toggle.onclick=e=>{e.preventDefault();e.stopPropagation();setOpen(!document.body.classList.contains('right-panel-open'));};
+ const close=document.querySelector('.rightbar-mobile-head button');
+ if(close)close.onclick=e=>{e.preventDefault();setOpen(false);};
+ if(backdrop)backdrop.onclick=()=>setOpen(false);
+ window.toggleAlnumRightbar=()=>setOpen(!document.body.classList.contains('right-panel-open'));
+ window.closeAlnumRightbar=()=>setOpen(false);
 })();
 </script>
 </body></html>
