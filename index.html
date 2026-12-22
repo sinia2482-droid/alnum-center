@@ -1116,6 +1116,25 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
 })();
 
 
+
+/* V71 — tombol sinkronisasi mengambang agar tidak tertutup lapisan tampilan HP */
+(function(){
+ const st=document.createElement('style');
+ st.textContent='@media(max-width:800px){#settings.active #alnumSyncNowButton{position:fixed!important;left:16px!important;right:16px!important;bottom:88px!important;width:calc(100vw - 32px)!important;min-height:54px!important;display:flex!important;align-items:center!important;justify-content:center!important;z-index:2147483000!important;pointer-events:auto!important;touch-action:manipulation!important;box-shadow:0 5px 18px #12345a55!important}#settings.active{padding-bottom:155px!important}}';
+ document.head.appendChild(st);
+ const run=function(ev){
+  const b=ev.target&&ev.target.closest&&ev.target.closest('#alnumSyncNowButton');
+  if(!b)return;
+  ev.preventDefault();
+  ev.stopImmediatePropagation();
+  const status=document.getElementById('cloudSyncStatus');
+  if(status)status.textContent='Memulai sinkronisasi...';
+  if(typeof window.syncAlnumNow==='function')Promise.resolve(window.syncAlnumNow()).catch(err=>{if(status)status.textContent='Gagal memulai sinkronisasi: '+(err.message||err);});
+  else if(status)status.textContent='Fungsi sinkronisasi belum dimuat. Muat ulang aplikasi.';
+ };
+ document.addEventListener('pointerup',run,true);
+})();
+
 /* V70 — expose fungsi sinkronisasi secara eksplisit untuk tombol HP */
 try {
  if (typeof syncAlnumNow === 'function') window.syncAlnumNow = syncAlnumNow;
