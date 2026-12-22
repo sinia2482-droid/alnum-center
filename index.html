@@ -295,6 +295,45 @@ header.brand-header .brand-logo-wrap{border-color:#d8e8fb!important}
 .right-action span{font-size:11px;font-weight:700;flex:1}.right-action b{font-size:11px;font-weight:600}.right-action i,.right-module-link span{font-style:normal;font-size:18px;color:#2878c8}
 .right-action.schedule-action span{font-size:12px}.right-module-link{justify-content:space-between;font-size:12px}
 .right-action:focus-visible,.right-module-link:focus-visible{outline:3px solid #80b7f2;outline-offset:2px}
+
+/* V69 — empat navigasi cepat dan panel kanan yang dapat dibuka di HP */
+.home-shortcut-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:0 0 14px}
+.home-shortcut-row button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:58px;padding:10px;border:1px solid #dce7f5;border-radius:13px;background:#fff;color:#21436d;box-shadow:0 3px 12px #17365b0a;cursor:pointer}
+.home-shortcut-row button span{font-size:22px}.home-shortcut-row button b{font-size:12px}
+.right-panel-toggle{display:none;margin-left:auto;border:1px solid #ffffff80;background:#ffffff18;color:#fff;border-radius:10px;padding:10px 12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.rightbar-mobile-head{display:none}.right-panel-backdrop{display:none}
+@media(max-width:800px){
+ .home-shortcut-row{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+ .home-shortcut-row button{min-height:62px;flex-direction:column;gap:4px;padding:8px 3px;border-radius:11px}
+ .home-shortcut-row button span{font-size:21px}.home-shortcut-row button b{font-size:10px}
+ .right-panel-toggle{display:inline-flex;align-items:center;justify-content:center;font-size:12px;padding:9px 10px}
+ .app-rightbar{position:fixed!important;z-index:1201!important;top:0!important;right:0!important;bottom:0!important;width:min(88vw,360px)!important;max-height:100dvh!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;gap:12px!important;margin:0!important;padding:14px!important;background:#f4f7fc!important;box-shadow:-10px 0 32px #0f172a30!important;border-radius:16px 0 0 16px!important;transform:translateX(110%);transition:transform .22s ease}
+ body.right-panel-open .app-rightbar{transform:translateX(0)}
+ .rightbar-mobile-head{display:flex;align-items:center;justify-content:space-between;padding:6px 2px 12px;color:#173b70;border-bottom:1px solid #dbe5f2}
+ .rightbar-mobile-head button{border:0;border-radius:8px;background:#e5edf8;padding:8px 11px;color:#173b70;font-size:16px}
+ .right-panel-backdrop{display:block;position:fixed;inset:0;z-index:1200;background:#0f172a70;opacity:0;visibility:hidden;transition:opacity .22s ease}
+ body.right-panel-open .right-panel-backdrop{opacity:1;visibility:visible}
+}
+@media(max-width:380px){.home-shortcut-row button b{font-size:9px}.home-shortcut-row button span{font-size:19px}}
+/* ALNUM CENTER — tata letak beranda gaya komunitas, responsif */
+.dashboard-extra-hidden{display:block!important}
+.social-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 260px!important;gap:16px;align-items:start;margin-top:18px}
+.social-main-column{min-width:0}
+.social-right-column{display:block!important;position:sticky;top:16px;margin:0!important}
+.social-right-column .social-panel{margin-bottom:12px}
+.brand-copy{min-width:0;color:#fff}
+.brand-copy h1{font-size:clamp(20px,2.4vw,29px);font-weight:850;letter-spacing:.5px;margin:0}
+.brand-copy p{font-size:13px;line-height:1.5;margin:6px 0 0;color:#eaf2ff}
+@media(max-width:800px){
+ .social-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px}
+ .social-right-column{position:static;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .social-right-column .social-panel{height:100%;margin:0}
+ .brand-copy p{font-size:11px}
+ .layout>.main{padding:12px}
+ .home-info-grid{grid-template-columns:1fr}
+}
+@media(max-width:420px){.brand-copy h1{font-size:18px}.brand-copy p{font-size:10px}.social-right-column{grid-template-columns:1fr}}
+
 </style>
 <meta name="theme-color" content="#075bd6">
 <meta name="mobile-web-app-capable" content="yes">
@@ -475,11 +514,12 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button class="btn" onclick="loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button><div style="margin-top:18px;padding:14px;border:2px dashed #2b8bcb;border-radius:14px;background:#f0f8ff"><b>Data siswa hilang?</b><p style="font-size:13px;margin:7px 0">Pulihkan langsung dari file cadangan tanpa masuk dashboard.</p><label class="btn primary" for="restoreFileLogin" style="display:block;text-align:center;cursor:pointer">📂 Pilih Backup dan Pulihkan Data</label><input id="restoreFileLogin" type="file" accept="application/json,.json" style="display:none" onchange="restoreData(event)"></div></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
+  <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Pusat Pendidikan, Layanan &amp; Usaha Digital<br>Belajar • Berkembang • Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
   
   
   
   </header>
-<div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar • Berkembang • Bersama</small></div><div class="group">NAVIGASI</div><nav id="nav">
+<div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar • Berkembang • Bersama</small></div><div class="group">NAVIGASI</div><nav id="nav">
 <div class="nav-group-label">MENU UTAMA</div>
 <button type="button" data-page="dashboard" class="active" onclick="showPage('dashboard')"><span class="nav-icon">🏠</span><span class="nav-label">Beranda</span></button>
 <button type="button" data-page="about" onclick="showPage('about')"><span class="nav-icon">ℹ️</span><span class="nav-label">Tentang ALNUM CENTER</span></button>
@@ -496,7 +536,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <div class="nav-group-label">AKUN</div><button type="button" class="nav-logout" onclick="logoutAlnum()"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>
 </nav><div class="footer">Pusat Usaha dan Layanan Terpadu</div></aside><main class="main" id="main">
 <section id="dashboard" class="page active"><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar • Berkembang • Bersama</p></div></div>
-<div class="home-date-card"><div><span class="home-card-kicker">HARI & TANGGAL</span><strong id="homeDate">Memuat tanggal...</strong></div><span class="home-date-icon">📅</span></div>
+<div class="home-shortcut-row" aria-label="Navigasi cepat"><button type="button" onclick="showPage('dashboard')"><span>🏠</span><b>Beranda</b></button><button type="button" onclick="showPage('kids')"><span>👧</span><b>ALNUM KIDS</b></button><button type="button" onclick="showPage('kids')"><span>🎒</span><b>Data Siswa</b></button><button type="button" onclick="showPage('notifications')"><span>🔔</span><b>Notifikasi</b></button></div><div class="home-date-card"><div><span class="home-card-kicker">HARI & TANGGAL</span><strong id="homeDate">Memuat tanggal...</strong></div><span class="home-date-icon">📅</span></div>
 <section class="home-info-card home-summary-card"><h3>📊 Ringkasan Tercatat · Semua Unit ALNUM</h3><div class="home-summary-grid home-business-grid"><div><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></div><div><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></div><div><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></section>
 <div class="home-info-grid"><section class="home-info-card"><h3>🎨 Aktivitas Terkini</h3><div id="homeActivities" class="home-card-content"></div></section><section id="homeSchedule" class="home-info-card home-schedule-card"><h3>🗓️ Jadwal Kelas ALNUM KIDS</h3><div class="home-session-list"><div><b>Sesi 1 · 08.00–10.00</b><strong>Smart</strong></div><div><b>Sesi 2 · 10.00–12.00</b><strong>Ceria · Calistung</strong></div><div><b>Sesi 3 · 12.00–14.00</b><strong>Math · English</strong></div></div><p class="sub">Jadwal kegiatan Sabtu dan Minggu.</p></section></div>
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
@@ -544,7 +584,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 </div>
 <div class="tile"><h3>Belajar • Berkembang • Bersama</h3><p>ALNUM CENTER hadir untuk melayani dan bertumbuh bersama masyarakat.</p></div>
 </section></main>
-<aside class="app-rightbar" aria-label="Panel informasi">
+<aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi"><div class="rightbar-mobile-head"><b>Panel Informasi</b><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
  <section class="right-card"><h3>📌 Ringkasan Aktivitas</h3><p class="right-lead">Pilih untuk melihat aktivitas terbaru ALNUM.</p>
  <button class="right-action" onclick="openAlnumRightPanel('homeActivities')"><span>📚 ALNUM KIDS</span><b>Belajar & kelas</b><i>›</i></button>
  <button class="right-action" onclick="openAlnumRightPanel('homeActivities')"><span>🧰 ALNUM DIGITAL</span><b>Layanan dokumen</b><i>›</i></button>
@@ -584,7 +624,10 @@ function initNav(){
  }).join('')+'<div class="nav-group-label">AKUN</div><button type="button" class="nav-logout" onclick="logoutAlnum()"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>';
  renderManagerPhoto();
 }
+function toggleAlnumRightbar(){const opened=document.body.classList.toggle("right-panel-open");const button=document.querySelector(".right-panel-toggle");if(button)button.setAttribute("aria-expanded",String(opened));}
+function closeAlnumRightbar(){document.body.classList.remove("right-panel-open");const button=document.querySelector(".right-panel-toggle");if(button)button.setAttribute("aria-expanded","false");}
 function openAlnumRightPanel(targetId){
+ closeAlnumRightbar();
  showPage('dashboard');
  window.setTimeout(()=>{
   const target=document.getElementById(targetId);
@@ -952,6 +995,7 @@ function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'appli
  reader.readAsText(file);
 }
 function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelanggan','Rincian','Total','Uang Diterima','Sisa Belum Dibayar','Metode Pembayaran','Status Pesanan']];[['ALNUM SHOP',DB.shopOrders],['ALNUM SERVICE',DB.serviceOrders],['ALNUM NUTRITION',DB.nutritionOrders]].forEach(([b,arr])=>(arr||[]).forEach(o=>rows.push(['Pesanan',b,o.date,o.no,o.customer,o.detail||o.service||o.product,o.total||0,o.paidAmount||0,Math.max(0,(+o.total||0)-(+o.paidAmount||0)),o.paymentMethod||o.payment||'',o.status||''])));(DB.payments||[]).forEach(p=>rows.push(['Pembayaran Siswa','ALNUM KIDS',p.date,'',p.student,[p.kind,p.month].filter(Boolean).join(' - '),p.amount||0,p.amount||0,0,'', 'Tercatat']));(DB.receipts||[]).forEach(r=>rows.push(['Bukti Pembayaran Pesanan',r.business||'',r.date,r.orderNo,r.customer,'',r.amount||0,r.amount||0,0,r.method||'','Diterima']));(DB.expenses||[]).forEach(e=>rows.push(['Pengeluaran',e.business||'Operasional Umum',e.date,'','',((e.category||'')+(e.note?' - '+e.note:'')),e.amount||0,0,0,'','Tercatat']));let csv=rows.map(r=>r.map(x=>'"'+String(x??'').replace(/"/g,'""')+'"').join(',')).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv'}));a.download='laporan-keuangan-lengkap-alnum-center.csv';a.click();URL.revokeObjectURL(a.href)}function printSection(id){let el=document.getElementById(id),w=window.open('','_blank');if(!w)return alert('Izinkan pop-up untuk mencetak.');w.document.write('<html><head><title>Cetak ALNUM CENTER</title><style>body{font-family:Arial;padding:20px}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none}\n/* Perapian menu samping: tanpa judul ALNUM CENTER; tombol ☰ tetap satu ketukan. */\n.layout>aside .sidebar-brand{display:none!important}\n.side-menu-toggle{flex:0 0 auto;min-width:44px;min-height:44px;font-size:20px!important;background:#fff!important;color:#17306e!important;border:2px solid #ffd21c!important}\n
+
 </style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');w.document.close();w.print()}
 initNav();persist();renderAll();
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
