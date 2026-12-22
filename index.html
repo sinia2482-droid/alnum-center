@@ -222,6 +222,51 @@ body{background-color:#f4f7fc;background-image:radial-gradient(circle at 8% 8%,#
 button.primary,.btn.primary{box-shadow:0 5px 13px #245fbd25}
 button:focus-visible,.btn:focus-visible{outline:3px solid #f3bd50!important;outline-offset:2px}
 @media(max-width:800px){body{background-size:28px 28px,38px 38px,46px 46px}.home-hero:before{font-size:17px}.home-business-grid{gap:10px}}
+
+/* V72 — Tata letak ruang kerja tiga kolom ALNUM CENTER */
+:root{--alnum-navy:#142b4f;--alnum-blue:#2878c8;--alnum-pale:#eaf2fb;--alnum-page:#f4f6f9}
+body{background:var(--alnum-page)!important}
+header.brand-header{background:var(--alnum-navy)!important;border-bottom:3px solid #2878c8!important;min-height:92px!important;padding:10px 20px!important}
+header.brand-header .brand-logo-wrap{border-color:#d8e8fb!important}
+.layout{display:grid!important;grid-template-columns:250px minmax(420px,1fr) 280px!important;gap:16px!important;align-items:start!important;max-width:1800px!important;padding:16px!important;min-height:calc(100vh - 92px)!important}
+.layout>.app-sidebar{grid-column:1;grid-row:1;position:sticky!important;top:108px!important;width:auto!important;flex:auto!important;height:calc(100vh - 124px)!important;max-height:calc(100vh - 124px)!important;background:var(--alnum-navy)!important;color:#fff!important;border:0!important;border-radius:16px!important;padding:14px 12px!important;box-shadow:0 5px 18px #142b4f18!important}
+.layout>.app-sidebar .sidebar-brand{border-color:#ffffff26!important;color:#fff!important;padding:10px 12px 15px!important}
+.layout>.app-sidebar .sidebar-brand small{color:#d7e5f7!important}
+.layout>.app-sidebar .sidebar-profile{border-color:#ffffff26!important;color:#fff!important}
+.layout>.app-sidebar .sidebar-profile img,.layout>.app-sidebar .manager-profile-placeholder{border-color:#9fc7f2!important}
+.layout>.app-sidebar .sidebar-profile .btn{background:#eaf2fb!important;color:#173b70!important}
+.layout>.app-sidebar .group,.layout>.app-sidebar .nav-group-label{color:#b9cce5!important}
+.layout>.app-sidebar nav button{color:#f4f8ff!important;background:transparent!important}
+.layout>.app-sidebar nav button .nav-icon{background:#ffffff18!important}
+.layout>.app-sidebar nav button:hover,.layout>.app-sidebar nav button.active{background:#2878c8!important;color:#fff!important}
+.layout>.app-sidebar nav button.active .nav-icon{background:#ffffff28!important}
+.layout>.app-sidebar nav .nav-logout{color:#ffd6d2!important}
+.layout>.main{grid-column:2;grid-row:1;min-width:0!important;width:auto!important;padding:4px!important;margin:0!important}
+.layout>.main .page{background:#fff!important;border:1px solid #e3eaf2!important;border-radius:16px!important;padding:20px!important;box-shadow:0 3px 14px #142b4f0a!important}
+.layout>.main .page:before{height:4px!important}
+.app-rightbar{grid-column:3;grid-row:1;position:sticky;top:108px;display:grid;gap:12px;align-self:start;min-width:0}
+.right-card{background:var(--alnum-pale);border:1px solid #d7e5f5;border-radius:15px;padding:15px;box-shadow:0 3px 12px #142b4f0a}
+.right-card h3{margin:0 0 10px;color:#173b70;font-size:14px}
+.right-lead{margin:0 0 10px;color:#62748b;font-size:12px;line-height:1.5}
+.right-stat{display:flex;flex-direction:column;gap:3px;padding:9px 0;border-top:1px solid #d5e2f0}
+.right-stat span{font-size:10px;color:#64748b}.right-stat b{font-size:12px;color:#213d60}
+.right-schedule{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid #d5e2f0;font-size:12px;color:#244362}
+.right-card>small{display:block;margin-top:9px;color:#64748b}
+.right-card>button{display:block;width:100%;padding:10px;margin:5px 0;text-align:left;border:0;border-radius:9px;background:#fff;color:#244362;font-size:12px;cursor:pointer}
+.right-card>button:hover{background:#d9eaff;color:#124f91}
+.alnum-global-footer{display:flex;flex-direction:column;align-items:center;gap:6px;background:var(--alnum-navy);color:#fff;text-align:center;padding:20px 14px;margin-top:0}
+.alnum-global-footer b{font-size:15px;letter-spacing:.5px}.alnum-global-footer span{font-size:12px;color:#dce9f8}.alnum-global-footer div{font-size:11px;color:#dce9f8;margin-top:4px}.alnum-global-footer small{font-size:10px;color:#b9cce5}
+@media(max-width:1100px) and (min-width:801px){.layout{grid-template-columns:220px minmax(350px,1fr)!important}.app-rightbar{grid-column:2;grid-row:2;position:static;grid-template-columns:repeat(3,minmax(0,1fr))}.layout>.main{grid-column:2;grid-row:1}}
+@media(max-width:800px){
+ header.brand-header{min-height:76px!important;padding:8px 12px!important}
+ .layout{display:block!important;padding:10px!important;min-height:0!important}
+ .layout>.app-sidebar{position:fixed!important;z-index:1300!important;left:0!important;top:0!important;bottom:0!important;width:278px!important;max-width:84vw!important;height:100dvh!important;max-height:100dvh!important;transform:translateX(-105%);border-radius:0 16px 16px 0!important}
+ body.side-menu-open .layout>.app-sidebar{transform:translateX(0)!important}
+ .layout>.main{padding:0!important;width:100%!important}
+ .layout>.main .page{padding:14px!important}
+ .app-rightbar{position:static;display:grid;grid-template-columns:1fr;gap:10px;margin-top:12px}
+ .alnum-global-footer{padding:18px 10px;margin-top:12px}
+}
 </style>
 <meta name="theme-color" content="#075bd6">
 <meta name="mobile-web-app-capable" content="yes">
@@ -373,9 +418,10 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
   
   
   </header>
-<div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="group">MENU</div><nav id="nav">
+<div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar • Berkembang • Bersama</small></div><div class="group">NAVIGASI</div><nav id="nav">
 <div class="nav-group-label">MENU UTAMA</div>
 <button type="button" data-page="dashboard" class="active" onclick="showPage('dashboard')"><span class="nav-icon">🏠</span><span class="nav-label">Beranda</span></button>
+<button type="button" data-page="about" onclick="showPage('about')"><span class="nav-icon">ℹ️</span><span class="nav-label">Tentang ALNUM CENTER</span></button>
 <div class="nav-group-label">BIDANG USAHA</div>
 <button type="button" data-page="kids" onclick="showPage('kids')"><span class="nav-icon">👧</span><span class="nav-label">ALNUM KIDS</span></button>
 <button type="button" data-page="service" onclick="showPage('service')"><span class="nav-icon">🧰</span><span class="nav-label">ALNUM DIGITAL</span></button>
@@ -384,9 +430,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <div class="nav-group-label">PENGELOLAAN</div>
 <button type="button" data-page="finance" onclick="showPage('finance')"><span class="nav-icon">💰</span><span class="nav-label">Keuangan</span></button>
 <button type="button" data-page="reports" onclick="showPage('reports')"><span class="nav-icon">📊</span><span class="nav-label">Laporan</span></button>
-<button type="button" data-page="notifications" onclick="showPage('notifications')"><span class="nav-icon">🔔</span><span class="nav-label">Notifikasi</span></button>
-<div class="nav-group-label">LAINNYA</div>
-<button type="button" data-page="about" onclick="showPage('about')"><span class="nav-icon">ℹ️</span><span class="nav-label">Tentang ALNUM</span></button>
+<div class="nav-group-label">PENGATURAN</div>
 <button type="button" data-page="settings" onclick="showPage('settings')"><span class="nav-icon">⚙️</span><span class="nav-label">Pengaturan</span></button>
 <div class="nav-group-label">AKUN</div><button type="button" class="nav-logout" onclick="logoutAlnum()"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>
 </nav><div class="footer">Pusat Usaha dan Layanan Terpadu</div></aside><main class="main" id="main">
@@ -438,7 +482,13 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <p><strong>ALNUM NUTRITION</strong> — Layanan produk dan kebutuhan nutrisi.</p>
 </div>
 <div class="tile"><h3>Belajar • Berkembang • Bersama</h3><p>ALNUM CENTER hadir untuk melayani dan bertumbuh bersama masyarakat.</p></div>
-</section></main></div></div><div id="modalRoot"></div>
+</section></main>
+<aside class="app-rightbar" aria-label="Panel informasi">
+ <section class="right-card"><h3>📌 Ringkasan Aktivitas</h3><p class="right-lead">Pantau kegiatan dan perkembangan seluruh unit ALNUM dari satu tempat.</p><div class="right-stat"><span>ALNUM KIDS</span><b>Belajar & kelas</b></div><div class="right-stat"><span>ALNUM DIGITAL</span><b>Layanan dokumen</b></div><div class="right-stat"><span>ALNUM SHOP</span><b>Produk & pesanan</b></div><div class="right-stat"><span>ALNUM NUTRITION</span><b>Produk nutrisi</b></div></section>
+ <section class="right-card"><h3>🗓️ Jadwal</h3><p class="right-lead">Jadwal kegiatan akhir pekan ALNUM KIDS.</p><div class="right-schedule"><b>Sesi 1</b><span>08.00–10.00</span></div><div class="right-schedule"><b>Sesi 2</b><span>10.00–12.00</span></div><div class="right-schedule"><b>Sesi 3</b><span>12.00–14.00</span></div><small>Sabtu dan Minggu</small></section>
+ <section class="right-card"><h3>🏢 Bidang Usaha</h3><button onclick="showPage('kids')">👧 ALNUM KIDS</button><button onclick="showPage('service')">🧰 ALNUM DIGITAL</button><button onclick="showPage('shop')">🛍️ ALNUM SHOP</button><button onclick="showPage('nutrition')">🍎 ALNUM NUTRITION</button></section>
+</aside></div>
+<footer class="alnum-global-footer"><b>ALNUM CENTER</b><span>Belajar • Berkembang • Bersama</span><div>Tentang Kami · Bantuan · Kontak</div><small>© 2025 ALNUM CENTER. Semua hak dilindungi.</small></footer></div><div id="modalRoot"></div>
 <script>
 const PROGRAMS=[['smart','ALNUM KIDS SMART','Belum TK'],['ceria','ALNUM KIDS CERIA','Sudah TK'],['calistung','ALNUM KIDS CALISTUNG','Baca, tulis, hitung'],['math','ALNUM KIDS MATH','Matematika'],['english','ALNUM KIDS ENGLISH','Bahasa Inggris']];
 const SERVICES=['Print','Fotocopy','Pengetikan','Pulsa Reguler','Paket Data','Cuci Foto','Jasa Desain'];
