@@ -1115,6 +1115,26 @@ if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.se
  },true);
 })();
 
+
+/* V70 — expose fungsi sinkronisasi secara eksplisit untuk tombol HP */
+try {
+ if (typeof syncAlnumNow === 'function') window.syncAlnumNow = syncAlnumNow;
+ const syncButton = document.getElementById('alnumSyncNowButton');
+ if (syncButton) {
+  syncButton.disabled = false;
+  syncButton.style.cssText += ';display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:99999!important;touch-action:manipulation!important;min-height:52px!important';
+  syncButton.onclick = function(event) {
+   event.preventDefault();
+   event.stopPropagation();
+   if (typeof window.syncAlnumNow === 'function') window.syncAlnumNow();
+   else {
+    const status = document.getElementById('cloudSyncStatus');
+    if (status) status.textContent = 'Fungsi sinkronisasi belum siap. Muat ulang aplikasi.';
+   }
+  };
+ }
+} catch (syncButtonError) { console.error('ALNUM V70 sync button:', syncButtonError); }
+
 /* V69 — pastikan kontrol sinkronisasi Pengaturan dapat ditekan pada HP */
 (function(){
  const style=document.createElement('style');
