@@ -1794,4 +1794,12 @@ try {
 @media(max-width:800px){#mainApp header.brand-header .brand-logo-wrap{flex-basis:45px!important;width:45px!important;height:45px!important}#mainApp header.brand-header .brand-monogram{font-size:29px!important}#mainApp header.brand-header .brand-copy{gap:3px!important;max-width:calc(100vw - 165px)!important}#mainApp header.brand-header .brand-copy h1{font-size:15px!important}#mainApp header.brand-header .brand-copy p{font-size:9px!important}}
 @media(max-width:360px){#mainApp header.brand-header .brand-logo-wrap{flex-basis:39px!important;width:39px!important;height:39px!important}#mainApp header.brand-header .brand-monogram{font-size:25px!important}#mainApp header.brand-header .brand-copy{max-width:calc(100vw - 145px)!important}#mainApp header.brand-header .brand-copy h1{font-size:13px!important}#mainApp header.brand-header .brand-copy p{font-size:8px!important}}
 </style>
+
+<style id="alnum-brand-pseudo-clean-v101">
+/* Hilangkan tulisan nama brand duplikat yang sebelumnya dibuat oleh pseudo-element */
+#mainApp>header.brand-header::before,
+#mainApp>header.brand-header::after{content:none!important;display:none!important}
+#mainApp>header.brand-header .brand-copy{position:relative!important;z-index:1!important}
+#mainApp>header.brand-header .brand-copy h1{display:block!important;visibility:visible!important;opacity:1!important;letter-spacing:0!important;word-spacing:normal!important;text-transform:none!important;font-kerning:normal!important}
+</style>
 </body></html>
