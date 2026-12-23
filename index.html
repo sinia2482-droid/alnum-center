@@ -761,7 +761,72 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
 })();
 </script>
 
-</body></html>`);w.document.close();}
+<style id="alnum-direct-controls-v3">
+@media(max-width:800px){
+ #mainApp .home-shortcut-row,#mainApp .home-shortcut-row button{pointer-events:auto!important;touch-action:manipulation!important}
+ #mainApp .home-shortcut-row{position:relative!important;z-index:2147483000!important}
+ #mainApp .home-shortcut-row button{position:relative!important;z-index:2147483001!important}
+ #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;position:relative!important;z-index:2147483002!important}
+}
+</style>
+<script id="alnum-direct-controls-v3">
+(function(){
+ function bind(){
+  var main=document.getElementById('mainApp');
+  if(!main)return;
+  var drawer=document.getElementById('alnumRightbar');
+  var backdrop=document.querySelector('.right-panel-backdrop');
+  var toggle=main.querySelector('.right-panel-toggle');
+  function mobile(){return window.matchMedia('(max-width:800px)').matches;}
+  function place(){
+   if(!drawer)return;
+   if(mobile()){
+    if(drawer.parentElement!==document.body)document.body.appendChild(drawer);
+    if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+   }else{
+    var layout=main.querySelector('.layout');
+    if(layout&&drawer.parentElement!==layout)layout.appendChild(drawer);
+    if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+   }
+  }
+  function close(){
+   document.body.classList.remove('right-panel-open');
+   if(drawer){drawer.style.setProperty('transform','translate3d(110%,0,0)','important');drawer.style.setProperty('visibility','hidden','important');drawer.style.setProperty('pointer-events','none','important');}
+   if(backdrop){backdrop.style.setProperty('opacity','0','important');backdrop.style.setProperty('visibility','hidden','important');backdrop.style.setProperty('pointer-events','none','important');}
+   if(toggle)toggle.setAttribute('aria-expanded','false');
+  }
+  function open(){
+   place();
+   if(!mobile())return;
+   document.body.classList.add('right-panel-open');
+   if(drawer){drawer.style.setProperty('position','fixed','important');drawer.style.setProperty('top','0','important');drawer.style.setProperty('right','0','important');drawer.style.setProperty('bottom','0','important');drawer.style.setProperty('left','auto','important');drawer.style.setProperty('width','min(350px,88vw)','important');drawer.style.setProperty('height','100dvh','important');drawer.style.setProperty('z-index','2147483001','important');drawer.style.setProperty('display','flex','important');drawer.style.setProperty('transform','translate3d(0,0,0)','important');drawer.style.setProperty('visibility','visible','important');drawer.style.setProperty('pointer-events','auto','important');}
+   if(backdrop){backdrop.style.setProperty('position','fixed','important');backdrop.style.setProperty('inset','0','important');backdrop.style.setProperty('z-index','2147483000','important');backdrop.style.setProperty('display','block','important');backdrop.style.setProperty('opacity','1','important');backdrop.style.setProperty('visibility','visible','important');backdrop.style.setProperty('pointer-events','auto','important');}
+   if(toggle)toggle.setAttribute('aria-expanded','true');
+  }
+  window.toggleAlnumRightbar=function(){if(document.body.classList.contains('right-panel-open'))close();else open();};
+  window.closeAlnumRightbar=close;
+  if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopPropagation();window.toggleAlnumRightbar();};
+  if(backdrop)backdrop.onclick=function(e){e.preventDefault();close();};
+  var closeBtn=drawer&&drawer.querySelector('.rightbar-mobile-head button');
+  if(closeBtn)closeBtn.onclick=function(e){e.preventDefault();e.stopPropagation();close();};
+  var shortcuts=main.querySelectorAll('.home-shortcut-row button[data-alnum-action]');
+  shortcuts.forEach(function(button){
+   button.onclick=function(e){
+    e.preventDefault();e.stopPropagation();
+    var action=button.getAttribute('data-alnum-action');
+    if(action==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
+    else if(action==='activities'){showPage('dashboard');window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},150);}
+    else if(action==='notifications'){showPage('notifications');}
+    else if(action==='announcements'){showPage('announcements');}
+   };
+  });
+  close();
+  place();
+  window.addEventListener('resize',function(){place();if(!mobile())close();},{passive:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+})();
+</script></body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
 function viewStudentCard(id){const s=DB.students.find(x=>x.id==id);if(!s)return;modal('Pratinjau Kartu Siswa',[{name:'info',label:'Kartu dibuat dari biodata siswa. Gunakan tombol cetak untuk mencetak atau menyimpan PDF.'}],()=>{});const box=document.querySelector('#modalRoot .modalbox');if(box){box.querySelector('form').outerHTML=`<div class="card-preview">${studentCardHTML(s)}</div><div class="modalfoot"><button class="btn" onclick="closeModal()">Tutup</button><button class="btn primary" onclick="printStudentCard(${s.id},'student')">Cetak / Simpan PDF</button></div>`;}}
@@ -1901,39 +1966,7 @@ try {
 .home-shortcut-row{position:relative;z-index:30;pointer-events:auto}
 .home-shortcut-row button{position:relative;z-index:31;pointer-events:auto;cursor:pointer}
 </style>
-<script id="alnum-horizontal-click-fix-v3">
-(function(){
- if(window.__alnumHorizontalNavV3)return;
- window.__alnumHorizontalNavV3=true;
- document.addEventListener('click',function(event){
-  var button=event.target&&event.target.closest?event.target.closest('.home-shortcut-row button[data-alnum-action]'):null;
-  if(!button)return;
-  var action=button.getAttribute('data-alnum-action');
-  event.preventDefault();
-  event.stopPropagation();
-  if(typeof event.stopImmediatePropagation==='function')event.stopImmediatePropagation();
-  try{
-   if(action==='dashboard'){
-    if(typeof showPage==='function')showPage('dashboard');
-    window.scrollTo({top:0,behavior:'smooth'});
-   }else if(action==='activities'){
-    if(typeof showPage==='function')showPage('dashboard');
-    window.setTimeout(function(){
-     var target=document.getElementById('homeActivities');
-     if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
-    },180);
-   }else if(action==='notifications'){
-    if(typeof showPage==='function')showPage('notifications');
-   }else if(action==='announcements'){
-    if(typeof showPage==='function')showPage('announcements');
-   }
-  }catch(error){
-   console.error('Navigasi horizontal ALNUM:',error);
-   alert('Menu belum dapat dibuka. Muat ulang aplikasi lalu coba kembali.');
-  }
- },true);
-})();
-</script>
+<script id="alnum-horizontal-click-fix-v3">/* Digantikan oleh binding tombol langsung V3. */</script>
 
 <style id="alnum-panel-horizontal-stability-v2">
 /* Perbaikan interaksi panel kanan dan tombol cepat pada HP */
@@ -1948,56 +1981,5 @@ try {
  body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 }
 </style>
-<script id="alnum-panel-horizontal-stability-v2-actions">
-(function(){
- if(window.__alnumPanelHorizontalV2)return;
- window.__alnumPanelHorizontalV2=true;
- function isMobile(){return window.matchMedia('(max-width:800px)').matches;}
- function placePanel(){
-  var drawer=document.getElementById('alnumRightbar');
-  var backdrop=document.querySelector('.right-panel-backdrop');
-  var layout=document.querySelector('#mainApp .layout');
-  if(!drawer)return;
-  if(isMobile()){
-   if(drawer.parentElement!==document.body)document.body.appendChild(drawer);
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-  }else{
-   if(layout&&drawer.parentElement!==layout)layout.appendChild(drawer);
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-   document.body.classList.remove('right-panel-open');
-  }
- }
- function setPanel(open){
-  placePanel();
-  var active=!!open&&isMobile();
-  document.body.classList.toggle('right-panel-open',active);
-  var toggle=document.querySelector('#mainApp .right-panel-toggle');
-  if(toggle)toggle.setAttribute('aria-expanded',String(active));
- }
- /* Hilangkan backdrop yang mungkin tertinggal dari sesi sebelumnya. */
- document.body.classList.remove('right-panel-open','side-menu-open');
- placePanel();
- window.toggleAlnumRightbar=function(){setPanel(!document.body.classList.contains('right-panel-open'));};
- window.closeAlnumRightbar=function(){setPanel(false);};
- document.addEventListener('click',function(event){
-  var toggle=event.target&&event.target.closest?event.target.closest('#mainApp .right-panel-toggle'):null;
-  if(toggle){event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();setPanel(!document.body.classList.contains('right-panel-open'));return;}
-  var close=event.target&&event.target.closest?event.target.closest('.rightbar-mobile-head button'):null;
-  if(close){event.preventDefault();setPanel(false);return;}
-  if(event.target&&event.target.classList&&event.target.classList.contains('right-panel-backdrop')){setPanel(false);return;}
-  var button=event.target&&event.target.closest?event.target.closest('#mainApp .home-shortcut-row button[data-alnum-action]'):null;
-  if(!button)return;
-  var action=button.getAttribute('data-alnum-action');
-  event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();
-  try{
-   if(action==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
-   else if(action==='activities'){showPage('dashboard');window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},180);}
-   else if(action==='notifications'){showPage('notifications');}
-   else if(action==='announcements'){showPage('announcements');}
-  }catch(error){console.error('Navigasi ALNUM:',error);alert('Menu belum dapat dibuka. Silakan muat ulang aplikasi.');}
- },true);
- document.addEventListener('keydown',function(event){if(event.key==='Escape')setPanel(false);});
- window.addEventListener('resize',placePanel,{passive:true});
-})();
-</script>
+<script id="alnum-panel-horizontal-stability-v2-actions">/* Digantikan oleh binding tombol langsung V3. */</script>
 </body></html>
