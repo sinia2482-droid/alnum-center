@@ -3468,3 +3468,105 @@ body.alnum-login-active #mainApp{display:none!important}
 
 
 
+
+
+<!-- ALNUM CENTER: POSISI PANEL KANAN FINAL V87 -->
+<style id="alnum-right-panel-position-v87">
+@media (min-width:1001px){
+ #mainApp>.layout{
+  display:grid!important;
+  grid-template-columns:238px minmax(0,1fr) 278px!important;
+  grid-template-areas:"left center right"!important;
+  gap:16px!important;align-items:start!important;
+ }
+ #mainApp>.layout>aside.app-sidebar{grid-area:left!important;min-width:0!important;width:238px!important}
+ #mainApp>.layout>main#main{grid-area:center!important;min-width:0!important;width:100%!important}
+ #mainApp>.layout>aside#alnumRightbar{
+  grid-area:right!important;display:flex!important;flex-direction:column!important;
+  position:sticky!important;top:16px!important;inset:auto!important;
+  width:278px!important;min-width:278px!important;max-width:278px!important;
+  height:auto!important;max-height:calc(100vh - 32px)!important;overflow-y:auto!important;
+  margin:0!important;padding:0!important;transform:none!important;visibility:visible!important;
+  opacity:1!important;pointer-events:auto!important;z-index:10!important;
+ }
+ #mainApp .right-panel-toggle{display:none!important}
+}
+@media (max-width:1000px){
+ #mainApp>.layout{display:block!important;width:100%!important;min-width:0!important}
+ #mainApp header.brand-header .right-panel-toggle{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  margin-left:auto!important;position:static!important;visibility:visible!important;opacity:1!important;
+ }
+ body>#alnumRightbar.app-rightbar{
+  display:flex!important;flex-direction:column!important;gap:12px!important;
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(350px,88vw)!important;min-width:0!important;max-width:88vw!important;
+  height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;
+  margin:0!important;padding:16px!important;overflow-x:hidden!important;overflow-y:auto!important;
+  background:#f4f7fc!important;border-radius:16px 0 0 16px!important;
+  box-shadow:-12px 0 34px #0f172a45!important;z-index:2147483001!important;
+  transform:translate3d(110%,0,0)!important;visibility:hidden!important;
+  opacity:1!important;pointer-events:none!important;
+  transition:transform .22s ease,visibility .22s ease!important;
+ }
+ body.right-panel-open>#alnumRightbar.app-rightbar{
+  transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;
+ }
+ body>.right-panel-backdrop{
+  display:block!important;position:fixed!important;inset:0!important;
+  z-index:2147483000!important;background:#0f172a70!important;
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+ }
+ body.right-panel-open>.right-panel-backdrop{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ }
+ #alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+ #alnumRightbar .right-card{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important}
+}
+</style>
+<script id="alnum-right-panel-position-v87-controller">
+(function(){
+ function init(){
+  var app=document.getElementById('mainApp');
+  var layout=app&&app.querySelector(':scope > .layout');
+  var panel=document.getElementById('alnumRightbar');
+  var toggle=app&&app.querySelector('.right-panel-toggle');
+  var backdrop=document.querySelector('.right-panel-backdrop');
+  if(!app||!layout||!panel)return;
+  function isPhone(){return window.matchMedia('(max-width:1000px)').matches;}
+  function place(){
+   if(isPhone()){
+    if(panel.parentElement!==document.body)document.body.appendChild(panel);
+   }else{
+    if(panel.parentElement!==layout)layout.appendChild(panel);
+    document.body.classList.remove('right-panel-open');
+   }
+   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+  }
+  function close(){
+   document.body.classList.remove('right-panel-open');
+   if(toggle)toggle.setAttribute('aria-expanded','false');
+  }
+  function togglePanel(e){
+   if(e){e.preventDefault();e.stopPropagation();}
+   place();
+   if(!isPhone())return;
+   var opened=!document.body.classList.contains('right-panel-open');
+   document.body.classList.toggle('right-panel-open',opened);
+   if(toggle)toggle.setAttribute('aria-expanded',String(opened));
+  }
+  if(toggle)toggle.onclick=togglePanel;
+  if(backdrop)backdrop.onclick=close;
+  var closeButton=panel.querySelector('.rightbar-mobile-head button');
+  if(closeButton)closeButton.onclick=close;
+  window.toggleAlnumRightbar=togglePanel;
+  window.closeAlnumRightbar=close;
+  place();
+  window.addEventListener('resize',place,{passive:true});
+  window.addEventListener('orientationchange',place,{passive:true});
+  window.addEventListener('pageshow',place);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
+ else init();
+})();
+</script>
