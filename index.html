@@ -811,18 +811,18 @@ body.right-panel-open .right-panel-backdrop{
 #mainApp #main .home-shortcut-row button{display:flex!important;min-width:0!important;width:100%!important;max-width:none!important;min-height:52px!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;padding:7px 4px!important;border:1px solid #dce7f5!important;border-radius:12px!important;background:#fff!important;color:#21436d!important;white-space:normal!important}
 #mainApp #main .home-shortcut-row button span{font-size:19px!important;line-height:1.2!important}
 #mainApp #main .home-shortcut-row button b{font-size:11px!important;line-height:1.2!important;text-align:center!important}
-#mainApp .app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+#mainApp .app-rightbar, body > .app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
  width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
  display:flex!important;flex-direction:column!important;gap:12px!important;overflow-y:auto!important;
  margin:0!important;padding:16px!important;box-sizing:border-box!important;background:#f4f7fc!important;
  z-index:3001!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;
  opacity:1!important;pointer-events:none!important;box-shadow:-12px 0 34px #0f172a35!important;
  border-radius:16px 0 0 16px!important;transition:transform .22s ease,visibility .22s ease!important}
-body.right-panel-open #mainApp .app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
-#mainApp .right-panel-backdrop{position:fixed!important;inset:0!important;display:block!important;z-index:3000!important;
+body.right-panel-open #mainApp .app-rightbar, body > .app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+#mainApp .right-panel-backdrop, body > .right-panel-backdrop{position:fixed!important;inset:0!important;display:block!important;z-index:3000!important;
  background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-#mainApp .rightbar-mobile-head{display:flex!important;position:sticky!important;top:0!important;align-items:center!important;justify-content:space-between!important;background:#f4f7fc!important;padding:8px 0 12px!important;z-index:2!important}
+body.right-panel-open #mainApp .right-panel-backdrop, body > .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+#mainApp .rightbar-mobile-head, body > .app-rightbar .rightbar-mobile-head{display:flex!important;position:sticky!important;top:0!important;align-items:center!important;justify-content:space-between!important;background:#f4f7fc!important;padding:8px 0 12px!important;z-index:2!important}
 @media(max-width:800px){
  #mainApp .layout{display:block!important;padding:8px!important}
  #mainApp .layout>.app-sidebar{position:fixed!important;z-index:2900!important;left:0!important;right:auto!important;top:0!important;bottom:0!important;width:min(278px,84vw)!important;max-width:84vw!important;height:100dvh!important;max-height:100dvh!important;transform:translateX(-110%)!important;visibility:hidden!important;transition:transform .22s ease,visibility .22s ease!important}
