@@ -1660,6 +1660,42 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 })();
 </script>
 
+
+<script id="alnum-final-lower-link-cleaner-v129">
+(function(){
+ function clean(){
+  var panel=document.getElementById('alnumRightbar');
+  if(!panel)return;
+  var keep=panel.querySelector('.right-card-programs .right-module-link');
+  if(!keep)return;
+  function norm(el){
+   return String(el.innerText||el.textContent||'').replace(/[›>]/g,' ').replace(/\\s+/g,' ').trim().toLowerCase();
+  }
+  var all=[].slice.call(document.body.querySelectorAll('*'));
+  all.forEach(function(el){
+   if(el===keep || keep.contains(el) || el.contains(keep))return;
+   var t=norm(el);
+   if(!t || t.length>90 || t.indexOf('buka program kelas')!==0)return;
+   var childHas=[].slice.call(el.children||[]).some(function(c){return norm(c).indexOf('buka program kelas')===0;});
+   if(childHas)return;
+   var target=el.closest('button,a,[role="button"],.right-module-link')||el;
+   if(target!==keep && !target.contains(keep))target.remove();
+  });
+  [].slice.call(panel.querySelectorAll('.right-card-programs .right-module-link')).forEach(function(el){if(el!==keep)el.remove();});
+ }
+ clean();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);
+ window.addEventListener('load',clean);
+ if(window.MutationObserver){
+  var pending=false;
+  new MutationObserver(function(){
+   if(pending)return;pending=true;
+   Promise.resolve().then(function(){pending=false;clean();});
+  }).observe(document.body,{childList:true,subtree:true});
+ }
+})();
+</script>
+
 </body></html>');
  w.document.close();w.print();
 }
