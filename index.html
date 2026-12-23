@@ -737,6 +737,49 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
 
 
 
+
+<!-- ALNUM RIGHT PANEL: OVERRIDE TERAKHIR, POSISI TEGAS -->
+<style id="alnum-right-panel-position-locked">
+@media(min-width:1001px){
+ #mainApp>.layout{display:grid!important;grid-template-columns:230px minmax(0,1fr) 260px!important;gap:16px!important;align-items:start!important;width:100%!important;box-sizing:border-box!important}
+ #mainApp>.layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;justify-self:end!important;position:sticky!important;top:14px!important;width:260px!important;min-width:260px!important;max-width:260px!important;inset:auto!important;transform:none!important}
+}
+@media(max-width:1000px){
+ body>#alnumRightbar.app-rightbar{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(340px,88vw)!important;min-width:0!important;max-width:88vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;z-index:2147483646!important;border-radius:18px 0 0 18px!important;box-sizing:border-box!important}
+}
+</style>
+<script id="alnum-right-panel-position-locked-controller">
+(function(){
+ function init(){
+  var app=document.getElementById('mainApp'),layout=app&&app.querySelector('.layout'),panel=document.getElementById('alnumRightbar'),toggle=app&&app.querySelector('.right-panel-toggle'),backdrop=document.querySelector('.right-panel-backdrop');
+  if(!layout||!panel)return;
+  function mobile(){return window.innerWidth<=1000;}
+  function place(){
+   if(mobile()){
+    if(panel.parentElement!==document.body)document.body.appendChild(panel);
+    panel.style.setProperty('position','fixed','important');panel.style.setProperty('top','0','important');panel.style.setProperty('right','0','important');panel.style.setProperty('left','auto','important');panel.style.setProperty('bottom','0','important');panel.style.setProperty('width','min(340px, 88vw)','important');panel.style.setProperty('height','100dvh','important');panel.style.setProperty('z-index','2147483646','important');panel.style.setProperty('margin','0','important');panel.style.setProperty('box-sizing','border-box','important');
+   }else{
+    if(panel.parentElement!==layout)layout.appendChild(panel);
+    ['position','top','right','left','bottom','width','height','z-index','margin','box-sizing','transform','visibility','pointer-events'].forEach(function(k){panel.style.removeProperty(k);});
+    document.body.classList.remove('right-panel-open');
+   }
+   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+  }
+  function openPanel(open){
+   place();var active=!!open&&mobile();document.body.classList.toggle('right-panel-open',active);
+   if(mobile()){panel.style.setProperty('transform',active?'translate3d(0,0,0)':'translate3d(110%,0,0)','important');panel.style.setProperty('visibility',active?'visible':'hidden','important');panel.style.setProperty('pointer-events',active?'auto':'none','important');}
+   if(toggle)toggle.setAttribute('aria-expanded',String(active));
+  }
+  if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopPropagation();openPanel(!document.body.classList.contains('right-panel-open'));};
+  if(backdrop)backdrop.onclick=function(e){e.preventDefault();openPanel(false);};
+  var close=panel.querySelector('.rightbar-mobile-head button');if(close)close.onclick=function(e){e.preventDefault();openPanel(false);};
+  window.toggleAlnumRightbar=function(){openPanel(!document.body.classList.contains('right-panel-open'));};window.closeAlnumRightbar=function(){openPanel(false);};
+  place();if(mobile())openPanel(false);window.addEventListener('resize',place,{passive:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
