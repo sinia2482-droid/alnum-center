@@ -3422,12 +3422,7 @@ body.alnum-login-active #mainApp{display:none!important}
 </style>
 
 
-/* V74 — tombol aksi panel kanan dibuat jelas dan mudah disentuh */
-#alnumRightbar .right-module-link{display:flex!important;align-items:center!important;justify-content:space-between!important;width:100%!important;min-height:44px!important;margin:10px 0 2px!important;padding:11px 13px!important;border:1px solid #2f70d4!important;border-radius:10px!important;background:linear-gradient(110deg,#3479ed,#665fdb)!important;color:#fff!important;font-size:12px!important;font-weight:800!important;text-align:left!important;box-shadow:0 3px 9px #3156c833!important;cursor:pointer!important;position:relative!important;z-index:2!important;touch-action:manipulation!important}
-#alnumRightbar .right-module-link span{color:#fff!important;font-size:19px!important}
-#alnumRightbar .right-module-link:active{transform:scale(.98)!important}
-#alnumRightbar .right-module-link:focus-visible{outline:3px solid #f5bd42!important;outline-offset:3px!important}
-
+/* Duplikasi CSS V74 yang sebelumnya berada di luar tag style telah dibersihkan. */
 
 <style id="alnum-right-actions-final">
 /* Tombol tindakan panel kanan: tampil tegas dan mudah disentuh */
@@ -3451,3 +3446,46 @@ body.alnum-login-active #mainApp{display:none!important}
  #alnumRightbar .right-module-link{min-height:50px!important;font-size:14px!important}
 }
 </style>
+
+<style id="alnum-rightbar-action-polish-v75">
+#mainApp #alnumRightbar .right-card{border:1px solid #d6e3f5!important;border-radius:15px!important;padding:15px!important;margin:0 0 14px!important;background:linear-gradient(160deg,#fff,#f5f8ff)!important;box-shadow:0 5px 16px #173b7010!important}
+#mainApp #alnumRightbar .right-card h3{font-size:15px!important;color:#17458f!important;margin:0 0 8px!important}
+#mainApp #alnumRightbar .right-action{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:38px!important;padding:8px 9px!important;margin:6px 0!important;border:1px solid #e3ebf6!important;border-radius:9px!important;background:#f8fbff!important}
+#mainApp #alnumRightbar .right-action span{font-size:12px!important;font-weight:700!important}
+#mainApp #alnumRightbar .right-action b{font-size:12px!important;text-align:right!important}
+#mainApp #alnumRightbar .right-module-link{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:48px!important;margin:10px 0 0!important;padding:12px 14px!important;border:1px solid #245fc4!important;border-radius:11px!important;background:linear-gradient(110deg,#246bd4,#6557c9)!important;color:#fff!important;font-size:13px!important;font-weight:800!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
+#mainApp #alnumRightbar .right-module-link span{color:#fff!important;font-size:22px!important}
+#mainApp #alnumRightbar .right-module-link:focus-visible{outline:3px solid #f5bd42!important;outline-offset:3px!important}
+</style>
+<script id="alnum-rightbar-navigation-fix-v75">
+(function(){
+ function jump(pageId,targetId){
+  if(typeof window.showPage==='function')window.showPage(pageId);
+  var target=document.getElementById(targetId);
+  if(!target)return;
+  if(targetId==='homeSchedule'){
+   var wrap=target.closest('.home-info-grid');
+   if(wrap)wrap.style.setProperty('display','grid','important');
+   target.style.setProperty('display','block','important');
+   target.style.setProperty('visibility','visible','important');
+  }
+  window.setTimeout(function(){
+   target.scrollIntoView({behavior:'smooth',block:'center'});
+   target.style.setProperty('outline','3px solid #2385d1','important');
+   target.style.setProperty('outline-offset','4px','important');
+   window.setTimeout(function(){target.style.removeProperty('outline');target.style.removeProperty('outline-offset');},1500);
+  },180);
+ }
+ window.navigateRightbarTarget=jump;
+ document.addEventListener('click',function(ev){
+  var btn=ev.target&&ev.target.closest?ev.target.closest('#alnumRightbar .right-module-link'):null;
+  if(!btn)return;
+  var handler=btn.getAttribute('onclick')||'';
+  if(handler.indexOf("navigateRightbarTarget('dashboard','homeSchedule')")>=0){
+   ev.preventDefault();ev.stopPropagation();jump('dashboard','homeSchedule');
+  }else if(handler.indexOf("navigateRightbarTarget('kids','programTiles')")>=0){
+   ev.preventDefault();ev.stopPropagation();jump('kids','programTiles');
+  }
+ },true);
+})();
+</script>
