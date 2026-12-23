@@ -650,7 +650,7 @@ function removeNotificationsFromVerticalNav(){
 function initNav(){
  const nav=document.getElementById('nav');
  if(!nav)return;
- const groups=[['MENU UTAMA',['dashboard']],['PROFIL ALNUM CENTER',['about']],['BIDANG USAHA',['kids','service','shop','nutrition']],['PENGELOLAAN',['finance','reports','announcements']],['BANTUAN',['help']],['PENGATURAN',['settings']]];
+ const groups=[['MENU UTAMA',['dashboard']],['PROFIL ALNUM CENTER',['about']],['BIDANG USAHA',['kids','service','shop','nutrition']],['PENGELOLAAN',['finance','reports']],['BANTUAN',['help']],['PENGATURAN',['settings']]];
  const icons={dashboard:'🏠',kids:'👧',service:'🧰',shop:'🛍️',nutrition:'🍎',finance:'💰',reports:'📊',notifications:'🔔',announcements:'📢',help:'❓',about:'ℹ️',settings:'⚙️'};
  const labels={dashboard:'Beranda',kids:'ALNUM KIDS',service:'ALNUM DIGITAL',shop:'ALNUM SHOP',nutrition:'ALNUM NUTRITION',finance:'Keuangan',reports:'Laporan',notifications:'Notifikasi',announcements:'Pengumuman',help:'Pusat Bantuan',about:'Tentang ALNUM',settings:'Pengaturan'};
  nav.innerHTML=groups.map(group=>{
@@ -1859,4 +1859,31 @@ try {
 #mainApp>header.brand-header .brand-copy{position:relative!important;z-index:1!important}
 #mainApp>header.brand-header .brand-copy h1{display:block!important;visibility:visible!important;opacity:1!important;letter-spacing:0!important;word-spacing:normal!important;text-transform:none!important;font-kerning:normal!important}
 </style>
+
+<style id="alnum-vertical-menu-cleanup-v103">
+/* Menu Notifikasi dan Pengumuman tidak ditampilkan pada panel vertikal. */
+#nav [data-page="notifications"], #nav [data-page="announcements"],
+#nav button[onclick*="showPage('notifications')"],
+#nav button[onclick*="showPage('announcements')"]{display:none!important}
+</style>
+<script id="alnum-vertical-menu-cleanup-v103-script">
+(function(){
+ function cleanAlnumVerticalMenu(){
+  var nav=document.getElementById('nav');
+  if(!nav)return;
+  nav.querySelectorAll('button').forEach(function(btn){
+   var page=btn.getAttribute('data-page')||'';
+   var label=(btn.textContent||'').trim();
+   var action=btn.getAttribute('onclick')||'';
+   if(page==='notifications'||page==='announcements'||
+      action.indexOf("showPage('notifications')")>=0||
+      action.indexOf("showPage('announcements')")>=0||
+      label==='Notifikasi'||label==='Pengumuman')btn.remove();
+  });
+ }
+ cleanAlnumVerticalMenu();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanAlnumVerticalMenu);
+ if(window.MutationObserver&&document.body)new MutationObserver(cleanAlnumVerticalMenu).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
 </body></html>
