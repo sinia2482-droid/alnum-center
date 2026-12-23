@@ -2121,3 +2121,46 @@ body:not(.right-panel-open) .right-panel-backdrop{opacity:0!important;visibility
  else initAlnumV104();
 })();
 </script>
+
+
+<!-- ALNUM LOGIN CLICK RECOVERY: binding langsung untuk tombol Masuk -->
+<script id="alnum-login-click-recovery-v1">
+(function(){
+  function bindAlnumLogin(){
+    var screen=document.getElementById('loginScreen');
+    if(!screen)return;
+    var buttons=screen.querySelectorAll('.login-card .form button');
+    var loginButton=null;
+    buttons.forEach(function(button){
+      if(!button.classList.contains('login-forgot'))loginButton=button;
+    });
+    if(!loginButton||loginButton.dataset.alnumLoginBound==='yes')return;
+    loginButton.dataset.alnumLoginBound='yes';
+    loginButton.type='button';
+    loginButton.removeAttribute('onclick');
+    loginButton.addEventListener('click',async function(event){
+      event.preventDefault();
+      event.stopPropagation();
+      var errorBox=document.getElementById('loginError');
+      loginButton.disabled=true;
+      var originalText=loginButton.textContent;
+      loginButton.textContent='Memeriksa login...';
+      if(errorBox){errorBox.style.display='none';errorBox.textContent='';}
+      try{
+        if(typeof window.loginAlnum!=='function'){
+          throw new Error('Fungsi login belum termuat. Muat ulang halaman aplikasi.');
+        }
+        await window.loginAlnum();
+      }catch(error){
+        if(errorBox){errorBox.textContent='Login belum berhasil: '+(error&&error.message?error.message:'Terjadi kendala.');errorBox.style.display='block';}
+        else alert('Login belum berhasil: '+(error&&error.message?error.message:'Terjadi kendala.'));
+      }finally{
+        loginButton.disabled=false;
+        loginButton.textContent=originalText;
+      }
+    },{passive:false});
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindAlnumLogin,{once:true});
+  else bindAlnumLogin();
+})();
+</script>
