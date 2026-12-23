@@ -1,4 +1,4 @@
-const CACHE_NAME='alnum-center-v86-layout-fixed';
+const CACHE_NAME='alnum-center-v87-layout-fixed';
 const APP_SHELL=['./','./index.html','./manifest.json','./icon.svg?v=5','./icon.svg?v=4'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
