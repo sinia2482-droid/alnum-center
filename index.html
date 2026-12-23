@@ -3489,3 +3489,50 @@ body.alnum-login-active #mainApp{display:none!important}
  },true);
 })();
 </script>
+
+
+<style id="alnum-mobile-rightbar-visible-v76">
+@media(max-width:1000px){
+ body>#alnumRightbar.app-rightbar,
+ #mainApp .layout>#alnumRightbar.app-rightbar{
+  position:static!important;inset:auto!important;transform:none!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  width:100%!important;min-width:0!important;max-width:none!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  margin:14px 0 18px!important;padding:0!important;box-sizing:border-box!important;
+  border-radius:0!important;box-shadow:none!important;background:transparent!important;
+  z-index:auto!important;
+ }
+ #alnumRightbar .rightbar-mobile-head{display:none!important}
+ #mainApp header.brand-header .right-panel-toggle{display:none!important}
+ body>.right-panel-backdrop{display:none!important}
+}
+</style>
+<script id="alnum-mobile-rightbar-visible-v76">
+(function(){
+ function placePanel(){
+  var app=document.getElementById('mainApp');
+  var layout=app&&app.querySelector('.layout');
+  var main=layout&&layout.querySelector(':scope > .main, :scope > main#main');
+  var panel=document.getElementById('alnumRightbar');
+  if(!layout||!main||!panel)return;
+  if(window.innerWidth<=1000){
+   if(panel.parentElement!==layout||panel.previousElementSibling!==main){
+    main.insertAdjacentElement('afterend',panel);
+   }
+   document.body.classList.remove('right-panel-open');
+   panel.style.setProperty('position','static','important');
+   panel.style.setProperty('transform','none','important');
+   panel.style.setProperty('visibility','visible','important');
+   panel.style.setProperty('pointer-events','auto','important');
+  }else if(panel.parentElement!==layout){
+   layout.appendChild(panel);
+  }
+ }
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',placePanel,{once:true});
+ }else{placePanel();}
+ window.addEventListener('resize',placePanel,{passive:true});
+})();
+</script>
