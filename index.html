@@ -641,7 +641,7 @@ function money(n){return new Intl.NumberFormat('id-ID',{style:'currency',currenc
 function initNav(){
  const nav=document.getElementById('nav');
  if(!nav)return;
- const groups=[['MENU UTAMA',['dashboard']],['PROFIL ALNUM CENTER',['about']],['BIDANG USAHA',['kids','service','shop','nutrition']],['PENGELOLAAN',['finance','reports','notifications','announcements']],['BANTUAN',['help']],['PENGATURAN',['settings']]];
+ const groups=[['MENU UTAMA',['dashboard']],['PROFIL ALNUM CENTER',['about']],['BIDANG USAHA',['kids','service','shop','nutrition']],['PENGELOLAAN',['finance','reports','announcements']],['BANTUAN',['help']],['PENGATURAN',['settings']]];
  const icons={dashboard:'🏠',kids:'👧',service:'🧰',shop:'🛍️',nutrition:'🍎',finance:'💰',reports:'📊',notifications:'🔔',announcements:'📢',help:'❓',about:'ℹ️',settings:'⚙️'};
  const labels={dashboard:'Beranda',kids:'ALNUM KIDS',service:'ALNUM DIGITAL',shop:'ALNUM SHOP',nutrition:'ALNUM NUTRITION',finance:'Keuangan',reports:'Laporan',notifications:'Notifikasi',announcements:'Pengumuman',help:'Pusat Bantuan',about:'Tentang ALNUM',settings:'Pengaturan'};
  nav.innerHTML=groups.map(group=>{
