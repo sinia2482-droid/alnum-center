@@ -1773,7 +1773,41 @@ body>#alnumRightbar .right-action,#mainApp #alnumRightbar .right-action{display:
  window.addEventListener('resize',function(){place();if(!mobile())close()},{passive:true});
 })();
 </script>
-\n</body></html>');
+\n
+<script id="alnum-program-duplicate-cleaner-v121">
+(function(){
+ function clean(){
+  var panel=document.getElementById('alnumRightbar');
+  if(!panel)return;
+  var keep=panel.querySelector('.right-card-programs .right-module-link');
+  if(!keep)return;
+  function norm(el){return String(el.innerText||el.textContent||'').replace(/[›>]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();}
+  var nodes=[].slice.call(document.querySelectorAll('body *'));
+  nodes.sort(function(a,b){return b.querySelectorAll('*').length-a.querySelectorAll('*').length;});
+  nodes.forEach(function(el){
+   if(!el.isConnected || el===keep || el.contains(keep) || keep.contains(el))return;
+   if(norm(el)!=='buka program kelas')return;
+   var parent=el.parentElement;
+   if(parent && parent!==document.body && norm(parent)==='buka program kelas' && !parent.contains(keep))el=parent;
+   if(el!==keep && !el.contains(keep))el.remove();
+  });
+  var extras=[].slice.call(panel.querySelectorAll('.right-card-programs .right-module-link'));
+  extras.forEach(function(el){if(el!==keep)el.remove();});
+ }
+ clean();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);
+ window.addEventListener('load',clean);
+ if(window.MutationObserver){
+  var queued=false;
+  new MutationObserver(function(){
+   if(queued)return;queued=true;
+   Promise.resolve().then(function(){queued=false;clean();});
+  }).observe(document.body,{childList:true,subtree:true});
+ }
+})();
+</script>
+
+</body></html>');
  w.document.close();w.print();
 }
 <script>
