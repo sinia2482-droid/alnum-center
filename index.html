@@ -1630,46 +1630,75 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 
 
 
-<!-- ALNUM CENTER V96: pengendali panel kanan dipasang paling akhir agar tidak ditimpa skrip lama -->
-<style id="alnum-v96-right-panel-final">
-#mainApp .layout{position:relative!important}
-#mainApp aside#alnumRightbar.app-rightbar{
+
+
+
+<!-- ALNUM CENTER V97: panel HP dipindah ke body agar drawer fixed benar-benar menempel di kanan -->
+<style id="alnum-v97-right-panel">
+body>#alnumRightbar.app-rightbar,#mainApp>.layout>#alnumRightbar.app-rightbar{
  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
- z-index:2147483001!important;width:min(340px,88vw)!important;min-width:0!important;max-width:88vw!important;
- height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;
- display:flex!important;flex-direction:column!important;gap:12px!important;box-sizing:border-box!important;
- margin:0!important;padding:14px!important;background:#f4f7fc!important;
- border-radius:16px 0 0 16px!important;box-shadow:-12px 0 34px #0f172a45!important;
- transform:translate3d(110%,0,0)!important;visibility:hidden!important;opacity:1!important;
- pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important;
+ z-index:2147483001!important;width:min(350px,88vw)!important;min-width:0!important;max-width:88vw!important;
+ height:100vh!important;height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;
+ display:flex!important;flex-direction:column!important;gap:12px!important;overflow-x:hidden!important;overflow-y:auto!important;
+ margin:0!important;padding:14px!important;background:#f4f7fc!important;border-radius:16px 0 0 16px!important;
+ box-shadow:-12px 0 34px #0f172a45!important;transform:translate3d(110%,0,0)!important;
+ visibility:hidden!important;opacity:1!important;pointer-events:none!important;
+ transition:transform .22s ease,visibility .22s ease!important
 }
-body.right-panel-open #mainApp aside#alnumRightbar.app-rightbar{
- transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;
+body.right-panel-open>#alnumRightbar.app-rightbar,body.right-panel-open #mainApp>.layout>#alnumRightbar.app-rightbar{
+ transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important
 }
-#mainApp aside#alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
-#mainApp aside#alnumRightbar .right-card{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important}
-#mainApp aside#alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
-#mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;position:relative!important;z-index:2147483002!important}
-#mainApp .right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+body>.right-panel-backdrop,#mainApp .right-panel-backdrop{
+ display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;
+ background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important
+}
+body.right-panel-open>.right-panel-backdrop,body.right-panel-open #mainApp .right-panel-backdrop{
+ opacity:1!important;visibility:visible!important;pointer-events:auto!important
+}
+body>#alnumRightbar .rightbar-mobile-head,#mainApp #alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+body>#alnumRightbar .right-card,#mainApp #alnumRightbar .right-card{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important}
+body>#alnumRightbar .right-action,#mainApp #alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
+#mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important}
+@media(min-width:1001px){
+ #mainApp>.layout>#alnumRightbar.app-rightbar{position:sticky!important;top:14px!important;inset:auto!important;width:278px!important;min-width:278px!important;max-width:278px!important;height:auto!important;max-height:none!important;overflow:visible!important;transform:none!important;visibility:visible!important;pointer-events:auto!important;border-radius:14px!important;box-shadow:none!important}
+ #mainApp .right-panel-toggle{display:none!important}
+}
 </style>
-<script id="alnum-v96-right-panel-final-actions">
+<script id="alnum-v97-right-panel-actions">
 (function(){
- function getButton(){return document.querySelector('#mainApp .right-panel-toggle');}
- function setOpen(value){
-  document.body.classList.toggle('right-panel-open',!!value);
-  var b=getButton();if(b)b.setAttribute('aria-expanded',String(!!value));
+ function getPanel(){return document.getElementById('alnumRightbar');}
+ function getBackdrop(){return document.querySelector('.right-panel-backdrop');}
+ function getToggle(){return document.querySelector('#mainApp .right-panel-toggle');}
+ function place(){
+  var p=getPanel(),b=getBackdrop();
+  if(!p)return;
+  if(window.matchMedia('(max-width:1000px)').matches){
+   if(p.parentElement!==document.body)document.body.appendChild(p);
+   if(b&&b.parentElement!==document.body)document.body.appendChild(b);
+  }else{
+   var layout=document.querySelector('#mainApp>.layout');
+   if(layout&&p.parentElement!==layout)layout.appendChild(p);
+   if(b&&b.parentElement!==document.body)document.body.appendChild(b);
+  }
  }
- document.addEventListener('click',function(e){
-  var target=e.target;
-  var toggle=target&&target.closest?target.closest('#mainApp .right-panel-toggle'):null;
-  var close=target&&target.closest?target.closest('#alnumRightbar .rightbar-mobile-head button'):null;
-  var backdrop=target&&target.classList&&target.classList.contains('right-panel-backdrop');
-  if(toggle){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();setOpen(!document.body.classList.contains('right-panel-open'));return;}
-  if(close||backdrop){e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();setOpen(false);}
- },true);
+ function setOpen(open){
+  place();
+  document.body.classList.toggle('right-panel-open',!!open);
+  var t=getToggle();if(t)t.setAttribute('aria-expanded',String(!!open));
+ }
+ function bind(){
+  place();
+  var t=getToggle();
+  if(t)t.onclick=function(e){e.preventDefault();e.stopPropagation();setOpen(!document.body.classList.contains('right-panel-open'));};
+  var b=getBackdrop();if(b)b.onclick=function(e){e.preventDefault();setOpen(false);};
+  var p=getPanel(),x=p&&p.querySelector('.rightbar-mobile-head button');
+  if(x)x.onclick=function(e){e.preventDefault();e.stopPropagation();setOpen(false);};
+ }
  window.toggleAlnumRightbar=function(){setOpen(!document.body.classList.contains('right-panel-open'));};
  window.closeAlnumRightbar=function(){setOpen(false);};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+ window.addEventListener('resize',place);
+ window.addEventListener('pageshow',bind);
  document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
 })();
 </script>
