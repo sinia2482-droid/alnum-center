@@ -1635,7 +1635,39 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  const el=document.getElementById(id),w=window.open('','_blank');
  if(!w)return alert('Izinkan pop-up untuk mencetak.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'
+<!-- ALNUM CENTER V90: posisi panel tanpa memindahkan elemen DOM -->
+<style id="alnum-v90-panel-css">
+@media(min-width:801px){
+ #mainApp>.layout{display:grid!important;grid-template-columns:minmax(190px,230px) minmax(0,1fr) 258px!important;gap:16px!important;align-items:start!important}
+ #mainApp>.layout>aside.app-sidebar{grid-column:1!important;grid-row:1!important}
+ #mainApp>.layout>main#main{grid-column:2!important;grid-row:1!important;min-width:0!important}
+ #mainApp>.layout>aside#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:14px!important;display:flex!important;flex-direction:column!important;width:258px!important;min-width:258px!important;max-width:258px!important;max-height:calc(100dvh - 28px)!important;overflow:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;margin:0!important}
+ #mainApp .right-panel-toggle{display:none!important}
+}
+@media(max-width:800px){
+ #mainApp>.layout{display:block!important}
+ #mainApp #alnumRightbar.app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(330px,86vw)!important;min-width:0!important;max-width:86vw!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;margin:0!important;padding:14px!important;z-index:2147483646!important;background:#f4f7fc!important;box-shadow:-12px 0 34px #0f172a45!important;border-radius:16px 0 0 16px!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important}
+ body.right-panel-open #mainApp #alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important}
+ body>.right-panel-backdrop{position:fixed!important;inset:0!important;z-index:2147483645!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+#mainApp #alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+#mainApp #alnumRightbar .right-card{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important}
+#mainApp #alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
+</style>
+<script id="alnum-v90-panel-events">
+(function(){
+ document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('#mainApp .right-panel-toggle'):null;
+  if(t){e.preventDefault();e.stopImmediatePropagation();var open=!document.body.classList.contains('right-panel-open');document.body.classList.toggle('right-panel-open',open);t.setAttribute('aria-expanded',String(open));return;}
+  if(e.target&&e.target.closest&&e.target.closest('#alnumRightbar .rightbar-mobile-head button')){document.body.classList.remove('right-panel-open');var b=document.querySelector('#mainApp .right-panel-toggle');if(b)b.setAttribute('aria-expanded','false');}
+  if(e.target&&e.target.classList&&e.target.classList.contains('right-panel-backdrop')){document.body.classList.remove('right-panel-open');var b2=document.querySelector('#mainApp .right-panel-toggle');if(b2)b2.setAttribute('aria-expanded','false');}
+ },true);
+})();
+</script>
+</body></html>');
  w.document.close();w.print();
 }
 <script>
