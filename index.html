@@ -957,6 +957,107 @@ body #mainApp #dashboard > .dashboard-extra-hidden #dashOwnerSummary {
 }
 </style>
 
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script id="alnum-auth-restore-v109">
+/* V109: pulihkan autentikasi pengelola yang terlewat pada pembaruan Beranda.
+   Menggunakan project dan publishable key ALNUM yang sudah dipakai versi sebelumnya. */
+const SUPABASE_URL = "https://pqjfnridfyhxrysqcywz.supabase.co";
+const SUPABASE_KEY = "sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv";
+let supabaseClient = null;
+function initSupabaseAuth(){
+  if(!window.supabase || !SUPABASE_URL.startsWith("https://") || !SUPABASE_KEY) return false;
+  if(!supabaseClient) supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+    auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+  });
+  return true;
+}
+function showLoginError(message){
+  const el=document.getElementById("loginError");
+  if(el){el.textContent=message;el.style.display="block";}
+}
+function showAlnumAuthenticatedApp(session){
+  if(!session || !session.user) return;
+  const login=document.getElementById("loginScreen"),app=document.getElementById("mainApp");
+  if(login) login.style.display="none";
+  if(app) app.style.display="block";
+}
+function showAlnumLoginScreen(){
+  const login=document.getElementById("loginScreen"),app=document.getElementById("mainApp");
+  if(app) app.style.display="none";
+  if(login) login.style.display="flex";
+}
+async function loginAlnum(){
+  const email=document.getElementById("loginUser")?.value.trim()||"";
+  const password=document.getElementById("loginPass")?.value||"";
+  if(!email || !password) return showLoginError("Masukkan email dan password pengelola.");
+  if(!initSupabaseAuth()) return showLoginError("Layanan login belum dapat dimuat. Periksa koneksi internet lalu muat ulang halaman.");
+  const button=document.querySelector("#loginScreen button[onclick*='loginAlnum']");
+  if(button){button.disabled=true;button.textContent="Memeriksa akun...";}
+  try{
+    const {data,error}=await supabaseClient.auth.signInWithPassword({email,password});
+    if(error) throw error;
+    document.getElementById("loginError").style.display="none";
+    showAlnumAuthenticatedApp(data.session);
+  }catch(error){
+    showLoginError("Login gagal: "+(error?.message||"Periksa email dan password."));
+  }finally{
+    if(button){button.disabled=false;button.textContent="🔐 Masuk ke Dashboard";}
+  }
+}
+async function logoutAlnum(){
+  try{if(initSupabaseAuth()) await supabaseClient.auth.signOut();}
+  finally{
+    const pass=document.getElementById("loginPass");if(pass)pass.value="";
+    showAlnumLoginScreen();
+  }
+}
+async function requestAlnumPasswordReset(){
+  const email=document.getElementById("loginUser")?.value.trim()||"";
+  if(!email) return showLoginError("Masukkan email pengelola terlebih dahulu.");
+  if(!initSupabaseAuth()) return showLoginError("Layanan login belum dapat dimuat. Periksa koneksi internet.");
+  try{
+    const {error}=await supabaseClient.auth.resetPasswordForEmail(email,{redirectTo:location.href});
+    if(error) throw error;
+    showLoginError("Tautan reset password dikirim. Periksa email dan folder Spam.");
+  }catch(error){showLoginError("Gagal mengirim tautan: "+(error?.message||"Silakan coba lagi."));}
+}
+let alnumAuthSubscription=null;
+async function bootAlnumAuth(){
+  try{
+    if(!initSupabaseAuth()){
+      showAlnumLoginScreen();
+      showLoginError("Layanan login belum dapat dimuat. Periksa koneksi internet.");
+      return;
+    }
+    if(!alnumAuthSubscription){
+      const result=supabaseClient.auth.onAuthStateChange((event,session)=>{
+        if(session && ["INITIAL_SESSION","SIGNED_IN","TOKEN_REFRESHED","PASSWORD_RECOVERY"].includes(event)){
+          showAlnumAuthenticatedApp(session);
+        }else if(event==="SIGNED_OUT"){
+          showAlnumLoginScreen();
+        }
+      });
+      alnumAuthSubscription=result.data?.subscription||null;
+    }
+    const {data,error}=await supabaseClient.auth.getSession();
+    if(error) throw error;
+    if(data?.session) showAlnumAuthenticatedApp(data.session);
+    else showAlnumLoginScreen();
+  }catch(error){
+    console.warn("Pemeriksaan sesi ALNUM gagal:",error);
+    showAlnumLoginScreen();
+    showLoginError("Sesi belum dapat diperiksa. Periksa koneksi internet lalu muat ulang halaman.");
+  }
+}
+if(document.readyState==="loading"){
+  document.addEventListener("DOMContentLoaded",bootAlnumAuth,{once:true});
+}else{
+  bootAlnumAuth();
+}
+</script>
+
 </body></html>
 
 
