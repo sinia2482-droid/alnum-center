@@ -2646,52 +2646,7 @@ body.alnum-login-active #mainApp{display:none!important}
 })();
 </script>
 <!-- ALNUM LOGIN: satu pengendali klik agar tombol tidak saling menimpa -->
-<script id="alnum-login-single-controller">
-(function(){
- function bindLogin(){
-  var button=document.getElementById('loginSubmit');
-  var email=document.getElementById('loginUser');
-  var password=document.getElementById('loginPass');
-  var error=document.getElementById('loginError');
-  if(!button||button.dataset.alnumBound==='yes')return;
-  button.dataset.alnumBound='yes';
-  button.onclick=null;
-  button.removeAttribute('onclick');
-  button.type='button';
-  button.addEventListener('click',async function(event){
-   event.preventDefault();
-   if(button.dataset.busy==='yes')return;
-   if(!email||!password)return;
-   if(!email.value.trim()||!password.value){
-    if(error){error.textContent='Masukkan email dan password pengelola.';error.style.display='block';}
-    return;
-   }
-   button.dataset.busy='yes';
-   button.disabled=true;
-   button.textContent='⏳ Memeriksa akun...';
-   if(error)error.style.display='none';
-   try{
-    if(typeof window.loginAlnum==='function'){
-     await window.loginAlnum();
-    }else if(typeof window.initSupabaseAuth==='function'&&window.initSupabaseAuth()&&window.supabaseClient){
-     var result=await window.supabaseClient.auth.signInWithPassword({email:email.value.trim(),password:password.value});
-     if(result.error)throw result.error;
-     if(typeof window.showAlnumAuthenticatedApp==='function')window.showAlnumAuthenticatedApp(result.data.session);
-     else{document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';}
-    }else{
-     throw new Error('Layanan login belum siap. Periksa koneksi internet lalu muat ulang halaman.');
-    }
-   }catch(err){
-    if(error){error.textContent='Login belum berhasil: '+(err&&err.message?err.message:'Periksa koneksi dan akun pengelola.');error.style.display='block';}
-   }finally{
-    button.dataset.busy='no';button.disabled=false;button.textContent='🔐 Masuk ke Dashboard';
-   }
-  });
-  if(password){password.removeAttribute('onkeydown');password.addEventListener('keydown',function(event){if(event.key==='Enter'){event.preventDefault();button.click();}});}
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindLogin,{once:true});else bindLogin();
-})();
-</script>
+<!-- Login menggunakan satu pengendali utama yang sudah ada; hindari klik ganda. -->
 
 
 <!-- ALNUM FINAL LAYOUT: keep left navigation, center dashboard, right information panel -->
