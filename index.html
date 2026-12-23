@@ -858,7 +858,7 @@ function renderDashboard(){
   renderHomeOverview(counts);
   document.getElementById('dashCards').innerHTML=[['Siswa Aktif',DB.students.filter(s=>!s.status||['aktif','active'].includes(String(s.status).trim().toLowerCase())).length],['📦 Pesanan SHOP · SERVICE · NUTRITION',orders],['Notifikasi Baru',totalNew],['Produk ALNUM SHOP',DB.products.length],['Total Nilai Tercatat',money(allRecorded)]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
   const modules=[['kids','ALNUM KIDS',DB.students.length+' siswa',kidsPaid,'Pembayaran tercatat'],['shop','ALNUM SHOP',DB.shopOrders.length+' pesanan',shopValue,'Uang diterima'],['service','ALNUM SERVICE',DB.serviceOrders.length+' pesanan',serviceValue,'Uang diterima'],['nutrition','ALNUM NUTRITION',DB.nutritionOrders.length+' pesanan',nutritionValue,'Uang diterima']];
-  document.getElementById('dashOwnerSummary').innerHTML=`<div class="grid">${modules.map(m=>`<div class="tile"><h3>${m[1]}</h3><div class="value">${money(m[3])}</div><p>${m[2]} · ${m[4]}</p><p>Perlu diperiksa: ${counts[m[0]]||0} notifikasi baru</p></div>`).join('')}<div class="tile"><h3>Pengeluaran tercatat</h3><div class="value">${money(expense)}</div><p>Seluruh bidang usaha</p></div><div class="tile"><h3>Selisih sementara</h3><div class="value">${money(allRecorded-expense)}</div><p>Bukan laba bersih; biaya modal dan status pembayaran pesanan belum seluruhnya terverifikasi</p></div></div><div class="notice">Catatan: angka ALNUM SHOP, SERVICE, dan NUTRITION saat ini merupakan nilai pesanan, bukan otomatis uang yang sudah diterima. Gunakan laporan pembayaran untuk menghitung pemasukan kas secara akurat.</div>`;
+  const dashOwnerSummary=document.getElementById('dashOwnerSummary');if(dashOwnerSummary)dashOwnerSummary.innerHTML=`<div class="grid">${modules.map(m=>`<div class="tile"><h3>${m[1]}</h3><div class="value">${money(m[3])}</div><p>${m[2]} · ${m[4]}</p><p>Perlu diperiksa: ${counts[m[0]]||0} notifikasi baru</p></div>`).join('')}<div class="tile"><h3>Pengeluaran tercatat</h3><div class="value">${money(expense)}</div><p>Seluruh bidang usaha</p></div><div class="tile"><h3>Selisih sementara</h3><div class="value">${money(allRecorded-expense)}</div><p>Bukan laba bersih; biaya modal dan status pembayaran pesanan belum seluruhnya terverifikasi</p></div></div><div class="notice">Catatan: angka ALNUM SHOP, SERVICE, dan NUTRITION saat ini merupakan nilai pesanan, bukan otomatis uang yang sudah diterima. Gunakan laporan pembayaran untuk menghitung pemasukan kas secara akurat.</div>`;
   const tileInfo=[['kids','ALNUM KIDS','Siswa offline, online, hybrid, absensi, tutor, pembayaran'],['shop','ALNUM SHOP','Produk, stok, keranjang, pesanan, penjualan'],['service','ALNUM SERVICE','Print, fotocopy, pengetikan, pulsa, data, cuci foto, desain'],['nutrition','ALNUM NUTRITION','Produk Herbalife, pelanggan, dan pesanan']];
   const dashTiles=document.getElementById('dashTiles');if(dashTiles)dashTiles.innerHTML=tileInfo.map(x=>{const n=counts[x[0]],badge=`<span class="notification-badge ${n?'':'zero'}">${n}</span>`,msg=n?`Ada ${n} pesanan/permintaan baru yang perlu diperiksa.`:'Tidak ada pesanan baru.';return `<div class="tile dash-module-tile" role="button" tabindex="0" onclick="openDashboardModule('${x[0]}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashboardModule('${x[0]}')}"><div class="dash-module-head"><h3>${x[1]}</h3>${badge}</div><p>${x[2]}</p><div class="module-alert ${n?'':'clear'}"><span>${msg}</span><span class="btn small">Buka Modul →</span></div></div>`}).join('');
   const notice=document.querySelector('#dashboard .notice');if(notice)notice.textContent=totalNew?`Ada ${totalNew} notifikasi baru di seluruh modul. Periksa kartu modul yang memiliki angka merah. Angka akan berkurang setelah pesanan ditandai diproses atau statusnya diperbarui.`:'Belum ada pesanan baru. Notifikasi setiap modul akan muncul otomatis di kartu Dashboard saat pesanan baru tercatat.';
@@ -1702,4 +1702,23 @@ try {
  window.addEventListener('load',place,{once:true});
  window.addEventListener('resize',place,{passive:true});
 })();
-</script></body></html>
+</script>
+<style id="alnum-remove-owner-summary-v95">
+#dashboard #dashOwnerSummary,#dashboard .dashboard-summary-label{display:none!important}
+</style>
+<script id="alnum-remove-owner-summary-v95-actions">
+(function(){
+ function removeOwnerSummary(){
+  var summary=document.getElementById('dashOwnerSummary');
+  if(summary)summary.remove();
+  document.querySelectorAll('#dashboard .dashboard-summary-label').forEach(function(el){el.remove();});
+ }
+ removeOwnerSummary();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeOwnerSummary,{once:true});
+ if(document.body&&window.MutationObserver){
+  var observer=new MutationObserver(removeOwnerSummary);
+  observer.observe(document.body,{childList:true,subtree:true});
+ }
+})();
+</script>
+</body></html>
