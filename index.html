@@ -1520,6 +1520,8 @@ try {
  window.addEventListener('resize',place,{passive:true});
 })();
 
+</script>
+
 <style id="alnum-header-shortcuts-v91">
 @media(max-width:800px){
  #mainApp>header.brand-header{position:sticky!important;top:0!important;z-index:2800!important;display:flex!important;flex-flow:row nowrap!important;align-items:center!important;width:100%!important;box-sizing:border-box!important;padding:6px 88px 6px 8px!important;gap:6px!important;min-height:66px!important;height:66px!important}
@@ -1721,4 +1723,65 @@ try {
  }
 })();
 </script>
+
+<style id="alnum-right-panel-final-v96">
+@media(max-width:1000px){
+ body>.app-rightbar#alnumRightbar{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
+  margin:0!important;box-sizing:border-box!important;overflow-y:auto!important;
+  z-index:2147483001!important;background:#f4f7fc!important;
+  transform:translate3d(110%,0,0)!important;visibility:hidden!important;
+  opacity:1!important;pointer-events:none!important;border-radius:16px 0 0 16px!important;
+  box-shadow:-12px 0 34px #0f172a35!important;transition:transform .22s ease,visibility .22s ease!important;
+ }
+ body.right-panel-open>.app-rightbar#alnumRightbar{
+  transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;
+ }
+ body>.right-panel-backdrop{
+  position:fixed!important;inset:0!important;z-index:2147483000!important;
+  display:block!important;background:#0f172a70!important;opacity:0!important;
+  visibility:hidden!important;pointer-events:none!important;
+ }
+ body.right-panel-open>.right-panel-backdrop{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+ }
+}
+</style>
+<script id="alnum-right-panel-final-v96-actions">
+(function(){
+ const drawer=document.getElementById('alnumRightbar');
+ const toggle=document.querySelector('#mainApp .right-panel-toggle');
+ const backdrop=document.querySelector('.right-panel-backdrop');
+ const layout=document.querySelector('#mainApp .layout');
+ function mobile(){return window.matchMedia('(max-width:1000px)').matches;}
+ function place(){
+  if(!drawer)return;
+  if(mobile()){
+   if(drawer.parentElement!==document.body)document.body.appendChild(drawer);
+   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+  }else{
+   if(layout&&drawer.parentElement!==layout)layout.appendChild(drawer);
+   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+   document.body.classList.remove('right-panel-open');
+  }
+ }
+ function setOpen(open){
+  place();
+  const active=!!open&&mobile();
+  document.body.classList.toggle('right-panel-open',active);
+  if(toggle)toggle.setAttribute('aria-expanded',String(active));
+ }
+ if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopPropagation();setOpen(!document.body.classList.contains('right-panel-open'));};
+ if(backdrop)backdrop.onclick=function(){setOpen(false);};
+ window.toggleAlnumRightbar=function(){setOpen(!document.body.classList.contains('right-panel-open'));};
+ window.closeAlnumRightbar=function(){setOpen(false);};
+ document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
+ place();
+ document.addEventListener('DOMContentLoaded',place,{once:true});
+ window.addEventListener('load',place,{once:true});
+ window.addEventListener('resize',place,{passive:true});
+})();
+</script>
+
 </body></html>
