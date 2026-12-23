@@ -1714,65 +1714,7 @@ body>#alnumRightbar .right-action,#mainApp #alnumRightbar .right-action{display:
  #mainApp .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
 }
 </style>
-<script id="alnum-v100-right-panel-controller">
-(function(){
- function panel(){return document.getElementById('alnumRightbar')}
- function backdrop(){return document.querySelector('.right-panel-backdrop')}
- function button(){return document.querySelector('#mainApp .right-panel-toggle')}
- function mobile(){return window.matchMedia('(max-width:1000px)').matches}
- function place(){
-  var p=panel(),b=backdrop(),app=document.getElementById('mainApp');
-  if(!p||!app)return;
-  if(mobile()){
-   if(p.parentElement!==document.body)document.body.appendChild(p);
-   if(b&&b.parentElement!==document.body)document.body.appendChild(b);
-  }else{
-   var l=app.querySelector('.layout');
-   if(l&&p.parentElement!==l)l.appendChild(p);
-   if(b&&b.parentElement!==document.body)document.body.appendChild(b);
-   document.body.classList.remove('right-panel-open');
-  }
- }
- function clearInline(el){
-  if(!el)return;
-  ['transform','visibility','pointer-events','position','top','right','bottom','left','width','height','z-index','display','opacity','inset'].forEach(function(k){el.style.removeProperty(k)});
- }
- function close(){
-  document.body.classList.remove('right-panel-open');
-  clearInline(panel());clearInline(backdrop());
-  var t=button();if(t)t.setAttribute('aria-expanded','false');
- }
- function open(){
-  place();if(!mobile())return;
-  clearInline(panel());clearInline(backdrop());
-  document.body.classList.add('right-panel-open');
-  var t=button();if(t)t.setAttribute('aria-expanded','true');
- }
- function bind(){
-  place();
-  var t=button(),b=backdrop(),p=panel();
-  if(t)t.onclick=function(e){e.preventDefault();e.stopPropagation();document.body.classList.contains('right-panel-open')?close():open()};
-  if(b)b.onclick=function(e){e.preventDefault();close()};
-  var x=p&&p.querySelector('.rightbar-mobile-head button');
-  if(x)x.onclick=function(e){e.preventDefault();e.stopPropagation();close()};
-  window.toggleAlnumRightbar=function(){document.body.classList.contains('right-panel-open')?close():open()};
-  window.closeAlnumRightbar=close;
-  var main=document.getElementById('mainApp');
-  if(main)main.querySelectorAll('.home-shortcut-row button[data-alnum-action]').forEach(function(el){
-   el.onclick=function(e){e.preventDefault();e.stopPropagation();var a=el.getAttribute('data-alnum-action');
-    if(a==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'})}
-    else if(a==='activities'){showPage('dashboard');window.setTimeout(function(){var n=document.getElementById('homeActivities');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})},150)}
-    else if(a==='notifications')showPage('notifications');
-    else if(a==='announcements')showPage('announcements');
-   };
-  });
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
- window.addEventListener('load',bind,{once:true});
- window.addEventListener('pageshow',bind);
- window.addEventListener('resize',function(){place();if(!mobile())close()},{passive:true});
-})();
-</script>
+<script id="alnum-v100-right-panel-controller">/* Disabled: legacy panel controller replaced by one unified controller. */</script>
 \n
 <script id="alnum-program-duplicate-cleaner-v121">
 (function(){
@@ -1841,61 +1783,7 @@ body>#alnumRightbar .right-action,#mainApp #alnumRightbar .right-action{display:
 }
 #alnumRightbar .rightbar-mobile-head{display:none!important}
 </style>
-<script id="alnum-right-panel-controller-v122">
-(function(){
- function panel(){return document.getElementById('alnumRightbar')}
- function app(){return document.getElementById('mainApp')}
- function mobile(){return window.matchMedia('(max-width:1000px)').matches}
- function place(){
-  var p=panel(),a=app();if(!p||!a)return;
-  if(mobile()){
-   if(p.parentElement!==document.body)document.body.appendChild(p);
-  }else{
-   var l=a.querySelector('.layout');
-   if(l&&p.parentElement!==l)l.appendChild(p);
-   document.body.classList.remove('right-panel-open');
-  }
- }
- function setOpen(v){
-  place();var opened=!!v&&mobile();
-  document.body.classList.toggle('right-panel-open',opened);
-  var t=document.querySelector('#mainApp .right-panel-toggle');
-  if(t)t.setAttribute('aria-expanded',String(opened));
- }
- function cleanDuplicate(){
-  var p=panel();if(!p)return;
-  var keep=p.querySelector('.right-card-programs .right-module-link');if(!keep)return;
-  function norm(el){return String(el.innerText||el.textContent||'').replace(/[\s›>]+/g,' ').trim().toLowerCase()}
-  Array.prototype.slice.call(document.body.querySelectorAll('*')).forEach(function(el){
-   if(!el.isConnected||el===keep||keep.contains(el)||el.contains(keep))return;
-   if(norm(el)!=='buka program kelas')return;
-   var parent=el.parentElement;
-   if(parent&&parent!==document.body&&norm(parent)==='buka program kelas'&&!parent.contains(keep))el=parent;
-   if(el!==keep&&!el.contains(keep))el.remove();
-  });
-  p.querySelectorAll('.right-card-programs .right-module-link').forEach(function(el){if(el!==keep)el.remove()});
- }
- function init(){
-  place();cleanDuplicate();
-  document.addEventListener('click',function(e){
-   var t=e.target.closest&&e.target.closest('#mainApp .right-panel-toggle');
-   var x=e.target.closest&&e.target.closest('#alnumRightbar .rightbar-mobile-head button');
-   var b=e.target.closest&&e.target.closest('.right-panel-backdrop');
-   if(t){e.preventDefault();e.stopPropagation();setOpen(!document.body.classList.contains('right-panel-open'))}
-   else if(x||b){e.preventDefault();e.stopPropagation();setOpen(false)}
-  },true);
-  window.addEventListener('resize',function(){place();if(!mobile())setOpen(false)},{passive:true});
-  window.addEventListener('pageshow',function(){place();cleanDuplicate()});
-  window.toggleAlnumRightbar=function(){setOpen(!document.body.classList.contains('right-panel-open'))};
-  window.closeAlnumRightbar=function(){setOpen(false)};
-  if(window.MutationObserver){
-   var pending=false;
-   new MutationObserver(function(){place();if(!pending){pending=true;Promise.resolve().then(function(){pending=false;cleanDuplicate()})}}).observe(document.body,{childList:true,subtree:true});
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
+<script id="alnum-right-panel-controller-v122">/* Disabled: legacy panel controller replaced by one unified controller. */</script>
 
 
 <!-- ALNUM CENTER V123: aturan akhir panel kanan, tanpa mengubah data atau modul -->
@@ -3371,31 +3259,7 @@ body.alnum-login-active #mainApp{display:none!important}
 #mainApp #alnumRightbar .right-card,#mainApp #alnumRightbar .right-card-schedule,#mainApp #alnumRightbar .right-card-programs{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 #mainApp #alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
 </style>
-<script id="alnum-v92-right-panel-actions">
-(function(){
- function mobile(){return window.matchMedia('(max-width:800px)').matches;}
- function button(){return document.querySelector('#mainApp .right-panel-toggle');}
- window.toggleAlnumRightbar=function(){
-  var b=button();
-  if(mobile()){
-   var opened=!document.body.classList.contains('right-panel-open');
-   document.body.classList.toggle('right-panel-open',opened);
-   if(b)b.setAttribute('aria-expanded',String(opened));
-  }else{
-   var p=document.getElementById('alnumRightbar');
-   if(p)p.scrollIntoView({behavior:'smooth',block:'start'});
-  }
- };
- window.closeAlnumRightbar=function(){
-  document.body.classList.remove('right-panel-open');
-  var b=button();if(b)b.setAttribute('aria-expanded','false');
- };
- document.addEventListener('click',function(e){
-  if(e.target&&e.target.closest&&e.target.closest('#alnumRightbar .rightbar-mobile-head button'))window.closeAlnumRightbar();
-  if(e.target&&e.target.classList&&e.target.classList.contains('right-panel-backdrop'))window.closeAlnumRightbar();
- },true);
-})();
-</script>
+<script id="alnum-v92-right-panel-actions">/* Disabled: legacy panel controller replaced by one unified controller. */</script>
 
 <!-- ALNUM CENTER V94: panel kanan dibuka dari tombol, muncul dari sisi kanan -->
 <style id="alnum-v94-right-drawer">
@@ -3422,23 +3286,7 @@ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibil
 #mainApp #alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
 #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important;position:relative!important;z-index:2147483002!important}
 </style>
-<script id="alnum-v94-right-drawer-actions">
-(function(){
- var btn=document.querySelector('#mainApp .right-panel-toggle');
- window.toggleAlnumRightbar=function(){
-  var opened=!document.body.classList.contains('right-panel-open');
-  document.body.classList.toggle('right-panel-open',opened);
-  if(btn)btn.setAttribute('aria-expanded',String(opened));
- };
- window.closeAlnumRightbar=function(){
-  document.body.classList.remove('right-panel-open');
-  if(btn)btn.setAttribute('aria-expanded','false');
- };
- if(btn)btn.onclick=function(e){e.preventDefault();e.stopPropagation();window.toggleAlnumRightbar();};
- var backdrop=document.querySelector('#mainApp .right-panel-backdrop');
- if(backdrop)backdrop.onclick=window.closeAlnumRightbar;
-})();
-</script>
+<script id="alnum-v94-right-drawer-actions">/* Disabled: legacy panel controller replaced by one unified controller. */</script>
 
 <!-- ALNUM CENTER V98: satu pengendali panel kanan -->
 <style id="alnum-v98-right-panel-style">
@@ -3457,51 +3305,7 @@ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibil
 #alnumRightbar .right-card,#alnumRightbar .right-card-schedule,#alnumRightbar .right-card-programs{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important}
 #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;position:relative!important;z-index:2147483002!important;touch-action:manipulation!important}
 </style>
-<script id="alnum-v98-right-panel-controller">
-(function(){
- function panel(){return document.getElementById('alnumRightbar')}
- function backdrop(){return document.querySelector('.right-panel-backdrop')}
- function toggle(){return document.querySelector('#mainApp .right-panel-toggle')}
- function mobile(){return window.matchMedia('(max-width:1000px)').matches}
- function place(){
-  var p=panel(),b=backdrop(),app=document.getElementById('mainApp');
-  if(!p||!app)return;
-  if(mobile()){
-   if(p.parentElement!==document.body)document.body.appendChild(p);
-   if(b&&b.parentElement!==document.body)document.body.appendChild(b);
-  }else{
-   var l=app.querySelector('.layout');
-   if(l&&p.parentElement!==l)l.appendChild(p);
-   if(b&&b.parentElement!==document.body)document.body.appendChild(b);
-   document.body.classList.remove('right-panel-open');
-  }
- }
- function close(){
-  place();document.body.classList.remove('right-panel-open');
-  var t=toggle();if(t)t.setAttribute('aria-expanded','false');
- }
- function open(){
-  place();if(!mobile())return;
-  document.body.classList.add('right-panel-open');
-  var t=toggle();if(t)t.setAttribute('aria-expanded','true');
- }
- function bind(){
-  place();
-  var t=toggle(),b=backdrop(),p=panel();
-  if(t)t.onclick=function(e){e.preventDefault();e.stopPropagation();if(mobile()){if(document.body.classList.contains('right-panel-open'))close();else open()}else if(p)p.scrollIntoView({behavior:'smooth',block:'start'});};
-  if(b)b.onclick=function(e){e.preventDefault();close()};
-  var x=p&&p.querySelector('.rightbar-mobile-head button');
-  if(x)x.onclick=function(e){e.preventDefault();e.stopPropagation();close()};
-  window.toggleAlnumRightbar=function(){if(document.body.classList.contains('right-panel-open'))close();else open()};
-  window.closeAlnumRightbar=close;
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
- window.addEventListener('load',bind,{once:true});
- window.addEventListener('resize',function(){place();if(!mobile())close()},{passive:true});
- window.addEventListener('pageshow',bind);
- document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
-})();
-</script>
+<script id="alnum-v98-right-panel-controller">/* Disabled: legacy panel controller replaced by one unified controller. */</script>
 
 
 <!-- ALNUM CENTER: PENGENDALI PANEL KANAN AKTIF -->
@@ -3516,59 +3320,7 @@ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibil
 #alnumRightbar .right-card,#alnumRightbar .right-card-schedule,#alnumRightbar .right-card-programs{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 #alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
 </style>
-<script id="alnum-right-panel-active-fix-controller">
-(function(){
- const panel=()=>document.getElementById('alnumRightbar');
- const shade=()=>document.querySelector('.right-panel-backdrop');
- const trigger=()=>document.querySelector('#mainApp .right-panel-toggle');
- const isMobile=()=>matchMedia('(max-width:1000px)').matches;
- function clean(el){
-  if(!el)return;
-  ['transform','visibility','pointer-events','position','top','right','bottom','left','width','height','z-index','display','opacity','inset'].forEach(k=>el.style.removeProperty(k));
- }
- function place(){
-  const p=panel(),b=shade(),app=document.getElementById('mainApp');
-  if(!p||!app)return;
-  if(isMobile()){
-   if(p.parentElement!==document.body)document.body.appendChild(p);
-  }else{
-   const layout=app.querySelector('.layout');
-   if(layout&&p.parentElement!==layout)layout.appendChild(p);
-   document.body.classList.remove('right-panel-open');
-  }
-  if(b&&b.parentElement!==document.body)document.body.appendChild(b);
-  clean(p);clean(b);
- }
- function setOpen(value){
-  place();
-  const open=!!value&&isMobile();
-  document.body.classList.toggle('right-panel-open',open);
-  const t=trigger();if(t)t.setAttribute('aria-expanded',String(open));
- }
- function onClick(e){
-  const t=e.target.closest&&e.target.closest('#mainApp .right-panel-toggle');
-  const x=e.target.closest&&e.target.closest('#alnumRightbar .rightbar-mobile-head button');
-  const b=e.target.closest&&e.target.closest('.right-panel-backdrop');
-  if(!t&&!x&&!b)return;
-  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-  if(t)setOpen(!document.body.classList.contains('right-panel-open'));
-  else setOpen(false);
- }
- function init(){
-  place();
-  document.addEventListener('click',onClick,true);
-  window.addEventListener('resize',()=>{place();if(!isMobile())setOpen(false)},{passive:true});
-  window.addEventListener('pageshow',place);
-  window.toggleAlnumRightbar=()=>setOpen(!document.body.classList.contains('right-panel-open'));
-  window.closeAlnumRightbar=()=>setOpen(false);
-  if(window.MutationObserver){
-   const mo=new MutationObserver(()=>{if(panel()&&panel().parentElement!==document.body&&isMobile())place()});
-   mo.observe(document.body,{childList:true,subtree:true});
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
+<script id="alnum-right-panel-active-fix-controller">/* Disabled: legacy panel controller replaced by one unified controller. */</script>
 
 <style id="alnum-hide-panel-bottom-duplicate">
 /* Panel hanya tampil sebagai panel kanan/drawer, tidak sebagai baris di bawah konten. */
