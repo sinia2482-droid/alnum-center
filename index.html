@@ -2696,4 +2696,35 @@ body.alnum-login-active #mainApp{display:none!important}
 #mainApp .dashboard-extra-hidden{display:block!important}
 </style>
 
+
+<!-- ALNUM CENTER: PEMULIHAN AKSI TOMBOL LOGIN -->
+<script id="alnum-login-click-recovery">
+(function(){
+ function bindLoginClick(){
+  var button=document.getElementById('loginSubmit');
+  if(!button || button.dataset.alnumClickRecovery==='1') return;
+  button.dataset.alnumClickRecovery='1';
+  button.type='button';
+  button.removeAttribute('onclick');
+  button.addEventListener('click',function(event){
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   var fn=window.loginAlnum;
+   if(typeof fn!=='function'){
+    var box=document.getElementById('loginError');
+    if(box){box.textContent='Fungsi login belum termuat. Muat ulang halaman melalui Chrome.';box.style.display='block';}
+    return;
+   }
+   Promise.resolve().then(function(){return fn();}).catch(function(error){
+    console.error('Aksi login ALNUM:',error);
+    var box=document.getElementById('loginError');
+    if(box){box.textContent='Login mengalami kendala. Muat ulang halaman dan coba kembali.';box.style.display='block';}
+   });
+  },true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindLoginClick,{once:true});
+ else bindLoginClick();
+})();
+</script>
+
 </body></html>
