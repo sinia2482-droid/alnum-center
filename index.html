@@ -3423,5 +3423,30 @@ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibil
 }
 #alnumRightbar .right-card-programs .right-module-link span{color:#fff!important}
 </style>
+
+<style id="alnum-single-program-link-style">
+#alnumRightbar .right-card-programs .right-module-link{display:flex!important}
+</style>
+<script id="alnum-single-program-link-cleanup">
+(function(){
+ function keepOne(){
+  var all=[].slice.call(document.querySelectorAll('.right-module-link'));
+  var keep=document.querySelector('#alnumRightbar .right-card-programs .right-module-link');
+  if(!keep)return;
+  all.forEach(function(el){
+   if(el!==keep && /Buka Program Kelas/i.test(el.textContent||'')){
+    el.remove();
+   }
+  });
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',keepOne,{once:true});
+ else keepOne();
+ window.addEventListener('load',keepOne);
+ if(window.MutationObserver){
+  var mo=new MutationObserver(keepOne);
+  mo.observe(document.body,{childList:true,subtree:true});
+ }
+})();
+</script>
 </body>
 </html>
