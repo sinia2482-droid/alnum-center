@@ -2064,4 +2064,41 @@ try {
 })();
 </script>
 
+
+<style id="alnum-v106-fix">
+#mainApp header.brand-header{position:relative!important}
+#mainApp header.brand-header .right-panel-toggle{margin-left:auto!important;flex:0 0 auto!important}
+@media(max-width:800px){
+#mainApp header.brand-header{display:flex!important;flex-wrap:nowrap!important;gap:8px!important;padding-right:12px!important}
+#mainApp header.brand-header .brand-copy{min-width:0!important;flex:1 1 auto!important}
+#mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;position:static!important;margin-left:auto!important;flex:0 0 auto!important}
+body>#alnumRightbar.app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;width:min(88vw,340px)!important;height:100dvh!important;z-index:2147483001!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important}
+body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+}
+#alnum-activity-modal{position:fixed;inset:0;z-index:2147483000;background:#0f172a88;display:none;align-items:center;justify-content:center;padding:18px}
+#alnum-activity-modal.open{display:flex}
+#alnum-activity-modal .activity-dialog{width:min(620px,100%);max-height:82vh;overflow:auto;background:#fff;border-radius:16px;padding:18px}
+#alnum-activity-modal .activity-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+#alnum-activity-modal .activity-close{border:0;border-radius:9px;padding:8px 12px;background:#edf3fb;color:#17458f;font-weight:700}
+</style>
+<div id="alnum-activity-modal" aria-hidden="true"><div class="activity-dialog" role="dialog" aria-modal="true"><div class="activity-dialog-head"><h3>🕘 Aktivitas ALNUM CENTER</h3><button type="button" class="activity-close" id="alnumActivityClose">Tutup ✕</button></div><div id="alnumActivityContent"></div></div></div>
+<script id="alnum-v106-actions">
+(function(){
+function init(){
+var modal=document.getElementById('alnum-activity-modal'),content=document.getElementById('alnumActivityContent');
+function close(){if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}}
+var x=document.getElementById('alnumActivityClose');if(x)x.onclick=close;
+if(modal)modal.addEventListener('click',function(e){if(e.target===modal)close();});
+document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+document.querySelectorAll('#mainApp .home-shortcut-row [data-alnum-action="activities"]').forEach(function(btn){
+btn.onclick=function(e){e.preventDefault();e.stopPropagation();var feed=document.getElementById('socialFeed');if(content)content.innerHTML=feed&&feed.innerHTML.trim()?feed.innerHTML:'<p style="padding:14px;background:#f4f7fb;border-radius:10px;color:#64748b">Belum ada aktivitas terbaru yang dipublikasikan.</p>';if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}};
+});
+var panel=document.getElementById('alnumRightbar'),toggle=document.querySelector('#mainApp .right-panel-toggle');
+if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopPropagation();if(window.matchMedia('(max-width:1000px)').matches){var open=!document.body.classList.contains('right-panel-open');document.body.classList.toggle('right-panel-open',open);toggle.setAttribute('aria-expanded',String(open));}else{if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});}};
+var backdrop=document.querySelector('.right-panel-backdrop');if(backdrop)backdrop.onclick=function(){document.body.classList.remove('right-panel-open');if(toggle)toggle.setAttribute('aria-expanded','false');};
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body></html>
