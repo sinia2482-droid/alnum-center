@@ -1897,26 +1897,34 @@ try {
 
 
 <!-- ALNUM HORIZONTAL BUTTON CLICK FIX -->
-<script id="alnum-horizontal-click-fix">
+<script id="alnum-horizontal-click-fix-v2">
 (function(){
- function bindHorizontalButtons(){
+ function bind(){
   var row=document.querySelector('.home-shortcut-row');
-  if(!row||row.dataset.alnumBound==='yes')return;
-  row.dataset.alnumBound='yes';
-  row.addEventListener('click',function(event){
-   var button=event.target.closest('button[data-alnum-action]');
-   if(!button||!row.contains(button))return;
-   event.preventDefault();
-   event.stopPropagation();
+  if(!row)return;
+  var actions={
+   dashboard:function(){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});},
+   activities:function(){showPage('dashboard');window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},180);},
+   notifications:function(){showPage('notifications');},
+   announcements:function(){showPage('announcements');}
+  };
+  row.querySelectorAll('button[data-alnum-action]').forEach(function(button){
    var action=button.getAttribute('data-alnum-action');
-   if(action==='dashboard'){if(typeof window.showPage==='function')window.showPage('dashboard');}
-   else if(action==='activities'){if(typeof window.goHomeSection==='function')window.goHomeSection('homeActivities');}
-   else if(action==='notifications'){if(typeof window.showPage==='function')window.showPage('notifications');}
-   else if(action==='announcements'){if(typeof window.showPage==='function')window.showPage('announcements');}
-  },true);
+   if(!actions[action])return;
+   button.disabled=false;
+   button.style.pointerEvents='auto';
+   button.style.position='relative';
+   button.style.zIndex='5';
+   button.onclick=function(event){
+    event.preventDefault();
+    event.stopPropagation();
+    try{actions[action]();}catch(error){console.error('Navigasi ALNUM:',error);alert('Menu belum dapat dibuka. Silakan muat ulang aplikasi.');}
+   };
+  });
  }
- bindHorizontalButtons();
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindHorizontalButtons);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
+ else bind();
+ window.addEventListener('load',bind,{once:true});
 })();
 </script>
 </body></html>
