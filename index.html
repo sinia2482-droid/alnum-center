@@ -3471,25 +3471,29 @@ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibil
 })();
 </script>
 
-<script id="alnum-remove-lower-duplicate-v3">
+<script id="alnum-remove-lower-duplicate-v4">
 (function(){
- function normalize(s){return String(s||'').replace(/[›>]/g,'').replace(/\\s+/g,' ').trim().toLowerCase();}
- function removeExtra(){
-  var panel=document.getElementById('alnumRightbar'); if(!panel)return;
-  var keep=panel.querySelector('.right-card-programs .right-module-link'); if(!keep)return;
-  var nodes=[].slice.call(document.querySelectorAll('body *')).filter(function(el){
-   if(el===keep||keep.contains(el)||el.contains(keep))return false;
-   return normalize(el.innerText||el.textContent)==='buka program kelas';
+ function norm(s){return String(s||'').replace(/[›>]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();}
+ function removeDuplicate(){
+  var panel=document.getElementById('alnumRightbar');
+  if(!panel)return;
+  var keep=panel.querySelector('.right-card-programs .right-module-link');
+  if(!keep)return;
+  var all=[].slice.call(document.querySelectorAll('body *'));
+  all.forEach(function(el){
+   if(el===keep || keep.contains(el) || el.contains(keep))return;
+   if(el.children.length===0 && norm(el.innerText||el.textContent)==='buka program kelas'){
+    var target=el.closest('.right-module-link,button,a,[role="button"]')||el;
+    if(target!==keep && !target.contains(keep))target.remove();
+   }
   });
-  nodes.sort(function(a,b){return (b.querySelectorAll('*').length)-(a.querySelectorAll('*').length);});
-  nodes.forEach(function(el){if(el.isConnected)el.remove();});
-  var extras=[].slice.call(panel.querySelectorAll('.right-card-programs .right-module-link'));
-  extras.forEach(function(el){if(el!==keep)el.remove();});
+  var links=[].slice.call(panel.querySelectorAll('.right-card-programs .right-module-link'));
+  links.forEach(function(el){if(el!==keep)el.remove();});
  }
- removeExtra();
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeExtra);
- window.addEventListener('load',removeExtra);
- if(window.MutationObserver)new MutationObserver(removeExtra).observe(document.body,{childList:true,subtree:true});
+ removeDuplicate();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeDuplicate);
+ window.addEventListener('load',removeDuplicate);
+ if(window.MutationObserver)new MutationObserver(removeDuplicate).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body>
