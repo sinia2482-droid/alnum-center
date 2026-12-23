@@ -958,3 +958,18 @@ body #mainApp #dashboard > .dashboard-extra-hidden #dashOwnerSummary {
 </style>
 
 </body></html>
+
+
+<style id="alnum-beranda-final-cleanup-v109">
+/* Beranda V109: pertahankan header sambutan, tanggal, dan satu kartu berisi 4 unit.
+   Footer tetap di luar dashboard sehingga tidak ikut terhapus. */
+#mainApp #dashboard > :not(.home-hero):not(.home-date-card):not(.home-summary-card) {
+  display: none !important;
+}
+#mainApp #dashboard > .home-summary-card {
+  display: block !important;
+}
+#mainApp #dashboard > .home-summary-card .home-business-grid {
+  display: grid !important;
+}
+</style>
