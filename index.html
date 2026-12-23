@@ -3157,5 +3157,56 @@ body.alnum-login-active #mainApp{display:none!important}
 }
 </style>
 
+
+<!-- ALNUM: empat tombol navigasi tepat di bawah header -->
+<style id="alnum-four-shortcuts-final">
+#mainApp>.home-shortcut-row{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:7px!important;
+ width:calc(100% - 24px)!important;
+ margin:10px auto 14px!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+ position:relative!important;
+}
+#mainApp>.home-shortcut-row>button{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:4px!important;
+ min-width:0!important;
+ min-height:56px!important;
+ width:100%!important;
+ padding:7px 3px!important;
+ margin:0!important;
+ border:1px solid #dbe5f1!important;
+ border-radius:12px!important;
+ background:#fff!important;
+ color:#21436d!important;
+ box-shadow:0 2px 8px #17365b0d!important;
+}
+#mainApp>.home-shortcut-row>button span{font-size:19px!important;line-height:20px!important}
+#mainApp>.home-shortcut-row>button b{font-size:10px!important;line-height:12px!important;white-space:nowrap!important}
+@media(max-width:380px){
+ #mainApp>.home-shortcut-row{gap:5px!important;width:calc(100% - 16px)!important}
+ #mainApp>.home-shortcut-row>button b{font-size:9px!important}
+}
+</style>
+<script id="alnum-four-shortcuts-position-final">
+(function(){
+ function place(){
+  var app=document.getElementById('mainApp');
+  var header=app&&app.querySelector(':scope > header.brand-header');
+  var row=app&&app.querySelector(':scope > .home-shortcut-row');
+  if(header&&row&&header.nextElementSibling!==row)header.insertAdjacentElement('afterend',row);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place,{once:true});else place();
+ window.addEventListener('load',place,{once:true});
+})();
+</script>
+
 </body>
 </html>
