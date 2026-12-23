@@ -2506,72 +2506,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 #alnum-activity-modal{z-index:2147483005!important}
 #alnum-activity-modal.open{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important}
 </style>
-<script id="alnum-v110-final-controls">
-(function(){
- function init(){
-  var app=document.getElementById('mainApp');
-  var layout=app&&app.querySelector('.layout');
-  var panel=document.getElementById('alnumRightbar');
-  var backdrop=document.querySelector('.right-panel-backdrop');
-  var toggle=app&&app.querySelector('.right-panel-toggle');
-  var modal=document.getElementById('alnum-activity-modal');
-  var content=document.getElementById('alnumActivityContent');
-  if(!app||!layout||!panel)return;
-  function mobile(){return window.matchMedia('(max-width:1000px)').matches;}
-  function place(){
-   if(mobile()){
-    if(panel.parentElement!==document.body)document.body.appendChild(panel);
-    if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-   }else{
-    if(panel.parentElement!==layout)layout.appendChild(panel);
-    if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-    document.body.classList.remove('right-panel-open');
-   }
-  }
-  function closePanel(){
-   document.body.classList.remove('right-panel-open');
-   if(toggle)toggle.setAttribute('aria-expanded','false');
-  }
-  function togglePanel(){
-   if(!mobile()){place();return;}
-   place();
-   var opened=!document.body.classList.contains('right-panel-open');
-   document.body.classList.toggle('right-panel-open',opened);
-   if(toggle)toggle.setAttribute('aria-expanded',String(opened));
-  }
-  function openActivity(){
-   var feed=document.getElementById('socialFeed');
-   if(content)content.innerHTML=(feed&&feed.innerHTML.trim())?feed.innerHTML:'<p style="padding:14px;background:#f4f7fb;border-radius:10px;color:#64748b">Belum ada aktivitas terbaru yang dipublikasikan.</p>';
-   if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
-  }
-  if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopPropagation();togglePanel();};
-  window.toggleAlnumRightbar=togglePanel;
-  window.closeAlnumRightbar=closePanel;
-  if(backdrop)backdrop.onclick=function(e){e.preventDefault();closePanel();};
-  var closeBtn=panel.querySelector('.rightbar-mobile-head button');
-  if(closeBtn)closeBtn.onclick=function(e){e.preventDefault();closePanel();};
-  app.querySelectorAll('.home-shortcut-row [data-alnum-action]').forEach(function(btn){
-   btn.onclick=function(e){
-    e.preventDefault();e.stopPropagation();
-    var action=btn.getAttribute('data-alnum-action');
-    if(action==='dashboard'){if(typeof window.showPage==='function')window.showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
-    else if(action==='activities'){if(typeof window.showPage==='function')window.showPage('dashboard');openActivity();}
-    else if(action==='notifications'&&typeof window.showPage==='function')window.showPage('notifications');
-    else if(action==='announcements'&&typeof window.showPage==='function')window.showPage('announcements');
-   };
-  });
-  var closeActivity=document.getElementById('alnumActivityClose');
-  if(closeActivity)closeActivity.onclick=function(){if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}};
-  if(modal)modal.onclick=function(e){if(e.target===modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}};
-  place();
-  window.addEventListener('resize',place,{passive:true});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
-
-
-
 <!-- ALNUM CENTER V115: proporsi panel kanan dirapikan -->
 <!-- ALNUM CENTER V116: jadwal hanya tampil pada panel kanan -->
 <style id="alnum-v116-schedule-right-only">
@@ -2690,43 +2624,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 #mainApp #alnumRightbar>*{box-sizing:border-box!important;max-width:100%!important;width:100%!important}
 </style>
-<script id="alnum-layout-rebuilt-controller">
-(function(){
- function init(){
-  var app=document.getElementById('mainApp');
-  var layout=app&&app.querySelector(':scope > .layout');
-  var panel=document.getElementById('alnumRightbar');
-  var backdrop=document.querySelector('.right-panel-backdrop');
-  var toggle=app&&app.querySelector('.right-panel-toggle');
-  if(!app||!layout||!panel)return;
-  function isPhone(){return window.matchMedia('(max-width:1000px)').matches;}
-  function place(){
-   if(isPhone()){
-    if(panel.parentElement!==document.body)document.body.appendChild(panel);
-   }else{
-    if(panel.parentElement!==layout)layout.appendChild(panel);
-    document.body.classList.remove('right-panel-open');
-   }
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-  }
-  function close(){document.body.classList.remove('right-panel-open');if(toggle)toggle.setAttribute('aria-expanded','false');}
-  function open(){place();if(isPhone())document.body.classList.add('right-panel-open');if(toggle)toggle.setAttribute('aria-expanded',String(isPhone()));}
-  function togglePanel(){if(document.body.classList.contains('right-panel-open'))close();else open();}
-  if(toggle){toggle.onclick=function(e){e.preventDefault();e.stopPropagation();togglePanel();};toggle.setAttribute('aria-controls','alnumRightbar');}
-  if(backdrop)backdrop.onclick=function(e){e.preventDefault();close();};
-  var closeBtn=panel.querySelector('.rightbar-mobile-head button');
-  if(closeBtn)closeBtn.onclick=function(e){e.preventDefault();close();};
-  window.toggleAlnumRightbar=togglePanel;
-  window.closeAlnumRightbar=close;
-  document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-  place();
-  window.addEventListener('resize',place,{passive:true});
-  window.addEventListener('orientationchange',place,{passive:true});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
-
 <!-- ALNUM LOGIN: TOMBOL AKTIF DAN HALAMAN TANPA GULIR -->
 <style id="alnum-login-screen-fix">
 html:has(body.alnum-login-active),body.alnum-login-active{height:100%!important;min-height:100%!important;overflow:hidden!important}
@@ -3136,40 +3033,45 @@ body.alnum-login-active #mainApp{display:none!important}
 <!-- ALNUM CENTER V89: panel kanan dijalankan di dalam dokumen utama -->
 
 <!-- ALNUM CENTER V91: panel kanan stabil, tanpa memindahkan elemen DOM -->
-<style id="alnum-v91-right-panel">
-@media (min-width:801px){
- #mainApp>.layout{display:grid!important;grid-template-columns:minmax(190px,220px) minmax(0,1fr) 258px!important;column-gap:14px!important;row-gap:14px!important;align-items:start!important;width:100%!important}
- #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important}
- #mainApp>.layout>main#main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:auto!important}
- #mainApp>.layout>aside#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:12px!important;display:flex!important;flex-direction:column!important;width:258px!important;min-width:258px!important;max-width:258px!important;max-height:calc(100vh - 24px)!important;overflow-y:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;margin:0!important;box-sizing:border-box!important}
- #mainApp header.brand-header .right-panel-toggle{display:none!important}
+
+<!-- ALNUM CENTER V92: satu pengendali panel kanan -->
+<style id="alnum-v92-right-panel">
+@media(min-width:801px){
+ #mainApp>.layout{display:grid!important;grid-template-columns:minmax(180px,220px) minmax(280px,1fr) 258px!important;grid-template-rows:auto!important;gap:12px!important;align-items:start!important;width:100%!important;max-width:none!important;padding:12px!important;box-sizing:border-box!important}
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important;width:auto!important}
+ #mainApp>.layout>main#main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important}
+ #mainApp>.layout>aside#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:12px!important;display:flex!important;flex-direction:column!important;width:258px!important;min-width:258px!important;max-width:258px!important;max-height:calc(100vh - 24px)!important;overflow-y:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;margin:0!important}
 }
-@media (max-width:800px){
- #mainApp>.layout{display:block!important}
+@media(max-width:800px){
+ #mainApp>.layout{display:block!important;width:100%!important;padding:8px!important}
  #mainApp>.layout>aside#alnumRightbar{position:fixed!important;z-index:2147483001!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(340px,88vw)!important;min-width:0!important;max-width:88vw!important;height:100vh!important;max-height:100vh!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;background:#f4f7fc!important;padding:14px!important;margin:0!important;border-radius:16px 0 0 16px!important;box-shadow:-12px 0 34px #0f172a45!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important}
  body.right-panel-open #mainApp>.layout>aside#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
- #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important}
  #mainApp .right-panel-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
  body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 }
+#mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important;touch-action:manipulation!important;position:relative!important;z-index:2147483002!important;margin-left:auto!important}
 #mainApp #alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
 #mainApp #alnumRightbar .right-card,#mainApp #alnumRightbar .right-card-schedule,#mainApp #alnumRightbar .right-card-programs{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
 #mainApp #alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
 </style>
-<script id="alnum-v91-right-panel-actions">
+<script id="alnum-v92-right-panel-actions">
 (function(){
- function isSmall(){return window.matchMedia('(max-width:800px)').matches;}
+ function mobile(){return window.matchMedia('(max-width:800px)').matches;}
+ function button(){return document.querySelector('#mainApp .right-panel-toggle');}
  window.toggleAlnumRightbar=function(){
-  if(!isSmall())return;
-  var opened=!document.body.classList.contains('right-panel-open');
-  document.body.classList.toggle('right-panel-open',opened);
-  var b=document.querySelector('#mainApp .right-panel-toggle');
-  if(b)b.setAttribute('aria-expanded',String(opened));
+  var b=button();
+  if(mobile()){
+   var opened=!document.body.classList.contains('right-panel-open');
+   document.body.classList.toggle('right-panel-open',opened);
+   if(b)b.setAttribute('aria-expanded',String(opened));
+  }else{
+   var p=document.getElementById('alnumRightbar');
+   if(p)p.scrollIntoView({behavior:'smooth',block:'start'});
+  }
  };
  window.closeAlnumRightbar=function(){
   document.body.classList.remove('right-panel-open');
-  var b=document.querySelector('#mainApp .right-panel-toggle');
-  if(b)b.setAttribute('aria-expanded','false');
+  var b=button();if(b)b.setAttribute('aria-expanded','false');
  };
  document.addEventListener('click',function(e){
   if(e.target&&e.target.closest&&e.target.closest('#alnumRightbar .rightbar-mobile-head button'))window.closeAlnumRightbar();
