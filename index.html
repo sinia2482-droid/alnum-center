@@ -1076,6 +1076,36 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
   #mainApp .right-panel-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important}
 }
 </style>
+
+<!-- ALNUM CENTER V114: penyelarasan dan proporsi panel informasi -->
+<style id="alnum-v114-rightbar-refinement">
+@media(min-width:1001px){
+ #mainApp .layout{
+  display:grid!important;
+  grid-template-columns:248px minmax(0,1fr) 270px!important;
+  column-gap:16px!important;
+  align-items:start!important;
+  max-width:1600px!important;
+  margin-left:auto!important;margin-right:auto!important;
+ }
+ #mainApp .layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
+ #mainApp .layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important}
+ #mainApp .layout>#alnumRightbar{
+  grid-column:3!important;grid-row:1!important;
+  width:270px!important;min-width:270px!important;max-width:270px!important;
+  justify-self:end!important;align-self:start!important;
+  position:sticky!important;top:16px!important;
+  margin:0!important;padding:0!important;
+  display:flex!important;flex-direction:column!important;gap:12px!important;
+  max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;
+  box-sizing:border-box!important;transform:none!important;visibility:visible!important;
+ }
+ #mainApp .layout>#alnumRightbar .right-card{width:100%!important;box-sizing:border-box!important}
+}
+@media(max-width:1000px){
+ #mainApp .layout>#alnumRightbar{width:min(330px,84vw)!important;max-width:84vw!important;padding:14px!important}
+}
+</style>
 </body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
