@@ -3145,12 +3145,15 @@ body.alnum-login-active #mainApp{display:none!important}
 })();
 </script>
 
-<!-- ALNUM HEADER: penyesuaian posisi tombol Panel 20px -->
+<!-- ALNUM HEADER: stabilkan tombol panel agar tidak melompat -->
 <style id="alnum-panel-vertical-final">
 #mainApp header.brand-header .right-panel-toggle{
- position:relative!important;
- top:21px!important;
+ position:static!important;
+ top:auto!important;
  transform:none!important;
+ align-self:center!important;
+ margin-top:0!important;
+ margin-bottom:0!important;
 }
 </style>
 
