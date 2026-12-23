@@ -3402,5 +3402,13 @@ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibil
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
+
+<style id="alnum-hide-panel-bottom-duplicate">
+/* Panel hanya tampil sebagai panel kanan/drawer, tidak sebagai baris di bawah konten. */
+@media(max-width:1000px){
+ .layout>.app-rightbar{display:none!important}
+ body>#alnumRightbar.app-rightbar{display:flex!important}
+}
+</style>
 </body>
 </html>
