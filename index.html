@@ -889,18 +889,6 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
 
 
 <!-- ALNUM RIGHT PANEL: OVERRIDE TERAKHIR, POSISI TEGAS -->
-<style id="alnum-right-panel-position-locked">
-@media(min-width:1001px){
- #mainApp>.layout{display:grid!important;grid-template-columns:230px minmax(0,1fr) 260px!important;gap:16px!important;align-items:start!important;width:100%!important;box-sizing:border-box!important}
- #mainApp>.layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;justify-self:end!important;position:sticky!important;top:14px!important;width:260px!important;min-width:260px!important;max-width:260px!important;inset:auto!important;transform:none!important}
-}
-@media(max-width:1000px){
- body>#alnumRightbar.app-rightbar{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(340px,88vw)!important;min-width:0!important;max-width:88vw!important;height:100dvh!important;max-height:100dvh!important;margin:0!important;z-index:2147483646!important;border-radius:18px 0 0 18px!important;box-sizing:border-box!important}
-}
-</style>
-
-
-
 <style id="alnum-login-modern-v1">
 /* Halaman login baru ALNUM CENTER — hanya tampilan, ID dan autentikasi tetap */
 #loginScreen{
@@ -1635,39 +1623,7 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  const el=document.getElementById(id),w=window.open('','_blank');
  if(!w)return alert('Izinkan pop-up untuk mencetak.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'
-<!-- ALNUM CENTER V90: posisi panel tanpa memindahkan elemen DOM -->
-<style id="alnum-v90-panel-css">
-@media(min-width:801px){
- #mainApp>.layout{display:grid!important;grid-template-columns:minmax(190px,230px) minmax(0,1fr) 258px!important;gap:16px!important;align-items:start!important}
- #mainApp>.layout>aside.app-sidebar{grid-column:1!important;grid-row:1!important}
- #mainApp>.layout>main#main{grid-column:2!important;grid-row:1!important;min-width:0!important}
- #mainApp>.layout>aside#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:14px!important;display:flex!important;flex-direction:column!important;width:258px!important;min-width:258px!important;max-width:258px!important;max-height:calc(100dvh - 28px)!important;overflow:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;margin:0!important}
- #mainApp .right-panel-toggle{display:none!important}
-}
-@media(max-width:800px){
- #mainApp>.layout{display:block!important}
- #mainApp #alnumRightbar.app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(330px,86vw)!important;min-width:0!important;max-width:86vw!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;margin:0!important;padding:14px!important;z-index:2147483646!important;background:#f4f7fc!important;box-shadow:-12px 0 34px #0f172a45!important;border-radius:16px 0 0 16px!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important}
- body.right-panel-open #mainApp #alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
- #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important}
- body>.right-panel-backdrop{position:fixed!important;inset:0!important;z-index:2147483645!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
- body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-}
-#mainApp #alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
-#mainApp #alnumRightbar .right-card{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important}
-#mainApp #alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
-</style>
-<script id="alnum-v90-panel-events">
-(function(){
- document.addEventListener('click',function(e){
-  var t=e.target&&e.target.closest?e.target.closest('#mainApp .right-panel-toggle'):null;
-  if(t){e.preventDefault();e.stopImmediatePropagation();var open=!document.body.classList.contains('right-panel-open');document.body.classList.toggle('right-panel-open',open);t.setAttribute('aria-expanded',String(open));return;}
-  if(e.target&&e.target.closest&&e.target.closest('#alnumRightbar .rightbar-mobile-head button')){document.body.classList.remove('right-panel-open');var b=document.querySelector('#mainApp .right-panel-toggle');if(b)b.setAttribute('aria-expanded','false');}
-  if(e.target&&e.target.classList&&e.target.classList.contains('right-panel-backdrop')){document.body.classList.remove('right-panel-open');var b2=document.querySelector('#mainApp .right-panel-toggle');if(b2)b2.setAttribute('aria-expanded','false');}
- },true);
-})();
-</script>
-</body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');
  w.document.close();w.print();
 }
 <script>
@@ -2373,39 +2329,6 @@ try {
 }
 </style>
 <!-- alnum-right-drawer-v93-actions dinonaktifkan: digantikan pengendali panel tunggal -->
-<style id="alnum-right-panel-final-v94">
-/* Hilangkan ringkasan khusus pemilik yang masih muncul di bagian bawah beranda */
-#dashboard #dashOwnerSummary,
-#dashboard .dashboard-summary-label{display:none!important}
-/* Panel informasi menjadi drawer kanan pada HP; tidak pernah menjadi blok di bawah halaman */
-@media(max-width:800px){
- #mainApp .app-rightbar#alnumRightbar,
- body>.app-rightbar#alnumRightbar{
-  position:fixed!important;inset:0 0 0 auto!important;z-index:6002!important;
-  width:min(350px,88vw)!important;height:100vh!important;height:100dvh!important;
-  max-height:100vh!important;max-height:100dvh!important;box-sizing:border-box!important;
-  display:flex!important;flex-direction:column!important;gap:12px!important;
-  margin:0!important;padding:14px!important;overflow-x:hidden!important;overflow-y:auto!important;
-  background:#f4f7fc!important;border-radius:16px 0 0 16px!important;
-  transform:translate3d(110%,0,0)!important;visibility:hidden!important;
-  opacity:1!important;pointer-events:none!important;
-  box-shadow:-12px 0 34px #0f172a35!important;
-  transition:transform .22s ease,visibility .22s ease!important
- }
- body.right-panel-open #mainApp .app-rightbar#alnumRightbar,
- body.right-panel-open>.app-rightbar#alnumRightbar{
-  transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important
- }
- #mainApp .right-panel-backdrop,body>.right-panel-backdrop{
-  position:fixed!important;inset:0!important;z-index:6001!important;display:block!important;
-  background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important
- }
- body.right-panel-open #mainApp .right-panel-backdrop,
- body.right-panel-open>.right-panel-backdrop{
-  opacity:1!important;visibility:visible!important;pointer-events:auto!important
- }
-}
-</style>
 <!-- alnum-right-panel-final-v94-actions dinonaktifkan: digantikan pengendali panel tunggal -->
 <style id="alnum-remove-owner-summary-v95">
 #dashboard #dashOwnerSummary,#dashboard .dashboard-summary-label{display:none!important}
@@ -2425,67 +2348,6 @@ try {
  }
 })();
 </script>
-
-<style id="alnum-right-panel-final-v96">
-@media(max-width:1000px){
- body>.app-rightbar#alnumRightbar{
-  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
-  width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
-  margin:0!important;box-sizing:border-box!important;overflow-y:auto!important;
-  z-index:2147483001!important;background:#f4f7fc!important;
-  transform:translate3d(110%,0,0)!important;visibility:hidden!important;
-  opacity:1!important;pointer-events:none!important;border-radius:16px 0 0 16px!important;
-  box-shadow:-12px 0 34px #0f172a35!important;transition:transform .22s ease,visibility .22s ease!important;
- }
- body.right-panel-open>.app-rightbar#alnumRightbar{
-  transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;
- }
- body>.right-panel-backdrop{
-  position:fixed!important;inset:0!important;z-index:2147483000!important;
-  display:block!important;background:#0f172a70!important;opacity:0!important;
-  visibility:hidden!important;pointer-events:none!important;
- }
- body.right-panel-open>.right-panel-backdrop{
-  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
- }
-}
-</style>
-<script id="alnum-right-panel-final-v96-actions">
-(function(){
- const drawer=document.getElementById('alnumRightbar');
- const toggle=document.querySelector('#mainApp .right-panel-toggle');
- const backdrop=document.querySelector('.right-panel-backdrop');
- const layout=document.querySelector('#mainApp .layout');
- function mobile(){return window.matchMedia('(max-width:1000px)').matches;}
- function place(){
-  if(!drawer)return;
-  if(mobile()){
-   if(drawer.parentElement!==document.body)document.body.appendChild(drawer);
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-  }else{
-   if(layout&&drawer.parentElement!==layout)layout.appendChild(drawer);
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-   document.body.classList.remove('right-panel-open');
-  }
- }
- function setOpen(open){
-  place();
-  const active=!!open&&mobile();
-  document.body.classList.toggle('right-panel-open',active);
-  if(toggle)toggle.setAttribute('aria-expanded',String(active));
- }
- if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopPropagation();setOpen(!document.body.classList.contains('right-panel-open'));};
- if(backdrop)backdrop.onclick=function(){setOpen(false);};
- window.toggleAlnumRightbar=function(){setOpen(!document.body.classList.contains('right-panel-open'));};
- window.closeAlnumRightbar=function(){setOpen(false);};
- document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
- place();
- document.addEventListener('DOMContentLoaded',place,{once:true});
- window.addEventListener('load',place,{once:true});
- window.addEventListener('resize',place,{passive:true});
-})();
-</script>
-
 
 <style id="alnum-brand-lockup-v100">
 #mainApp header.brand-header .brand-logo-wrap{display:flex!important;align-items:center!important;justify-content:center!important;background:#fff!important;border:2px solid #ffd21c!important;border-radius:12px!important;box-shadow:0 3px 12px #001c5080!important;overflow:hidden!important}
@@ -2547,21 +2409,6 @@ try {
 .home-shortcut-row button{position:relative;z-index:31;pointer-events:auto;cursor:pointer}
 </style>
 <script id="alnum-horizontal-click-fix-v3">/* Digantikan oleh binding tombol langsung V3. */</script>
-
-<style id="alnum-panel-horizontal-stability-v2">
-/* Perbaikan interaksi panel kanan dan tombol cepat pada HP */
-@media(max-width:800px){
- #mainApp header.brand-header{position:relative!important;z-index:2147482000!important;isolation:isolate}
- #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;position:relative!important;z-index:2147483002!important;pointer-events:auto!important}
- #mainApp .home-shortcut-row{position:relative!important;z-index:2147482000!important;isolation:isolate;pointer-events:auto!important}
- #mainApp .home-shortcut-row button{position:relative!important;z-index:2147482001!important;pointer-events:auto!important;touch-action:manipulation!important}
- body>#alnumRightbar.app-rightbar{position:fixed!important;inset:0 0 0 auto!important;width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;margin:0!important;padding:14px!important;z-index:2147483001!important;background:#f4f7fc!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important;border-radius:16px 0 0 16px!important}
- body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
- body>.right-panel-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important;display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
- body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-}
-</style>
-<script id="alnum-panel-horizontal-stability-v2-actions">/* Digantikan oleh binding tombol langsung V3. */</script>
 
 <!-- ALNUM CENTER V105: beranda ringkas 4 modul, panel kanan desktop, sembunyikan kontrol backup -->
 <style id="alnum-v105-clean-dashboard">
@@ -2636,67 +2483,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <!-- ALNUM CENTER V110: satu pengatur posisi panel kanan (menggantikan patch V107/V108 yang bertumpuk) -->
-<style id="alnum-v110-right-panel">
-@media(min-width:1001px){
- #mainApp .layout{display:grid!important;grid-template-columns:258px minmax(0,1fr) 292px!important;gap:16px!important;align-items:start!important}
- #mainApp .layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important}
- #mainApp .layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important}
- #mainApp .layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:16px!important;width:292px!important;max-width:292px!important;min-width:0!important;display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;overflow-y:auto!important;margin:0!important}
- #mainApp .right-panel-toggle{display:none!important}
-}
-@media(max-width:1000px){
- #mainApp .right-panel-toggle{display:inline-flex!important;margin-left:auto!important;position:static!important}
- body>#alnumRightbar{position:fixed!important;inset:0 0 0 auto!important;width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;z-index:2147483001!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important}
- body.right-panel-open>#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
- body>.right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
- body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-}
-</style>
-<script id="alnum-v110-right-panel-actions">
-(function(){
- function place(){
-  var app=document.getElementById('mainApp'),layout=app&&app.querySelector('.layout');
-  var panel=document.getElementById('alnumRightbar'),backdrop=document.querySelector('.right-panel-backdrop');
-  if(!layout||!panel)return;
-  var mobile=window.matchMedia('(max-width:1000px)').matches;
-  if(mobile){
-   if(panel.parentElement!==document.body)document.body.appendChild(panel);
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-  }else{
-   if(panel.parentElement!==layout)layout.appendChild(panel);
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-   document.body.classList.remove('right-panel-open');
-  }
- }
- function bind(){
-  place();
-  var app=document.getElementById('mainApp'),toggle=app&&app.querySelector('.right-panel-toggle');
-  var backdrop=document.querySelector('.right-panel-backdrop');
-  if(toggle)toggle.onclick=function(e){
-   e.preventDefault();e.stopPropagation();
-   if(!window.matchMedia('(max-width:1000px)').matches){
-    var panel=document.getElementById('alnumRightbar');
-    if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
-    return;
-   }
-   var open=!document.body.classList.contains('right-panel-open');
-   document.body.classList.toggle('right-panel-open',open);
-   toggle.setAttribute('aria-expanded',String(open));
-  };
-  if(backdrop)backdrop.onclick=function(){
-   document.body.classList.remove('right-panel-open');
-   if(toggle)toggle.setAttribute('aria-expanded','false');
-  };
- }
- function run(){bind();setTimeout(bind,400);}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
- window.addEventListener('load',run);
- window.addEventListener('resize',run);
-})();
-</script>
-
-
-
 <!-- ALNUM CENTER V110: final panel kanan + tombol aktivitas; tidak mengubah data -->
 <style id="alnum-v110-layout">
 @media(min-width:1001px){
@@ -2787,30 +2573,6 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 
 
 <!-- ALNUM CENTER V115: proporsi panel kanan dirapikan -->
-<style id="alnum-v115-panel-balance">
-@media(min-width:1101px){
- #mainApp .layout{display:grid!important;grid-template-columns:minmax(205px,230px) minmax(0,1fr) 258px!important;column-gap:18px!important;row-gap:16px!important;align-items:start!important}
- #mainApp .layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important}
- #mainApp .layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important}
- #mainApp .layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:14px!important;justify-self:end!important;align-self:start!important;width:258px!important;min-width:258px!important;max-width:258px!important;max-height:calc(100dvh - 28px)!important;overflow-y:auto!important;overflow-x:hidden!important;margin:0!important;padding:0!important;border-radius:15px!important}
- #mainApp .layout>#alnumRightbar>*{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
- #mainApp .right-panel-toggle{display:none!important}
-}
-@media(min-width:1001px) and (max-width:1100px){
- #mainApp .layout{display:grid!important;grid-template-columns:205px minmax(0,1fr) 238px!important;gap:12px!important;align-items:start!important}
- #mainApp .layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important}
- #mainApp .layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important}
- #mainApp .layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:12px!important;width:238px!important;min-width:238px!important;max-width:238px!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;justify-self:end!important;align-self:start!important;margin:0!important}
-}
-@media(max-width:1000px){
- #mainApp .layout{display:block!important}
- body>#alnumRightbar.app-rightbar{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(320px,84vw)!important;min-width:0!important;max-width:84vw!important;height:100dvh!important;max-height:100dvh!important;padding:14px!important;box-sizing:border-box!important;border-radius:18px 0 0 18px!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:2147483001!important}
- body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
-}
-</style>
-
-
-
 <!-- ALNUM CENTER V116: jadwal hanya tampil pada panel kanan -->
 <style id="alnum-v116-schedule-right-only">
 #mainApp #dashboard .home-info-grid:has(>#homeSchedule){display:none!important}
@@ -2998,82 +2760,6 @@ body.alnum-login-active #mainApp{display:none!important}
 
 
 <!-- ALNUM CENTER: KENDALI PANEL DAN TOMBOL BERANDA TERAKHIR -->
-<style id="alnum-final-panel-and-shortcuts">
-@media(min-width:1001px){
- #mainApp>.layout{display:grid!important;grid-template-columns:minmax(190px,230px) minmax(0,1fr) 260px!important;grid-template-areas:"left center right"!important;gap:16px!important;align-items:start!important;width:100%!important;box-sizing:border-box!important}
- #mainApp>.layout>.app-sidebar{grid-area:left!important;grid-column:1!important;grid-row:1!important;min-width:0!important}
- #mainApp>.layout>main#main{grid-area:center!important;grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important}
- #mainApp>.layout>#alnumRightbar{grid-area:right!important;grid-column:3!important;grid-row:1!important;position:sticky!important;top:14px!important;width:260px!important;min-width:260px!important;max-width:260px!important;display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;justify-self:stretch!important;margin:0!important}
- #mainApp .right-panel-toggle{display:none!important}
-}
-@media(max-width:1000px){
- #mainApp>.layout{display:block!important;width:100%!important;min-width:0!important}
- #mainApp>.layout>main#main{display:block!important;width:100%!important;min-width:0!important}
- #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;margin-left:auto!important;position:static!important;z-index:2147483002!important}
- body>#alnumRightbar.app-rightbar{position:fixed!important;inset:0 0 0 auto!important;width:min(330px,86vw)!important;max-width:86vw!important;height:100dvh!important;max-height:100dvh!important;z-index:2147483001!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important}
- body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
-}
-#mainApp .home-shortcut-row{position:relative!important;z-index:20!important}
-#mainApp .home-shortcut-row button{position:relative!important;z-index:21!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
-</style>
-<script id="alnum-final-panel-and-shortcuts-controller">
-(function(){
- function init(){
-  var app=document.getElementById('mainApp'),layout=app&&app.querySelector(':scope > .layout');
-  var panel=document.getElementById('alnumRightbar'),backdrop=document.querySelector('.right-panel-backdrop');
-  var toggle=app&&app.querySelector('.right-panel-toggle');
-  if(!app||!layout||!panel)return;
-  function phone(){return window.matchMedia('(max-width:1000px)').matches;}
-  function place(){
-   if(phone()){if(panel.parentElement!==document.body)document.body.appendChild(panel);}
-   else{if(panel.parentElement!==layout)layout.appendChild(panel);document.body.classList.remove('right-panel-open');}
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-  }
-  function close(){document.body.classList.remove('right-panel-open');if(toggle)toggle.setAttribute('aria-expanded','false');}
-  function togglePanel(){place();if(!phone())return;var open=!document.body.classList.contains('right-panel-open');document.body.classList.toggle('right-panel-open',open);if(toggle)toggle.setAttribute('aria-expanded',String(open));}
-  if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopImmediatePropagation();togglePanel();};
-  if(backdrop)backdrop.onclick=function(e){e.preventDefault();close();};
-  var closeBtn=panel.querySelector('.rightbar-mobile-head button');
-  if(closeBtn)closeBtn.onclick=function(e){e.preventDefault();close();};
-  window.toggleAlnumRightbar=togglePanel;window.closeAlnumRightbar=close;
-  document.addEventListener('click',function(e){
-   var btn=e.target&&e.target.closest?e.target.closest('#mainApp .home-shortcut-row button[data-alnum-action]'):null;
-   if(!btn)return;
-   var action=btn.getAttribute('data-alnum-action');
-   if(!['dashboard','activities','notifications','announcements'].includes(action))return;
-   e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-   if(action==='activities'){
-    var modal=document.getElementById('alnum-activity-modal');
-    var content=document.getElementById('alnumActivityContent');
-    var feed=document.getElementById('socialFeed');
-    if(content)content.innerHTML=feed&&feed.innerHTML.trim()?feed.innerHTML:'<p style="padding:14px;background:#f4f7fb;border-radius:10px;color:#64748b">Belum ada aktivitas terbaru yang dipublikasikan.</p>';
-    if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
-    return;
-   }
-   if(typeof window.showPage==='function')window.showPage(action);
-   else{
-    document.querySelectorAll('#mainApp .page').forEach(function(p){p.classList.toggle('active',p.id===action);});
-    if(action==='notifications'&&typeof window.renderAlnumNotifications==='function')window.renderAlnumNotifications();
-    if(action==='announcements'&&typeof window.renderAnnouncementsPage==='function')window.renderAnnouncementsPage();
-   }
-   window.scrollTo({top:0,behavior:'smooth'});
-  },true);
-  place();
-  window.addEventListener('resize',place,{passive:true});
-  window.addEventListener('orientationchange',place,{passive:true});
-  window.addEventListener('pageshow',place);
-  if(window.visualViewport)window.visualViewport.addEventListener('resize',place,{passive:true});
-  var panelMedia=window.matchMedia('(max-width:1000px)');
-  if(panelMedia.addEventListener)panelMedia.addEventListener('change',place);
-  else if(panelMedia.addListener)panelMedia.addListener(place);
-  if(window.MutationObserver){
-   var observer=new MutationObserver(function(){place();});
-   observer.observe(app,{childList:true,subtree:true});
-  }
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
 <!-- ALNUM LOGIN: satu pengendali klik agar tombol tidak saling menimpa -->
 <!-- Login menggunakan satu pengendali utama yang sudah ada; hindari klik ganda. -->
 
@@ -3161,18 +2847,6 @@ body.alnum-login-active #mainApp{display:none!important}
 </script>
 
 <!-- ALNUM HEADER: stabilkan tombol panel agar tidak melompat -->
-<style id="alnum-panel-vertical-final">
-#mainApp header.brand-header .right-panel-toggle{
- position:static!important;
- top:auto!important;
- transform:none!important;
- align-self:center!important;
- margin-top:0!important;
- margin-bottom:0!important;
-}
-</style>
-
-
 <!-- ALNUM: empat tombol navigasi tepat di bawah header -->
 <style id="alnum-four-shortcuts-final">
 #mainApp>.home-shortcut-row{
@@ -3450,51 +3124,6 @@ body.alnum-login-active #mainApp{display:none!important}
 }
 </style>
 
-<style id="alnum-rightbar-action-polish-v75">
-#mainApp #alnumRightbar .right-card{border:1px solid #d6e3f5!important;border-radius:15px!important;padding:15px!important;margin:0 0 14px!important;background:linear-gradient(160deg,#fff,#f5f8ff)!important;box-shadow:0 5px 16px #173b7010!important}
-#mainApp #alnumRightbar .right-card h3{font-size:15px!important;color:#17458f!important;margin:0 0 8px!important}
-#mainApp #alnumRightbar .right-action{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;min-height:38px!important;padding:8px 9px!important;margin:6px 0!important;border:1px solid #e3ebf6!important;border-radius:9px!important;background:#f8fbff!important}
-#mainApp #alnumRightbar .right-action span{font-size:12px!important;font-weight:700!important}
-#mainApp #alnumRightbar .right-action b{font-size:12px!important;text-align:right!important}
-#mainApp #alnumRightbar .right-module-link{display:flex!important;align-items:center!important;justify-content:space-between!important;min-height:48px!important;margin:10px 0 0!important;padding:12px 14px!important;border:1px solid #245fc4!important;border-radius:11px!important;background:linear-gradient(110deg,#246bd4,#6557c9)!important;color:#fff!important;font-size:13px!important;font-weight:800!important;cursor:pointer!important;pointer-events:auto!important;touch-action:manipulation!important}
-#mainApp #alnumRightbar .right-module-link span{color:#fff!important;font-size:22px!important}
-#mainApp #alnumRightbar .right-module-link:focus-visible{outline:3px solid #f5bd42!important;outline-offset:3px!important}
-</style>
-<script id="alnum-rightbar-navigation-fix-v75">
-(function(){
- function jump(pageId,targetId){
-  if(typeof window.showPage==='function')window.showPage(pageId);
-  var target=document.getElementById(targetId);
-  if(!target)return;
-  if(targetId==='homeSchedule'){
-   var wrap=target.closest('.home-info-grid');
-   if(wrap)wrap.style.setProperty('display','grid','important');
-   target.style.setProperty('display','block','important');
-   target.style.setProperty('visibility','visible','important');
-  }
-  window.setTimeout(function(){
-   target.scrollIntoView({behavior:'smooth',block:'center'});
-   target.style.setProperty('outline','3px solid #2385d1','important');
-   target.style.setProperty('outline-offset','4px','important');
-   window.setTimeout(function(){target.style.removeProperty('outline');target.style.removeProperty('outline-offset');},1500);
-  },180);
- }
- window.navigateRightbarTarget=jump;
- document.addEventListener('click',function(ev){
-  var btn=ev.target&&ev.target.closest?ev.target.closest('#alnumRightbar .right-module-link'):null;
-  if(!btn)return;
-  var handler=btn.getAttribute('onclick')||'';
-  if(handler.indexOf("navigateRightbarTarget('dashboard','homeSchedule')")>=0){
-   ev.preventDefault();ev.stopPropagation();jump('dashboard','homeSchedule');
-  }else if(handler.indexOf("navigateRightbarTarget('kids','programTiles')")>=0){
-   ev.preventDefault();ev.stopPropagation();jump('kids','programTiles');
-  }
- },true);
-})();
-</script>
-
-
-
 <!-- ALNUM CENTER V81: satu sumber posisi panel; paksa panel kembali ke layout setelah controller lama berjalan -->
 
 
@@ -3503,242 +3132,49 @@ body.alnum-login-active #mainApp{display:none!important}
 
 
 <!-- ALNUM CENTER: POSISI PANEL KANAN FINAL V87 -->
-<style id="alnum-right-panel-position-v87">
-@media (min-width:1001px){
- #mainApp>.layout{
-  display:grid!important;
-  grid-template-columns:238px minmax(0,1fr) 278px!important;
-  grid-template-areas:"left center right"!important;
-  gap:16px!important;align-items:start!important;
- }
- #mainApp>.layout>aside.app-sidebar{grid-area:left!important;min-width:0!important;width:238px!important}
- #mainApp>.layout>main#main{grid-area:center!important;min-width:0!important;width:100%!important}
- #mainApp>.layout>aside#alnumRightbar{
-  grid-area:right!important;display:flex!important;flex-direction:column!important;
-  position:sticky!important;top:16px!important;inset:auto!important;
-  width:278px!important;min-width:278px!important;max-width:278px!important;
-  height:auto!important;max-height:calc(100vh - 32px)!important;overflow-y:auto!important;
-  margin:0!important;padding:0!important;transform:none!important;visibility:visible!important;
-  opacity:1!important;pointer-events:auto!important;z-index:10!important;
- }
- #mainApp .right-panel-toggle{display:none!important}
-}
-@media (max-width:1000px){
- #mainApp>.layout{display:block!important;width:100%!important;min-width:0!important}
- #mainApp header.brand-header .right-panel-toggle{
-  display:inline-flex!important;align-items:center!important;justify-content:center!important;
-  margin-left:auto!important;position:static!important;visibility:visible!important;opacity:1!important;
- }
- body>#alnumRightbar.app-rightbar{
-  display:flex!important;flex-direction:column!important;gap:12px!important;
-  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
-  width:min(350px,88vw)!important;min-width:0!important;max-width:88vw!important;
-  height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;
-  margin:0!important;padding:16px!important;overflow-x:hidden!important;overflow-y:auto!important;
-  background:#f4f7fc!important;border-radius:16px 0 0 16px!important;
-  box-shadow:-12px 0 34px #0f172a45!important;z-index:2147483001!important;
-  transform:translate3d(110%,0,0)!important;visibility:hidden!important;
-  opacity:1!important;pointer-events:none!important;
-  transition:transform .22s ease,visibility .22s ease!important;
- }
- body.right-panel-open>#alnumRightbar.app-rightbar{
-  transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;
- }
- body>.right-panel-backdrop{
-  display:block!important;position:fixed!important;inset:0!important;
-  z-index:2147483000!important;background:#0f172a70!important;
-  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
- }
- body.right-panel-open>.right-panel-backdrop{
-  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
- }
- #alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
- #alnumRightbar .right-card{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important}
-}
-</style>
-<script id="alnum-right-panel-position-v87-controller">
-(function(){
- function init(){
-  var app=document.getElementById('mainApp');
-  var layout=app&&app.querySelector(':scope > .layout');
-  var panel=document.getElementById('alnumRightbar');
-  var toggle=app&&app.querySelector('.right-panel-toggle');
-  var backdrop=document.querySelector('.right-panel-backdrop');
-  if(!app||!layout||!panel)return;
-  function isPhone(){return window.matchMedia('(max-width:1000px)').matches;}
-  function place(){
-   if(isPhone()){
-    if(panel.parentElement!==document.body)document.body.appendChild(panel);
-   }else{
-    if(panel.parentElement!==layout)layout.appendChild(panel);
-    document.body.classList.remove('right-panel-open');
-   }
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-  }
-  function close(){
-   document.body.classList.remove('right-panel-open');
-   if(toggle)toggle.setAttribute('aria-expanded','false');
-  }
-  function togglePanel(e){
-   if(e){e.preventDefault();e.stopPropagation();}
-   place();
-   if(!isPhone())return;
-   var opened=!document.body.classList.contains('right-panel-open');
-   document.body.classList.toggle('right-panel-open',opened);
-   if(toggle)toggle.setAttribute('aria-expanded',String(opened));
-  }
-  if(toggle)toggle.onclick=togglePanel;
-  if(backdrop)backdrop.onclick=close;
-  var closeButton=panel.querySelector('.rightbar-mobile-head button');
-  if(closeButton)closeButton.onclick=close;
-  window.toggleAlnumRightbar=togglePanel;
-  window.closeAlnumRightbar=close;
-  place();
-  window.addEventListener('resize',place,{passive:true});
-  window.addEventListener('orientationchange',place,{passive:true});
-  window.addEventListener('pageshow',place);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
- else init();
-})();
-</script>
-
-
 <!-- ALNUM CENTER V88: pengunci posisi panel kanan -->
-<style id="alnum-right-panel-position-v88">
-@media(max-width:1000px){
- #mainApp .layout{display:block!important}
- body>#alnumRightbar.app-rightbar{
-  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
-  width:min(340px,88vw)!important;max-width:88vw!important;height:100dvh!important;max-height:100dvh!important;
-  margin:0!important;z-index:2147483001!important;overflow-y:auto!important;
-  transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;
- }
- body.right-panel-open>#alnumRightbar.app-rightbar{
-  transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;
- }
- #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;margin-left:auto!important}
- body>.right-panel-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important;display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
- body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
-}
-</style>
-<script id="alnum-right-panel-position-v88-controller">
-(function(){
- function start(){
-  var app=document.getElementById('mainApp');
-  var panel=document.getElementById('alnumRightbar');
-  var toggle=app&&app.querySelector('.right-panel-toggle');
-  var backdrop=document.querySelector('.right-panel-backdrop');
-  if(!app||!panel)return;
-  function layout(){return app.querySelector('.layout');}
-  function mobile(){return window.matchMedia('(max-width:1000px)').matches;}
-  function place(){
-   var target=mobile()?document.body:layout();
-   if(target&&panel.parentElement!==target)target.appendChild(panel);
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-   if(!mobile())document.body.classList.remove('right-panel-open');
-  }
-  function close(){
-   document.body.classList.remove('right-panel-open');
-   if(toggle)toggle.setAttribute('aria-expanded','false');
-  }
-  function togglePanel(e){
-   if(e){e.preventDefault();e.stopPropagation();}
-   place();
-   if(!mobile())return;
-   var opened=!document.body.classList.contains('right-panel-open');
-   document.body.classList.toggle('right-panel-open',opened);
-   if(toggle)toggle.setAttribute('aria-expanded',String(opened));
-  }
-  if(toggle){toggle.onclick=togglePanel;toggle.setAttribute('aria-controls','alnumRightbar');}
-  if(backdrop)backdrop.onclick=close;
-  var closeButton=panel.querySelector('.rightbar-mobile-head button');
-  if(closeButton)closeButton.onclick=close;
-  window.toggleAlnumRightbar=togglePanel;
-  window.closeAlnumRightbar=close;
-  place();
-  window.addEventListener('resize',place,{passive:true});
-  window.addEventListener('orientationchange',place,{passive:true});
-  window.addEventListener('pageshow',place);
-  if(window.MutationObserver){
-   var observer=new MutationObserver(function(){place();});
-   observer.observe(document.body,{childList:true,subtree:true});
-  }
-  setTimeout(place,250);
-  setTimeout(place,900);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});
- else start();
- window.addEventListener('load',start,{once:true});
-})();
-</script>
-
 <!-- ALNUM CENTER V89: panel kanan dijalankan di dalam dokumen utama -->
-<style id="alnum-v89-right-panel">
-@media(min-width:1001px){
- #mainApp>.layout{display:grid!important;grid-template-columns:238px minmax(0,1fr) 278px!important;gap:16px!important;align-items:start!important}
- #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
- #mainApp>.layout>main#main{grid-column:2!important;grid-row:1!important;min-width:0!important}
- #mainApp>.layout>aside#alnumRightbar{grid-column:3!important;grid-row:1!important;display:flex!important;position:sticky!important;top:14px!important;width:278px!important;min-width:278px!important;max-width:278px!important;visibility:visible!important;opacity:1!important;transform:none!important}
- #mainApp .right-panel-toggle{display:none!important}
+
+<!-- ALNUM CENTER V91: panel kanan stabil, tanpa memindahkan elemen DOM -->
+<style id="alnum-v91-right-panel">
+@media (min-width:801px){
+ #mainApp>.layout{display:grid!important;grid-template-columns:minmax(190px,220px) minmax(0,1fr) 258px!important;column-gap:14px!important;row-gap:14px!important;align-items:start!important;width:100%!important}
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important}
+ #mainApp>.layout>main#main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:auto!important}
+ #mainApp>.layout>aside#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:12px!important;display:flex!important;flex-direction:column!important;width:258px!important;min-width:258px!important;max-width:258px!important;max-height:calc(100vh - 24px)!important;overflow-y:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;margin:0!important;box-sizing:border-box!important}
+ #mainApp header.brand-header .right-panel-toggle{display:none!important}
 }
-@media(max-width:1000px){
- #mainApp>.layout{display:block!important;width:100%!important}
+@media (max-width:800px){
+ #mainApp>.layout{display:block!important}
+ #mainApp>.layout>aside#alnumRightbar{position:fixed!important;z-index:2147483001!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(340px,88vw)!important;min-width:0!important;max-width:88vw!important;height:100vh!important;max-height:100vh!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;background:#f4f7fc!important;padding:14px!important;margin:0!important;border-radius:16px 0 0 16px!important;box-shadow:-12px 0 34px #0f172a45!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important}
+ body.right-panel-open #mainApp>.layout>aside#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
  #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important}
- body>#alnumRightbar.app-rightbar{display:flex!important;flex-direction:column!important;position:fixed!important;inset:0 0 0 auto!important;width:min(340px,88vw)!important;max-width:88vw!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:2147483001!important;margin:0!important;padding:14px!important;background:#f4f7fc!important;box-shadow:-12px 0 34px #0f172a45!important;border-radius:16px 0 0 16px!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important}
- body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
- body>.right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
- body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ #mainApp .right-panel-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 }
-#alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
-#alnumRightbar .right-card,#alnumRightbar .right-card-schedule,#alnumRightbar .right-card-programs{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
-#alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
+#mainApp #alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+#mainApp #alnumRightbar .right-card,#mainApp #alnumRightbar .right-card-schedule,#mainApp #alnumRightbar .right-card-programs{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#mainApp #alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
 </style>
-<script id="alnum-v89-right-panel-controller">
+<script id="alnum-v91-right-panel-actions">
 (function(){
- function init(){
-  var app=document.getElementById('mainApp');
-  var panel=document.getElementById('alnumRightbar');
-  var toggle=app&&app.querySelector('.right-panel-toggle');
-  var backdrop=document.querySelector('.right-panel-backdrop');
-  if(!app||!panel)return;
-  function isMobile(){return window.matchMedia('(max-width:1000px)').matches;}
-  function place(){
-   var layout=app.querySelector('.layout');
-   var target=isMobile()?document.body:layout;
-   if(target&&panel.parentElement!==target)target.appendChild(panel);
-   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-   if(!isMobile())document.body.classList.remove('right-panel-open');
-  }
-  function close(){
-   document.body.classList.remove('right-panel-open');
-   if(toggle)toggle.setAttribute('aria-expanded','false');
-  }
-  function openToggle(){
-   place();
-   if(!isMobile())return;
-   var opened=!document.body.classList.contains('right-panel-open');
-   document.body.classList.toggle('right-panel-open',opened);
-   if(toggle)toggle.setAttribute('aria-expanded',String(opened));
-  }
-  document.addEventListener('click',function(e){
-   var btn=e.target&&e.target.closest?e.target.closest('#mainApp .right-panel-toggle'):null;
-   if(btn){e.preventDefault();e.stopPropagation();openToggle();return;}
-   if(e.target===backdrop)close();
-   var closeBtn=e.target&&e.target.closest?e.target.closest('#alnumRightbar .rightbar-mobile-head button'):null;
-   if(closeBtn){e.preventDefault();close();}
-  },true);
-  window.toggleAlnumRightbar=openToggle;
-  window.closeAlnumRightbar=close;
-  place();
-  window.addEventListener('resize',place,{passive:true});
-  window.addEventListener('orientationchange',place,{passive:true});
-  window.addEventListener('pageshow',place);
-  window.addEventListener('load',place);
-  window.setInterval(place,700);
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});
- else init();
+ function isSmall(){return window.matchMedia('(max-width:800px)').matches;}
+ window.toggleAlnumRightbar=function(){
+  if(!isSmall())return;
+  var opened=!document.body.classList.contains('right-panel-open');
+  document.body.classList.toggle('right-panel-open',opened);
+  var b=document.querySelector('#mainApp .right-panel-toggle');
+  if(b)b.setAttribute('aria-expanded',String(opened));
+ };
+ window.closeAlnumRightbar=function(){
+  document.body.classList.remove('right-panel-open');
+  var b=document.querySelector('#mainApp .right-panel-toggle');
+  if(b)b.setAttribute('aria-expanded','false');
+ };
+ document.addEventListener('click',function(e){
+  if(e.target&&e.target.closest&&e.target.closest('#alnumRightbar .rightbar-mobile-head button'))window.closeAlnumRightbar();
+  if(e.target&&e.target.classList&&e.target.classList.contains('right-panel-backdrop'))window.closeAlnumRightbar();
+ },true);
 })();
 </script>
 </body>
