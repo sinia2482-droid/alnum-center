@@ -3227,3 +3227,79 @@ body.alnum-login-active #mainApp{display:none!important}
 
 </body>
 </html>
+
+
+<!-- ALNUM FIX: navigasi cepat berdiri sendiri, tidak bergantung panel kanan -->
+<style id="alnum-shortcuts-visible-independent">
+#mainApp .home-shortcut-row{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:8px!important;width:calc(100% - 20px)!important;margin:12px auto 16px!important;
+ padding:0!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:100!important;box-sizing:border-box!important;
+}
+#mainApp .home-shortcut-row>button{
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;gap:5px!important;min-width:0!important;
+ min-height:66px!important;width:100%!important;padding:8px 3px!important;margin:0!important;
+ border:2px solid #b8cce5!important;border-radius:13px!important;
+ background:linear-gradient(180deg,#ffffff 0%,#eaf3ff 100%)!important;
+ color:#173e70!important;font-weight:700!important;
+ box-shadow:0 3px 10px rgba(30,70,120,.16)!important;
+ visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+ cursor:pointer!important;touch-action:manipulation!important;
+}
+#mainApp .home-shortcut-row>button span{font-size:23px!important;line-height:25px!important}
+#mainApp .home-shortcut-row>button b{font-size:11px!important;line-height:14px!important;white-space:nowrap!important}
+#mainApp .home-shortcut-row>button:active{transform:scale(.97)!important;background:#dcecff!important}
+@media(max-width:380px){
+ #mainApp .home-shortcut-row{gap:5px!important;width:calc(100% - 14px)!important}
+ #mainApp .home-shortcut-row>button{min-height:62px!important}
+ #mainApp .home-shortcut-row>button b{font-size:9px!important}
+}
+</style>
+<script id="alnum-shortcuts-independent-controller">
+(function(){
+ function place(){
+  var app=document.getElementById('mainApp');if(!app)return;
+  var header=app.querySelector('header.brand-header');
+  var row=app.querySelector('.home-shortcut-row');
+  if(!header||!row)return;
+  if(header.nextElementSibling!==row)header.insertAdjacentElement('afterend',row);
+  row.hidden=false;
+  row.style.setProperty('display','grid','important');
+  row.style.setProperty('visibility','visible','important');
+  row.style.setProperty('opacity','1','important');
+  row.style.setProperty('pointer-events','auto','important');
+ }
+ function act(action){
+  if(action==='activities'){
+   var modal=document.getElementById('alnum-activity-modal');
+   var content=document.getElementById('alnumActivityContent');
+   var feed=document.getElementById('socialFeed');
+   if(content)content.innerHTML=feed&&feed.innerHTML.trim()?feed.innerHTML:'<p style="padding:14px;background:#f4f7fb;border-radius:10px;color:#64748b">Belum ada aktivitas terbaru yang dipublikasikan.</p>';
+   if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+   else if(typeof window.showPage==='function')window.showPage('dashboard');
+   return;
+  }
+  if(typeof window.showPage==='function')window.showPage(action);
+  else{
+   document.querySelectorAll('#mainApp .page').forEach(function(p){p.classList.toggle('active',p.id===action);});
+   if(action==='notifications'&&typeof window.renderAlnumNotifications==='function')window.renderAlnumNotifications();
+   if(action==='announcements'&&typeof window.renderAnnouncementsPage==='function')window.renderAnnouncementsPage();
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+ }
+ document.addEventListener('click',function(e){
+  var b=e.target&&e.target.closest?e.target.closest('#mainApp .home-shortcut-row button[data-alnum-action]'):null;
+  if(!b)return;
+  var a=b.getAttribute('data-alnum-action');
+  if(['dashboard','activities','notifications','announcements'].indexOf(a)<0)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();act(a);
+ },true);
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);
+ else place();
+ window.addEventListener('load',place);
+ window.addEventListener('pageshow',place);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)place();});
+})();
+</script>
