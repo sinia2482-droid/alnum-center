@@ -2183,98 +2183,65 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 </script>
 
 
-<!-- ALNUM CENTER V107: tempatkan panel secara nyata di kolom kanan desktop dan drawer di layar kecil -->
-<style id="alnum-v107-right-panel-position">
+<!-- ALNUM CENTER V110: satu pengatur posisi panel kanan (menggantikan patch V107/V108 yang bertumpuk) -->
+<style id="alnum-v110-right-panel">
 @media(min-width:1001px){
  #mainApp .layout{display:grid!important;grid-template-columns:258px minmax(0,1fr) 292px!important;gap:16px!important;align-items:start!important}
- #mainApp .layout>#alnumRightbar.app-rightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:16px!important;right:auto!important;left:auto!important;bottom:auto!important;width:292px!important;max-width:292px!important;height:auto!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:5!important;margin:0!important}
- #mainApp .layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important}
- #mainApp .right-panel-toggle{display:none!important}
-}
-@media(max-width:1000px){
- body>#alnumRightbar.app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;z-index:2147483001!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;background:#f4f7fc!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;margin:0!important}
- body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
- body>.right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
- body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
- #mainApp .right-panel-toggle{display:inline-flex!important;margin-left:auto!important;position:static!important}
-}
-</style>
-<script id="alnum-v107-right-panel-placement">
-(function(){
- function apply(){
-  var main=document.getElementById('mainApp'),layout=main&&main.querySelector('.layout');
-  var panel=document.getElementById('alnumRightbar'),backdrop=document.querySelector('.right-panel-backdrop');
-  var toggle=main&&main.querySelector('.right-panel-toggle');
-  if(!layout||!panel)return;
-  var small=window.matchMedia('(max-width:1000px)').matches;
-  if(small){if(panel.parentElement!==document.body)document.body.appendChild(panel);}
-  else {if(panel.parentElement!==layout)layout.appendChild(panel);document.body.classList.remove('right-panel-open');}
-  if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-  if(toggle){
-   toggle.onclick=function(e){e.preventDefault();e.stopPropagation();
-    if(window.matchMedia('(max-width:1000px)').matches){
-     var opened=!document.body.classList.contains('right-panel-open');
-     document.body.classList.toggle('right-panel-open',opened);
-     toggle.setAttribute('aria-expanded',String(opened));
-    }
-   };
-  }
-  if(backdrop)backdrop.onclick=function(){document.body.classList.remove('right-panel-open');if(toggle)toggle.setAttribute('aria-expanded','false');};
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',apply,{once:true});else apply();
- window.addEventListener('resize',apply);
-})();
-</script>
-
-
-<!-- ALNUM CENTER V108: penempatan panel kanan tahan render ulang setelah login -->
-<style id="alnum-v108-panel-right">
-@media(min-width:1001px){
- #mainApp .layout{display:grid!important;grid-template-columns:minmax(210px,258px) minmax(300px,1fr) minmax(260px,292px)!important;align-items:start!important;column-gap:16px!important;width:100%!important;box-sizing:border-box!important}
  #mainApp .layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important}
  #mainApp .layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important}
- #mainApp .layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;position:relative!important;top:auto!important;right:auto!important;left:auto!important;display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;width:100%!important;max-width:292px!important;min-width:0!important;height:auto!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;margin:0!important;z-index:2!important}
+ #mainApp .layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:16px!important;width:292px!important;max-width:292px!important;min-width:0!important;display:flex!important;visibility:visible!important;opacity:1!important;transform:none!important;overflow-y:auto!important;margin:0!important}
  #mainApp .right-panel-toggle{display:none!important}
 }
 @media(max-width:1000px){
- body>#alnumRightbar{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;z-index:2147483001!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important}
+ #mainApp .right-panel-toggle{display:inline-flex!important;margin-left:auto!important;position:static!important}
+ body>#alnumRightbar{position:fixed!important;inset:0 0 0 auto!important;width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;z-index:2147483001!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important}
  body.right-panel-open>#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ body>.right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 }
 </style>
-<script id="alnum-v108-panel-right-placement">
+<script id="alnum-v110-right-panel-actions">
 (function(){
- function placePanel(){
-  var app=document.getElementById('mainApp');
-  var layout=app&&app.querySelector('.layout');
-  var panel=document.getElementById('alnumRightbar');
+ function place(){
+  var app=document.getElementById('mainApp'),layout=app&&app.querySelector('.layout');
+  var panel=document.getElementById('alnumRightbar'),backdrop=document.querySelector('.right-panel-backdrop');
   if(!layout||!panel)return;
-  var small=window.matchMedia('(max-width:1000px)').matches;
-  if(small){
+  var mobile=window.matchMedia('(max-width:1000px)').matches;
+  if(mobile){
    if(panel.parentElement!==document.body)document.body.appendChild(panel);
+   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
   }else{
    if(panel.parentElement!==layout)layout.appendChild(panel);
-   var sidebar=layout.querySelector(':scope > .app-sidebar');
-   var main=layout.querySelector(':scope > main.main, :scope > .main');
-   if(sidebar){sidebar.style.setProperty('grid-column','1','important');sidebar.style.setProperty('grid-row','1','important');}
-   if(main){main.style.setProperty('grid-column','2','important');main.style.setProperty('grid-row','1','important');main.style.setProperty('min-width','0','important');}
-   panel.style.setProperty('grid-column','3','important');
-   panel.style.setProperty('grid-row','1','important');
-   panel.style.setProperty('position','relative','important');
-   panel.style.setProperty('transform','none','important');
-   panel.style.setProperty('visibility','visible','important');
-   panel.style.setProperty('display','flex','important');
-   panel.style.setProperty('width','100%','important');
-   panel.style.setProperty('max-width','292px','important');
+   if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+   document.body.classList.remove('right-panel-open');
   }
  }
- var queued=false;
- function schedule(){if(queued)return;queued=true;requestAnimationFrame(function(){queued=false;placePanel();});}
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
- window.addEventListener('load',schedule);
- window.addEventListener('resize',schedule);
- new MutationObserver(schedule).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style']});
- setTimeout(schedule,300);setTimeout(schedule,1000);setTimeout(schedule,2500);
+ function bind(){
+  place();
+  var app=document.getElementById('mainApp'),toggle=app&&app.querySelector('.right-panel-toggle');
+  var backdrop=document.querySelector('.right-panel-backdrop');
+  if(toggle)toggle.onclick=function(e){
+   e.preventDefault();e.stopPropagation();
+   if(!window.matchMedia('(max-width:1000px)').matches){
+    var panel=document.getElementById('alnumRightbar');
+    if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});
+    return;
+   }
+   var open=!document.body.classList.contains('right-panel-open');
+   document.body.classList.toggle('right-panel-open',open);
+   toggle.setAttribute('aria-expanded',String(open));
+  };
+  if(backdrop)backdrop.onclick=function(){
+   document.body.classList.remove('right-panel-open');
+   if(toggle)toggle.setAttribute('aria-expanded','false');
+  };
+ }
+ function run(){bind();setTimeout(bind,400);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+ window.addEventListener('load',run);
+ window.addEventListener('resize',run);
 })();
 </script>
+
 
 </body></html>
