@@ -1886,4 +1886,41 @@ try {
  if(window.MutationObserver&&document.body)new MutationObserver(cleanAlnumVerticalMenu).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
+
+<!-- ALNUM SIDEBAR FINAL CLEANUP -->
+<style id="alnum-sidebar-final-cleanup">
+#nav button[data-page="notifications"],#nav button[data-page="announcements"],
+#nav button[onclick*="notifications"],#nav button[onclick*="announcements"]{display:none!important}
+</style>
+<script id="alnum-sidebar-final-cleanup-js">
+(function(){
+ function removeExtraSidebarItems(){
+  var roots=[];
+  var mainNav=document.getElementById('nav');
+  if(mainNav)roots.push(mainNav);
+  document.querySelectorAll('aside nav, .sidebar nav, [role="navigation"]').forEach(function(el){
+   if(roots.indexOf(el)<0)roots.push(el);
+  });
+  roots.forEach(function(root){
+   root.querySelectorAll('button,a,[role="button"]').forEach(function(el){
+    var label=(el.innerText||el.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
+    var page=(el.getAttribute('data-page')||'').toLowerCase();
+    var action=(el.getAttribute('onclick')||'').toLowerCase();
+    if(page==='notifications'||page==='announcements'||
+       action.indexOf('notifications')>=0||action.indexOf('announcements')>=0||
+       label==='🔔 notifikasi'||label==='notifikasi'||label==='📢 pengumuman'||label==='pengumuman'){
+      el.remove();
+    }
+   });
+  });
+ }
+ removeExtraSidebarItems();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeExtraSidebarItems);
+ if(window.MutationObserver&&document.documentElement){
+  new MutationObserver(removeExtraSidebarItems).observe(document.documentElement,{childList:true,subtree:true});
+ }
+ setTimeout(removeExtraSidebarItems,300);
+ setTimeout(removeExtraSidebarItems,1000);
+})();
+</script>
 </body></html>
