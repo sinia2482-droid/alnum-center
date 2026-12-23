@@ -1229,7 +1229,7 @@ async function bootAlnumAuth(){
   const {data,error}=await supabaseClient.auth.getSession();
   if(error)throw error;
   if(data?.session)showAlnumAuthenticatedApp(data.session);
-  else showAlnumLoginScreen();
+  else if(!alnumAuthSyncUserId)showAlnumLoginScreen();
  }catch(error){
   console.warn('Pemeriksaan sesi ALNUM gagal:',error);
   showAlnumLoginScreen();
