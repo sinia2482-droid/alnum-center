@@ -598,6 +598,17 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <p><strong>ALNUM NUTRITION</strong> — Layanan produk dan kebutuhan nutrisi.</p>
 </div>
 <div class="tile"><h3>Belajar • Berkembang • Bersama</h3><p>ALNUM CENTER hadir untuk melayani dan bertumbuh bersama masyarakat.</p></div>
+</section>
+<section id="help" class="page"><h2>❓ Pusat Bantuan ALNUM CENTER</h2><p class="sub">Panduan singkat untuk membantu pengelola menggunakan fitur-fitur ALNUM CENTER.</p>
+<div class="tile"><h3>🚀 Memulai Penggunaan</h3><p>Gunakan menu vertikal di sebelah kiri untuk membuka bidang usaha dan pengelolaan. Pilih Beranda untuk melihat ringkasan aktivitas.</p></div>
+<div class="tile"><h3>👧 ALNUM KIDS — Siswa dan Pembelajaran</h3><ul><li>Buka ALNUM KIDS untuk menambah siswa dan tutor.</li><li>Gunakan Data Siswa untuk mencari dan memeriksa biodata siswa.</li><li>Gunakan Catat Pembayaran untuk mencatat iuran atau pembayaran siswa.</li><li>Catat kehadiran siswa dan tutor pada bagian Daftar Hadir.</li></ul></div>
+<div class="tile"><h3>🧰 ALNUM DIGITAL — Pesanan Layanan</h3><p>Buka ALNUM DIGITAL untuk memeriksa katalog layanan dan mencatat pesanan seperti print, scan, pengetikan, foto, pulsa, dan paket data. Perbarui status pesanan setelah pekerjaan diproses.</p></div>
+<div class="tile"><h3>🛍️ ALNUM SHOP — Produk dan Stok</h3><p>Tambahkan produk, catat stok masuk, lalu buat pesanan produk pelanggan. Periksa stok dan status pesanan secara berkala.</p></div>
+<div class="tile"><h3>🍎 ALNUM NUTRITION — Produk dan Pelanggan</h3><p>Kelola data produk, pelanggan, dan pesanan melalui modul ALNUM NUTRITION.</p></div>
+<div class="tile"><h3>💰 Keuangan dan 📊 Laporan</h3><p>Catat pengeluaran, utang, dan pembayaran cicilan di menu Keuangan. Buka Laporan untuk melihat rekap transaksi dan mengunduh CSV.</p></div>
+<div class="tile"><h3>💬 Kotak Masuk WhatsApp</h3><p>Periksa kotak masuk WhatsApp di masing-masing modul. Pesan pelanggan ditampilkan sesuai bidang usaha agar lebih mudah ditindaklanjuti.</p></div>
+<div class="tile"><h3>🔐 Backup dan Sinkronisasi Data</h3><p>Buka Pengaturan dan Data untuk mengunduh backup JSON, memulihkan backup, serta memeriksa status koneksi database. Simpan file backup di tempat aman. Sebelum memulihkan backup, pastikan file yang dipilih adalah file ALNUM CENTER yang benar.</p></div>
+<div class="tile"><h3>🆘 Jika Mengalami Kendala</h3><ol><li>Muat ulang aplikasi terlebih dahulu.</li><li>Pastikan koneksi internet aktif jika menggunakan sinkronisasi online.</li><li>Periksa status sinkronisasi pada menu Pengaturan dan Data.</li><li>Jangan menghapus data aplikasi atau browser sebelum membuat backup.</li></ol></div>
 </section></main>
 <aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi">
 <div class="rightbar-mobile-head"><b>Panel Informasi ALNUM CENTER</b><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
@@ -627,9 +638,9 @@ function money(n){return new Intl.NumberFormat('id-ID',{style:'currency',currenc
 function initNav(){
  const nav=document.getElementById('nav');
  if(!nav)return;
- const groups=[['MENU UTAMA',['dashboard']],['PROFIL ALNUM CENTER',['about']],['BIDANG USAHA',['kids','service','shop','nutrition']],['PENGELOLAAN',['finance','reports','notifications']],['PENGATURAN',['settings']]];
- const icons={dashboard:'🏠',kids:'👧',service:'🧰',shop:'🛍️',nutrition:'🍎',finance:'💰',reports:'📊',notifications:'🔔',about:'ℹ️',settings:'⚙️'};
- const labels={dashboard:'Beranda',kids:'ALNUM KIDS',service:'ALNUM DIGITAL',shop:'ALNUM SHOP',nutrition:'ALNUM NUTRITION',finance:'Keuangan',reports:'Laporan',notifications:'Notifikasi',about:'Tentang ALNUM',settings:'Pengaturan'};
+ const groups=[['MENU UTAMA',['dashboard']],['PROFIL ALNUM CENTER',['about']],['BIDANG USAHA',['kids','service','shop','nutrition']],['PENGELOLAAN',['finance','reports','notifications']],['BANTUAN',['help']],['PENGATURAN',['settings']]];
+ const icons={dashboard:'🏠',kids:'👧',service:'🧰',shop:'🛍️',nutrition:'🍎',finance:'💰',reports:'📊',notifications:'🔔',help:'❓',about:'ℹ️',settings:'⚙️'};
+ const labels={dashboard:'Beranda',kids:'ALNUM KIDS',service:'ALNUM DIGITAL',shop:'ALNUM SHOP',nutrition:'ALNUM NUTRITION',finance:'Keuangan',reports:'Laporan',notifications:'Notifikasi',help:'Pusat Bantuan',about:'Tentang ALNUM',settings:'Pengaturan'};
  nav.innerHTML=groups.map(group=>{
   const heading=group[0];
   const buttons=group[1].map(id=>'<button type="button" data-page="'+id+'" class="'+(id==='dashboard'?'active':'')+'" onclick="showPage(\''+id+'\')"><span class="nav-icon">'+icons[id]+'</span><span class="nav-label">'+labels[id]+'</span></button>').join('');
