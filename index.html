@@ -1896,35 +1896,42 @@ try {
 </style>
 
 
-<!-- ALNUM HORIZONTAL BUTTON CLICK FIX -->
-<script id="alnum-horizontal-click-fix-v2">
+<!-- ALNUM HORIZONTAL BUTTON CLICK FIX V3: delegasi klik agar tetap berfungsi setelah render ulang -->
+<style id="alnum-horizontal-click-style-v3">
+.home-shortcut-row{position:relative;z-index:30;pointer-events:auto}
+.home-shortcut-row button{position:relative;z-index:31;pointer-events:auto;cursor:pointer}
+</style>
+<script id="alnum-horizontal-click-fix-v3">
 (function(){
- function bind(){
-  var row=document.querySelector('.home-shortcut-row');
-  if(!row)return;
-  var actions={
-   dashboard:function(){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});},
-   activities:function(){showPage('dashboard');window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},180);},
-   notifications:function(){showPage('notifications');},
-   announcements:function(){showPage('announcements');}
-  };
-  row.querySelectorAll('button[data-alnum-action]').forEach(function(button){
-   var action=button.getAttribute('data-alnum-action');
-   if(!actions[action])return;
-   button.disabled=false;
-   button.style.pointerEvents='auto';
-   button.style.position='relative';
-   button.style.zIndex='5';
-   button.onclick=function(event){
-    event.preventDefault();
-    event.stopPropagation();
-    try{actions[action]();}catch(error){console.error('Navigasi ALNUM:',error);alert('Menu belum dapat dibuka. Silakan muat ulang aplikasi.');}
-   };
-  });
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});
- else bind();
- window.addEventListener('load',bind,{once:true});
+ if(window.__alnumHorizontalNavV3)return;
+ window.__alnumHorizontalNavV3=true;
+ document.addEventListener('click',function(event){
+  var button=event.target&&event.target.closest?event.target.closest('.home-shortcut-row button[data-alnum-action]'):null;
+  if(!button)return;
+  var action=button.getAttribute('data-alnum-action');
+  event.preventDefault();
+  event.stopPropagation();
+  if(typeof event.stopImmediatePropagation==='function')event.stopImmediatePropagation();
+  try{
+   if(action==='dashboard'){
+    if(typeof showPage==='function')showPage('dashboard');
+    window.scrollTo({top:0,behavior:'smooth'});
+   }else if(action==='activities'){
+    if(typeof showPage==='function')showPage('dashboard');
+    window.setTimeout(function(){
+     var target=document.getElementById('homeActivities');
+     if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+    },180);
+   }else if(action==='notifications'){
+    if(typeof showPage==='function')showPage('notifications');
+   }else if(action==='announcements'){
+    if(typeof showPage==='function')showPage('announcements');
+   }
+  }catch(error){
+   console.error('Navigasi horizontal ALNUM:',error);
+   alert('Menu belum dapat dibuka. Muat ulang aplikasi lalu coba kembali.');
+  }
+ },true);
 })();
 </script>
 </body></html>
