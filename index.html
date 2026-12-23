@@ -624,7 +624,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <script>
 const PROGRAMS=[['smart','ALNUM KIDS SMART','Belum TK'],['ceria','ALNUM KIDS CERIA','Sudah TK'],['calistung','ALNUM KIDS CALISTUNG','Baca, tulis, hitung'],['math','ALNUM KIDS MATH','Matematika'],['english','ALNUM KIDS ENGLISH','Bahasa Inggris']];
 const SERVICES=['Print','Fotocopy','Pengetikan','Pulsa Reguler','Paket Data','Cuci Foto','Jasa Desain'];
-const NAV=[['dashboard','🏠 Beranda'],['kids','👧 ALNUM KIDS'],['service','🧰 ALNUM DIGITAL'],['shop','🛍️ ALNUM SHOP'],['nutrition','🍎 ALNUM NUTRITION'],['finance','💰 Keuangan'],['reports','📊 Laporan'],['notifications','🔔 Notifikasi'],['about','ℹ️ Tentang ALNUM'],['settings','⚙️ Pengaturan']];
+const NAV=[['dashboard','🏠 Beranda'],['kids','👧 ALNUM KIDS'],['service','🧰 ALNUM DIGITAL'],['shop','🛍️ ALNUM SHOP'],['nutrition','🍎 ALNUM NUTRITION'],['finance','💰 Keuangan'],['reports','📊 Laporan'],['about','ℹ️ Tentang ALNUM'],['settings','⚙️ Pengaturan']];
 // PERBAIKAN AMAN V64: gabungkan sumber data murid yang sudah ada sebelum migrasi/persist berjalan.
 // Jangan membuat daftar murid contoh dan jangan menganggap array kosong sebagai data final.
 function readStudentArray(key){try{const raw=localStorage.getItem(key);if(!raw)return [];const value=JSON.parse(raw);return Array.isArray(value)?value:[]}catch(e){return []}}
@@ -638,6 +638,15 @@ function migrateServiceCatalog(){const serviceMap=[['Paket Print Dokumen','Print
 function migrateLegacyShopServiceOrders(){const serviceRules=[{re:/paket\s*print|jasa\s*print|print\s*dokumen|jasa\s*cetak/i,service:'Print'},{re:/jasa\s*pengetikan|pengetikan/i,service:'Pengetikan'},{re:/desain\s*digital|jasa\s*desain/i,service:'Jasa Desain'},{re:/paket\s*data/i,service:'Paket Data'},{re:/fotocopy|fotokopi/i,service:'Fotocopy'},{re:/cuci\s*foto/i,service:'Cuci Foto'}];const moved=[],kept=[];for(const order of (DB.shopOrders||[])){const text=[order.product,order.detail,order.service].filter(Boolean).join(' ');const match=serviceRules.find(rule=>rule.re.test(text));if(!match){kept.push(order);continue;}const existing=(DB.serviceOrders||[]).some(x=>String(x.id)===String(order.id)||String(x.no||'')===String(order.no||''));if(!existing)moved.push({...order,service:match.service,detail:order.detail||order.product||match.service,total:+order.total||0,paidAmount:+order.paidAmount||0,paymentStatus:order.paymentStatus||'Belum Lunas',migratedFrom:'ALNUM SHOP'});}if(moved.length){DB.serviceOrders=[...(DB.serviceOrders||[]),...moved];DB.shopOrders=kept;persist();}}
 // PERBAIKAN AMAN: migrasi otomatis dinonaktifkan agar pesanan ALNUM SHOP tidak hilang dari modul asal. Data lama tetap tersimpan dan tidak dipindahkan saat aplikasi dibuka.
 function money(n){return new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0)}function today(){return new Date().toISOString().slice(0,10)}function id(){return Date.now()+Math.floor(Math.random()*1000)}function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function statusTag(s){return `<span class="tag">${safe(s||'Baru')}</span>`}
+/* Pastikan halaman Notifikasi hanya tersedia melalui tombol horizontal Beranda, bukan navigasi vertikal. */
+function removeNotificationsFromVerticalNav(){
+ const nav=document.getElementById('nav');
+ if(!nav)return;
+ nav.querySelectorAll('[data-page="notifications"]').forEach(el=>el.remove());
+ nav.querySelectorAll('button').forEach(btn=>{
+  if((btn.getAttribute('onclick')||'').includes("showPage('notifications')"))btn.remove();
+ });
+}
 function initNav(){
  const nav=document.getElementById('nav');
  if(!nav)return;
@@ -1056,7 +1065,7 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');
  w.document.close();w.print();
 }
-initNav();persist();renderAll();
+initNav();removeNotificationsFromVerticalNav();new MutationObserver(removeNotificationsFromVerticalNav).observe(document.getElementById('nav'),{childList:true,subtree:true});persist();renderAll();
 </script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://pqjfnridfyhxrysqcywz.supabase.co";
