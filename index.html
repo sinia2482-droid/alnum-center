@@ -3427,3 +3427,27 @@ body.alnum-login-active #mainApp{display:none!important}
 #alnumRightbar .right-module-link span{color:#fff!important;font-size:19px!important}
 #alnumRightbar .right-module-link:active{transform:scale(.98)!important}
 #alnumRightbar .right-module-link:focus-visible{outline:3px solid #f5bd42!important;outline-offset:3px!important}
+
+
+<style id="alnum-right-actions-final">
+/* Tombol tindakan panel kanan: tampil tegas dan mudah disentuh */
+#alnumRightbar .right-module-link{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;z-index:5!important;pointer-events:auto!important;
+ align-items:center!important;justify-content:space-between!important;
+ width:100%!important;min-height:48px!important;box-sizing:border-box!important;
+ margin:12px 0 4px!important;padding:12px 14px!important;
+ border:1px solid #245fc4!important;border-radius:12px!important;
+ background:linear-gradient(110deg,#246bd4,#6557c9)!important;
+ color:#fff!important;font-size:13px!important;font-weight:800!important;
+ line-height:1.35!important;text-align:left!important;cursor:pointer!important;
+ -webkit-tap-highlight-color:transparent!important;touch-action:manipulation!important;
+ box-shadow:0 4px 12px #234b9630!important;
+}
+#alnumRightbar .right-module-link span{display:inline-block!important;color:#fff!important;font-size:22px!important;font-weight:900!important}
+#alnumRightbar .right-module-link:active{filter:brightness(.92)!important;transform:scale(.99)!important}
+@media(max-width:1000px){
+ #alnumRightbar .right-card{width:100%!important;display:block!important}
+ #alnumRightbar .right-module-link{min-height:50px!important;font-size:14px!important}
+}
+</style>
