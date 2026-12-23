@@ -3336,5 +3336,71 @@ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibil
 })();
 </script>
 
+
+<!-- ALNUM CENTER: PENGENDALI PANEL KANAN AKTIF -->
+<style id="alnum-right-panel-active-fix">
+@media(max-width:1000px){
+ body>#alnumRightbar.app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(350px,88vw)!important;min-width:0!important;max-width:88vw!important;height:100vh!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;z-index:2147483001!important;margin:0!important;padding:14px!important;background:#f4f7fc!important;border-radius:16px 0 0 16px!important;box-shadow:-12px 0 34px #0f172a45!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important}
+ body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ body>.right-panel-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important;display:block!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+#alnumRightbar .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+#alnumRightbar .right-card,#alnumRightbar .right-card-schedule,#alnumRightbar .right-card-programs{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+#alnumRightbar .right-action{display:flex!important;visibility:visible!important;opacity:1!important}
+</style>
+<script id="alnum-right-panel-active-fix-controller">
+(function(){
+ const panel=()=>document.getElementById('alnumRightbar');
+ const shade=()=>document.querySelector('.right-panel-backdrop');
+ const trigger=()=>document.querySelector('#mainApp .right-panel-toggle');
+ const isMobile=()=>matchMedia('(max-width:1000px)').matches;
+ function clean(el){
+  if(!el)return;
+  ['transform','visibility','pointer-events','position','top','right','bottom','left','width','height','z-index','display','opacity','inset'].forEach(k=>el.style.removeProperty(k));
+ }
+ function place(){
+  const p=panel(),b=shade(),app=document.getElementById('mainApp');
+  if(!p||!app)return;
+  if(isMobile()){
+   if(p.parentElement!==document.body)document.body.appendChild(p);
+  }else{
+   const layout=app.querySelector('.layout');
+   if(layout&&p.parentElement!==layout)layout.appendChild(p);
+   document.body.classList.remove('right-panel-open');
+  }
+  if(b&&b.parentElement!==document.body)document.body.appendChild(b);
+  clean(p);clean(b);
+ }
+ function setOpen(value){
+  place();
+  const open=!!value&&isMobile();
+  document.body.classList.toggle('right-panel-open',open);
+  const t=trigger();if(t)t.setAttribute('aria-expanded',String(open));
+ }
+ function onClick(e){
+  const t=e.target.closest&&e.target.closest('#mainApp .right-panel-toggle');
+  const x=e.target.closest&&e.target.closest('#alnumRightbar .rightbar-mobile-head button');
+  const b=e.target.closest&&e.target.closest('.right-panel-backdrop');
+  if(!t&&!x&&!b)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  if(t)setOpen(!document.body.classList.contains('right-panel-open'));
+  else setOpen(false);
+ }
+ function init(){
+  place();
+  document.addEventListener('click',onClick,true);
+  window.addEventListener('resize',()=>{place();if(!isMobile())setOpen(false)},{passive:true});
+  window.addEventListener('pageshow',place);
+  window.toggleAlnumRightbar=()=>setOpen(!document.body.classList.contains('right-panel-open'));
+  window.closeAlnumRightbar=()=>setOpen(false);
+  if(window.MutationObserver){
+   const mo=new MutationObserver(()=>{if(panel()&&panel().parentElement!==document.body&&isMobile())place()});
+   mo.observe(document.body,{childList:true,subtree:true});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
 </body>
 </html>
