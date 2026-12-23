@@ -1807,6 +1807,96 @@ body>#alnumRightbar .right-action,#mainApp #alnumRightbar .right-action{display:
 })();
 </script>
 
+
+<style id="alnum-right-panel-position-v122">
+/* Panel kanan: desktop selalu di kolom paling kanan; HP berupa drawer dari kanan. */
+@media (min-width:1001px){
+ #mainApp>.layout{
+  display:grid!important;
+  grid-template-columns:250px minmax(0,1fr) 280px!important;
+  gap:16px!important;align-items:start!important;
+ }
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
+ #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important}
+ #mainApp>.layout>#alnumRightbar{
+  grid-column:3!important;grid-row:1!important;position:sticky!important;
+  top:108px!important;right:auto!important;left:auto!important;bottom:auto!important;
+  width:280px!important;min-width:280px!important;max-width:280px!important;
+  height:auto!important;max-height:calc(100vh - 124px)!important;overflow-y:auto!important;
+  display:grid!important;visibility:visible!important;opacity:1!important;
+  transform:none!important;pointer-events:auto!important;margin:0!important;
+ }
+}
+@media (max-width:1000px){
+ body>#alnumRightbar{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(350px,88vw)!important;max-width:88vw!important;height:100dvh!important;
+  max-height:100dvh!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;
+  z-index:2147483001!important;transform:translate3d(110%,0,0)!important;
+  visibility:hidden!important;pointer-events:none!important;
+ }
+ body.right-panel-open>#alnumRightbar{
+  transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;
+ }
+}
+#alnumRightbar .rightbar-mobile-head{display:none!important}
+</style>
+<script id="alnum-right-panel-controller-v122">
+(function(){
+ function panel(){return document.getElementById('alnumRightbar')}
+ function app(){return document.getElementById('mainApp')}
+ function mobile(){return window.matchMedia('(max-width:1000px)').matches}
+ function place(){
+  var p=panel(),a=app();if(!p||!a)return;
+  if(mobile()){
+   if(p.parentElement!==document.body)document.body.appendChild(p);
+  }else{
+   var l=a.querySelector('.layout');
+   if(l&&p.parentElement!==l)l.appendChild(p);
+   document.body.classList.remove('right-panel-open');
+  }
+ }
+ function setOpen(v){
+  place();var opened=!!v&&mobile();
+  document.body.classList.toggle('right-panel-open',opened);
+  var t=document.querySelector('#mainApp .right-panel-toggle');
+  if(t)t.setAttribute('aria-expanded',String(opened));
+ }
+ function cleanDuplicate(){
+  var p=panel();if(!p)return;
+  var keep=p.querySelector('.right-card-programs .right-module-link');if(!keep)return;
+  function norm(el){return String(el.innerText||el.textContent||'').replace(/[\s›>]+/g,' ').trim().toLowerCase()}
+  Array.prototype.slice.call(document.body.querySelectorAll('*')).forEach(function(el){
+   if(!el.isConnected||el===keep||keep.contains(el)||el.contains(keep))return;
+   if(norm(el)!=='buka program kelas')return;
+   var parent=el.parentElement;
+   if(parent&&parent!==document.body&&norm(parent)==='buka program kelas'&&!parent.contains(keep))el=parent;
+   if(el!==keep&&!el.contains(keep))el.remove();
+  });
+  p.querySelectorAll('.right-card-programs .right-module-link').forEach(function(el){if(el!==keep)el.remove()});
+ }
+ function init(){
+  place();cleanDuplicate();
+  document.addEventListener('click',function(e){
+   var t=e.target.closest&&e.target.closest('#mainApp .right-panel-toggle');
+   var x=e.target.closest&&e.target.closest('#alnumRightbar .rightbar-mobile-head button');
+   var b=e.target.closest&&e.target.closest('.right-panel-backdrop');
+   if(t){e.preventDefault();e.stopPropagation();setOpen(!document.body.classList.contains('right-panel-open'))}
+   else if(x||b){e.preventDefault();e.stopPropagation();setOpen(false)}
+  },true);
+  window.addEventListener('resize',function(){place();if(!mobile())setOpen(false)},{passive:true});
+  window.addEventListener('pageshow',function(){place();cleanDuplicate()});
+  window.toggleAlnumRightbar=function(){setOpen(!document.body.classList.contains('right-panel-open'))};
+  window.closeAlnumRightbar=function(){setOpen(false)};
+  if(window.MutationObserver){
+   var pending=false;
+   new MutationObserver(function(){place();if(!pending){pending=true;Promise.resolve().then(function(){pending=false;cleanDuplicate()})}}).observe(document.body,{childList:true,subtree:true});
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
+})();
+</script>
+
 </body></html>');
  w.document.close();w.print();
 }
