@@ -3536,3 +3536,57 @@ body.alnum-login-active #mainApp{display:none!important}
  window.addEventListener('resize',placePanel,{passive:true});
 })();
 </script>
+
+
+<style id="alnum-rightbar-force-inline-v77">
+@media(max-width:1000px){
+ #mainApp .layout>#alnumRightbar.app-rightbar{
+  display:flex!important;flex-direction:column!important;gap:12px!important;
+  position:relative!important;inset:auto!important;transform:none!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  margin:16px 0!important;padding:0 2px 16px!important;
+  background:transparent!important;box-shadow:none!important;border-radius:0!important;
+  z-index:1!important;
+ }
+ #mainApp .layout>#alnumRightbar .right-card{display:block!important;width:100%!important;visibility:visible!important}
+ #mainApp .layout>#alnumRightbar .rightbar-mobile-head{display:none!important}
+}
+</style>
+<script id="alnum-rightbar-force-inline-v77">
+(function(){
+ var tries=0;
+ function pin(){
+  var app=document.getElementById('mainApp');
+  var layout=app&&app.querySelector('.layout');
+  var main=layout&&layout.querySelector('main.main#main');
+  var panel=document.getElementById('alnumRightbar');
+  if(!layout||!main||!panel)return;
+  if(window.innerWidth<=1000){
+   if(panel.parentElement!==layout||main.nextElementSibling!==panel)main.insertAdjacentElement('afterend',panel);
+   panel.removeAttribute('hidden');
+   panel.style.setProperty('display','flex','important');
+   panel.style.setProperty('visibility','visible','important');
+   panel.style.setProperty('opacity','1','important');
+   panel.style.setProperty('transform','none','important');
+   panel.style.setProperty('position','relative','important');
+   panel.style.setProperty('pointer-events','auto','important');
+   document.body.classList.remove('right-panel-open');
+  }
+ }
+ function start(){
+  pin();
+  var app=document.getElementById('mainApp');
+  if(app&&window.MutationObserver){
+   var observer=new MutationObserver(function(){pin();});
+   observer.observe(app,{childList:true,subtree:true});
+  }
+  window.addEventListener('resize',pin,{passive:true});
+  window.addEventListener('pageshow',pin);
+  window.setTimeout(pin,300);
+  window.setTimeout(pin,1000);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
