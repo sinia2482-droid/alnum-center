@@ -616,7 +616,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi">
 <div class="rightbar-mobile-head"><b>Panel Informasi ALNUM CENTER</b><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
 <section class="right-card"><h3>🗓️ Jadwal Kelas</h3><p class="right-lead">Jadwal kegiatan Sabtu dan Minggu.</p><div class="right-action"><span>🕗 Sesi 1</span><b>08.00–10.00 · Smart</b></div><div class="right-action"><span>🕙 Sesi 2</span><b>10.00–12.00 · Ceria / Calistung</b></div><div class="right-action"><span>🕛 Sesi 3</span><b>12.00–14.00 · Math / English</b></div><button class="right-module-link" onclick="closeAlnumRightbar();openAlnumRightPanel('homeSchedule')">Lihat jadwal di beranda <span>›</span></button></section>
-<section class="right-card"><h3>🎓 Program Pendidikan ALNUM</h3><p class="right-lead">Pendampingan belajar dari Pra-TK hingga SMA.</p><div class="right-action"><span>🧸 Pra-TK</span><b>Smart</b></div><div class="right-action"><span>🎨 TK</span><b>Ceria</b></div><div class="right-action"><span>✏️ TK–SD</span><b>Calistung</b></div><div class="right-action"><span>➗ SD–SMA</span><b>Math (Matematika)</b></div><div class="right-action"><span>🌐 SD–SMA</span><b>English (Bahasa Inggris)</b></div></section>
+<section class="right-card"><h3>🎓 Program Pendidikan ALNUM</h3><p class="right-lead">Pendampingan belajar dari Pra-TK hingga SMA.</p><div class="right-action"><span>🧸 Pra-TK</span><b>Smart</b></div><div class="right-action"><span>🎨 TK</span><b>Ceria</b></div><div class="right-action"><span>✏️ SD</span><b>Calistung</b></div><div class="right-action"><span>➗ SD–SMA</span><b>Math (Matematika)</b></div><div class="right-action"><span>🌐 SD–SMA</span><b>English (Bahasa Inggris)</b></div></section>
 </aside></div>
 <footer class="alnum-global-footer"><b>ALNUM CENTER</b><span>Belajar • Berkembang • Bersama</span><div>Tentang Kami · Bantuan · Kontak</div><small>© 2025 ALNUM CENTER. Semua hak dilindungi.</small></footer></div><div id="modalRoot"></div>
 <script>
@@ -970,6 +970,29 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
 })();
 </script>
+
+<!-- ALNUM CENTER V111: pengunci susunan beranda dan panel kanan -->
+<style id="alnum-v111-home-layout">
+@media(min-width:1001px){
+ #mainApp .layout{display:grid!important;grid-template-columns:248px minmax(0,1fr) 292px!important;gap:16px!important;align-items:start!important}
+ #mainApp .layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important}
+ #mainApp .layout>.main{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important}
+ #mainApp .layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:12px!important;display:flex!important;flex-direction:column!important;width:292px!important;min-width:0!important;max-width:292px!important;max-height:calc(100dvh - 24px)!important;overflow-y:auto!important;visibility:visible!important;opacity:1!important;transform:none!important;pointer-events:auto!important;margin:0!important}
+ #mainApp .right-panel-toggle{display:none!important}
+}
+@media(max-width:1000px){
+ #mainApp .layout{display:block!important;width:100%!important}
+ #mainApp .layout>.main{width:100%!important;min-width:0!important}
+ #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;align-items:center!important;margin-left:auto!important}
+ body>#alnumRightbar{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;z-index:2147483001!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease!important}
+ body.right-panel-open>#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ body>.right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:2147483000!important;background:#10233d66!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+#mainApp #dashboard .home-summary-card{display:block!important}
+#mainApp #dashboard .home-summary-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+#mainApp #dashboard .social-right-column{display:none!important}
+</style>
 </body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
