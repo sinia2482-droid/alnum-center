@@ -555,7 +555,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <section id="dashboard" class="page active"><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar • Berkembang • Bersama</p></div></div>
 <div class="home-shortcut-row" aria-label="Navigasi cepat"><button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button><button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button><button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button><button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button></div><div class="home-date-card"><div><span class="home-card-kicker">HARI & TANGGAL</span><strong id="homeDate">Memuat tanggal...</strong></div><span class="home-date-icon">📅</span></div>
 <section class="home-info-card home-summary-card"><h3>📊 Ringkasan Tercatat · Semua Unit ALNUM</h3><div class="home-summary-grid home-business-grid"><div><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></div><div><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></div><div><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></section>
-<div class="home-info-grid"><section class="home-info-card"><h3>🎨 Aktivitas Terkini</h3><div id="homeActivities" class="home-card-content"></div></section><section id="homeSchedule" class="home-info-card home-schedule-card"><h3>🗓️ Jadwal Kelas ALNUM KIDS</h3><div class="home-session-list"><div><b>Sesi 1 · 08.00–10.00</b><strong>Smart</strong></div><div><b>Sesi 2 · 10.00–12.00</b><strong>Ceria · Calistung</strong></div><div><b>Sesi 3 · 12.00–14.00</b><strong>Math · English</strong></div></div><p class="sub">Jadwal kegiatan Sabtu dan Minggu.</p></section></div>
+<div class="home-info-grid"><section id="homeSchedule" class="home-info-card home-schedule-card"><h3>🗓️ Jadwal Kelas ALNUM KIDS</h3><div class="home-session-list"><div><b>Sesi 1 · 08.00–10.00</b><strong>Smart</strong></div><div><b>Sesi 2 · 10.00–12.00</b><strong>Ceria · Calistung</strong></div><div><b>Sesi 3 · 12.00–14.00</b><strong>Math · English</strong></div></div><p class="sub">Jadwal kegiatan Sabtu dan Minggu.</p></section></div>
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
 <div class="dashboard-extra-hidden"><div class="social-layout"><div class="social-main-column"><div class="social-feed-heading"><h3>Aktivitas & Informasi ALNUM CENTER</h3><span>Terbaru</span></div><div id="socialFeed" class="social-feed"></div></div><aside class="social-right-column"><div class="social-panel"><h3>📌 Menu Cepat</h3><button onclick="showPage('kids')">👧 Data siswa & jadwal</button><button onclick="showPage('finance')">💰 Keuangan & pembayaran</button><button onclick="showPage('reports')">📊 Laporan usaha</button><button onclick="showPage('settings')">⚙️ Pengaturan</button></div></aside></div>
 <p class="sub dashboard-summary-label">Ringkasan aktivitas seluruh bidang usaha ALNUM CENTER.</p><div class="cards" id="dashCards"></div><div id="dashOwnerSummary"></div></div></section>
@@ -1981,3 +1981,94 @@ try {
 </style>
 <script id="alnum-panel-horizontal-stability-v2-actions">/* Digantikan oleh binding tombol langsung V3. */</script>
 </body></html>
+
+<!-- ALNUM CENTER V104: perbaikan overlay, tombol horizontal, dan panel kanan -->
+<style id="alnum-v104-overlay-fix">
+/* Backdrop hanya boleh terlihat ketika menu/panel benar-benar dibuka. */
+body:not(.side-menu-open) .side-menu-backdrop{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body:not(.right-panel-open) .right-panel-backdrop{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+@media(max-width:1000px){
+ #mainApp .right-panel-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;position:relative!important;z-index:2147483002!important;pointer-events:auto!important;touch-action:manipulation!important}
+ #mainApp .home-shortcut-row{position:relative!important;z-index:100!important;isolation:isolate!important}
+ #mainApp .home-shortcut-row button{position:relative!important;z-index:101!important;pointer-events:auto!important;touch-action:manipulation!important}
+ body:not(.right-panel-open)>.right-panel-backdrop{display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open>.right-panel-backdrop{display:block!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ body:not(.side-menu-open)>.side-menu-backdrop{display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.side-menu-open>.side-menu-backdrop{display:block!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+</style>
+<script id="alnum-v104-interaction-fix">
+(function(){
+ function initAlnumV104(){
+  /* Bersihkan status overlay yang mungkin tertinggal dari versi sebelumnya. */
+  document.body.classList.remove('side-menu-open','right-panel-open');
+  var side=document.querySelector('#mainApp .app-sidebar');
+  if(side){side.style.transform='';side.style.visibility='';}
+  var menuBtn=document.querySelector('#mainApp .side-menu-toggle');
+  if(menuBtn){
+   menuBtn.onclick=function(e){
+    e.preventDefault();e.stopPropagation();
+    var opened=document.body.classList.toggle('side-menu-open');
+    menuBtn.setAttribute('aria-expanded',String(opened));
+   };
+  }
+  var sideBackdrop=document.querySelector('#mainApp .side-menu-backdrop');
+  if(sideBackdrop)sideBackdrop.onclick=function(){
+   document.body.classList.remove('side-menu-open');
+   if(menuBtn)menuBtn.setAttribute('aria-expanded','false');
+  };
+  var panel=document.getElementById('alnumRightbar');
+  var panelBackdrop=document.querySelector('.right-panel-backdrop');
+  var panelBtn=document.querySelector('#mainApp .right-panel-toggle');
+  function mobile(){return window.matchMedia('(max-width:1000px)').matches;}
+  function placePanel(){
+   if(!panel)return;
+   var layout=document.querySelector('#mainApp .layout');
+   if(mobile()){
+    if(panel.parentElement!==document.body)document.body.appendChild(panel);
+    if(panelBackdrop&&panelBackdrop.parentElement!==document.body)document.body.appendChild(panelBackdrop);
+   }else{
+    if(layout&&panel.parentElement!==layout)layout.appendChild(panel);
+    if(panelBackdrop&&panelBackdrop.parentElement!==document.body)document.body.appendChild(panelBackdrop);
+    document.body.classList.remove('right-panel-open');
+   }
+  }
+  function closePanel(){
+   document.body.classList.remove('right-panel-open');
+   if(panelBtn)panelBtn.setAttribute('aria-expanded','false');
+  }
+  function togglePanel(){
+   placePanel();
+   if(!mobile())return;
+   var opened=document.body.classList.toggle('right-panel-open');
+   if(panelBtn)panelBtn.setAttribute('aria-expanded',String(opened));
+  }
+  window.toggleAlnumRightbar=togglePanel;
+  window.closeAlnumRightbar=closePanel;
+  if(panelBtn)panelBtn.onclick=function(e){e.preventDefault();e.stopPropagation();togglePanel();};
+  if(panelBackdrop)panelBackdrop.onclick=closePanel;
+  if(panel){
+   panel.querySelectorAll('.rightbar-mobile-head button').forEach(function(b){b.onclick=closePanel;});
+  }
+  /* Semua tombol horizontal dipetakan ke halaman/aksi yang benar. */
+  document.querySelectorAll('#mainApp .home-shortcut-row [data-alnum-action]').forEach(function(btn){
+   btn.onclick=function(e){
+    e.preventDefault();e.stopPropagation();
+    var action=btn.getAttribute('data-alnum-action');
+    if(action==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
+    else if(action==='activities'){
+     showPage('dashboard');
+     var target=document.getElementById('homeNotifications')||document.getElementById('dashboard');
+     if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+    }else if(action==='notifications'){showPage('notifications');}
+    else if(action==='announcements'){showPage('announcements');}
+   };
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePanel();document.body.classList.remove('side-menu-open');}});
+  placePanel();
+  window.addEventListener('resize',placePanel,{passive:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAlnumV104,{once:true});
+ else initAlnumV104();
+})();
+</script>
