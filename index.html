@@ -2517,4 +2517,17 @@ body.alnum-login-active #mainApp{display:none!important}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
 </script>
+
+<!-- ALNUM PANEL: KOLOM KANAN DIPAKSA SETELAH KONTEN UTAMA -->
+<style id="alnum-panel-rightmost-final">
+@media(min-width:1001px){
+ #mainApp .layout{display:grid!important;grid-template-columns:minmax(190px,230px) minmax(0,1fr) 260px!important;grid-template-areas:"left center right"!important;align-items:start!important;column-gap:16px!important;width:100%!important;box-sizing:border-box!important}
+ #mainApp .layout>.app-sidebar{grid-area:left!important;grid-column:1!important;grid-row:1!important;order:0!important;min-width:0!important}
+ #mainApp .layout>main#main{grid-area:center!important;grid-column:2!important;grid-row:1!important;order:0!important;min-width:0!important;width:100%!important}
+ #mainApp .layout>#alnumRightbar{grid-area:right!important;grid-column:3!important;grid-row:1!important;order:0!important;justify-self:stretch!important;align-self:start!important;position:sticky!important;inset:auto!important;top:14px!important;width:260px!important;min-width:260px!important;max-width:260px!important;margin:0!important;transform:none!important}
+}
+@media(max-width:1000px){
+ body>#alnumRightbar{position:fixed!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(340px,88vw)!important;max-width:88vw!important;height:100dvh!important;max-height:100dvh!important;z-index:2147483646!important;margin:0!important;border-radius:18px 0 0 18px!important}
+}
+</style>
 </body></html>
