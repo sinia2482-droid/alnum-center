@@ -2486,4 +2486,35 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
 </script>
+
+<!-- ALNUM LOGIN: TOMBOL AKTIF DAN HALAMAN TANPA GULIR -->
+<style id="alnum-login-screen-fix">
+html:has(body.alnum-login-active),body.alnum-login-active{height:100%!important;min-height:100%!important;overflow:hidden!important}
+body.alnum-login-active{margin:0!important;padding:0!important}
+body.alnum-login-active #loginScreen{position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;min-height:100dvh!important;max-height:100dvh!important;box-sizing:border-box!important;overflow-y:auto!important;overscroll-behavior:contain!important;display:flex!important;align-items:center!important;justify-content:center!important;padding:16px!important}
+body.alnum-login-active #loginScreen .login-card{width:min(430px,100%)!important;max-height:calc(100dvh - 32px)!important;overflow-y:auto!important;box-sizing:border-box!important;margin:auto!important}
+body.alnum-login-active #mainApp{display:none!important}
+@media(max-height:650px){body.alnum-login-active #loginScreen{align-items:flex-start!important}body.alnum-login-active #loginScreen .login-card{margin:12px auto!important}}
+</style>
+<script id="alnum-login-button-controller">
+(function(){
+ function setup(){
+  var login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
+  var btn=document.getElementById('loginSubmit'),email=document.getElementById('loginUser'),pass=document.getElementById('loginPass');
+  function syncMode(){
+   var active=!!login&&getComputedStyle(login).display!=='none';
+   document.body.classList.toggle('alnum-login-active',active);
+   if(active&&app)app.style.display='none';
+  }
+  if(btn){btn.type='button';btn.addEventListener('click',function(e){e.preventDefault();if(typeof window.loginAlnum==='function')window.loginAlnum();},true);}
+  if(pass)pass.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(typeof window.loginAlnum==='function')window.loginAlnum();}});
+  if(email)email.setAttribute('autocomplete','username');
+  if(pass)pass.setAttribute('autocomplete','current-password');
+  syncMode();
+  if(login&&window.MutationObserver){new MutationObserver(syncMode).observe(login,{attributes:true,attributeFilter:['style','class']});}
+  window.addEventListener('pageshow',syncMode);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
+})();
+</script>
 </body></html>
