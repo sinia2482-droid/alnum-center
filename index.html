@@ -526,7 +526,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
  .brand-header:before{left:174px}
 }
 </style>
-</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button class="btn" onclick="loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
+</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
   <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar • Berkembang • Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
@@ -1368,14 +1368,30 @@ function initSupabaseAuth(){
 }
 function showLoginError(message){const el=document.getElementById('loginError');el.textContent=message;el.style.display='block';}
 async function loginAlnum(){
- const email=document.getElementById('loginUser').value.trim(),password=document.getElementById('loginPass').value;
- if(!initSupabaseAuth()) return showLoginError('Layanan login belum dapat dihubungi. Periksa koneksi internet.');
- if(!email||!password) return showLoginError('Masukkan email dan password pengelola.');
- const {error}=await supabaseClient.auth.signInWithPassword({email,password});
- if(error) return showLoginError('Login gagal: '+error.message);
- document.getElementById('loginError').style.display='none';
- document.getElementById('loginScreen').style.display='none';
- document.getElementById('mainApp').style.display='block';
+ const emailInput=document.getElementById('loginUser');
+ const passwordInput=document.getElementById('loginPass');
+ const button=document.getElementById('loginSubmit');
+ const email=emailInput?emailInput.value.trim():'';
+ const password=passwordInput?passwordInput.value:'';
+ const errorBox=document.getElementById('loginError');
+ if(!email||!password){showLoginError('Masukkan email dan password pengelola.');return;}
+ if(button){button.disabled=true;button.textContent='⏳ Memeriksa akun...';}
+ try{
+  if(!initSupabaseAuth()) throw new Error('Layanan login belum siap. Periksa koneksi internet lalu muat ulang halaman.');
+  const result=await supabaseClient.auth.signInWithPassword({email,password});
+  if(result.error) throw result.error;
+  if(errorBox)errorBox.style.display='none';
+  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
+  if(login)login.style.display='none';
+  if(app)app.style.display='block';
+ }catch(error){
+  console.error('Login ALNUM gagal:',error);
+  let message=error&&error.message?error.message:'Terjadi kendala saat login.';
+  if(message==='Failed to fetch'||message.includes('NetworkError')) message='Tidak dapat terhubung ke layanan login. Periksa internet lalu coba lagi.';
+  showLoginError('Login belum berhasil: '+message);
+ }finally{
+  if(button){button.disabled=false;button.textContent='🔐 Masuk ke Dashboard';}
+ }
 }
 async function logoutAlnum(){if(supabaseClient) await supabaseClient.auth.signOut();document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='flex';document.getElementById('loginPass').value='';}
 async function requestAlnumPasswordReset(){
