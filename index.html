@@ -939,4 +939,22 @@ body:not(.right-panel-open) .right-panel-backdrop{opacity:0!important;visibility
 #dashboard .home-summary-card{display:block!important}
 #dashboard .home-business-grid{display:grid!important}
 </style>
+
+
+<style id="alnum-home-summary-cleanup-v108">
+/* V108: paksa sembunyikan seluruh kelompok statistik tambahan yang ditandai pengguna.
+   Hanya tampilan Beranda yang disembunyikan; elemen/data dan modul lain tetap utuh. */
+body #mainApp #dashboard > .dashboard-extra-hidden,
+body #mainApp #dashboard > .dashboard-extra-hidden #dashCards,
+body #mainApp #dashboard > .dashboard-extra-hidden #dashOwnerSummary {
+  display: none !important;
+  visibility: hidden !important;
+  max-height: 0 !important;
+  height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+</style>
+
 </body></html>
