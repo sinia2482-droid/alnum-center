@@ -2572,8 +2572,16 @@ body.alnum-login-active #mainApp{display:none!important}
    var btn=e.target&&e.target.closest?e.target.closest('#mainApp .home-shortcut-row button[data-alnum-action]'):null;
    if(!btn)return;
    var action=btn.getAttribute('data-alnum-action');
-   if(action!=='notifications'&&action!=='announcements')return;
+   if(!['dashboard','activities','notifications','announcements'].includes(action))return;
    e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+   if(action==='activities'){
+    var modal=document.getElementById('alnum-activity-modal');
+    var content=document.getElementById('alnumActivityContent');
+    var feed=document.getElementById('socialFeed');
+    if(content)content.innerHTML=feed&&feed.innerHTML.trim()?feed.innerHTML:'<p style="padding:14px;background:#f4f7fb;border-radius:10px;color:#64748b">Belum ada aktivitas terbaru yang dipublikasikan.</p>';
+    if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
+    return;
+   }
    if(typeof window.showPage==='function')window.showPage(action);
    else{
     document.querySelectorAll('#mainApp .page').forEach(function(p){p.classList.toggle('active',p.id===action);});
@@ -2585,6 +2593,11 @@ body.alnum-login-active #mainApp{display:none!important}
   place();
   window.addEventListener('resize',place,{passive:true});
   window.addEventListener('orientationchange',place,{passive:true});
+  window.addEventListener('pageshow',place);
+  if(window.visualViewport)window.visualViewport.addEventListener('resize',place,{passive:true});
+  var panelMedia=window.matchMedia('(max-width:1000px)');
+  if(panelMedia.addEventListener)panelMedia.addEventListener('change',place);
+  else if(panelMedia.addListener)panelMedia.addListener(place);
   if(window.MutationObserver){
    var observer=new MutationObserver(function(){place();});
    observer.observe(app,{childList:true,subtree:true});
