@@ -967,6 +967,86 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
 body.alnum-authenticated #loginScreen{display:none!important;visibility:hidden!important;pointer-events:none!important}
 body.alnum-authenticated #mainApp{display:block!important;visibility:visible!important;pointer-events:auto!important}
 </style>
+
+<style id="alnum-sidebar-neat-layout">
+/* Penataan sisi kiri: konsisten tanpa mengubah menu atau data. */
+#mainApp .layout>.app-sidebar{
+  box-sizing:border-box!important;
+  width:258px!important;min-width:258px!important;max-width:258px!important;
+  padding:16px 12px 20px!important;
+  background:linear-gradient(180deg,#ffffff 0%,#f7faff 100%)!important;
+  border-right:1px solid #dce6f3!important;
+  box-shadow:3px 0 16px rgba(24,65,130,.06)!important;
+  scrollbar-width:thin;scrollbar-color:#c8d7ec transparent;
+}
+#mainApp .app-sidebar .sidebar-profile{
+  gap:7px!important;padding:14px 8px 15px!important;margin:0 0 10px!important;
+  border:1px solid #e4edf8!important;border-radius:14px!important;
+  background:linear-gradient(145deg,#f5f9ff,#fff)!important;
+}
+#mainApp .app-sidebar .sidebar-profile img,
+#mainApp .app-sidebar .sidebar-profile .manager-profile-placeholder{
+  width:76px!important;height:76px!important;border:3px solid #d9e8fb!important;
+  box-shadow:0 3px 10px rgba(23,69,143,.10)!important;
+}
+#mainApp .app-sidebar .sidebar-profile b{font-size:13px!important;color:#17458f!important}
+#mainApp .app-sidebar .sidebar-profile .btn{
+  max-width:100%!important;white-space:normal!important;text-align:center!important;
+  background:#eaf2ff!important;color:#17458f!important;border:1px solid #d8e6fa!important;
+}
+#mainApp .app-sidebar .sidebar-brand{
+  padding:12px 13px!important;margin:0 0 10px!important;
+  border:0!important;border-radius:12px!important;
+  background:#edf4ff!important;color:#17458f!important;
+}
+#mainApp .app-sidebar .sidebar-brand b{font-size:14px!important;letter-spacing:.45px!important}
+#mainApp .app-sidebar .sidebar-brand small{font-size:10px!important;color:#60789c!important;line-height:1.4!important}
+#mainApp .app-sidebar .group{margin:12px 8px 8px!important}
+#mainApp .app-sidebar #nav{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:4px!important}
+#mainApp .app-sidebar #nav .nav-group-label{
+  padding:12px 10px 4px!important;color:#8294ad!important;
+  font-size:9px!important;letter-spacing:1.05px!important;
+}
+#mainApp .app-sidebar #nav button{
+  width:100%!important;min-height:43px!important;padding:6px 9px!important;
+  display:flex!important;align-items:center!important;gap:10px!important;
+  border:1px solid transparent!important;border-radius:11px!important;
+  color:#344761!important;font-size:12px!important;line-height:1.25!important;
+  text-align:left!important;background:transparent!important;
+}
+#mainApp .app-sidebar #nav button .nav-icon{
+  width:31px!important;height:31px!important;flex:0 0 31px!important;
+  border-radius:9px!important;background:#edf3fb!important;font-size:17px!important;
+}
+#mainApp .app-sidebar #nav button:hover{
+  background:#f0f6ff!important;border-color:#e0ebfa!important;color:#17458f!important;
+}
+#mainApp .app-sidebar #nav button.active{
+  background:#e8f1ff!important;border-color:#d5e5fb!important;
+  color:#124d9f!important;font-weight:800!important;
+}
+#mainApp .app-sidebar #nav button.active .nav-icon{background:#d5e6ff!important}
+#mainApp .app-sidebar #nav button.nav-logout{
+  margin-top:8px!important;background:#fff7f6!important;border-color:#fee2df!important;color:#a52a22!important;
+}
+#mainApp .app-sidebar .footer{
+  margin:14px 6px 0!important;padding:10px 8px 0!important;
+  border-top:1px solid #e5edf7!important;color:#8292a8!important;
+  line-height:1.45!important;text-align:center!important;
+}
+@media(max-width:800px){
+ #mainApp .layout>.app-sidebar{
+  width:min(292px,86vw)!important;min-width:0!important;max-width:86vw!important;
+  top:0!important;bottom:0!important;height:100dvh!important;
+  padding:calc(12px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;overscroll-behavior:contain!important;
+  border-right:1px solid #dce6f3!important;border-radius:0 18px 18px 0!important;
+ }
+ #mainApp .app-sidebar .sidebar-profile img,
+ #mainApp .app-sidebar .sidebar-profile .manager-profile-placeholder{width:70px!important;height:70px!important}
+ #mainApp .app-sidebar #nav button{min-height:44px!important;font-size:13px!important}
+}
+</style>
 </body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
