@@ -917,6 +917,50 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
 })();
 </script>
 
+
+<style id="alnum-login-modern-v1">
+/* Halaman login baru ALNUM CENTER — hanya tampilan, ID dan autentikasi tetap */
+#loginScreen{
+ position:fixed!important;inset:0!important;z-index:2147483000!important;
+ width:100vw!important;min-height:100dvh!important;height:100dvh!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow-y:auto!important;padding:28px!important;box-sizing:border-box!important;
+ background:radial-gradient(circle at 12% 18%,#3678c7 0,transparent 28%),
+ radial-gradient(circle at 90% 82%,#19a88c 0,transparent 27%),
+ linear-gradient(135deg,#071c3d 0%,#123d73 52%,#09294d 100%)!important;
+}
+#loginScreen:before,#loginScreen:after{content:"";position:fixed;border:1px solid #ffffff20;border-radius:50%;pointer-events:none}
+#loginScreen:before{width:440px;height:440px;left:-170px;bottom:-210px;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff06}
+#loginScreen:after{width:360px;height:360px;right:-120px;top:-160px;box-shadow:0 0 0 32px #ffffff08,0 0 0 70px #ffffff05}
+#loginScreen .login-card{
+ position:relative!important;z-index:2!important;width:min(460px,100%)!important;
+ max-width:460px!important;max-height:calc(100dvh - 36px)!important;overflow-y:auto!important;
+ margin:auto!important;padding:34px 34px 28px!important;box-sizing:border-box!important;
+ border:1px solid #ffffffb8!important;border-top:5px solid #f5c451!important;
+ border-radius:26px!important;background:linear-gradient(155deg,#fff 0%,#f7faff 100%)!important;
+ box-shadow:0 24px 70px #020e2790!important;text-align:center!important;
+}
+#loginScreen .login-logo{display:block!important;width:94px!important;height:94px!important;object-fit:contain!important;margin:0 auto 13px!important;padding:9px!important;border-radius:22px!important;background:#edf4ff!important;box-shadow:0 6px 20px #173c7018!important}
+#loginScreen .login-card h1{margin:0!important;color:#123d75!important;font-size:27px!important;font-weight:900!important;letter-spacing:1.1px!important}
+#loginScreen .login-card>b{display:inline-block!important;margin:9px 0 7px!important;padding:6px 14px!important;border-radius:30px!important;background:#e9f3ff!important;color:#17549a!important;font-size:12px!important;letter-spacing:.7px!important;text-transform:uppercase!important}
+#loginScreen .login-card>p{margin:8px auto 22px!important;max-width:330px!important;color:#64748b!important;font-size:13px!important;line-height:1.65!important}
+#loginScreen .form{text-align:left!important;display:flex!important;flex-direction:column!important;gap:9px!important}
+#loginScreen .form label{margin:5px 0 0!important;color:#253b59!important;font-size:12px!important;font-weight:800!important}
+#loginScreen .form input{width:100%!important;min-height:49px!important;padding:12px 14px!important;border:1px solid #d6e1ef!important;border-radius:12px!important;background:#fff!important;color:#172b46!important;font-size:14px!important;box-sizing:border-box!important;outline:none!important}
+#loginScreen .form input:focus{border-color:#347fd0!important;box-shadow:0 0 0 3px #347fd020!important}
+#loginScreen #loginSubmit{width:100%!important;min-height:51px!important;margin-top:12px!important;border:0!important;border-radius:13px!important;background:linear-gradient(105deg,#1557a8,#287ed0)!important;color:#fff!important;font-size:14px!important;font-weight:800!important;box-shadow:0 8px 18px #1557a83b!important}
+#loginScreen #loginSubmit:active{transform:translateY(1px)!important}
+#loginScreen .login-forgot{width:100%!important;min-height:42px!important;margin-top:2px!important;border:1px solid #dce7f4!important;border-radius:12px!important;background:#f4f8fd!important;color:#31577f!important;font-weight:700!important}
+#loginScreen .login-hint{margin:17px 0 0!important;padding-top:14px!important;border-top:1px solid #e5edf6!important;color:#8290a3!important;font-size:10px!important;line-height:1.5!important}
+#loginScreen .login-error{margin-top:12px!important;padding:10px 12px!important;border-radius:10px!important;font-size:12px!important;line-height:1.5!important}
+@media(max-width:600px){
+ #loginScreen{padding:16px!important;align-items:center!important}
+ #loginScreen .login-card{padding:27px 22px 22px!important;border-radius:22px!important;max-height:calc(100dvh - 28px)!important}
+ #loginScreen .login-logo{width:82px!important;height:82px!important}
+ #loginScreen .login-card h1{font-size:24px!important}
+}
+</style>
+
 </body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
