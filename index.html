@@ -751,7 +751,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <div class="tile"><h3>🆘 Jika Mengalami Kendala</h3><ol><li>Muat ulang aplikasi terlebih dahulu.</li><li>Pastikan koneksi internet aktif jika menggunakan sinkronisasi online.</li><li>Periksa status sinkronisasi pada menu Pengaturan dan Data.</li><li>Jangan menghapus data aplikasi atau browser sebelum membuat backup.</li></ol></div>
 </section></main>
 <aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi">
-<div class="rightbar-mobile-head"><b>Panel Informasi ALNUM CENTER</b><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
+<div class="rightbar-mobile-head"><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
 <section class="right-card right-card-schedule"><h3>🗓️ Jadwal Siswa ALNUM KIDS</h3><p class="right-lead"><b>Hari belajar: Sabtu dan Minggu</b><br>Jadwal berlaku untuk kedua hari.</p><div class="right-action"><span>🕗 08.00–10.00</span><b>SESI 1 · SMART<br>Pra-TK</b></div><div class="right-action"><span>🕙 10.00–12.00</span><b>SESI 2 · CERIA<br>TK</b></div><div class="right-action"><span>🕙 10.00–12.00</span><b>SESI 2 · CALISTUNG<br>TK / SD</b></div><div class="right-action"><span>🕛 12.00–14.00</span><b>SESI 3 · MATH<br>Matematika · SD–SMA</b></div><div class="right-action"><span>🕛 12.00–14.00</span><b>SESI 3 · ENGLISH<br>Bahasa Inggris · SD–SMA</b></div><p class="right-lead">Total kegiatan: 08.00–14.00 WITA.</p><button class="right-module-link" onclick="navigateRightbarTarget('dashboard','homeSchedule')">Buka Jadwal Siswa <span>›</span></button></section>
 <section class="right-card right-card-programs"><h3>🎓 Program Kelas</h3><p class="right-lead">Pilih program belajar sesuai tahap pendidikan siswa.</p><div class="right-action"><span>🧸 Pra-TK</span><b>Smart</b></div><div class="right-action"><span>🎨 TK</span><b>Ceria</b></div><div class="right-action"><span>✏️ TK/SD</span><b>Calistung</b></div><div class="right-action"><span>➗ SD–SMA</span><b>Math (Matematika)</b></div><div class="right-action"><span>🌐 SD–SMA</span><b>English (Bahasa Inggris)</b></div><button class="right-module-link" onclick="navigateRightbarTarget('kids','programTiles')">Buka Program Kelas <span>›</span></button></section>
 </aside></div>
@@ -1624,7 +1624,43 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!w)return alert('Izinkan pop-up untuk mencetak.');
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'
+<script id="alnum-final-program-link-cleaner-v128">
+(function(){
+  function clean(){
+    var panel=document.getElementById('alnumRightbar');
+    if(!panel)return;
+    var keep=panel.querySelector('.right-card-programs .right-module-link');
+    if(!keep)return;
+    function norm(el){
+      return String(el.innerText||el.textContent||'')
+        .replace(/[›>]/g,' ')
+        .replace(/\s+/g,' ')
+        .trim().toLowerCase();
+    }
+    var nodes=[].slice.call(document.querySelectorAll('button,a,[role="button"],.right-module-link'));
+    nodes.forEach(function(el){
+      if(el===keep || keep.contains(el) || el.contains(keep))return;
+      if(norm(el)==='buka program kelas')el.remove();
+    });
+    var inside=[].slice.call(panel.querySelectorAll('.right-card-programs .right-module-link'));
+    inside.forEach(function(el){if(el!==keep)el.remove();});
+  }
+  clean();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);
+  window.addEventListener('load',clean);
+  if(window.MutationObserver){
+    var queued=false;
+    new MutationObserver(function(){
+      if(queued)return;
+      queued=true;
+      Promise.resolve().then(function(){queued=false;clean();});
+    }).observe(document.body,{childList:true,subtree:true});
+  }
+})();
+</script>
+
+</body></html>');
  w.document.close();w.print();
 }
 </script>
