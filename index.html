@@ -526,6 +526,32 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
  .brand-header:before{left:174px}
 }
 </style>
+<style id="alnum-right-panel-position-final">
+/* Panel kanan: kolom kanan pada layar lebar, laci dari sisi kanan pada HP. */
+@media (min-width:1101px){
+  .layout{display:grid!important;grid-template-columns:250px minmax(0,1fr) 280px!important;gap:16px!important;align-items:start!important}
+  .layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
+  .layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important}
+  .layout>.app-rightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:108px!important;display:grid!important;grid-template-columns:1fr!important;width:100%!important;min-width:0!important;align-self:start!important;transform:none!important}
+}
+@media (min-width:801px) and (max-width:1100px){
+  .layout{display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;gap:13px!important}
+  .layout>.app-sidebar{grid-column:1!important;grid-row:1 / span 2!important}
+  .layout>.main{grid-column:2!important;grid-row:1!important}
+  .layout>.app-rightbar{grid-column:2!important;grid-row:2!important;position:static!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;width:auto!important}
+}
+@media (max-width:800px){
+  .layout{display:block!important;padding:10px!important}
+  .layout>.app-sidebar{position:fixed!important}
+  .layout>.main{width:100%!important;min-width:0!important}
+  .layout>.app-rightbar{position:fixed!important;z-index:2147483000!important;top:0!important;right:0!important;left:auto!important;bottom:0!important;width:min(88vw,360px)!important;max-width:360px!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;gap:12px!important;margin:0!important;padding:14px!important;background:#f4f7fc!important;box-shadow:-10px 0 32px #0f172a30!important;border-radius:16px 0 0 16px!important;transform:translateX(110%)!important;transition:transform .22s ease!important}
+  body.right-panel-open .layout>.app-rightbar{transform:translateX(0)!important}
+  .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+  .right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:2147482999!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important}
+  body.right-panel-open .right-panel-backdrop{opacity:1!important;visibility:visible!important}
+  .right-panel-toggle{display:inline-flex!important;position:relative!important;z-index:2147482000!important}
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button class="btn" onclick="loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button><div style="margin-top:18px;padding:14px;border:2px dashed #2b8bcb;border-radius:14px;background:#f0f8ff"><b>Data siswa hilang?</b><p style="font-size:13px;margin:7px 0">Pulihkan langsung dari file cadangan tanpa masuk dashboard.</p><label class="btn primary" for="restoreFileLogin" style="display:block;text-align:center;cursor:pointer">📂 Pilih Backup dan Pulihkan Data</label><input id="restoreFileLogin" type="file" accept="application/json,.json" style="display:none" onchange="restoreData(event)"></div></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
