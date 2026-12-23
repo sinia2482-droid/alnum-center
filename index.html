@@ -1155,7 +1155,8 @@ initNav();removeNotificationsFromVerticalNav();new MutationObserver(removeNotifi
   window.addEventListener('resize',function(){place();if(!mobile())close();},{passive:true});
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
-
+})();
+</script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://pqjfnridfyhxrysqcywz.supabase.co";
