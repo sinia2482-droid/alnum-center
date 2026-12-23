@@ -2029,138 +2029,39 @@ try {
 }
 </style>
 <script id="alnum-panel-horizontal-stability-v2-actions">/* Digantikan oleh binding tombol langsung V3. */</script>
-</body></html>
 
-<!-- ALNUM CENTER V104: perbaikan overlay, tombol horizontal, dan panel kanan -->
-<style id="alnum-v104-overlay-fix">
-/* Backdrop hanya boleh terlihat ketika menu/panel benar-benar dibuka. */
-body:not(.side-menu-open) .side-menu-backdrop{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-body:not(.right-panel-open) .right-panel-backdrop{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
-@media(max-width:1000px){
- #mainApp .right-panel-toggle{display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:42px!important;position:relative!important;z-index:2147483002!important;pointer-events:auto!important;touch-action:manipulation!important}
- #mainApp .home-shortcut-row{position:relative!important;z-index:100!important;isolation:isolate!important}
- #mainApp .home-shortcut-row button{position:relative!important;z-index:101!important;pointer-events:auto!important;touch-action:manipulation!important}
- body:not(.right-panel-open)>.right-panel-backdrop{display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
- body.right-panel-open>.right-panel-backdrop{display:block!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
- body:not(.side-menu-open)>.side-menu-backdrop{display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
- body.side-menu-open>.side-menu-backdrop{display:block!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+<!-- ALNUM CENTER V105: beranda ringkas 4 modul, panel kanan desktop, sembunyikan kontrol backup -->
+<style id="alnum-v105-clean-dashboard">
+@media(min-width:1001px){
+ #mainApp .layout{display:grid!important;grid-template-columns:258px minmax(420px,1fr) 292px!important;gap:16px!important;align-items:start!important;padding:0 16px 16px!important}
+ #mainApp .layout>.app-sidebar{grid-column:1!important;grid-row:1!important;width:258px!important;min-width:0!important}
+ #mainApp .layout>.main{grid-column:2!important;grid-row:1!important;width:100%!important;min-width:0!important;max-width:none!important;padding:4px!important;margin:0!important}
+ #mainApp .layout>.app-rightbar{grid-column:3!important;grid-row:1!important;display:grid!important;position:sticky!important;top:16px!important;width:292px!important;min-width:0!important;align-self:start!important}
 }
+#mainApp header.brand-header{display:flex!important;align-items:center!important;gap:12px!important}
+#mainApp header.brand-header .right-panel-toggle{margin-left:auto!important;flex:0 0 auto!important}
+#mainApp #dashboard .home-date-card,#mainApp #dashboard .home-info-grid,#mainApp #dashboard>.home-info-card:not(.home-summary-card),#mainApp #dashboard .dashboard-extra-hidden{display:none!important}
+#mainApp #dashboard .home-summary-card{display:block!important;margin:14px 0!important}
+#mainApp #dashboard .home-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#mainApp #dashboard .home-summary-grid>div{min-height:112px!important;align-content:center!important}
+#mainApp #dashboard .home-summary-grid>div strong{font-size:20px!important}
+@media(max-width:700px){#mainApp #dashboard .home-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#mainApp #dashboard .home-summary-grid>div{padding:10px!important;min-height:104px!important}}
 </style>
-<script id="alnum-v104-interaction-fix">
+<script id="alnum-v105-remove-backup-ui">
 (function(){
- function initAlnumV104(){
-  /* Bersihkan status overlay yang mungkin tertinggal dari versi sebelumnya. */
-  document.body.classList.remove('side-menu-open','right-panel-open');
-  var side=document.querySelector('#mainApp .app-sidebar');
-  if(side){side.style.transform='';side.style.visibility='';}
-  var menuBtn=document.querySelector('#mainApp .side-menu-toggle');
-  if(menuBtn){
-   menuBtn.onclick=function(e){
-    e.preventDefault();e.stopPropagation();
-    var opened=document.body.classList.toggle('side-menu-open');
-    menuBtn.setAttribute('aria-expanded',String(opened));
-   };
+ function cleanAlnumExtraControls(){
+  var login=document.getElementById('loginScreen');
+  if(login){
+   var restoreLabel=Array.from(login.querySelectorAll('label')).find(function(el){return /Pilih Backup dan Pulihkan Data/i.test(el.textContent||'');});
+   if(restoreLabel&&restoreLabel.parentElement)restoreLabel.parentElement.remove();
   }
-  var sideBackdrop=document.querySelector('#mainApp .side-menu-backdrop');
-  if(sideBackdrop)sideBackdrop.onclick=function(){
-   document.body.classList.remove('side-menu-open');
-   if(menuBtn)menuBtn.setAttribute('aria-expanded','false');
-  };
-  var panel=document.getElementById('alnumRightbar');
-  var panelBackdrop=document.querySelector('.right-panel-backdrop');
-  var panelBtn=document.querySelector('#mainApp .right-panel-toggle');
-  function mobile(){return window.matchMedia('(max-width:1000px)').matches;}
-  function placePanel(){
-   if(!panel)return;
-   var layout=document.querySelector('#mainApp .layout');
-   if(mobile()){
-    if(panel.parentElement!==document.body)document.body.appendChild(panel);
-    if(panelBackdrop&&panelBackdrop.parentElement!==document.body)document.body.appendChild(panelBackdrop);
-   }else{
-    if(layout&&panel.parentElement!==layout)layout.appendChild(panel);
-    if(panelBackdrop&&panelBackdrop.parentElement!==document.body)document.body.appendChild(panelBackdrop);
-    document.body.classList.remove('right-panel-open');
-   }
-  }
-  function closePanel(){
-   document.body.classList.remove('right-panel-open');
-   if(panelBtn)panelBtn.setAttribute('aria-expanded','false');
-  }
-  function togglePanel(){
-   placePanel();
-   if(!mobile())return;
-   var opened=document.body.classList.toggle('right-panel-open');
-   if(panelBtn)panelBtn.setAttribute('aria-expanded',String(opened));
-  }
-  window.toggleAlnumRightbar=togglePanel;
-  window.closeAlnumRightbar=closePanel;
-  if(panelBtn)panelBtn.onclick=function(e){e.preventDefault();e.stopPropagation();togglePanel();};
-  if(panelBackdrop)panelBackdrop.onclick=closePanel;
-  if(panel){
-   panel.querySelectorAll('.rightbar-mobile-head button').forEach(function(b){b.onclick=closePanel;});
-  }
-  /* Semua tombol horizontal dipetakan ke halaman/aksi yang benar. */
-  document.querySelectorAll('#mainApp .home-shortcut-row [data-alnum-action]').forEach(function(btn){
-   btn.onclick=function(e){
-    e.preventDefault();e.stopPropagation();
-    var action=btn.getAttribute('data-alnum-action');
-    if(action==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
-    else if(action==='activities'){
-     showPage('dashboard');
-     var target=document.getElementById('homeNotifications')||document.getElementById('dashboard');
-     if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
-    }else if(action==='notifications'){showPage('notifications');}
-    else if(action==='announcements'){showPage('announcements');}
-   };
-  });
-  document.addEventListener('keydown',function(e){if(e.key==='Escape'){closePanel();document.body.classList.remove('side-menu-open');}});
-  placePanel();
-  window.addEventListener('resize',placePanel,{passive:true});
+  var settings=document.getElementById('settings');
+  if(settings)Array.from(settings.querySelectorAll('.tile')).forEach(function(tile){var h=tile.querySelector('h3');if(h&&/^Backup Data$/i.test((h.textContent||'').trim()))tile.remove();});
+  var help=document.getElementById('help');
+  if(help)Array.from(help.querySelectorAll('.tile')).forEach(function(tile){var h=tile.querySelector('h3');if(h&&/Backup dan Sinkronisasi Data/i.test(h.textContent||''))tile.remove();});
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initAlnumV104,{once:true});
- else initAlnumV104();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanAlnumExtraControls,{once:true});else cleanAlnumExtraControls();
 })();
 </script>
 
-
-<!-- ALNUM LOGIN CLICK RECOVERY: binding langsung untuk tombol Masuk -->
-<script id="alnum-login-click-recovery-v1">
-(function(){
-  function bindAlnumLogin(){
-    var screen=document.getElementById('loginScreen');
-    if(!screen)return;
-    var buttons=screen.querySelectorAll('.login-card .form button');
-    var loginButton=null;
-    buttons.forEach(function(button){
-      if(!button.classList.contains('login-forgot'))loginButton=button;
-    });
-    if(!loginButton||loginButton.dataset.alnumLoginBound==='yes')return;
-    loginButton.dataset.alnumLoginBound='yes';
-    loginButton.type='button';
-    loginButton.removeAttribute('onclick');
-    loginButton.addEventListener('click',async function(event){
-      event.preventDefault();
-      event.stopPropagation();
-      var errorBox=document.getElementById('loginError');
-      loginButton.disabled=true;
-      var originalText=loginButton.textContent;
-      loginButton.textContent='Memeriksa login...';
-      if(errorBox){errorBox.style.display='none';errorBox.textContent='';}
-      try{
-        if(typeof window.loginAlnum!=='function'){
-          throw new Error('Fungsi login belum termuat. Muat ulang halaman aplikasi.');
-        }
-        await window.loginAlnum();
-      }catch(error){
-        if(errorBox){errorBox.textContent='Login belum berhasil: '+(error&&error.message?error.message:'Terjadi kendala.');errorBox.style.display='block';}
-        else alert('Login belum berhasil: '+(error&&error.message?error.message:'Terjadi kendala.'));
-      }finally{
-        loginButton.disabled=false;
-        loginButton.textContent=originalText;
-      }
-    },{passive:false});
-  }
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindAlnumLogin,{once:true});
-  else bindAlnumLogin();
-})();
-</script>
+</body></html>
