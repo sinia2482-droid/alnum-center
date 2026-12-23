@@ -1704,60 +1704,73 @@ body>#alnumRightbar .right-action,#mainApp #alnumRightbar .right-action{display:
 </script>
 
 
-<!-- ALNUM CENTER V99: bersihkan gaya inline lama agar panel dapat dibuka -->
-<script id="alnum-v99-right-panel-fix">
+<!-- ALNUM CENTER V100: satu pengendali panel kanan, tanpa konflik skrip lama -->
+<style id="alnum-v100-right-panel-style">
+@media(max-width:1000px){
+ body>#alnumRightbar.app-rightbar{position:fixed!important;inset:0 0 0 auto!important;width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;z-index:2147483001!important;margin:0!important;border-radius:16px 0 0 16px!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease!important}
+ body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ body>.right-panel-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important;display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+ #mainApp .rightbar-mobile-head{display:flex!important;align-items:center!important;justify-content:space-between!important}
+}
+</style>
+<script id="alnum-v100-right-panel-controller">
 (function(){
- function getPanel(){return document.getElementById('alnumRightbar')}
- function getBackdrop(){return document.querySelector('.right-panel-backdrop')}
- function getButton(){return document.querySelector('#mainApp .right-panel-toggle')}
- function isMobile(){return window.matchMedia('(max-width:1000px)').matches}
- function clearOldInline(el,props){
-  if(!el)return;
-  props.forEach(function(k){el.style.removeProperty(k)});
- }
+ function panel(){return document.getElementById('alnumRightbar')}
+ function backdrop(){return document.querySelector('.right-panel-backdrop')}
+ function button(){return document.querySelector('#mainApp .right-panel-toggle')}
+ function mobile(){return window.matchMedia('(max-width:1000px)').matches}
  function place(){
-  var p=getPanel(),b=getBackdrop(),app=document.getElementById('mainApp');
+  var p=panel(),b=backdrop(),app=document.getElementById('mainApp');
   if(!p||!app)return;
-  if(isMobile()){
+  if(mobile()){
    if(p.parentElement!==document.body)document.body.appendChild(p);
    if(b&&b.parentElement!==document.body)document.body.appendChild(b);
   }else{
-   var layout=app.querySelector('.layout');
-   if(layout&&p.parentElement!==layout)layout.appendChild(p);
+   var l=app.querySelector('.layout');
+   if(l&&p.parentElement!==l)l.appendChild(p);
    if(b&&b.parentElement!==document.body)document.body.appendChild(b);
    document.body.classList.remove('right-panel-open');
   }
  }
- function open(){
-  place();
-  if(!isMobile())return;
-  var p=getPanel(),b=getBackdrop(),t=getButton();
-  clearOldInline(p,['transform','visibility','pointer-events','position','top','right','bottom','left','width','height','z-index','display']);
-  clearOldInline(b,['opacity','visibility','pointer-events','position','inset','z-index','display']);
-  document.body.classList.add('right-panel-open');
-  if(t)t.setAttribute('aria-expanded','true');
+ function clearInline(el){
+  if(!el)return;
+  ['transform','visibility','pointer-events','position','top','right','bottom','left','width','height','z-index','display','opacity','inset'].forEach(function(k){el.style.removeProperty(k)});
  }
  function close(){
-  var p=getPanel(),b=getBackdrop(),t=getButton();
   document.body.classList.remove('right-panel-open');
-  clearOldInline(p,['transform','visibility','pointer-events','position','top','right','bottom','left','width','height','z-index','display']);
-  clearOldInline(b,['opacity','visibility','pointer-events','position','inset','z-index','display']);
-  if(t)t.setAttribute('aria-expanded','false');
+  clearInline(panel());clearInline(backdrop());
+  var t=button();if(t)t.setAttribute('aria-expanded','false');
+ }
+ function open(){
+  place();if(!mobile())return;
+  clearInline(panel());clearInline(backdrop());
+  document.body.classList.add('right-panel-open');
+  var t=button();if(t)t.setAttribute('aria-expanded','true');
  }
  function bind(){
   place();
-  var t=getButton(),b=getBackdrop(),p=getPanel();
-  if(t)t.onclick=function(e){e.preventDefault();e.stopPropagation();if(document.body.classList.contains('right-panel-open'))close();else open()};
+  var t=button(),b=backdrop(),p=panel();
+  if(t)t.onclick=function(e){e.preventDefault();e.stopPropagation();document.body.classList.contains('right-panel-open')?close():open()};
   if(b)b.onclick=function(e){e.preventDefault();close()};
   var x=p&&p.querySelector('.rightbar-mobile-head button');
   if(x)x.onclick=function(e){e.preventDefault();e.stopPropagation();close()};
-  window.toggleAlnumRightbar=function(){if(document.body.classList.contains('right-panel-open'))close();else open()};
+  window.toggleAlnumRightbar=function(){document.body.classList.contains('right-panel-open')?close():open()};
   window.closeAlnumRightbar=close;
+  var main=document.getElementById('mainApp');
+  if(main)main.querySelectorAll('.home-shortcut-row button[data-alnum-action]').forEach(function(el){
+   el.onclick=function(e){e.preventDefault();e.stopPropagation();var a=el.getAttribute('data-alnum-action');
+    if(a==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'})}
+    else if(a==='activities'){showPage('dashboard');window.setTimeout(function(){var n=document.getElementById('homeActivities');if(n)n.scrollIntoView({behavior:'smooth',block:'center'})},150)}
+    else if(a==='notifications')showPage('notifications');
+    else if(a==='announcements')showPage('announcements');
+   };
+  });
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
  window.addEventListener('load',bind,{once:true});
  window.addEventListener('pageshow',bind);
- window.addEventListener('resize',function(){place();if(!isMobile())close()},{passive:true});
+ window.addEventListener('resize',function(){place();if(!mobile())close()},{passive:true});
 })();
 </script>
 \n</body></html>');
