@@ -732,99 +732,8 @@ function renderStudentCards(){const host=document.getElementById('studentCardLis
 function studentPayments(s){return DB.payments.filter(p=>p.student===s.name).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')))}
 function cardShell(title,body){return `<div class="alnum-print-card"><div class="card-brand"><div class="brand-mark">✦</div><div><b>ALNUM CENTER</b><small>ALNUM KIDS · Belajar Cerdas Ceria Berprestasi</small></div></div><h2>${title}</h2>${body}<footer>Jln Daeng Hayo Pattunmuang Lr 8 Antang Makassar · WhatsApp 085242684224</footer></div>`}
 function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)return;const html=kind==='student'?studentCardHTML(s):paymentCardHTML(s);const w=window.open('','_blank');if(!w){alert('Izinkan pop-up untuk mencetak kartu.');return;}w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${kind==='student'?'Kartu Siswa':'Kartu Pembayaran'} - ${safe(s.name)}</title><style>body{font-family:Arial,sans-serif;background:#f3f7ff;padding:24px;color:#142d55}.alnum-print-card{max-width:760px;margin:0 auto;background:white;border:2px solid #1556b5;border-radius:18px;padding:24px;box-shadow:0 8px 24px #173b7520}.card-brand{display:flex;gap:12px;align-items:center;border-bottom:4px solid #ffd43b;padding-bottom:12px}.brand-mark{font-size:34px;color:#1556b5}.card-brand b{font-size:25px;color:#104a9e}.card-brand small{display:block;color:#52647e;margin-top:4px}.alnum-print-card h2{text-align:center;color:#104a9e;margin:18px 0}.student-layout{display:flex;gap:20px;align-items:flex-start}.student-photo{width:125px;height:150px;object-fit:cover;border:3px solid #e1edff;border-radius:12px}.details{flex:1}.details p{margin:8px 0;padding:8px;background:#f3f7ff;border-radius:7px}.paytable{width:100%;border-collapse:collapse;margin:12px 0}.paytable th,.paytable td{border:1px solid #cbd8eb;padding:9px;text-align:left}.paytable th{background:#1556b5;color:white}.total{background:#fff2bf;font-weight:bold}footer{border-top:3px solid #ffd43b;margin-top:20px;padding-top:12px;text-align:center;font-size:12px;color:#465a78}@media print{body{background:white;padding:0}.alnum-print-card{box-shadow:none;max-width:none}}@media(max-width:520px){.student-layout{display:block}.student-photo{margin-bottom:12px}}</style></head><body>${html}<script>window.onload=()=>window.print()<\/script>
-
-<style id="alnum-hide-vertical-notifications-v102">
-/* Notifikasi tetap tersedia di tombol horizontal Beranda, tetapi disembunyikan dari navigasi vertikal. */
-#mainApp #nav [data-page="notifications"],
-#mainApp #nav button[onclick*="showPage('notifications')"],
-#mainApp aside nav [aria-label="Notifikasi"]{display:none!important}
-</style>
-<script id="alnum-hide-vertical-notifications-v102-actions">
-(function(){
- function cleanVerticalNotifications(){
-  document.querySelectorAll('#mainApp #nav').forEach(function(nav){
-   nav.querySelectorAll('[data-page="notifications"],button').forEach(function(el){
-    if(el.matches('[data-page="notifications"]') ||
-       (el.tagName==='BUTTON' && ((el.getAttribute('onclick')||'').includes("showPage('notifications')") || (el.textContent||'').trim().includes('Notifikasi')))){
-      el.remove();
-    }
-   });
-  });
- }
- cleanVerticalNotifications();
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanVerticalNotifications);
- if(window.MutationObserver && document.body){
-  new MutationObserver(cleanVerticalNotifications).observe(document.body,{childList:true,subtree:true});
- }
 })();
-</script>
-
-<style id="alnum-direct-controls-v3">
-@media(max-width:800px){
- #mainApp .home-shortcut-row,#mainApp .home-shortcut-row button{pointer-events:auto!important;touch-action:manipulation!important}
- #mainApp .home-shortcut-row{position:relative!important;z-index:2147483000!important}
- #mainApp .home-shortcut-row button{position:relative!important;z-index:2147483001!important}
- #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;position:relative!important;z-index:2147483002!important}
-}
-</style>
-<script id="alnum-direct-controls-v3">
-(function(){
- function bind(){
-  var main=document.getElementById('mainApp');
-  if(!main)return;
-  var drawer=document.getElementById('alnumRightbar');
-  var backdrop=document.querySelector('.right-panel-backdrop');
-  var toggle=main.querySelector('.right-panel-toggle');
-  function mobile(){return window.matchMedia('(max-width:800px)').matches;}
-  function place(){
-   if(!drawer)return;
-   if(mobile()){
-    if(drawer.parentElement!==document.body)document.body.appendChild(drawer);
-    if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-   }else{
-    var layout=main.querySelector('.layout');
-    if(layout&&drawer.parentElement!==layout)layout.appendChild(drawer);
-    if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
-   }
-  }
-  function close(){
-   document.body.classList.remove('right-panel-open');
-   if(drawer){drawer.style.setProperty('transform','translate3d(110%,0,0)','important');drawer.style.setProperty('visibility','hidden','important');drawer.style.setProperty('pointer-events','none','important');}
-   if(backdrop){backdrop.style.setProperty('opacity','0','important');backdrop.style.setProperty('visibility','hidden','important');backdrop.style.setProperty('pointer-events','none','important');}
-   if(toggle)toggle.setAttribute('aria-expanded','false');
-  }
-  function open(){
-   place();
-   if(!mobile())return;
-   document.body.classList.add('right-panel-open');
-   if(drawer){drawer.style.setProperty('position','fixed','important');drawer.style.setProperty('top','0','important');drawer.style.setProperty('right','0','important');drawer.style.setProperty('bottom','0','important');drawer.style.setProperty('left','auto','important');drawer.style.setProperty('width','min(350px,88vw)','important');drawer.style.setProperty('height','100dvh','important');drawer.style.setProperty('z-index','2147483001','important');drawer.style.setProperty('display','flex','important');drawer.style.setProperty('transform','translate3d(0,0,0)','important');drawer.style.setProperty('visibility','visible','important');drawer.style.setProperty('pointer-events','auto','important');}
-   if(backdrop){backdrop.style.setProperty('position','fixed','important');backdrop.style.setProperty('inset','0','important');backdrop.style.setProperty('z-index','2147483000','important');backdrop.style.setProperty('display','block','important');backdrop.style.setProperty('opacity','1','important');backdrop.style.setProperty('visibility','visible','important');backdrop.style.setProperty('pointer-events','auto','important');}
-   if(toggle)toggle.setAttribute('aria-expanded','true');
-  }
-  window.toggleAlnumRightbar=function(){if(document.body.classList.contains('right-panel-open'))close();else open();};
-  window.closeAlnumRightbar=close;
-  if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopPropagation();window.toggleAlnumRightbar();};
-  if(backdrop)backdrop.onclick=function(e){e.preventDefault();close();};
-  var closeBtn=drawer&&drawer.querySelector('.rightbar-mobile-head button');
-  if(closeBtn)closeBtn.onclick=function(e){e.preventDefault();e.stopPropagation();close();};
-  var shortcuts=main.querySelectorAll('.home-shortcut-row button[data-alnum-action]');
-  shortcuts.forEach(function(button){
-   button.onclick=function(e){
-    e.preventDefault();e.stopPropagation();
-    var action=button.getAttribute('data-alnum-action');
-    if(action==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
-    else if(action==='activities'){showPage('dashboard');window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},150);}
-    else if(action==='notifications'){showPage('notifications');}
-    else if(action==='announcements'){showPage('announcements');}
-   };
-  });
-  close();
-  place();
-  window.addEventListener('resize',function(){place();if(!mobile())close();},{passive:true});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
-})();
-<\/script></body></html>`);w.document.close();}
+</script></body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
 function viewStudentCard(id){const s=DB.students.find(x=>x.id==id);if(!s)return;modal('Pratinjau Kartu Siswa',[{name:'info',label:'Kartu dibuat dari biodata siswa. Gunakan tombol cetak untuk mencetak atau menyimpan PDF.'}],()=>{});const box=document.querySelector('#modalRoot .modalbox');if(box){box.querySelector('form').outerHTML=`<div class="card-preview">${studentCardHTML(s)}</div><div class="modalfoot"><button class="btn" onclick="closeModal()">Tutup</button><button class="btn primary" onclick="printStudentCard(${s.id},'student')">Cetak / Simpan PDF</button></div>`;}}
@@ -1156,7 +1065,99 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  w.document.close();w.print();
 }
 initNav();removeNotificationsFromVerticalNav();new MutationObserver(removeNotificationsFromVerticalNav).observe(document.getElementById('nav'),{childList:true,subtree:true});persist();renderAll();
-</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</script>
+<style id="alnum-hide-vertical-notifications-v102">
+/* Notifikasi tetap tersedia di tombol horizontal Beranda, tetapi disembunyikan dari navigasi vertikal. */
+#mainApp #nav [data-page="notifications"],
+#mainApp #nav button[onclick*="showPage('notifications')"],
+#mainApp aside nav [aria-label="Notifikasi"]{display:none!important}
+</style>
+<script id="alnum-hide-vertical-notifications-v102-actions">
+(function(){
+ function cleanVerticalNotifications(){
+  document.querySelectorAll('#mainApp #nav').forEach(function(nav){
+   nav.querySelectorAll('[data-page="notifications"],button').forEach(function(el){
+    if(el.matches('[data-page="notifications"]') ||
+       (el.tagName==='BUTTON' && ((el.getAttribute('onclick')||'').includes("showPage('notifications')") || (el.textContent||'').trim().includes('Notifikasi')))){
+      el.remove();
+    }
+   });
+  });
+ }
+ cleanVerticalNotifications();
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanVerticalNotifications);
+ if(window.MutationObserver && document.body){
+  new MutationObserver(cleanVerticalNotifications).observe(document.body,{childList:true,subtree:true});
+ }
+})();
+</script>
+
+<style id="alnum-direct-controls-v3">
+@media(max-width:800px){
+ #mainApp .home-shortcut-row,#mainApp .home-shortcut-row button{pointer-events:auto!important;touch-action:manipulation!important}
+ #mainApp .home-shortcut-row{position:relative!important;z-index:2147483000!important}
+ #mainApp .home-shortcut-row button{position:relative!important;z-index:2147483001!important}
+ #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;touch-action:manipulation!important;position:relative!important;z-index:2147483002!important}
+}
+</style>
+<script id="alnum-direct-controls-v3">
+(function(){
+ function bind(){
+  var main=document.getElementById('mainApp');
+  if(!main)return;
+  var drawer=document.getElementById('alnumRightbar');
+  var backdrop=document.querySelector('.right-panel-backdrop');
+  var toggle=main.querySelector('.right-panel-toggle');
+  function mobile(){return window.matchMedia('(max-width:800px)').matches;}
+  function place(){
+   if(!drawer)return;
+   if(mobile()){
+    if(drawer.parentElement!==document.body)document.body.appendChild(drawer);
+    if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+   }else{
+    var layout=main.querySelector('.layout');
+    if(layout&&drawer.parentElement!==layout)layout.appendChild(drawer);
+    if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
+   }
+  }
+  function close(){
+   document.body.classList.remove('right-panel-open');
+   if(drawer){drawer.style.setProperty('transform','translate3d(110%,0,0)','important');drawer.style.setProperty('visibility','hidden','important');drawer.style.setProperty('pointer-events','none','important');}
+   if(backdrop){backdrop.style.setProperty('opacity','0','important');backdrop.style.setProperty('visibility','hidden','important');backdrop.style.setProperty('pointer-events','none','important');}
+   if(toggle)toggle.setAttribute('aria-expanded','false');
+  }
+  function open(){
+   place();
+   if(!mobile())return;
+   document.body.classList.add('right-panel-open');
+   if(drawer){drawer.style.setProperty('position','fixed','important');drawer.style.setProperty('top','0','important');drawer.style.setProperty('right','0','important');drawer.style.setProperty('bottom','0','important');drawer.style.setProperty('left','auto','important');drawer.style.setProperty('width','min(350px,88vw)','important');drawer.style.setProperty('height','100dvh','important');drawer.style.setProperty('z-index','2147483001','important');drawer.style.setProperty('display','flex','important');drawer.style.setProperty('transform','translate3d(0,0,0)','important');drawer.style.setProperty('visibility','visible','important');drawer.style.setProperty('pointer-events','auto','important');}
+   if(backdrop){backdrop.style.setProperty('position','fixed','important');backdrop.style.setProperty('inset','0','important');backdrop.style.setProperty('z-index','2147483000','important');backdrop.style.setProperty('display','block','important');backdrop.style.setProperty('opacity','1','important');backdrop.style.setProperty('visibility','visible','important');backdrop.style.setProperty('pointer-events','auto','important');}
+   if(toggle)toggle.setAttribute('aria-expanded','true');
+  }
+  window.toggleAlnumRightbar=function(){if(document.body.classList.contains('right-panel-open'))close();else open();};
+  window.closeAlnumRightbar=close;
+  if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopPropagation();window.toggleAlnumRightbar();};
+  if(backdrop)backdrop.onclick=function(e){e.preventDefault();close();};
+  var closeBtn=drawer&&drawer.querySelector('.rightbar-mobile-head button');
+  if(closeBtn)closeBtn.onclick=function(e){e.preventDefault();e.stopPropagation();close();};
+  var shortcuts=main.querySelectorAll('.home-shortcut-row button[data-alnum-action]');
+  shortcuts.forEach(function(button){
+   button.onclick=function(e){
+    e.preventDefault();e.stopPropagation();
+    var action=button.getAttribute('data-alnum-action');
+    if(action==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
+    else if(action==='activities'){showPage('dashboard');window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},150);}
+    else if(action==='notifications'){showPage('notifications');}
+    else if(action==='announcements'){showPage('announcements');}
+   };
+  });
+  close();
+  place();
+  window.addEventListener('resize',function(){place();if(!mobile())close();},{passive:true});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const SUPABASE_URL = "https://pqjfnridfyhxrysqcywz.supabase.co";
 const SUPABASE_KEY = "sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv";
