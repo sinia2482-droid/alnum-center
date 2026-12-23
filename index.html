@@ -813,6 +813,61 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
 })();
 </script>
 
+<style id="alnum-panel-button-grid-final-v111">
+/* Final: susun header HP dalam empat kolom; tombol Panel dikunci di kolom paling kanan. */
+@media screen and (max-width:1000px){
+ #mainApp>header.brand-header{
+  display:grid!important;
+  grid-template-columns:34px 42px minmax(0,1fr) auto!important;
+  grid-template-rows:minmax(58px,auto)!important;
+  align-items:center!important;
+  column-gap:7px!important;
+  width:100%!important;
+  box-sizing:border-box!important;
+  padding:6px 10px!important;
+  overflow:visible!important;
+ }
+ #mainApp>header.brand-header>.side-menu-toggle{
+  grid-column:1!important;grid-row:1!important;
+  justify-self:start!important;position:static!important;
+  width:34px!important;min-width:34px!important;margin:0!important;
+ }
+ #mainApp>header.brand-header>.brand-logo-wrap{
+  grid-column:2!important;grid-row:1!important;
+  justify-self:center!important;position:static!important;
+  width:42px!important;height:42px!important;min-width:42px!important;
+  margin:0!important;
+ }
+ #mainApp>header.brand-header>.brand-copy{
+  grid-column:3!important;grid-row:1!important;
+  justify-self:stretch!important;min-width:0!important;width:100%!important;
+  margin:0!important;overflow:hidden!important;
+ }
+ #mainApp>header.brand-header>.right-panel-toggle{
+  grid-column:4!important;grid-row:1!important;
+  justify-self:end!important;align-self:center!important;
+  display:inline-flex!important;position:static!important;
+  inset:auto!important;transform:none!important;float:none!important;
+  width:auto!important;min-width:70px!important;max-width:82px!important;
+  min-height:38px!important;margin:0!important;padding:8px 10px!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  z-index:10!important;white-space:nowrap!important;
+ }
+}
+</style>
+<script id="alnum-panel-button-grid-final-v111-js">
+(function(){
+ function fixPanelButton(){
+  var app=document.getElementById('mainApp');
+  var header=app&&app.querySelector(':scope > header.brand-header');
+  var button=app&&app.querySelector('.right-panel-toggle');
+  if(header&&button&&button.parentElement!==header)header.appendChild(button);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',fixPanelButton,{once:true});
+ else fixPanelButton();
+ window.addEventListener('load',fixPanelButton,{once:true});
+})();
+</script>
 </body></html>`);w.document.close();}
 function studentCardHTML(s){const photo=s.photo?`<img class="student-photo" src="${safe(s.photo)}" alt="Foto siswa">`:`<div class="student-photo" style="display:grid;place-items:center;background:#edf3fc;color:#567">Foto Siswa</div>`;return cardShell('KARTU IDENTITAS SISWA',`<div class="student-layout">${photo}<div class="details"><p><b>Nama:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)}</p><p><b>Program:</b> ${safe(pname(s.program))}</p><p><b>Jenis Belajar:</b> ${safe(s.mode||'Offline')}</p><p><b>Tempat/Tanggal Lahir:</b> ${safe(s.birthplace||'-')} / ${safe(s.birthdate||'-')}</p><p><b>Agama:</b> ${safe(s.religion||'-')}</p><p><b>Orang Tua:</b> ${safe(s.parent||'-')}</p><p><b>WhatsApp:</b> ${safe(s.wa||'-')}</p><p><b>Alamat:</b> ${safe(s.address||'-')}</p><p><b>Status:</b> ${safe(s.status||'Aktif')}</p></div></div>`)}
 function paymentCardHTML(s){const pays=studentPayments(s);const total=pays.reduce((a,p)=>a+(Number(p.amount)||0),0);const reg=pays.filter(p=>p.kind==='Pendaftaran').reduce((a,p)=>a+(Number(p.amount)||0),0);const monthly=pays.filter(p=>p.kind==='Bulanan').reduce((a,p)=>a+(Number(p.amount)||0),0);const fee=Number(s.registrationFee||0)+Number(s.monthlyFee||0);const expected=(Number(s.registrationFee)||0);const balance=fee?Math.max(0,fee-total):null;const history=pays.length?pays.map(p=>`<tr><td>${safe(p.date||'-')}</td><td>${safe(p.kind||'-')}</td><td>${safe(p.month||'-')}</td><td>${money(p.amount)}</td><td>Lunas</td></tr>`).join(''):'<tr><td colspan="5">Belum ada pembayaran tercatat</td></tr>';return cardShell('KARTU PEMBAYARAN SISWA',`<div class="details"><p><b>Nama Siswa:</b> ${safe(s.name)}</p><p><b>Nomor Induk:</b> AK-${String(s.id).slice(-6)} · <b>Program:</b> ${safe(pname(s.program))}</p></div><table class="paytable"><thead><tr><th>Keterangan</th><th>Jumlah</th></tr></thead><tbody><tr><td>Biaya Pendaftaran (pengaturan)</td><td>${s.registrationFee?money(s.registrationFee):'Belum diatur'}</td></tr><tr><td>Iuran Bulanan (pengaturan)</td><td>${s.monthlyFee?money(s.monthlyFee):'Belum diatur'}</td></tr><tr><td>Total Pendaftaran Dibayar</td><td>${money(reg)}</td></tr><tr><td>Total Iuran Bulanan Dibayar</td><td>${money(monthly)}</td></tr><tr class="total"><td>Total Seluruh Pembayaran</td><td>${money(total)}</td></tr><tr><td>Sisa kewajiban terhitung</td><td>${balance===null?'Belum dapat dihitung':money(balance)}</td></tr></tbody></table><h3>Riwayat Pembayaran</h3><table class="paytable"><thead><tr><th>Tanggal</th><th>Jenis</th><th>Periode</th><th>Jumlah</th><th>Status</th></tr></thead><tbody>${history}</tbody></table>`)}
