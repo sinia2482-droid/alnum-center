@@ -3650,3 +3650,56 @@ body.alnum-login-active #mainApp{display:none!important}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
 })();
 </script>
+
+
+<style id="alnum-rightbar-restored-v79">
+@media(max-width:1000px){
+ #mainApp .layout>#alnumRightbar.app-rightbar{
+  display:flex!important;flex-direction:column!important;gap:12px!important;
+  position:relative!important;inset:auto!important;transform:none!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+  margin:16px 0!important;padding:0 12px 18px!important;
+  background:transparent!important;box-shadow:none!important;border:0!important;
+ }
+ #mainApp .layout>#alnumRightbar .right-card{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important}
+ #mainApp .layout>#alnumRightbar .rightbar-mobile-head{display:none!important}
+ #mainApp header.brand-header .right-panel-toggle{display:none!important}
+ body>.right-panel-backdrop{display:none!important}
+}
+</style>
+<script id="alnum-rightbar-restored-v79">
+(function(){
+ function restore(){
+  var app=document.getElementById('mainApp');
+  var layout=app&&app.querySelector('.layout');
+  var main=layout&&layout.querySelector('main#main');
+  var panel=document.getElementById('alnumRightbar');
+  if(!layout||!main||!panel||window.innerWidth>1000)return;
+  if(panel.parentElement!==layout||main.nextElementSibling!==panel)main.insertAdjacentElement('afterend',panel);
+  panel.hidden=false;
+  panel.style.removeProperty('transform');
+  panel.style.setProperty('display','flex','important');
+  panel.style.setProperty('position','relative','important');
+  panel.style.setProperty('inset','auto','important');
+  panel.style.setProperty('visibility','visible','important');
+  panel.style.setProperty('opacity','1','important');
+  panel.style.setProperty('width','100%','important');
+  panel.style.setProperty('max-width','100%','important');
+  panel.style.setProperty('height','auto','important');
+  panel.style.setProperty('max-height','none','important');
+  panel.style.setProperty('overflow','visible','important');
+  panel.style.setProperty('pointer-events','auto','important');
+  document.body.classList.remove('right-panel-open');
+ }
+ function start(){
+  restore();
+  window.addEventListener('resize',restore,{passive:true});
+  window.addEventListener('pageshow',restore);
+  setTimeout(restore,250);setTimeout(restore,900);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
+
