@@ -2654,4 +2654,63 @@ body.alnum-login-active #mainApp{display:none!important}
 })();
 </script>
 
+
+<!-- ALNUM FINAL LAYOUT: keep left navigation, center dashboard, right information panel -->
+<style id="alnum-final-three-column-layout">
+@media (min-width: 1001px) {
+  #mainApp > .layout {
+    display: grid !important;
+    grid-template-columns: 238px minmax(0, 1fr) 278px !important;
+    gap: 16px !important;
+    align-items: start !important;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  #mainApp > .layout > .app-sidebar {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 238px !important;
+    min-width: 0 !important;
+    max-width: 238px !important;
+    position: sticky !important;
+    top: 12px !important;
+    align-self: start !important;
+  }
+  #mainApp > .layout > .main {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    max-width: none !important;
+  }
+  #mainApp > .layout > #alnumRightbar {
+    grid-column: 3 !important;
+    grid-row: 1 !important;
+    width: 278px !important;
+    min-width: 278px !important;
+    max-width: 278px !important;
+    position: sticky !important;
+    top: 12px !important;
+    right: auto !important;
+    left: auto !important;
+    align-self: start !important;
+    transform: none !important;
+    visibility: visible !important;
+    pointer-events: auto !important;
+    margin: 0 !important;
+  }
+  #mainApp .home-shortcut-row { display: none !important; }
+  #mainApp #homeSchedule { display: none !important; }
+  #mainApp .dashboard-extra-hidden { display: block !important; }
+  #mainApp .social-layout { display: block !important; }
+}
+@media (max-width: 1000px) {
+  #mainApp > .layout { display: block !important; min-width: 0 !important; }
+  #mainApp > .layout > .main { width: 100% !important; min-width: 0 !important; }
+  #mainApp .home-shortcut-row { display: none !important; }
+  #mainApp #homeSchedule { display: none !important; }
+  #mainApp .dashboard-extra-hidden { display: block !important; }
+}
+</style>
+
 </body></html>
