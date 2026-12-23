@@ -1413,20 +1413,23 @@ async function loginAlnum(){
  const errorBox=document.getElementById('loginError');
  if(!email||!password){showLoginError('Masukkan email dan password pengelola.');return;}
  if(button){button.disabled=true;button.textContent='⏳ Memeriksa akun...';}
+ let timeoutId=null;
  try{
   if(!initSupabaseAuth()) throw new Error('Layanan login belum siap. Periksa koneksi internet lalu muat ulang halaman.');
-  const result=await supabaseClient.auth.signInWithPassword({email,password});
+  const authRequest=supabaseClient.auth.signInWithPassword({email,password});
+  const timeoutRequest=new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('Pemeriksaan akun melewati batas 15 detik. Periksa koneksi internet atau layanan Supabase, lalu coba lagi.')),15000);});
+  const result=await Promise.race([authRequest,timeoutRequest]);
   if(result.error) throw result.error;
+  if(!result.data||!result.data.session) throw new Error('Supabase belum memberikan sesi login. Periksa email dan password pengelola.');
   if(errorBox)errorBox.style.display='none';
-  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
-  if(login)login.style.display='none';
-  if(app)app.style.display='block';
+  showAlnumAuthenticatedApp(result.data.session);
  }catch(error){
   console.error('Login ALNUM gagal:',error);
   let message=error&&error.message?error.message:'Terjadi kendala saat login.';
   if(message==='Failed to fetch'||message.includes('NetworkError')) message='Tidak dapat terhubung ke layanan login. Periksa internet lalu coba lagi.';
   showLoginError('Login belum berhasil: '+message);
  }finally{
+  if(timeoutId)clearTimeout(timeoutId);
   if(button){button.disabled=false;button.textContent='🔐 Masuk ke Dashboard';}
  }
 }
