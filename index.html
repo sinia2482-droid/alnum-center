@@ -3448,5 +3448,27 @@ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibil
  }
 })();
 </script>
+
+<script id="alnum-program-link-single-visible-v2">
+(function(){
+ function cleanProgramLinks(){
+  var root=document.getElementById('alnumRightbar')||document;
+  var candidates=[].slice.call(document.querySelectorAll('button,a,[role="button"],.right-module-link'));
+  var keep=root.querySelector('.right-card-programs .right-module-link');
+  if(!keep)return;
+  candidates.forEach(function(el){
+   if(el===keep)return;
+   var label=(el.innerText||el.textContent||'').replace(/[›>\\s]+$/g,'').trim().replace(/\\s+/g,' ').toLowerCase();
+   if(label==='buka program kelas')el.remove();
+  });
+  var duplicates=[].slice.call(root.querySelectorAll('.right-card-programs .right-module-link'));
+  duplicates.forEach(function(el){if(el!==keep)el.remove();});
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanProgramLinks);
+ cleanProgramLinks();
+ window.addEventListener('load',cleanProgramLinks);
+ if(window.MutationObserver){new MutationObserver(cleanProgramLinks).observe(document.body,{childList:true,subtree:true});}
+})();
+</script>
 </body>
 </html>
