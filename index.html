@@ -334,6 +334,21 @@ header.brand-header .brand-logo-wrap{border-color:#d8e8fb!important}
 }
 @media(max-width:420px){.brand-copy h1{font-size:18px}.brand-copy p{font-size:10px}.social-right-column{grid-template-columns:1fr}}
 
+
+.right-card{background:#fff;border:1px solid #e1e8f2;border-radius:13px;padding:13px;box-shadow:0 2px 9px #17365b0a}
+.right-card h3{margin:0 0 9px;color:#173b70;font-size:14px}
+.right-lead{font-size:11px;line-height:1.5;color:#64748b;margin:4px 0 9px}
+.right-card .right-action{display:flex;flex-direction:column;align-items:flex-start;gap:3px;width:100%;padding:9px 10px;margin:6px 0;border:1px solid #e8edf5;border-radius:9px;background:#f8faff;color:#334155;font-size:11px}
+.right-card .right-action b{font-size:11px;color:#17458f}
+.right-info-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.right-info-grid>div{padding:9px;border-radius:9px;background:#f3f7ff;display:grid;gap:4px}
+.right-info-grid small,.right-activity-item small{font-size:10px;color:#64748b}
+.right-info-grid strong{font-size:18px;color:#17458f}
+.right-activity-list{display:grid;gap:7px}
+.right-activity-item{padding:8px 9px;border-left:3px solid #3986d8;background:#f7faff;border-radius:0 8px 8px 0;display:grid;gap:3px}
+.right-activity-item b{font-size:11px;color:#243b5a}
+.right-activity-item small{line-height:1.4}
+.right-card .right-module-link{width:100%;display:flex;justify-content:space-between;align-items:center;text-align:left;padding:9px 2px;border:0;border-top:1px solid #edf1f6;background:transparent;color:#245fbd;font-size:11px;cursor:pointer}
 </style>
 <meta name="theme-color" content="#075bd6">
 <meta name="mobile-web-app-capable" content="yes">
@@ -584,14 +599,12 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 </div>
 <div class="tile"><h3>Belajar • Berkembang • Bersama</h3><p>ALNUM CENTER hadir untuk melayani dan bertumbuh bersama masyarakat.</p></div>
 </section></main>
-<aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi"><div class="rightbar-mobile-head"><b>Panel Informasi</b><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
- <section class="right-card"><h3>📌 Ringkasan Aktivitas</h3><p class="right-lead">Pilih untuk melihat aktivitas terbaru ALNUM.</p>
- <button class="right-action" onclick="closeAlnumRightbar();showPage('kids')"><span>📚 ALNUM KIDS</span><b>Belajar & kelas</b><i>›</i></button>
- <button class="right-action" onclick="closeAlnumRightbar();showPage('service')"><span>🧰 ALNUM DIGITAL</span><b>Layanan dokumen</b><i>›</i></button>
- <button class="right-action" onclick="closeAlnumRightbar();showPage('shop')"><span>🛍️ ALNUM SHOP</span><b>Produk & pesanan</b><i>›</i></button>
- <button class="right-action" onclick="closeAlnumRightbar();showPage('nutrition')"><span>🍎 ALNUM NUTRITION</span><b>Produk nutrisi</b><i>›</i></button></section>
- <section class="right-card"><h3>🗓️ Jadwal</h3><p class="right-lead">Jadwal kegiatan akhir pekan ALNUM KIDS.</p><button class="right-action schedule-action" onclick="openAlnumRightPanel('homeSchedule')"><span>🕗 Sesi 1</span><b>08.00–10.00</b><i>›</i></button><button class="right-action schedule-action" onclick="openAlnumRightPanel('homeSchedule')"><span>🕙 Sesi 2</span><b>10.00–12.00</b><i>›</i></button><button class="right-action schedule-action" onclick="openAlnumRightPanel('homeSchedule')"><span>🕛 Sesi 3</span><b>12.00–14.00</b><i>›</i></button><small>Sabtu dan Minggu · Klik untuk melihat jadwal kelas.</small></section>
- <section class="right-card"><h3>🏢 Bidang Usaha</h3><button class="right-module-link" onclick="showPage('kids')">👧 ALNUM KIDS <span>›</span></button><button class="right-module-link" onclick="showPage('service')">🧰 ALNUM DIGITAL <span>›</span></button><button class="right-module-link" onclick="showPage('shop')">🛍️ ALNUM SHOP <span>›</span></button><button class="right-module-link" onclick="showPage('nutrition')">🍎 ALNUM NUTRITION <span>›</span></button></section>
+<aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi">
+<div class="rightbar-mobile-head"><b>Panel Informasi ALNUM CENTER</b><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
+<section class="right-card"><h3>🗓️ Jadwal Kelas</h3><p class="right-lead">Jadwal kegiatan Sabtu dan Minggu.</p><div class="right-action"><span>🕗 Sesi 1</span><b>08.00–10.00 · Smart</b></div><div class="right-action"><span>🕙 Sesi 2</span><b>10.00–12.00 · Ceria / Calistung</b></div><div class="right-action"><span>🕛 Sesi 3</span><b>12.00–14.00 · Math / English</b></div><button class="right-module-link" onclick="closeAlnumRightbar();openAlnumRightPanel('homeSchedule')">Lihat jadwal di beranda <span>›</span></button></section>
+<section class="right-card"><h3>📊 Ringkasan Informasi</h3><div class="right-info-grid"><div><small>Siswa</small><strong id="rightStudentCount">0</strong></div><div><small>Tutor / Pegawai</small><strong id="rightTutorCount">0</strong></div><div><small>Pesanan Digital</small><strong id="rightDigitalCount">0</strong></div><div><small>Pesanan Shop</small><strong id="rightShopCount">0</strong></div></div><p class="right-lead">Angka diperbarui dari data yang tersimpan di aplikasi.</p></section>
+<section class="right-card"><h3>📰 Aktivitas Terbaru</h3><div id="rightRecentActivity" class="right-activity-list"><p class="right-lead">Aktivitas terbaru akan tampil di sini.</p></div><button class="right-module-link" onclick="closeAlnumRightbar();showPage('dashboard')">Lihat beranda <span>›</span></button></section>
+<section class="right-card"><h3>📌 Agenda & Pengingat</h3><p class="right-lead" id="rightAgendaDate">Memuat tanggal...</p><button class="right-module-link" onclick="closeAlnumRightbar();showPage('kids')">Periksa data siswa & pembayaran <span>›</span></button><button class="right-module-link" onclick="closeAlnumRightbar();showPage('finance')">Periksa keuangan <span>›</span></button><button class="right-module-link" onclick="closeAlnumRightbar();showPage('settings')">Pengaturan & sinkronisasi <span>›</span></button></section>
 </aside></div>
 <footer class="alnum-global-footer"><b>ALNUM CENTER</b><span>Belajar • Berkembang • Bersama</span><div>Tentang Kami · Bantuan · Kontak</div><small>© 2025 ALNUM CENTER. Semua hak dilindungi.</small></footer></div><div id="modalRoot"></div>
 <script>
@@ -809,7 +822,29 @@ function renderHomeOverview(counts){
   if(activity){const posts=(DB.feedPosts||[]).slice(0,3);activity.innerHTML='<div class="home-card-row"><b>👧 Siswa terdaftar</b><small>'+studentCount+' siswa tercatat di ALNUM KIDS</small></div>'+(posts.length?posts.map(p=>'<div class="home-card-row"><b>'+safe(p.author||'ALNUM CENTER')+'</b><small>'+safe(p.message).slice(0,115)+'</small></div>').join(''):'<div class="home-card-row"><b>Belum ada aktivitas baru</b><small>Aktivitas dan informasi terbaru akan tampil di sini.</small></div>');}
   if(notices){notices.innerHTML='<div class="home-notice-link"><span>Pesanan / permintaan baru</span><strong>'+total+'</strong></div>'+[['kids','Pendaftaran Alnum Kids'],['shop','Pesanan Alnum Shop'],['service','Pesanan Alnum Digital'],['nutrition','Pesanan Alnum Nutrition']].map(function(x){return '<div class="home-notice-link"><span>'+x[1]+'</span><strong>'+(counts&&counts[x[0]]||0)+'</strong></div>';}).join('');}
 }
+function renderAlnumRightPanelInfo(){
+ const set=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=String(value)};
+ const students=Array.isArray(DB.students)?DB.students:[];
+ const staff=Array.isArray(DB.employees)?DB.employees:[];
+ const digital=Array.isArray(DB.serviceOrders)?DB.serviceOrders:[];
+ const shop=Array.isArray(DB.shopOrders)?DB.shopOrders:[];
+ set('rightStudentCount',students.length);
+ set('rightTutorCount',staff.filter(x=>!x.status||x.status==='Aktif'||String(x.status).toLowerCase()==='active').length);
+ set('rightDigitalCount',digital.length);
+ set('rightShopCount',shop.length);
+ const activity=document.getElementById('rightRecentActivity');
+ if(activity){
+  const items=[];
+  (Array.isArray(DB.feedPosts)?DB.feedPosts:[]).slice(0,3).forEach(x=>items.push({date:x.createdAt||x.date||'',title:x.author||'ALNUM CENTER',detail:x.message||'Informasi dibagikan'}));
+  (Array.isArray(DB.employeeActivity)?DB.employeeActivity:[]).slice(0,3).forEach(x=>items.push({date:x.date||'',title:x.action||'Aktivitas pegawai',detail:x.employee||x.business||''}));
+  items.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  activity.innerHTML=items.length?items.slice(0,4).map(x=>'<div class="right-activity-item"><b>'+safe(x.title)+'</b><small>'+safe(x.detail).slice(0,100)+'</small></div>').join(''):'<p class="right-lead">Belum ada aktivitas terbaru yang tercatat.</p>';
+ }
+ const agenda=document.getElementById('rightAgendaDate');
+ if(agenda)agenda.textContent='Hari ini: '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'. Periksa agenda dan pembayaran melalui menu terkait.';
+}
 function renderDashboard(){
+  renderAlnumRightPanelInfo();
   renderSocialFeed();
   const orders=DB.shopOrders.length+DB.serviceOrders.length+DB.nutritionOrders.length;
   const kidsPaid=DB.payments.reduce((a,p)=>a+(+p.amount||0),0);
