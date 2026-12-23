@@ -1935,44 +1935,30 @@ try {
 })();
 </script>
 
-<style id="alnum-panel-horizontal-stability-v1">
+<style id="alnum-panel-horizontal-stability-v2">
+/* Perbaikan interaksi panel kanan dan tombol cepat pada HP */
 @media(max-width:800px){
- body>#alnumRightbar.app-rightbar{
-  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
-  width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;
-  display:flex!important;flex-direction:column!important;overflow-y:auto!important;
-  margin:0!important;padding:14px!important;z-index:2147483001!important;
-  background:#f4f7fc!important;transform:translate3d(110%,0,0)!important;
-  visibility:hidden!important;pointer-events:none!important;
-  transition:transform .22s ease,visibility .22s ease!important;
-  border-radius:16px 0 0 16px!important;
- }
- body.right-panel-open>#alnumRightbar.app-rightbar{
-  transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important;
- }
- body>.right-panel-backdrop{
-  position:fixed!important;inset:0!important;z-index:2147483000!important;
-  display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important;
- }
- body.right-panel-open>.right-panel-backdrop{
-  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
- }
- #mainApp header.brand-header .right-panel-toggle{
-  display:inline-flex!important;visibility:visible!important;opacity:1!important;
-  pointer-events:auto!important;position:absolute!important;right:8px!important;z-index:2147483002!important;
- }
+ #mainApp header.brand-header{position:relative!important;z-index:2147482000!important;isolation:isolate}
+ #mainApp header.brand-header .right-panel-toggle{display:inline-flex!important;position:relative!important;z-index:2147483002!important;pointer-events:auto!important}
+ #mainApp .home-shortcut-row{position:relative!important;z-index:2147482000!important;isolation:isolate;pointer-events:auto!important}
+ #mainApp .home-shortcut-row button{position:relative!important;z-index:2147482001!important;pointer-events:auto!important;touch-action:manipulation!important}
+ body>#alnumRightbar.app-rightbar{position:fixed!important;inset:0 0 0 auto!important;width:min(350px,88vw)!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;overflow-y:auto!important;margin:0!important;padding:14px!important;z-index:2147483001!important;background:#f4f7fc!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;transition:transform .22s ease,visibility .22s ease!important;border-radius:16px 0 0 16px!important}
+ body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ body>.right-panel-backdrop{position:fixed!important;inset:0!important;z-index:2147483000!important;display:block!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
 }
 </style>
-<script id="alnum-panel-horizontal-stability-v1-actions">
+<script id="alnum-panel-horizontal-stability-v2-actions">
 (function(){
- const drawer=document.getElementById('alnumRightbar');
- const backdrop=document.querySelector('.right-panel-backdrop');
- const toggle=document.querySelector('#mainApp .right-panel-toggle');
- const layout=document.querySelector('#mainApp .layout');
- function mobile(){return window.matchMedia('(max-width:800px)').matches;}
- function place(){
+ if(window.__alnumPanelHorizontalV2)return;
+ window.__alnumPanelHorizontalV2=true;
+ function isMobile(){return window.matchMedia('(max-width:800px)').matches;}
+ function placePanel(){
+  var drawer=document.getElementById('alnumRightbar');
+  var backdrop=document.querySelector('.right-panel-backdrop');
+  var layout=document.querySelector('#mainApp .layout');
   if(!drawer)return;
-  if(mobile()){
+  if(isMobile()){
    if(drawer.parentElement!==document.body)document.body.appendChild(drawer);
    if(backdrop&&backdrop.parentElement!==document.body)document.body.appendChild(backdrop);
   }else{
@@ -1981,22 +1967,37 @@ try {
    document.body.classList.remove('right-panel-open');
   }
  }
- function setOpen(open){
-  place();
-  const active=!!open&&mobile();
+ function setPanel(open){
+  placePanel();
+  var active=!!open&&isMobile();
   document.body.classList.toggle('right-panel-open',active);
+  var toggle=document.querySelector('#mainApp .right-panel-toggle');
   if(toggle)toggle.setAttribute('aria-expanded',String(active));
  }
- if(toggle)toggle.onclick=function(e){
-  e.preventDefault();e.stopPropagation();
-  setOpen(!document.body.classList.contains('right-panel-open'));
- };
- if(backdrop)backdrop.onclick=function(){setOpen(false);};
- window.toggleAlnumRightbar=function(){setOpen(!document.body.classList.contains('right-panel-open'));};
- window.closeAlnumRightbar=function(){setOpen(false);};
- document.addEventListener('keydown',function(e){if(e.key==='Escape')setOpen(false);});
- place();
- window.addEventListener('resize',place,{passive:true});
+ /* Hilangkan backdrop yang mungkin tertinggal dari sesi sebelumnya. */
+ document.body.classList.remove('right-panel-open','side-menu-open');
+ placePanel();
+ window.toggleAlnumRightbar=function(){setPanel(!document.body.classList.contains('right-panel-open'));};
+ window.closeAlnumRightbar=function(){setPanel(false);};
+ document.addEventListener('click',function(event){
+  var toggle=event.target&&event.target.closest?event.target.closest('#mainApp .right-panel-toggle'):null;
+  if(toggle){event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();setPanel(!document.body.classList.contains('right-panel-open'));return;}
+  var close=event.target&&event.target.closest?event.target.closest('.rightbar-mobile-head button'):null;
+  if(close){event.preventDefault();setPanel(false);return;}
+  if(event.target&&event.target.classList&&event.target.classList.contains('right-panel-backdrop')){setPanel(false);return;}
+  var button=event.target&&event.target.closest?event.target.closest('#mainApp .home-shortcut-row button[data-alnum-action]'):null;
+  if(!button)return;
+  var action=button.getAttribute('data-alnum-action');
+  event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+  try{
+   if(action==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
+   else if(action==='activities'){showPage('dashboard');window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},180);}
+   else if(action==='notifications'){showPage('notifications');}
+   else if(action==='announcements'){showPage('announcements');}
+  }catch(error){console.error('Navigasi ALNUM:',error);alert('Menu belum dapat dibuka. Silakan muat ulang aplikasi.');}
+ },true);
+ document.addEventListener('keydown',function(event){if(event.key==='Escape')setPanel(false);});
+ window.addEventListener('resize',placePanel,{passive:true});
 })();
 </script>
 </body></html>
