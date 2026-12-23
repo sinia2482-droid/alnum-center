@@ -1555,4 +1555,31 @@ try {
 })();
 </script>
 </script>
-</body></html>
+
+<style id="alnum-remove-owner-dashboard-title-v92">
+  .alnum-owner-dashboard-title-hidden{display:none!important}
+</style>
+<script id="alnum-remove-owner-dashboard-title-v92-actions">
+(function(){
+  const phrase='dashboard pemilik alnum center';
+  function clean(){
+    document.querySelectorAll('h1,h2,h3,h4,h5,h6,[role="heading"],.title,.page-title,.section-title').forEach(function(el){
+      const t=(el.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
+      if(t.includes(phrase)){el.classList.add('alnum-owner-dashboard-title-hidden');}
+    });
+    document.querySelectorAll('body *').forEach(function(el){
+      if(el.children.length) return;
+      const t=(el.textContent||'').replace(/\\s+/g,' ').trim().toLowerCase();
+      if(t===phrase){el.classList.add('alnum-owner-dashboard-title-hidden');}
+    });
+  }
+  clean();
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);
+  const start=function(){
+    if(window.__alnumOwnerTitleObserver)return;
+    window.__alnumOwnerTitleObserver=new MutationObserver(clean);
+    window.__alnumOwnerTitleObserver.observe(document.body,{childList:true,subtree:true,characterData:true});
+  };
+  if(document.body)start();else document.addEventListener('DOMContentLoaded',start,{once:true});
+})();
+</script></body></html>
