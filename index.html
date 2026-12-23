@@ -1380,6 +1380,7 @@ async function loginAlnum(){
   if(button){button.disabled=false;button.textContent='🔐 Masuk ke Dashboard';}
  }
 }
+window.loginAlnum=loginAlnum;
 async function logoutAlnum(){if(supabaseClient) await supabaseClient.auth.signOut();document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='flex';document.getElementById('loginPass').value='';}
 async function requestAlnumPasswordReset(){
  const email=document.getElementById('loginUser').value.trim();
@@ -2697,33 +2698,37 @@ body.alnum-login-active #mainApp{display:none!important}
 </style>
 
 
-<!-- ALNUM CENTER: PEMULIHAN AKSI TOMBOL LOGIN -->
+<!-- ALNUM CENTER: PENGENDALI LOGIN TERPUSAT -->
 <script id="alnum-login-click-recovery">
 (function(){
- function bindLoginClick(){
-  var button=document.getElementById('loginSubmit');
-  if(!button || button.dataset.alnumClickRecovery==='1') return;
-  button.dataset.alnumClickRecovery='1';
-  button.type='button';
-  button.removeAttribute('onclick');
-  button.addEventListener('click',function(event){
-   event.preventDefault();
-   event.stopImmediatePropagation();
-   var fn=window.loginAlnum;
-   if(typeof fn!=='function'){
-    var box=document.getElementById('loginError');
-    if(box){box.textContent='Fungsi login belum termuat. Muat ulang halaman melalui Chrome.';box.style.display='block';}
-    return;
-   }
-   Promise.resolve().then(function(){return fn();}).catch(function(error){
-    console.error('Aksi login ALNUM:',error);
-    var box=document.getElementById('loginError');
-    if(box){box.textContent='Login mengalami kendala. Muat ulang halaman dan coba kembali.';box.style.display='block';}
-   });
-  },true);
+ function show(message){
+  var box=document.getElementById('loginError');
+  if(box){box.textContent=message;box.style.display='block';}
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindLoginClick,{once:true});
- else bindLoginClick();
+ document.addEventListener('click',function(event){
+  var button=event.target&&event.target.closest?event.target.closest('#loginSubmit'):null;
+  if(!button)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if(button.disabled)return;
+  button.disabled=true;
+  button.textContent='⏳ Menjalankan tombol login...';
+  show('Tombol login aktif. Sedang memeriksa akun...');
+  var fn=window.loginAlnum;
+  if(typeof fn!=='function'){
+   button.disabled=false;
+   button.textContent='🔐 Masuk ke Dashboard';
+   show('Fungsi login belum tersedia. Muat ulang halaman melalui Chrome.');
+   return;
+  }
+  Promise.resolve().then(function(){return fn();}).catch(function(error){
+   console.error('Aksi login ALNUM:',error);
+   show('Login mengalami kendala: '+(error&&error.message?error.message:'silakan coba kembali.'));
+  }).finally(function(){
+   button.disabled=false;
+   button.textContent='🔐 Masuk ke Dashboard';
+  });
+ },true);
 })();
 </script>
 
