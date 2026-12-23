@@ -2666,4 +2666,15 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 }
 </style>
 
+
+
+<!-- ALNUM CENTER V116: jadwal hanya tampil pada panel kanan -->
+<style id="alnum-v116-schedule-right-only">
+#mainApp #dashboard .home-info-grid:has(>#homeSchedule){display:none!important}
+#mainApp #dashboard #homeSchedule{display:none!important}
+@media(min-width:1001px){
+ #mainApp .layout>#alnumRightbar{grid-column:3!important;justify-self:end!important;align-self:start!important}
+}
+</style>
+
 </body></html>
