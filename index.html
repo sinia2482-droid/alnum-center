@@ -1187,8 +1187,56 @@ async function requestAlnumPasswordReset(){
  if(error) return showLoginError('Gagal mengirim tautan: '+error.message);
  showLoginError('Tautan reset password dikirim. Periksa email dan folder Spam.');
 }
-(async()=>{if(!initSupabaseAuth())return;const {data}=await supabaseClient.auth.getSession();if(data?.session){document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';}})();
-supabaseClient && supabaseClient.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){document.getElementById('loginScreen').style.display='none';alert('Silakan lanjutkan pengaturan password melalui tautan pemulihan email.')}if(event==='SIGNED_IN'&&session){setTimeout(()=>startAlnumCloudSync(),0)}});
+let alnumAuthSubscription=null;
+let alnumAuthSyncUserId='';
+function showAlnumAuthenticatedApp(session){
+ if(!session||!session.user)return;
+ const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
+ if(login)login.style.display='none';
+ if(app)app.style.display='block';
+ if(alnumAuthSyncUserId!==session.user.id){
+  alnumAuthSyncUserId=session.user.id;
+  Promise.resolve().then(()=>startAlnumCloudSync()).catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err));
+ }
+}
+function showAlnumLoginScreen(){
+ const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
+ if(app)app.style.display='none';
+ if(login)login.style.display='flex';
+}
+async function bootAlnumAuth(){
+ try{
+  if(!initSupabaseAuth()){
+   showAlnumLoginScreen();
+   return;
+  }
+  if(!alnumAuthSubscription){
+   const result=supabaseClient.auth.onAuthStateChange((event,session)=>{
+    if(event==='PASSWORD_RECOVERY'){
+     const login=document.getElementById('loginScreen');if(login)login.style.display='none';
+     alert('Silakan lanjutkan pengaturan password melalui tautan pemulihan email.');
+     return;
+    }
+    if(session&&(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='TOKEN_REFRESHED')){
+     showAlnumAuthenticatedApp(session);
+    }else if(event==='SIGNED_OUT'){
+     alnumAuthSyncUserId='';
+     showAlnumLoginScreen();
+    }
+   });
+   alnumAuthSubscription=result.data?.subscription||null;
+  }
+  const {data,error}=await supabaseClient.auth.getSession();
+  if(error)throw error;
+  if(data?.session)showAlnumAuthenticatedApp(data.session);
+  else showAlnumLoginScreen();
+ }catch(error){
+  console.warn('Pemeriksaan sesi ALNUM gagal:',error);
+  showAlnumLoginScreen();
+  showLoginError('Sesi belum dapat diperiksa. Periksa koneksi internet lalu muat ulang halaman.');
+ }
+}
+bootAlnumAuth();
 let alnumCloudUser=null,alnumCloudReady=false,alnumSyncTimer=null,alnumSyncBusy=false,alnumPollTimer=null,alnumLastCloudUpdatedAt=null,alnumPublicImportBusy=false,alnumCloudConflict=false;
 function copyAlnumOwnerId(){if(!alnumCloudUser)return alert('Silakan login dahulu.');const v=alnumCloudUser.id;navigator.clipboard?.writeText(v).then(()=>alert('ID Pengelola berhasil disalin.')).catch(()=>prompt('Salin ID Pengelola ini:',v));}
 async function importPublicOrders(silent=false){if(!alnumCloudReady||!alnumCloudUser){if(!silent)alert('Database belum terhubung. Login dan hubungkan database terlebih dahulu.');return;}if(alnumPublicImportBusy)return;alnumPublicImportBusy=true;try{const {data:rows,error}=await supabaseClient.from('alnum_public_orders').select('id,module,payload,created_at').eq('owner_id',alnumCloudUser.id).is('imported_at',null).order('created_at',{ascending:true}).limit(100);if(error)throw error;if(!rows?.length){if(!silent)alert('Belum ada pesanan online baru.');return;}let imported=0;for(const row of rows){const d=row.payload||{},remoteId=row.id;if(d.remote_id===remoteId)continue;const date=(row.created_at||new Date().toISOString()).slice(0,10);if(row.module==='kids_registration'){DB.students.push({id:id(),remote_id:remoteId,name:d.studentName||d.name||'Pendaftar Online',nickname:d.nickname||'',parent:d.parent||'',wa:d.wa||'',program:d.program||'',mode:d.mode||'Offline',religion:d.religion||'',gender:d.gender||'',birthplace:d.birthplace||'',birthdate:d.birthdate||'',address:d.address||'',school:d.school||'',schedule:d.schedule||'',photo:d.photo||'',status:'Menunggu Konfirmasi',enrollmentDate:date,source:'Pendaftaran Online'});}else if(row.module==='shop'){DB.shopOrders.push({id:id(),remote_id:remoteId,no:'SHOP-ON-'+String(remoteId).slice(0,8),date,customer:d.customer||'',wa:d.wa||'',detail:d.detail||d.product||'',total:0,paidAmount:0,paymentStatus:'Belum Lunas',paymentMethod:'Belum Dibayar',status:'Pesanan Baru',source:'Online'});}else if(row.module==='service'){DB.serviceOrders.push({id:id(),remote_id:remoteId,no:'SERV-ON-'+String(remoteId).slice(0,8),date,customer:d.customer||'',wa:d.wa||'',service:d.service||'',detail:d.detail||'',total:0,paidAmount:0,paymentStatus:'Belum Lunas',paymentMethod:'Belum Dibayar',status:'Pesanan Baru',source:'Online'});}else if(row.module==='nutrition'){DB.nutritionOrders.push({id:id(),remote_id:remoteId,no:'NUT-ON-'+String(remoteId).slice(0,8),date,customer:d.customer||'',wa:d.wa||'',product:d.product||'',qty:+d.qty||1,total:0,payment:'Belum Dibayar',fulfillment:d.fulfillment||'Diambil di ALNUM CENTER',paidAmount:0,paymentStatus:'Belum Lunas',status:'Pesanan Baru',source:'Online'});}else continue;const {error:updateErr}=await supabaseClient.from('alnum_public_orders').update({imported_at:new Date().toISOString()}).eq('id',remoteId).eq('owner_id',alnumCloudUser.id);if(updateErr)throw updateErr;imported++;}persist();renderAll();if(!silent)alert(imported+' pesanan online berhasil dimasukkan ke modul masing-masing. Nilai biaya pesanan baru Rp0 dan perlu ditentukan pengelola sebelum pembayaran.');}catch(err){if(!silent)alert('Pesanan online belum dapat diambil: '+(err.message||'periksa SQL dan kebijakan Supabase.'));else console.warn('Pemeriksaan pesanan online:',err);}finally{alnumPublicImportBusy=false;}}
@@ -1406,7 +1454,7 @@ create policy "Alnum owner can mark imported" on public.alnum_public_orders for 
 grant insert on public.alnum_public_orders to anon, authenticated;
 grant select, update on public.alnum_public_orders to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
-(async()=>{if(!initSupabaseAuth())return;const {data}=await supabaseClient.auth.getSession();if(data?.session){document.getElementById('loginScreen').style.display='none';document.getElementById('mainApp').style.display='block';await startAlnumCloudSync()}})();
+// Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.warn('PWA belum aktif:',err)));}
 
