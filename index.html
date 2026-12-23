@@ -1624,81 +1624,29 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!w)return alert('Izinkan pop-up untuk mencetak.');
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'
-<script id="alnum-final-program-link-cleaner-v128">
-(function(){
-  function clean(){
-    var panel=document.getElementById('alnumRightbar');
-    if(!panel)return;
-    var keep=panel.querySelector('.right-card-programs .right-module-link');
-    if(!keep)return;
-    function norm(el){
-      return String(el.innerText||el.textContent||'')
-        .replace(/[›>]/g,' ')
-        .replace(/\s+/g,' ')
-        .trim().toLowerCase();
-    }
-    var nodes=[].slice.call(document.querySelectorAll('button,a,[role="button"],.right-module-link'));
-    nodes.forEach(function(el){
-      if(el===keep || keep.contains(el) || el.contains(keep))return;
-      if(norm(el)==='buka program kelas')el.remove();
-    });
-    var inside=[].slice.call(panel.querySelectorAll('.right-card-programs .right-module-link'));
-    inside.forEach(function(el){if(el!==keep)el.remove();});
-  }
-  clean();
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);
-  window.addEventListener('load',clean);
-  if(window.MutationObserver){
-    var queued=false;
-    new MutationObserver(function(){
-      if(queued)return;
-      queued=true;
-      Promise.resolve().then(function(){queued=false;clean();});
-    }).observe(document.body,{childList:true,subtree:true});
-  }
-})();
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');
+ w.document.close();w.print();
+}
 </script>
-
-
-<script id="alnum-final-lower-link-cleaner-v129">
+<script id="alnum-program-link-final-cleaner-v130">
 (function(){
  function clean(){
   var panel=document.getElementById('alnumRightbar');
   if(!panel)return;
   var keep=panel.querySelector('.right-card-programs .right-module-link');
   if(!keep)return;
-  function norm(el){
-   return String(el.innerText||el.textContent||'').replace(/[›>]/g,' ').replace(/\\s+/g,' ').trim().toLowerCase();
-  }
-  var all=[].slice.call(document.body.querySelectorAll('*'));
-  all.forEach(function(el){
-   if(el===keep || keep.contains(el) || el.contains(keep))return;
-   var t=norm(el);
-   if(!t || t.length>90 || t.indexOf('buka program kelas')!==0)return;
-   var childHas=[].slice.call(el.children||[]).some(function(c){return norm(c).indexOf('buka program kelas')===0;});
-   if(childHas)return;
-   var target=el.closest('button,a,[role="button"],.right-module-link')||el;
-   if(target!==keep && !target.contains(keep))target.remove();
+  function label(el){return String(el.innerText||el.textContent||'').replace(/[›>]/g,' ').replace(/\s+/g,' ').trim().toLowerCase();}
+  Array.prototype.slice.call(document.body.querySelectorAll('button,a,[role="button"],.right-module-link')).forEach(function(el){
+   if(el===keep||keep.contains(el)||el.contains(keep))return;
+   if(label(el)==='buka program kelas')el.remove();
   });
-  [].slice.call(panel.querySelectorAll('.right-card-programs .right-module-link')).forEach(function(el){if(el!==keep)el.remove();});
+  Array.prototype.slice.call(panel.querySelectorAll('.right-card-programs .right-module-link')).forEach(function(el){if(el!==keep)el.remove();});
  }
  clean();
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',clean);
  window.addEventListener('load',clean);
- if(window.MutationObserver){
-  var pending=false;
-  new MutationObserver(function(){
-   if(pending)return;pending=true;
-   Promise.resolve().then(function(){pending=false;clean();});
-  }).observe(document.body,{childList:true,subtree:true});
- }
+ if(window.MutationObserver)new MutationObserver(function(){clean();}).observe(document.body,{childList:true,subtree:true});
 })();
-</script>
-
-</body></html>');
- w.document.close();w.print();
-}
 </script>
 <script>
 initNav();removeNotificationsFromVerticalNav();new MutationObserver(removeNotificationsFromVerticalNav).observe(document.getElementById('nav'),{childList:true,subtree:true});persist();renderAll();
