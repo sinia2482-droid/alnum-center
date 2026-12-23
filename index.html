@@ -315,6 +315,11 @@ header.brand-header .brand-logo-wrap{border-color:#d8e8fb!important}
  body.right-panel-open .right-panel-backdrop{opacity:1;visibility:visible}
 }
 @media(max-width:380px){.home-shortcut-row button b{font-size:9px}.home-shortcut-row button span{font-size:19px}}
+
+/* Beranda: aktivitas memakai lebar penuh setelah Menu Cepat dihapus */
+#mainApp .dashboard-extra-hidden .social-layout{display:block!important;grid-template-columns:minmax(0,1fr)!important}
+#mainApp .dashboard-extra-hidden .social-main-column{width:100%!important;max-width:none!important}
+#mainApp .dashboard-extra-hidden .social-right-column{display:none!important}
 /* ALNUM CENTER — tata letak beranda gaya komunitas, responsif */
 .dashboard-extra-hidden{display:block!important}
 .social-layout{display:grid!important;grid-template-columns:minmax(0,1fr) 260px!important;gap:16px;align-items:start;margin-top:18px}
