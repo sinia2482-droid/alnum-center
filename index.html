@@ -3524,3 +3524,47 @@ body.alnum-login-active #mainApp{display:none!important}
 </script>
 
 
+
+<!-- ALNUM CENTER V81: satu sumber posisi panel; paksa panel kembali ke layout setelah controller lama berjalan -->
+<style id="alnum-rightbar-authoritative-v81">
+@media(max-width:1000px){
+ #mainApp .layout>#alnumRightbar.app-rightbar{
+  display:flex!important;flex-direction:column!important;position:relative!important;inset:auto!important;
+  transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;
+  min-height:0!important;max-height:none!important;overflow:visible!important;
+  margin:16px 0!important;padding:0 12px 18px!important;box-sizing:border-box!important;
+  border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+ }
+ #mainApp .layout>#alnumRightbar .right-card{display:block!important;position:relative!important;visibility:visible!important;opacity:1!important;width:100%!important;max-height:none!important}
+ #mainApp .layout>#alnumRightbar .rightbar-mobile-head{display:none!important}
+ #mainApp .right-panel-toggle,body>.right-panel-backdrop{display:none!important}
+}
+</style>
+<script id="alnum-rightbar-authoritative-v81">
+(function(){
+ var scheduled=false;
+ function restore(){
+  scheduled=false;
+  if(window.innerWidth>1000)return;
+  var app=document.getElementById('mainApp');
+  var layout=app&&app.querySelector('.layout');
+  var main=layout&&layout.querySelector('main#main');
+  var panel=document.getElementById('alnumRightbar');
+  if(!layout||!main||!panel)return;
+  if(main.nextElementSibling!==panel)main.insertAdjacentElement('afterend',panel);
+  panel.hidden=false;
+  var styles={display:'flex',flexDirection:'column',position:'relative',inset:'auto',top:'auto',right:'auto',bottom:'auto',left:'auto',transform:'none',visibility:'visible',opacity:'1',pointerEvents:'auto',width:'100%',minWidth:'0',maxWidth:'100%',height:'auto',minHeight:'0',maxHeight:'none',overflow:'visible',overflowY:'visible',overflowX:'visible',margin:'16px 0',padding:'0 12px 18px',zIndex:'1',borderRadius:'0',boxShadow:'none',background:'transparent'};
+  Object.keys(styles).forEach(function(k){panel.style.setProperty(k.replace(/[A-Z]/g,function(c){return '-'+c.toLowerCase();}),styles[k],'important');});
+  panel.querySelectorAll('.right-card').forEach(function(card){card.hidden=false;card.style.setProperty('display','block','important');card.style.setProperty('visibility','visible','important');card.style.setProperty('opacity','1','important');card.style.setProperty('position','relative','important');card.style.setProperty('width','100%','important');});
+  document.body.classList.remove('right-panel-open');
+ }
+ function queue(){if(scheduled)return;scheduled=true;requestAnimationFrame(restore);}
+ function start(){restore();
+  if(window.MutationObserver){var observer=new MutationObserver(queue);observer.observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['class','style','hidden']});}
+  window.addEventListener('resize',queue,{passive:true});window.addEventListener('orientationchange',queue);window.addEventListener('pageshow',queue);window.addEventListener('load',queue);
+  setTimeout(restore,100);setTimeout(restore,500);setTimeout(restore,1500);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
+</script>
