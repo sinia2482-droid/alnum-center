@@ -2555,7 +2555,7 @@ body.alnum-login-active #mainApp{display:none!important}
   var panel=document.getElementById('alnumRightbar'),backdrop=document.querySelector('.right-panel-backdrop');
   var toggle=app&&app.querySelector('.right-panel-toggle');
   if(!app||!layout||!panel)return;
-  function phone(){return window.matchMedia('(max-width:800px)').matches;}
+  function phone(){return window.matchMedia('(max-width:1000px)').matches;}
   function place(){
    if(phone()){if(panel.parentElement!==document.body)document.body.appendChild(panel);}
    else{if(panel.parentElement!==layout)layout.appendChild(panel);document.body.classList.remove('right-panel-open');}
