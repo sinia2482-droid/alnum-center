@@ -670,6 +670,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
   
   
   
+  <div class="home-shortcut-row" aria-label="Navigasi cepat"><button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button><button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button><button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button><button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button></div>
   </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar • Berkembang • Bersama</small></div><div class="group">NAVIGASI</div><nav id="nav">
 <div class="nav-group-label">MENU UTAMA</div>
@@ -690,7 +691,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <div class="nav-group-label">AKUN</div><button type="button" class="nav-logout" onclick="logoutAlnum()"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>
 </nav><div class="footer">Pusat Usaha dan Layanan Terpadu</div></aside><main class="main" id="main">
 <section id="dashboard" class="page active"><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar • Berkembang • Bersama</p></div></div>
-<div class="home-shortcut-row" aria-label="Navigasi cepat"><button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button><button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button><button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button><button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button></div><div class="home-date-card"><div><span class="home-card-kicker">HARI & TANGGAL</span><strong id="homeDate">Memuat tanggal...</strong></div><span class="home-date-icon">📅</span></div>
+<div class="home-date-card"><div><span class="home-card-kicker">HARI & TANGGAL</span><strong id="homeDate">Memuat tanggal...</strong></div><span class="home-date-icon">📅</span></div>
 <section class="home-info-card home-summary-card"><h3>📊 Ringkasan Tercatat · Semua Unit ALNUM</h3><div class="home-summary-grid home-business-grid"><div><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></div><div><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></div><div><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></section>
 <div class="home-info-grid"><section id="homeSchedule" class="home-info-card home-schedule-card"><h3>🗓️ Jadwal Kelas ALNUM KIDS</h3><div class="home-session-list"><div><b>Sesi 1 · 08.00–10.00</b><strong>Smart</strong></div><div><b>Sesi 2 · 10.00–12.00</b><strong>Ceria · Calistung</strong></div><div><b>Sesi 3 · 12.00–14.00</b><strong>Math · English</strong></div></div><p class="sub">Jadwal kegiatan Sabtu dan Minggu.</p></section></div>
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
@@ -3754,5 +3755,59 @@ body.alnum-login-active #mainApp{display:none!important}
  padding-top:0!important;
  padding-bottom:1px!important;
  margin-top:0!important;
+}
+</style>
+
+
+<style id="alnum-facebook-style-header-v1">
+/* Header dua baris bergaya Facebook: identitas di atas, navigasi cepat di bawah. */
+#mainApp .brand-header{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ gap:10px 14px!important;
+ padding:12px 20px 0!important;
+ min-height:0!important;
+}
+#mainApp .brand-header .side-menu-toggle{order:1!important}
+#mainApp .brand-header .brand-logo-wrap{order:2!important}
+#mainApp .brand-header .brand-copy{order:3!important}
+#mainApp .brand-header .right-panel-toggle{order:4!important;margin-left:auto!important}
+#mainApp .brand-header .home-shortcut-row{
+ order:5!important;
+ flex:0 0 100%!important;
+ width:100%!important;
+ margin:4px 0 0!important;
+ padding:0 4px!important;
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:8px!important;
+ border-top:1px solid #ffffff55!important;
+}
+#mainApp .brand-header .home-shortcut-row button{
+ min-height:48px!important;
+ border:0!important;
+ border-radius:8px 8px 0 0!important;
+ background:transparent!important;
+ color:#fff!important;
+ box-shadow:none!important;
+}
+#mainApp .brand-header .home-shortcut-row button:hover,
+#mainApp .brand-header .home-shortcut-row button:focus-visible{
+ background:#ffffff20!important;
+ outline:0!important;
+}
+#mainApp .brand-header .home-shortcut-row button span{font-size:20px!important}
+#mainApp .brand-header .home-shortcut-row button b{font-size:12px!important;color:#fff!important}
+@media(max-width:800px){
+ #mainApp .brand-header{padding:9px 10px 0!important;gap:7px!important}
+ #mainApp .brand-header .side-menu-toggle{width:38px!important;height:38px!important;min-width:38px!important}
+ #mainApp .brand-header .brand-logo-wrap{width:48px!important;height:48px!important;flex-basis:48px!important}
+ #mainApp .brand-header .brand-copy h1{font-size:17px!important}
+ #mainApp .brand-header .brand-copy p{font-size:10px!important;margin-top:3px!important}
+ #mainApp .brand-header .home-shortcut-row{gap:2px!important;margin-top:5px!important}
+ #mainApp .brand-header .home-shortcut-row button{min-height:46px!important;flex-direction:row!important;gap:5px!important;padding:6px 2px!important}
+ #mainApp .brand-header .home-shortcut-row button span{font-size:17px!important}
+ #mainApp .brand-header .home-shortcut-row button b{font-size:10px!important}
 }
 </style>
