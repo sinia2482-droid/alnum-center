@@ -932,7 +932,13 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 </section>
 <section id="alnum-home-curriculum" class="home-info-card alnum-home-curriculum" aria-label="Kurikulum Otomatis ALNUM KIDS">
 <div class="alnum-curriculum-heading"><div><span class="home-card-kicker">MATERI BELAJAR TERJADWAL</span><h3>📚 Kurikulum Otomatis ALNUM KIDS</h3><p class="sub">Materi berganti otomatis setiap minggu sesuai urutan pembelajaran masing-masing program.</p></div><div class="alnum-curriculum-week" id="alnumCurriculumWeek">Memuat materi…</div></div>
-<div class="alnum-curriculum-grid" id="alnumCurriculumGrid" aria-live="polite"></div>
+<div class="alnum-curriculum-grid" id="alnumCurriculumGrid" aria-live="polite">
+<article class="alnum-curriculum-item"><h4>ALNUM KIDS SMART</h4><div class="alnum-curriculum-focus">Belajar awal · belum TK</div><p><b>Warna di sekitar kita:</b> Mengenal dan mencocokkan warna melalui benda sehari-hari.</p></article>
+<article class="alnum-curriculum-item"><h4>ALNUM KIDS CERIA</h4><div class="alnum-curriculum-focus">Kesiapan belajar · sudah TK</div><p><b>Bahasa dan cerita:</b> Menyimak cerita pendek lalu menceritakan kembali.</p></article>
+<article class="alnum-curriculum-item"><h4>ALNUM KIDS CALISTUNG</h4><div class="alnum-curriculum-focus">Membaca · menulis · berhitung</div><p><b>Mengenal huruf vokal:</b> Membaca dan menulis huruf vokal melalui contoh sederhana.</p></article>
+<article class="alnum-curriculum-item"><h4>ALNUM KIDS MATH</h4><div class="alnum-curriculum-focus">Konsep angka dan logika</div><p><b>Bilangan dan jumlah:</b> Menghubungkan angka dengan jumlah benda nyata.</p></article>
+<article class="alnum-curriculum-item"><h4>ALNUM KIDS ENGLISH</h4><div class="alnum-curriculum-focus">Kosakata dan percakapan</div><p><b>Greetings:</b> Mengenal sapaan sederhana seperti hello, good morning, dan goodbye.</p></article>
+</div>
 <p class="alnum-curriculum-note" id="alnumCurriculumNext">Materi disusun bertahap untuk delapan pekan dan akan berulang dari awal setelah satu siklus selesai.</p>
 </section>
 <section class="home-info-card home-summary-card"><h3>📊 Ringkasan Tercatat · Semua Unit ALNUM</h3><div class="home-summary-grid home-business-grid"><div><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></div><div><b>🖨️ ALNUM SERVICE</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></div><div><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></section>
@@ -6775,6 +6781,28 @@ body.alnum-login-active #mainApp{display:none!important}
 #mainApp #dashboard>.social-layout{display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;margin-top:16px!important}
 #mainApp #dashboard>.social-layout .social-main-column{min-width:0!important;width:100%!important}
 #mainApp #dashboard>.social-layout .home-feed-composer{display:block!important}
+</style>
+
+<style id="alnum-home-visibility-final">
+/* Tampilkan tiga bagian Beranda meskipun aturan tampilan lama menyembunyikan kartu info. */
+#mainApp #dashboard>.home-info-card.alnum-business-cycle,
+#mainApp #dashboard>section#alnum-home-curriculum{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;position:relative!important}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-steps{display:flex!important;flex-direction:column!important;gap:8px!important}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-step{display:flex!important;visibility:visible!important}
+#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-grid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;visibility:visible!important}
+#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item{display:block!important;visibility:visible!important}
+#mainApp #dashboard .home-hero .home-date-inline{display:inline-flex!important;align-items:center!important;gap:11px!important;margin-top:12px!important;padding:9px 14px!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:13px!important;background:rgba(255,255,255,.16)!important;color:#fff!important;box-shadow:0 4px 14px rgba(8,32,76,.12)!important}
+#mainApp #dashboard .home-hero .home-date-icon{display:grid!important;place-items:center!important;width:36px!important;height:36px!important;flex:0 0 36px!important;border-radius:10px!important;background:rgba(255,255,255,.2)!important;font-size:21px!important}
+#mainApp #dashboard .home-hero .home-date-copy{display:flex!important;flex-direction:column!important;gap:2px!important}
+#mainApp #dashboard .home-hero .home-date-day{display:block!important;font-size:14px!important;line-height:1.25!important;font-weight:800!important;color:#fff!important}
+#mainApp #dashboard .home-hero .home-date-text{display:block!important;font-size:11.5px!important;line-height:1.35!important;color:#e5efff!important}
+@media(max-width:600px){
+#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-grid{grid-template-columns:1fr!important}
+#mainApp #dashboard .home-hero .home-date-inline{padding:8px 11px!important;gap:9px!important}
+#mainApp #dashboard .home-hero .home-date-icon{width:33px!important;height:33px!important;flex-basis:33px!important;font-size:19px!important}
+#mainApp #dashboard .home-hero .home-date-day{font-size:13px!important}
+#mainApp #dashboard .home-hero .home-date-text{font-size:11px!important}
+}
 </style>
 </body>
 </html>
