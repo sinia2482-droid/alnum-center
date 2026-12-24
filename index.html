@@ -3167,20 +3167,7 @@ try {
 @media(max-width:700px){#mainApp #dashboard .home-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}#mainApp #dashboard .home-summary-grid>div{padding:10px!important;min-height:104px!important}}
 </style>
 <script id="alnum-v105-remove-backup-ui">
-(function(){
- function cleanAlnumExtraControls(){
-  var login=document.getElementById('loginScreen');
-  if(login){
-   var restoreLabel=Array.from(login.querySelectorAll('label')).find(function(el){return /Pilih Backup dan Pulihkan Data/i.test(el.textContent||'');});
-   if(restoreLabel&&restoreLabel.parentElement)restoreLabel.parentElement.remove();
-  }
-  var settings=document.getElementById('settings');
-  if(settings)Array.from(settings.querySelectorAll('.tile')).forEach(function(tile){var h=tile.querySelector('h3');if(h&&/^Backup Data$/i.test((h.textContent||'').trim()))tile.remove();});
-  var help=document.getElementById('help');
-  if(help)Array.from(help.querySelectorAll('.tile')).forEach(function(tile){var h=tile.querySelector('h3');if(h&&/Backup dan Sinkronisasi Data/i.test(h.textContent||''))tile.remove();});
- }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',cleanAlnumExtraControls,{once:true});else cleanAlnumExtraControls();
-})();
+/* V105 dibatalkan: jangan menghapus kontrol Backup/Pulihkan atau panduan sinkronisasi. */
 </script>
 
 
