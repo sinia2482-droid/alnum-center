@@ -877,6 +877,20 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 #mainApp #dashboard>.alnum-business-cycle .alnum-cycle-steps{display:flex!important;flex-direction:column!important;gap:8px!important}
 #mainApp #dashboard>.alnum-business-cycle .alnum-cycle-step{display:flex!important;visibility:visible!important}
 </style>
+<style id="alnum-home-curriculum-style">
+#mainApp .alnum-home-curriculum{margin:14px 0;padding:16px!important}
+#mainApp .alnum-curriculum-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#mainApp .alnum-curriculum-heading h3{margin:3px 0 4px;font-size:17px}
+#mainApp .alnum-curriculum-heading .sub{margin:0 0 12px;font-size:12.5px}
+#mainApp .alnum-curriculum-week{padding:7px 11px;border-radius:9px;background:#edf4ff;color:#2456a6;font-size:12px;font-weight:800;white-space:nowrap}
+#mainApp .alnum-curriculum-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#mainApp .alnum-curriculum-item{min-width:0;padding:12px;border:1px solid #e1e8f2;border-radius:10px;background:#fff}
+#mainApp .alnum-curriculum-item h4{margin:0 0 5px;font-size:13px;color:#1e477f}
+#mainApp .alnum-curriculum-item .alnum-curriculum-focus{font-size:11px;font-weight:800;color:#64748b;margin-bottom:5px}
+#mainApp .alnum-curriculum-item p{margin:0;font-size:12px;line-height:1.5;color:#475569}
+#mainApp .alnum-curriculum-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:#64748b}
+@media(max-width:600px){#mainApp .alnum-home-curriculum{padding:12px!important}#mainApp .alnum-curriculum-grid{grid-template-columns:1fr}#mainApp .alnum-curriculum-heading h3{font-size:16px}#mainApp .alnum-curriculum-item{padding:10px}}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button type="button" class="btn" id="loginSubmit" onclick="window.loginAlnum && window.loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
@@ -915,6 +929,11 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <div class="alnum-cycle-step"><span class="alnum-cycle-number">5</span><div><b>Perbaikan dan Pengembangan</b><p>Menentukan tindak lanjut untuk meningkatkan mutu layanan dan usaha.</p><small>Saran perbaikan</small></div><span class="alnum-cycle-status">Otomatis</span></div>
 </div>
 <div class="alnum-cycle-loop" id="alnumCycleAdvice">↻ Hasil pemantauan akan menjadi dasar evaluasi dan perbaikan berikutnya.</div>
+</section>
+<section id="alnum-home-curriculum" class="home-info-card alnum-home-curriculum" aria-label="Kurikulum Otomatis ALNUM KIDS">
+<div class="alnum-curriculum-heading"><div><span class="home-card-kicker">MATERI BELAJAR TERJADWAL</span><h3>📚 Kurikulum Otomatis ALNUM KIDS</h3><p class="sub">Materi berganti otomatis setiap minggu sesuai urutan pembelajaran masing-masing program.</p></div><div class="alnum-curriculum-week" id="alnumCurriculumWeek">Memuat materi…</div></div>
+<div class="alnum-curriculum-grid" id="alnumCurriculumGrid" aria-live="polite"></div>
+<p class="alnum-curriculum-note" id="alnumCurriculumNext">Materi disusun bertahap untuk delapan pekan dan akan berulang dari awal setelah satu siklus selesai.</p>
 </section>
 <section class="home-info-card home-summary-card"><h3>📊 Ringkasan Tercatat · Semua Unit ALNUM</h3><div class="home-summary-grid home-business-grid"><div><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></div><div><b>🖨️ ALNUM SERVICE</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></div><div><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></section>
 
@@ -1650,11 +1669,79 @@ function renderAlnumBusinessCycle(counts){
   const updated=document.getElementById('alnumCycleUpdated');if(updated)updated.textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   const advice=document.getElementById('alnumCycleAdvice');if(advice)advice.textContent='↻ Sistem menghitung ulang saat ringkasan Beranda diperbarui. Saran mengikuti data yang tersedia, bukan angka perkiraan.';
 }
+function renderAlnumHomeCurriculum(){
+ const root=document.getElementById('alnumCurriculumGrid');if(!root)return;
+ const curriculum=[
+  {name:'ALNUM KIDS SMART',focus:'Belajar awal · belum TK',weeks:[
+   ['Warna di sekitar kita','Mengenal dan mencocokkan warna melalui benda sehari-hari.'],
+   ['Bentuk dasar','Mengenal lingkaran, segitiga, dan persegi dengan benda konkret.'],
+   ['Angka 1–3','Menghitung benda nyata sambil menunjuk satu per satu.'],
+   ['Motorik halus','Meremas, menjumput, meronce besar, dan menggerakkan jari.'],
+   ['Anggota tubuh','Mengenal nama dan fungsi anggota tubuh melalui lagu.'],
+   ['Huruf awal','Mengenal beberapa huruf melalui kartu gambar dan bunyi.'],
+   ['Pola sederhana','Melanjutkan pola warna atau bentuk AB secara bermain.'],
+   ['Kemandirian','Berlatih merapikan alat dan mengikuti instruksi sederhana.']
+  ]},
+  {name:'ALNUM KIDS CERIA',focus:'Kesiapan belajar · sudah TK',weeks:[
+   ['Bahasa dan cerita','Menyimak cerita pendek lalu menceritakan kembali.'],
+   ['Huruf dan bunyi','Mengenali huruf dan bunyi awal kata sederhana.'],
+   ['Bilangan 1–10','Mengurutkan angka dan memasangkan jumlah benda.'],
+   ['Bentuk dan pola','Mengelompokkan bentuk serta melanjutkan pola sederhana.'],
+   ['Kreativitas','Menggambar, mewarnai, dan menjelaskan hasil karya.'],
+   ['Sosial dan emosi','Mengenali perasaan, bergiliran, dan bekerja sama.'],
+   ['Lingkungan sekitar','Mengenal keluarga, sekolah, dan kebiasaan hidup bersih.'],
+   ['Kesiapan sekolah','Melatih fokus, mengikuti arahan, dan menyelesaikan tugas.']
+  ]},
+  {name:'ALNUM KIDS CALISTUNG',focus:'Membaca · menulis · berhitung',weeks:[
+   ['Mengenal huruf vokal','Membaca dan menulis a, i, u, e, o.'],
+   ['Huruf konsonan awal','Mengenali bunyi dan menyalin huruf konsonan pilihan.'],
+   ['Suku kata sederhana','Membaca rangkaian ba-bi-bu dan suku kata sejenis.'],
+   ['Kata sederhana','Membaca dan menyalin kata yang dekat dengan anak.'],
+   ['Menulis kata','Menyalin kata dengan jarak dan bentuk huruf yang rapi.'],
+   ['Bilangan 1–20','Membaca, menulis, dan mengurutkan bilangan.'],
+   ['Penjumlahan awal','Menghitung penjumlahan memakai benda konkret.'],
+   ['Pengurangan awal','Memahami pengurangan melalui kegiatan mengambil benda.']
+  ]},
+  {name:'ALNUM KIDS MATH',focus:'Konsep angka dan logika',weeks:[
+   ['Mengenal bilangan','Membaca, menulis, dan mengurutkan bilangan sesuai kemampuan.'],
+   ['Membandingkan jumlah','Memahami lebih banyak, lebih sedikit, dan sama banyak.'],
+   ['Penjumlahan','Menyelesaikan soal tambah dengan alat bantu konkret.'],
+   ['Pengurangan','Menyelesaikan soal kurang dengan gambar atau benda.'],
+   ['Pola bilangan','Menemukan dan melanjutkan pola angka sederhana.'],
+   ['Bentuk dan ruang','Mengenali bangun datar dan posisi benda.'],
+   ['Pengukuran awal','Membandingkan panjang, berat, dan ukuran sederhana.'],
+   ['Soal cerita','Memecahkan masalah sehari-hari dengan langkah sederhana.']
+  ]},
+  {name:'ALNUM KIDS ENGLISH',focus:'Vocabulary · listening · speaking',weeks:[
+   ['Greetings','Mengucapkan hello, good morning, dan goodbye.'],
+   ['Colors','Mengenal dan menyebut nama warna dalam bahasa Inggris.'],
+   ['Numbers','Mengucapkan angka 1–10 melalui lagu dan permainan.'],
+   ['My body','Mengenal kosakata head, eyes, nose, hands, dan feet.'],
+   ['Animals','Mengenal nama hewan umum melalui gambar dan suara.'],
+   ['Family','Menyebut mother, father, brother, dan sister.'],
+   ['Classroom objects','Mengenal book, pencil, bag, table, dan chair.'],
+   ['Simple expressions','Berlatih please, thank you, dan may I… secara sederhana.']
+  ]}
+ ];
+ const now=new Date(),yearStart=new Date(now.getFullYear(),0,1);
+ const mondayOffset=(yearStart.getDay()+6)%7;
+ const cycleStart=new Date(yearStart);cycleStart.setDate(yearStart.getDate()-mondayOffset);
+ const weekIndex=Math.floor((now-cycleStart)/604800000)%8;
+ const weekStart=new Date(cycleStart);weekStart.setDate(cycleStart.getDate()+weekIndex*7);
+ const nextStart=new Date(weekStart);nextStart.setDate(weekStart.getDate()+7);
+ const dateFmt=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'long'});
+ const weekEl=document.getElementById('alnumCurriculumWeek');
+ if(weekEl)weekEl.textContent='Pekan '+(weekIndex+1)+' · '+dateFmt(weekStart)+'–'+dateFmt(new Date(nextStart.getTime()-86400000));
+ root.innerHTML=curriculum.map(p=>{const w=p.weeks[weekIndex];return '<article class="alnum-curriculum-item"><h4>'+p.name+'</h4><div class="alnum-curriculum-focus">'+p.focus+'</div><p><b>'+w[0]+':</b> '+w[1]+'</p></article>';}).join('');
+ const next=document.getElementById('alnumCurriculumNext');
+ if(next)next.textContent='Materi berikutnya berganti otomatis pada Senin, '+dateFmt(nextStart)+'. Urutan materi disiapkan untuk delapan pekan; setelah pekan kedelapan, siklus dimulai kembali. Pengelola tidak perlu menghitung atau memilih pekan.';
+}
 function renderHomeOverview(counts){
   const activity=document.getElementById('homeActivities'), notices=document.getElementById('homeNotifications'), date=document.getElementById('homeDate'), now=new Date();
   const dateText=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline)dateInline.textContent='📅 '+dateText;
   const studentCount=DB.students.length, total=Object.values(counts||{}).reduce((a,n)=>a+n,0);
   renderAlnumBusinessCycle(counts);
+  renderAlnumHomeCurriculum();
   const studentEl=document.getElementById('homeStudentCount'), orderEl=document.getElementById('homeOrderCount');
   if(studentEl)studentEl.textContent=studentCount;
   if(orderEl)orderEl.textContent=total;
