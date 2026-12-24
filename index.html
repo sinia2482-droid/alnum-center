@@ -1721,7 +1721,7 @@ function renderAlnumBusinessCycle(counts){
     {title:'Evaluasi',detail:'Selisih pemasukan dan pengeluaran tercatat: '+fmt(balance)+'. '+newRequests+' permintaan baru menunggu tindak lanjut.',metric:'Hasil dihitung otomatis'},
     {title:'Perbaikan & Pengembangan',detail:newRequests>0?'Prioritas: tindak lanjuti '+newRequests+' permintaan baru yang terdeteksi.':income===0?'Prioritas: pastikan transaksi dan pembayaran dicatat agar perkembangan dapat dinilai.':'Prioritas: tinjau data pemasukan, pengeluaran, kehadiran, dan pesanan untuk menentukan langkah berikutnya.',metric:'Saran berdasarkan data'}
   ];
-  root.innerHTML=steps.map((x,i)=>'<div class="alnum-cycle-step"><span class="alnum-cycle-number">'+(i+1)+'</span><div><b>'+safe(x.title)+'</b><p>'+safe(x.detail)+'</p><small>'+safe(x.metric)+'</small></div><span class="alnum-cycle-status">Otomatis</span></div>').join('');
+  root.innerHTML=steps.map((x,i)=>'<article class="alnum-cycle-column"><div class="alnum-cycle-bar-wrap"><div class="alnum-cycle-bar alnum-cycle-bar-'+(i+1)+'"><span>'+(i+1)+'</span></div></div><b class="alnum-cycle-title">'+safe(x.title)+'</b><p>'+safe(x.detail)+'</p><small>'+safe(x.metric)+'</small></article>').join('');
   const updated=document.getElementById('alnumCycleUpdated');if(updated)updated.textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   const advice=document.getElementById('alnumCycleAdvice');if(advice)advice.textContent='↻ Sistem menghitung ulang saat ringkasan Beranda diperbarui. Saran mengikuti data yang tersedia, bukan angka perkiraan.';
 }
@@ -2053,6 +2053,22 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',updateAlnumHomeClock);
 })();
 </script>
+<style id="alnum-cycle-vertical-bars">
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-steps{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;align-items:end!important;gap:12px!important;margin-top:14px!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-column{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-end!important;min-width:0!important;text-align:center!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-wrap{height:142px!important;display:flex!important;align-items:flex-end!important;justify-content:center!important;padding:0 8px!important;border-bottom:2px solid #d8e2ef!important;background:repeating-linear-gradient(to top,transparent 0,transparent 34px,#e9eff7 35px,#e9eff7 36px)!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar{width:min(100%,66px)!important;min-height:36px!important;border-radius:10px 10px 3px 3px!important;display:flex!important;align-items:flex-start!important;justify-content:center!important;padding-top:9px!important;box-sizing:border-box!important;box-shadow:0 5px 12px #1e3d6518!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar span{display:grid!important;place-items:center!important;width:25px!important;height:25px!important;border-radius:50%!important;background:#ffffffdf!important;color:#24466e!important;font-weight:800!important;font-size:12px!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-1{height:40px!important;background:#5485c5!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-2{height:62px!important;background:#29966b!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-3{height:84px!important;background:#d18a28!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-4{height:106px!important;background:#8963b5!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-5{height:128px!important;background:#c45c62!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-title{display:block!important;margin:9px 0 4px!important;font-size:12px!important;line-height:1.3!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-column p{margin:0 0 5px!important;font-size:11px!important;line-height:1.4!important;color:var(--muted,#64748b)!important;overflow-wrap:anywhere!important}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-column small{font-size:10px!important;font-weight:700!important;color:#245fbd!important}
+@media(max-width:700px){#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-steps{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-wrap{height:112px!important;padding:0 2px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-1{height:34px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-2{height:49px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-3{height:64px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-4{height:79px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-5{height:94px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-title{font-size:10px!important;line-height:1.25!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-column p{font-size:9px!important;line-height:1.3!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-column small{font-size:8px!important}}
+</style>
 </body></html>');
  w.document.close();
  w.print();
