@@ -7635,3 +7635,92 @@ body.alnum-login-active #mainApp{display:none!important}
   #mainApp #dashboard #alnumCycleSteps .alnum-cycle-column small{font-size:7px!important}
 }
 </style>
+
+
+<style id="alnum-cycle-mobile-bars-fix-20261225">
+/* Perbaikan tepat pada kelas renderer siklus. Aktif hanya di HP; desktop tetap sama. */
+@media screen and (max-width:700px){
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-steps{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    grid-auto-flow:row!important;
+    align-items:end!important;
+    gap:4px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin-top:12px!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-column{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:stretch!important;
+    justify-content:flex-end!important;
+    min-width:0!important;
+    width:100%!important;
+    padding:0 1px!important;
+    margin:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    text-align:center!important;
+    overflow:visible!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-bar-wrap{
+    display:flex!important;
+    align-items:flex-end!important;
+    justify-content:center!important;
+    width:100%!important;
+    height:104px!important;
+    min-height:104px!important;
+    padding:0!important;
+    margin:0!important;
+    border-bottom:2px solid #d8e2ef!important;
+    background:repeating-linear-gradient(to top,transparent 0,transparent 24px,#e9eff7 25px,#e9eff7 26px)!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-bar{
+    width:min(100%,38px)!important;
+    max-width:38px!important;
+    min-width:0!important;
+    border-radius:7px 7px 2px 2px!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-bar span{
+    width:18px!important;
+    height:18px!important;
+    font-size:9px!important;
+    display:grid!important;
+    place-items:center!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-title{
+    display:block!important;
+    margin:6px 0 3px!important;
+    font-size:9px!important;
+    line-height:1.2!important;
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-column p{
+    display:block!important;
+    margin:0 0 3px!important;
+    font-size:7.5px!important;
+    line-height:1.25!important;
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+    word-break:normal!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-column small{
+    display:block!important;
+    font-size:7.5px!important;
+    line-height:1.2!important;
+    text-align:center!important;
+    overflow-wrap:anywhere!important;
+  }
+}
+@media screen and (max-width:380px){
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-steps{gap:2px!important}
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-title{font-size:8px!important}
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-column p,
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-column small{font-size:7px!important}
+}
+</style>
