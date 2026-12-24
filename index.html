@@ -2070,15 +2070,26 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 @media(max-width:700px){#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-steps{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-wrap{height:112px!important;padding:0 2px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-1{height:34px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-2{height:49px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-3{height:64px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-4{height:79px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-bar-5{height:94px!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-title{font-size:10px!important;line-height:1.25!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-column p{font-size:9px!important;line-height:1.3!important}#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-column small{font-size:8px!important}}
 </style>
 <style id="alnum-curriculum-colorful-cards">
-#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item{border-radius:14px!important;padding:13px!important;box-shadow:0 5px 14px #243b530d!important;overflow:hidden!important}
-#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item:nth-child(1){background:linear-gradient(145deg,#fff8d9,#ffedaa)!important;border:1px solid #f1d978!important}
-#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item:nth-child(2){background:linear-gradient(145deg,#e8f8ff,#d8efff)!important;border:1px solid #b9def5!important}
-#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item:nth-child(3){background:linear-gradient(145deg,#f4eaff,#e9d9ff)!important;border:1px solid #d9c1f4!important}
-#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item:nth-child(4){background:linear-gradient(145deg,#e8faef,#d5f3df)!important;border:1px solid #bce5ca!important}
-#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item:nth-child(5){background:linear-gradient(145deg,#fff0e7,#ffdfce)!important;border:1px solid #f4c8ae!important}
-#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item h4{font-weight:800!important;color:#24466e!important}
-#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item .alnum-curriculum-focus{color:#53657b!important}
-#mainApp #dashboard>section#alnum-home-curriculum .alnum-curriculum-item p{color:#334155!important}
+/* Warna dan ukuran tulisan Kurikulum Otomatis */
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item{display:block!important;border-radius:16px!important;padding:18px!important;min-height:150px!important;box-shadow:0 5px 14px #243b530d!important;overflow:visible!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item:nth-child(1){background:linear-gradient(145deg,#fff8d9,#ffedaa)!important;border:2px solid #e6c94f!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item:nth-child(2){background:linear-gradient(145deg,#e8f8ff,#d8efff)!important;border:2px solid #8dc9ed!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item:nth-child(3){background:linear-gradient(145deg,#f4eaff,#e9d9ff)!important;border:2px solid #c5a0eb!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item:nth-child(4){background:linear-gradient(145deg,#e8faef,#d5f3df)!important;border:2px solid #8ed0a4!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item:nth-child(5){background:linear-gradient(145deg,#fff0e7,#ffdfce)!important;border:2px solid #edb28f!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item h4{font-size:18px!important;line-height:1.35!important;font-weight:900!important;color:#17365d!important;margin:0 0 9px!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item .alnum-curriculum-focus{font-size:14px!important;line-height:1.45!important;font-weight:800!important;color:#34465e!important;margin-bottom:8px!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item p{font-size:14px!important;line-height:1.65!important;color:#26364a!important}
+#alnum-home-curriculum .alnum-curriculum-heading h3{font-size:21px!important;line-height:1.35!important}
+#alnum-home-curriculum .alnum-curriculum-heading .sub{font-size:14px!important;line-height:1.5!important}
+#alnum-home-curriculum .alnum-curriculum-week{font-size:14px!important}
+@media(max-width:600px){
+#alnum-home-curriculum .alnum-curriculum-grid{grid-template-columns:1fr!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item{padding:16px!important;min-height:0!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item h4{font-size:17px!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item .alnum-curriculum-focus{font-size:14px!important}
+#alnum-home-curriculum .alnum-curriculum-grid .alnum-curriculum-item p{font-size:14px!important}
+}
 </style>
 </body></html>');
  w.document.close();
