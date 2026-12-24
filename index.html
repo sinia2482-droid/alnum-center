@@ -6384,19 +6384,24 @@ body.alnum-login-active #mainApp{display:none!important}
 </script>
 
 <style id="alnum-neat-class-schedule">
-/* Jadwal kelas: kolom waktu dan nama program rapi, tidak saling bertumpuk. */
+/* Kolom waktu dibuat tetap dan rata kanan agar angka jam sejajar. */
 #mainApp #alnumRightbar .right-card-schedule .right-schedule{
  display:grid!important;
- grid-template-columns:88px minmax(0,1fr)!important;
- align-items:start!important;
+ grid-template-columns:104px minmax(0,1fr)!important;
+ align-items:center!important;
  justify-content:initial!important;
- gap:8px!important;
+ column-gap:12px!important;
  padding:11px 0!important;
  line-height:1.45!important;
  font-size:12px!important;
 }
 #mainApp #alnumRightbar .right-card-schedule .right-schedule>span{
  display:block!important;
+ width:104px!important;
+ box-sizing:border-box!important;
+ margin:0!important;
+ padding:0!important;
+ text-align:right!important;
  white-space:nowrap!important;
  font-weight:700!important;
  color:#245da5!important;
@@ -6405,6 +6410,7 @@ body.alnum-login-active #mainApp{display:none!important}
 #mainApp #alnumRightbar .right-card-schedule .right-schedule>b{
  display:block!important;
  min-width:0!important;
+ margin:0!important;
  text-align:left!important;
  white-space:normal!important;
  overflow-wrap:anywhere!important;
