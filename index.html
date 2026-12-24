@@ -3375,5 +3375,89 @@ body.alnum-login-active #mainApp{display:none!important}
  window.addEventListener('load',bind);
 })();
 </script>
+
+<style id="alnum-layout-right-panel-final-v131">
+/* Tata letak final: header sosial, menu kiri, konten tengah, panel kanan. */
+#mainApp>header.brand-header{display:flex!important;flex-flow:row nowrap!important;align-items:center!important}
+#mainApp .home-shortcut-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media screen and (min-width:801px){
+ #mainApp .right-panel-toggle{display:none!important}
+ #mainApp .layout{
+  display:grid!important;
+  grid-template-columns:clamp(190px,19vw,250px) minmax(0,1fr) clamp(230px,22vw,285px)!important;
+  gap:14px!important;align-items:start!important;
+  width:100%!important;max-width:1800px!important;margin:0 auto!important;
+ }
+ #mainApp .layout>.app-sidebar{
+  grid-column:1!important;grid-row:1!important;position:sticky!important;
+  top:84px!important;width:auto!important;min-width:0!important;
+  height:calc(100vh - 100px)!important;max-height:calc(100vh - 100px)!important;
+ }
+ #mainApp .layout>.main{
+  grid-column:2!important;grid-row:1!important;min-width:0!important;
+  width:auto!important;max-width:none!important;margin:0!important;
+ }
+ #mainApp .layout>.app-rightbar{
+  grid-column:3!important;grid-row:1!important;position:sticky!important;
+  top:84px!important;right:auto!important;bottom:auto!important;left:auto!important;
+  display:flex!important;flex-direction:column!important;gap:12px!important;
+  width:auto!important;min-width:0!important;height:auto!important;
+  max-height:calc(100vh - 100px)!important;overflow-y:auto!important;
+  margin:0!important;padding:0!important;transform:none!important;
+  visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+  z-index:4!important;background:transparent!important;box-shadow:none!important;
+  border-radius:0!important;
+ }
+ #mainApp .rightbar-mobile-head{display:none!important}
+ #mainApp .right-panel-backdrop{display:none!important}
+}
+@media screen and (max-width:800px){
+ #mainApp>header.brand-header{
+  position:sticky!important;top:0!important;z-index:2800!important;
+  display:flex!important;flex-flow:row nowrap!important;align-items:center!important;
+  width:100%!important;min-height:66px!important;height:66px!important;
+  padding:6px 8px!important;gap:6px!important;box-sizing:border-box!important;
+  background:#fff!important;color:#1c1e21!important;border-bottom:1px solid #e4e6eb!important;
+ }
+ #mainApp>header.brand-header .side-menu-toggle{display:inline-flex!important;flex:0 0 36px!important;width:36px!important;height:40px!important}
+ #mainApp>header.brand-header .brand-logo-wrap{display:flex!important;flex:0 0 38px!important;width:38px!important;height:38px!important}
+ #mainApp>header.brand-header .brand-logo{width:36px!important;height:36px!important;object-fit:contain!important}
+ #mainApp>header.brand-header .brand-copy{flex:1 1 auto!important;min-width:0!important}
+ #mainApp>header.brand-header .brand-copy h1{font-size:clamp(14px,4vw,19px)!important;white-space:nowrap!important}
+ #mainApp>header.brand-header .brand-copy p{font-size:9px!important;white-space:nowrap!important}
+ #mainApp>header.brand-header .right-panel-toggle{
+  display:inline-flex!important;flex:0 0 auto!important;margin-left:auto!important;
+  min-width:38px!important;height:38px!important;padding:0 9px!important;
+  background:#e7f3ff!important;color:#1877f2!important;border:0!important;
+ }
+ #mainApp .home-shortcut-row{
+  position:sticky!important;top:66px!important;z-index:2700!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  min-height:58px!important;margin:0!important;padding:3px 4px 0!important;
+  background:#fff!important;border-bottom:1px solid #e4e6eb!important;
+ }
+ #mainApp .layout{display:block!important;width:100%!important;padding:10px!important;margin:0!important}
+ #mainApp .layout>.main{display:block!important;width:100%!important;min-width:0!important;padding:0!important;margin:0!important}
+ #mainApp .layout>.app-sidebar{position:fixed!important;z-index:3000!important;left:0!important;top:0!important;bottom:0!important;width:min(292px,86vw)!important;height:100dvh!important;max-height:100dvh!important;transform:translateX(-110%)!important;overflow-y:auto!important}
+ #mainApp .layout>.app-rightbar{
+  position:fixed!important;z-index:3100!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  display:flex!important;flex-direction:column!important;gap:12px!important;
+  width:min(340px,88vw)!important;min-width:0!important;max-width:88vw!important;
+  height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;
+  margin:0!important;padding:14px!important;box-sizing:border-box!important;
+  background:#f4f7fc!important;box-shadow:-12px 0 34px #0f172a45!important;
+  border-radius:16px 0 0 16px!important;transform:translateX(110%)!important;
+  visibility:hidden!important;opacity:1!important;pointer-events:none!important;
+  transition:transform .22s ease,visibility .22s ease!important;
+ }
+ #mainApp .layout>.app-rightbar .rightbar-mobile-head{display:flex!important}
+ body.right-panel-open #mainApp .layout>.app-rightbar{
+  transform:translateX(0)!important;visibility:visible!important;pointer-events:auto!important;
+ }
+ #mainApp .right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:3050!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important}
+ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibility:visible!important}
+ #mainApp .layout>.app-rightbar .right-card{width:100%!important;max-width:100%!important;box-sizing:border-box!important}
+}
+</style>
 </body>
 </html>
