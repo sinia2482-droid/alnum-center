@@ -3162,13 +3162,15 @@ body.alnum-login-active #mainApp{display:none!important}
   row.style.setProperty('pointer-events','auto','important');
  }
  function act(action){
+  var modal=document.getElementById('alnum-activity-modal');
+  if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}
   if(action==='activities'){
-   var modal=document.getElementById('alnum-activity-modal');
-   var content=document.getElementById('alnumActivityContent');
-   var feed=document.getElementById('socialFeed');
-   if(content)content.innerHTML=feed&&feed.innerHTML.trim()?feed.innerHTML:'<p style="padding:14px;background:#f4f7fb;border-radius:10px;color:#64748b">Belum ada aktivitas terbaru yang dipublikasikan.</p>';
-   if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}
-   else if(typeof window.showPage==='function')window.showPage('dashboard');
+   if(typeof window.showPage==='function')window.showPage('dashboard');
+   else document.querySelectorAll('#mainApp .page').forEach(function(p){p.classList.toggle('active',p.id==='dashboard');});
+   window.setTimeout(function(){
+    var target=document.getElementById('homeActivities')||document.getElementById('socialFeed');
+    if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
+   },180);
    return;
   }
   if(typeof window.showPage==='function')window.showPage(action);
