@@ -7521,5 +7521,24 @@ body.alnum-login-active #mainApp{display:none!important}
   #mainApp input,#mainApp select,#mainApp textarea{max-width:100%;box-sizing:border-box}
   #mainApp .alnum-global-footer{margin-bottom:10px!important}
   body{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+  /* Kartu pembuka dan ringkasan dibuat lebih ringkas pada HP. */
+  #mainApp #dashboard>.home-hero{
+    min-height:0!important;padding:14px!important;gap:10px!important;margin-bottom:10px!important;
+  }
+  #mainApp #dashboard>.home-hero .home-hero-copy{min-width:0!important}
+  #mainApp #dashboard>.home-hero h2{
+    font-size:clamp(18px,4.8vw,21px)!important;line-height:1.22!important;margin:5px 0 7px!important;
+  }
+  #mainApp #dashboard>.home-hero p{font-size:12px!important;line-height:1.4!important}
+  #mainApp #dashboard>.home-hero .home-date-inline{
+    margin-top:9px!important;padding:7px 10px!important;gap:8px!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle{
+    padding:12px!important;margin-top:9px!important;
+  }
+  #mainApp #dashboard #alnumCycleSteps{gap:7px!important}
+  #mainApp #dashboard #alnumCycleSteps>.alnum-cycle-column{
+    padding:9px 10px!important;gap:9px!important;
+  }
 }
 </style>
