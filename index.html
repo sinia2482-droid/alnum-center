@@ -6418,5 +6418,72 @@ body.alnum-login-active #mainApp{display:none!important}
 #mainApp #alnumRightbar .right-card-schedule .right-lead{margin-bottom:6px!important}
 </style>
 
+
+<style id="alnum-readable-schedule-programs">
+/* Perbesar jadwal dan daftar program agar nyaman dibaca. */
+#mainApp #alnumRightbar .right-card-schedule,
+#mainApp #alnumRightbar .right-card-programs{
+ padding:16px!important;
+}
+#mainApp #alnumRightbar .right-card-schedule h3,
+#mainApp #alnumRightbar .right-card-programs h3{
+ font-size:17px!important;
+ line-height:1.4!important;
+ margin:0 0 9px!important;
+ font-weight:800!important;
+}
+#mainApp #alnumRightbar .right-card-schedule .right-lead,
+#mainApp #alnumRightbar .right-card-programs .right-lead{
+ font-size:13px!important;
+ line-height:1.5!important;
+ margin:0 0 9px!important;
+}
+#mainApp #alnumRightbar .right-card-schedule .right-schedule{
+ grid-template-columns:112px minmax(0,1fr)!important;
+ column-gap:10px!important;
+ padding:13px 0!important;
+ line-height:1.5!important;
+}
+#mainApp #alnumRightbar .right-card-schedule .right-schedule>span{
+ width:112px!important;
+ font-size:13px!important;
+ font-weight:800!important;
+}
+#mainApp #alnumRightbar .right-card-schedule .right-schedule>b{
+ font-size:13px!important;
+ font-weight:700!important;
+}
+#mainApp #alnumRightbar .right-card-programs .right-action{
+ width:100%!important;
+ min-height:54px!important;
+ box-sizing:border-box!important;
+ padding:11px 13px!important;
+ margin:8px 0!important;
+ gap:5px!important;
+ border-radius:11px!important;
+}
+#mainApp #alnumRightbar .right-card-programs .right-action span{
+ font-size:13px!important;
+ line-height:1.4!important;
+ font-weight:700!important;
+}
+#mainApp #alnumRightbar .right-card-programs .right-action b{
+ font-size:14px!important;
+ line-height:1.4!important;
+ font-weight:800!important;
+}
+@media(max-width:800px){
+ #mainApp #alnumRightbar .right-card-schedule h3,
+ #mainApp #alnumRightbar .right-card-programs h3{font-size:16px!important}
+ #mainApp #alnumRightbar .right-card-schedule .right-schedule{
+  grid-template-columns:108px minmax(0,1fr)!important;
+  column-gap:8px!important;
+ }
+ #mainApp #alnumRightbar .right-card-schedule .right-schedule>span{width:108px!important;font-size:12px!important}
+ #mainApp #alnumRightbar .right-card-schedule .right-schedule>b{font-size:12px!important}
+ #mainApp #alnumRightbar .right-card-programs .right-action span{font-size:12px!important}
+ #mainApp #alnumRightbar .right-card-programs .right-action b{font-size:13px!important}
+}
+</style>
 </body>
 </html>
