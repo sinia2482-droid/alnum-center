@@ -1934,7 +1934,9 @@ function renderAlnumHomeCurriculum(){
  const openDetail=(i)=>{const p=curriculum[i];if(!p||!detail)return;const w=p.weeks[weekIndex];detail.hidden=false;detail.innerHTML='<div class="alnum-curriculum-detail-head"><div><small>RINCIAN PEMBELAJARAN · PEKAN '+(weekIndex+1)+'</small><h4>'+p.name+'</h4><b>'+w[0]+'</b></div><button type="button" class="alnum-curriculum-close" aria-label="Tutup rincian">Tutup ✕</button></div><p>'+w[1]+'</p><div class="alnum-curriculum-detail-grid"><div><b>🎯 Tujuan</b><p>Anak memahami '+w[0].toLowerCase()+' sesuai tahap perkembangan dan kemampuan masing-masing.</p></div><div><b>🧩 Kegiatan belajar</b><p>'+w[1]+' Dilanjutkan latihan bersama tutor dan praktik mandiri.</p></div><div><b>🧰 Alat dan bahan</b><p>Kartu belajar, buku/lembar aktivitas, alat tulis, serta benda atau gambar pendukung materi.</p></div><div><b>⭐ Penilaian</b><p>Pengamatan partisipasi, pemahaman materi, kemampuan mencoba sendiri, dan hasil latihan anak.</p></div></div>';
  const close=detail.querySelector('.alnum-curriculum-close');if(close)close.addEventListener('click',()=>{detail.hidden=true;});
  detail.scrollIntoView({behavior:'smooth',block:'nearest'});};
- root.onclick=function(e){const target=e.target;const card=target&&target.closest?target.closest('[data-curriculum-index]'):null;if(!card||!root.contains(card))return;e.preventDefault();openDetail(Number(card.getAttribute('data-curriculum-index')));};root.onkeydown=function(e){const card=e.target&&e.target.closest?e.target.closest('[data-curriculum-index]'):null;if(card&&root.contains(card)&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDetail(Number(card.getAttribute('data-curriculum-index')));}};
+ window.__alnumOpenCurriculumDetail=openDetail;
+ if(!window.__alnumCurriculumDocumentClickInstalled){window.__alnumCurriculumDocumentClickInstalled=true;document.addEventListener('click',function(e){const target=e.target;const card=target&&target.closest?target.closest('#alnumCurriculumGrid [data-curriculum-index]'):null;if(!card||typeof window.__alnumOpenCurriculumDetail!=='function')return;e.preventDefault();e.stopPropagation();window.__alnumOpenCurriculumDetail(Number(card.getAttribute('data-curriculum-index')));},true);}
+ root.onkeydown=function(e){const card=e.target&&e.target.closest?e.target.closest('[data-curriculum-index]'):null;if(card&&root.contains(card)&&(e.key==='Enter'||e.key===' ')){e.preventDefault();openDetail(Number(card.getAttribute('data-curriculum-index')));}};
  const next=document.getElementById('alnumCurriculumNext');
  if(next)next.textContent='Materi berikutnya berganti otomatis pada Senin, '+dateFmt(nextStart)+'. Urutan materi disiapkan untuk delapan pekan; setelah pekan kedelapan, siklus dimulai kembali. Pengelola tidak perlu menghitung atau memilih pekan.';
 }
@@ -2801,7 +2803,7 @@ grant select, update on public.alnum_public_orders to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=147',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=148',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
