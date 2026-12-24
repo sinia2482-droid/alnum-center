@@ -876,18 +876,9 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <section id="dashboard" class="page active"><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang Bersama</p><div id="homeDateInline" style="display:block!important;visibility:visible!important;margin-top:9px;font-size:13px;font-weight:700;line-height:1.5;color:#ffffff!important">📅 Memuat hari dan tanggal...</div></div></div>
 <section class="home-info-card home-summary-card"><h3>📊 Ringkasan Tercatat · Semua Unit ALNUM</h3><div class="home-summary-grid home-business-grid"><div><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></div><div><b>🖨️ ALNUM SERVICE</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></div><div><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></section>
 <section class="home-info-card alnum-business-cycle" aria-label="Siklus Peningkatan Usaha">
-<div class="alnum-cycle-heading"><div><span class="home-card-kicker">PENGEMBANGAN BERKELANJUTAN</span><h3>🔄 Siklus Peningkatan Usaha</h3><p class="sub">Langkah berulang untuk menjaga dan meningkatkan kinerja seluruh bidang ALNUM CENTER.</p></div></div>
-<div class="alnum-cycle-steps">
-<div class="alnum-cycle-step"><span class="alnum-cycle-number">1</span><div><b>Perencanaan</b><p>Tentukan target, kebutuhan, dan program usaha.</p></div></div>
-<span class="alnum-cycle-arrow" aria-hidden="true">›</span>
-<div class="alnum-cycle-step"><span class="alnum-cycle-number">2</span><div><b>Pelaksanaan</b><p>Jalankan kegiatan ALNUM KIDS, SHOP, SERVICE, dan NUTRITION.</p></div></div>
-<span class="alnum-cycle-arrow" aria-hidden="true">›</span>
-<div class="alnum-cycle-step"><span class="alnum-cycle-number">3</span><div><b>Pemantauan</b><p>Pantau penjualan, pelanggan, transaksi, dan perkembangan.</p></div></div>
-<span class="alnum-cycle-arrow" aria-hidden="true">›</span>
-<div class="alnum-cycle-step"><span class="alnum-cycle-number">4</span><div><b>Evaluasi</b><p>Tinjau hasil, kendala, dan hal yang perlu diperbaiki.</p></div></div>
-<span class="alnum-cycle-arrow" aria-hidden="true">›</span>
-<div class="alnum-cycle-step"><span class="alnum-cycle-number">5</span><div><b>Perbaikan & Pengembangan</b><p>Tetapkan tindakan perbaikan dan target peningkatan berikutnya.</p></div></div>
-</div><div class="alnum-cycle-loop">↻ Hasil evaluasi menjadi dasar perencanaan berikutnya</div>
+<div class="alnum-cycle-heading"><div><span class="home-card-kicker">PEMANTAUAN OTOMATIS</span><h3>🔄 Siklus Peningkatan Usaha</h3><p class="sub">Ringkasan dihitung otomatis dari data yang tercatat di seluruh unit ALNUM CENTER.</p></div><span id="alnumCycleUpdated" class="alnum-cycle-updated">Memperbarui data…</span></div>
+<div class="alnum-cycle-steps" id="alnumCycleSteps" aria-live="polite"><div class="alnum-cycle-step"><span class="alnum-cycle-number">…</span><div><b>Menyiapkan ringkasan</b><p>Sistem sedang membaca data ALNUM CENTER.</p></div></div></div>
+<div class="alnum-cycle-loop" id="alnumCycleAdvice">↻ Hasil pemantauan akan menjadi dasar evaluasi dan perbaikan berikutnya.</div>
 </section>
 <div class="home-info-grid"><section id="homeSchedule" class="home-info-card home-schedule-card"><h3>🗓️ Jadwal Kelas ALNUM KIDS</h3><div class="home-session-list"><div><b>Sesi 1 · 08.00–10.00</b><strong>Smart</strong></div><div><b>Sesi 2 · 10.00–12.00</b><strong>Ceria · Calistung</strong></div><div><b>Sesi 3 · 12.00–14.00</b><strong>Math · English</strong></div></div><p class="sub">Jadwal kegiatan Sabtu dan Minggu.</p></section></div>
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
@@ -1599,10 +1590,33 @@ function publishAnnouncement(){const box=document.getElementById('announcementCo
 function renderAnnouncementsPage(){const root=document.getElementById('announcementList');if(!root)return;const posts=Array.isArray(DB.feedPosts)?DB.feedPosts:[];root.innerHTML=posts.length?posts.map(function(p){return '<article class="social-post"><div class="post-head"><div class="post-avatar">A</div><div><b>'+safe(p.author||'ALNUM CENTER')+'</b><small>'+safe(p.role||'Informasi')+' · '+safe(new Date(p.createdAt||Date.now()).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}))+'</small></div></div><p class="post-message">'+safe(p.message).replace(/\\n/g,'<br>')+'</p></article>';}).join(''):'<div class="social-empty"><div>📢</div><b>Belum ada pengumuman</b><p>Pengumuman yang diterbitkan akan tersimpan dan tampil di sini.</p></div>';}
 async function publishFeedPost(){const box=document.getElementById('feedComposer'),photoInput=document.getElementById('feedPhotoInput');const message=String(box&&box.value||'').trim(),file=photoInput&&photoInput.files&&photoInput.files[0];if(!message&&!file){alert('Tuliskan informasi atau pilih foto kegiatan terlebih dahulu.');return;}try{const photo=file?await imageToDataURL(file):'';DB.feedPosts=Array.isArray(DB.feedPosts)?DB.feedPosts:[];DB.feedPosts.unshift({id:id(),message,photo,createdAt:new Date().toISOString(),author:'ALNUM CENTER',role:'Pengelola'});DB.feedPosts=DB.feedPosts.slice(0,100);persist();if(box)box.value='';if(photoInput)photoInput.value='';renderSocialFeed();alert('Informasi kegiatan berhasil diterbitkan.');}catch(err){alert(err&&err.message?err.message:'Foto gagal diproses.');}}
 function renderSocialFeed(){const root=document.getElementById('socialFeed');if(!root)return;const posts=Array.isArray(DB.feedPosts)?DB.feedPosts:[];root.innerHTML=posts.length?posts.map(p=>`<article class="social-post"><div class="post-head"><div class="post-avatar">A</div><div><b>${safe(p.author||'ALNUM CENTER')}</b><small>${safe(p.role||'Informasi')} · ${safe(new Date(p.createdAt||Date.now()).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}))}</small></div></div><p class="post-message">${safe(p.message||'').replace(/\\n/g,'<br>')}</p>${p.photo?`<img src="${safe(p.photo)}" alt="Foto kegiatan ALNUM CENTER" loading="lazy" style="display:block;width:100%;max-width:560px;max-height:360px;object-fit:contain;border-radius:10px;margin:8px 0">`:``}<div class="post-footer"><span>📘 ALNUM CENTER</span><span>Informasi resmi</span></div></article>`).join(''):'<div class="social-empty"><div>📘</div><b>Belum ada aktivitas yang dibagikan</b><p>Gunakan kolom di atas untuk membagikan pengumuman, kegiatan kelas, atau informasi usaha.</p></div>';const dateText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});const date=document.getElementById('homeDate');if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline)dateInline.textContent='📅 '+dateText;}
+function renderAlnumBusinessCycle(counts){
+  const root=document.getElementById('alnumCycleSteps');if(!root)return;
+  const list=v=>Array.isArray(v)?v:[];
+  const students=list(DB.students),products=list(DB.products),attendance=list(DB.attendance);
+  const shop=list(DB.shopOrders),service=list(DB.serviceOrders),nutrition=list(DB.nutritionOrders);
+  const payments=list(DB.payments),expenses=list(DB.expenses),legacy=list(DB.legacyTransactions);
+  const activeStudents=students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
+  const orderCount=shop.length+service.length+nutrition.length,attendanceCount=attendance.length;
+  const income=payments.reduce((a,x)=>a+(+x.amount||0),0)+shop.reduce((a,x)=>a+(+x.paidAmount||0),0)+service.reduce((a,x)=>a+(+x.paidAmount||0),0)+nutrition.reduce((a,x)=>a+(+x.paidAmount||0),0)+legacy.reduce((a,x)=>a+(+x.paidAmount||0),0);
+  const expense=expenses.reduce((a,x)=>a+(+x.amount||0),0),balance=income-expense;
+  const newRequests=Object.values(counts||{}).reduce((a,n)=>a+(+n||0),0),fmt=n=>money(n);
+  const steps=[
+    {title:'Perencanaan',detail:activeStudents+' siswa aktif · '+products.length+' produk tercatat sebagai data dasar perencanaan.',metric:'Data dasar usaha'},
+    {title:'Pelaksanaan',detail:attendanceCount+' catatan kehadiran · '+orderCount+' pesanan unit tercatat.',metric:'Aktivitas tercatat'},
+    {title:'Pemantauan',detail:'Pemasukan '+fmt(income)+' · Pengeluaran '+fmt(expense)+'.',metric:'Keuangan dipantau'},
+    {title:'Evaluasi',detail:'Selisih pemasukan dan pengeluaran tercatat: '+fmt(balance)+'. '+newRequests+' permintaan baru menunggu tindak lanjut.',metric:'Hasil dihitung otomatis'},
+    {title:'Perbaikan & Pengembangan',detail:newRequests>0?'Prioritas: tindak lanjuti '+newRequests+' permintaan baru yang terdeteksi.':income===0?'Prioritas: pastikan transaksi dan pembayaran dicatat agar perkembangan dapat dinilai.':'Prioritas: tinjau data pemasukan, pengeluaran, kehadiran, dan pesanan untuk menentukan langkah berikutnya.',metric:'Saran berdasarkan data'}
+  ];
+  root.innerHTML=steps.map((x,i)=>'<div class="alnum-cycle-step"><span class="alnum-cycle-number">'+(i+1)+'</span><div><b>'+safe(x.title)+'</b><p>'+safe(x.detail)+'</p><small>'+safe(x.metric)+'</small></div><span class="alnum-cycle-status">Otomatis</span></div>').join('');
+  const updated=document.getElementById('alnumCycleUpdated');if(updated)updated.textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
+  const advice=document.getElementById('alnumCycleAdvice');if(advice)advice.textContent='↻ Sistem menghitung ulang saat ringkasan Beranda diperbarui. Saran mengikuti data yang tersedia, bukan angka perkiraan.';
+}
 function renderHomeOverview(counts){
   const activity=document.getElementById('homeActivities'), notices=document.getElementById('homeNotifications'), date=document.getElementById('homeDate'), now=new Date();
   const dateText=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline)dateInline.textContent='📅 '+dateText;
   const studentCount=DB.students.length, total=Object.values(counts||{}).reduce((a,n)=>a+n,0);
+  renderAlnumBusinessCycle(counts);
   const studentEl=document.getElementById('homeStudentCount'), orderEl=document.getElementById('homeOrderCount');
   if(studentEl)studentEl.textContent=studentCount;
   if(orderEl)orderEl.textContent=total;
@@ -1830,7 +1844,27 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!w)return alert('Izinkan pop-up untuk mencetak.');
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'<style id="alnum-business-cycle-auto">
+#mainApp .alnum-business-cycle{padding:16px!important}
+#mainApp .alnum-cycle-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#mainApp .alnum-cycle-updated{font-size:11px;color:#64748b;white-space:nowrap}
+#mainApp .alnum-cycle-steps{display:grid;grid-template-columns:1fr;gap:8px}
+#mainApp .alnum-cycle-step{display:flex;align-items:center;gap:12px;min-width:0;padding:12px 14px;border:1px solid #e1e8f2;border-left:5px solid #4779bd;border-radius:10px;background:#fff}
+#mainApp .alnum-cycle-step:nth-child(2){border-left-color:#29966b}
+#mainApp .alnum-cycle-step:nth-child(3){border-left-color:#d18a28}
+#mainApp .alnum-cycle-step:nth-child(4){border-left-color:#8963b5}
+#mainApp .alnum-cycle-step:nth-child(5){border-left-color:#c45c62}
+#mainApp .alnum-cycle-step>div{flex:1;min-width:0}
+#mainApp .alnum-cycle-step b{display:block;font-size:13px;line-height:1.4}
+#mainApp .alnum-cycle-step p{margin:3px 0 4px;font-size:12px;line-height:1.5;color:#64748b;overflow-wrap:anywhere}
+#mainApp .alnum-cycle-step small{font-size:10px;color:#245fbd;font-weight:700}
+#mainApp .alnum-cycle-number{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:8px;background:#e8f0ff;color:#2456a6;font-weight:800;font-size:13px}
+#mainApp .alnum-cycle-status{font-size:10px;color:#14734b;background:#e9f8ef;border-radius:20px;padding:5px 8px;white-space:nowrap}
+#mainApp .alnum-cycle-loop{margin-top:11px;text-align:left;font-size:11px;line-height:1.5;color:#64748b}
+@media(max-width:600px){#mainApp .alnum-business-cycle{padding:12px!important}#mainApp .alnum-cycle-step{padding:10px;gap:9px}#mainApp .alnum-cycle-step p{font-size:11.5px}#mainApp .alnum-cycle-status{font-size:9px;padding:4px 6px}}
+</style>
+
+</body></html>');
  w.document.close();
  w.print();
 }</script>
