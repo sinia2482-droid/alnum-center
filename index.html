@@ -7480,3 +7480,46 @@ body.alnum-login-active #mainApp{display:none!important}
   #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:7.5px!important}
 }
 </style>
+
+<style id="alnum-mobile-polish-20261224">
+/* Penyempurnaan tampilan HP saja. Semua aturan desktop di atas tetap berlaku. */
+@media screen and (max-width:800px){
+  html,body{max-width:100%;overflow-x:hidden!important}
+  #mainApp{width:100%!important;max-width:100%!important;overflow-x:clip!important}
+  #mainApp>.layout{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    padding:7px!important;margin:0!important;box-sizing:border-box!important;
+  }
+  #mainApp>.layout>.main{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    padding:0!important;margin:0!important;box-sizing:border-box!important;
+  }
+  #mainApp>.layout>.main .page{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    padding:11px!important;margin:0!important;box-sizing:border-box!important;
+    border-radius:15px!important;
+  }
+  #mainApp #dashboard{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;padding:0!important;box-sizing:border-box!important;
+  }
+  #mainApp #dashboard>.home-info-card,
+  #mainApp #dashboard>.card,
+  #mainApp #dashboard>.home-hero{
+    max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+  }
+  #mainApp #dashboard>.home-info-card{
+    margin:10px 0!important;padding:13px!important;border-radius:16px!important;
+  }
+  #mainApp #dashboard>.home-hero{
+    margin:0 0 12px!important;padding:16px!important;border-radius:19px!important;
+  }
+  #mainApp #dashboard h2{font-size:clamp(18px,5vw,23px)!important;line-height:1.25!important}
+  #mainApp #dashboard h3{font-size:clamp(15px,4.2vw,19px)!important;line-height:1.3!important}
+  #mainApp #dashboard p{overflow-wrap:anywhere;word-break:normal}
+  #mainApp .tablewrap{max-width:100%!important;overflow-x:auto!important}
+  #mainApp input,#mainApp select,#mainApp textarea{max-width:100%;box-sizing:border-box}
+  #mainApp .alnum-global-footer{margin-bottom:10px!important}
+  body{padding-bottom:calc(18px + env(safe-area-inset-bottom))!important}
+}
+</style>
