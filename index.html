@@ -6165,15 +6165,19 @@ body.alnum-login-active #mainApp{display:none!important}
   row.style.setProperty('right','auto','important');
   row.style.setProperty('bottom','auto','important');
   row.style.setProperty('left','auto','important');
-  row.style.setProperty('flex','0 0 100%','important');
-  row.style.setProperty('width','100%','important');
-  row.style.setProperty('margin','0','important');
+  if(window.innerWidth>800){
+   row.style.setProperty('flex','0 1 780px','important');
+   row.style.setProperty('width','min(780px, calc(100% - 390px))','important');
+   row.style.setProperty('max-width','780px','important');
+   row.style.setProperty('margin','0 auto','important');
+  }else{
+   row.style.setProperty('flex','0 0 100%','important');
+   row.style.setProperty('width','100%','important');
+   row.style.setProperty('max-width','none','important');
+   row.style.setProperty('margin','0','important');
+  }
   row.style.setProperty('transform','none','important');
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lockInsideHeader);
- else lockInsideHeader();
- window.addEventListener('load',lockInsideHeader);
- window.addEventListener('pageshow',lockInsideHeader);
 })();
 </script>
 
