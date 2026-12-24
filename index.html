@@ -6587,14 +6587,18 @@ body.alnum-login-active #mainApp{display:none!important}
 #mainApp .alnum-business-cycle{margin:14px 0;padding:16px}
 #mainApp .alnum-cycle-heading h3{margin:3px 0 4px;font-size:17px}
 #mainApp .alnum-cycle-heading .sub{margin:0 0 13px;font-size:12.5px}
-#mainApp .alnum-cycle-steps{display:flex;align-items:stretch;gap:8px}
-#mainApp .alnum-cycle-step{flex:1;min-width:0;display:flex;align-items:flex-start;gap:9px;padding:11px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
-#mainApp .alnum-cycle-number{flex:0 0 27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#e8f0ff;color:#2456a6;font-weight:800;font-size:13px}
-#mainApp .alnum-cycle-step b{display:block;font-size:12.5px;line-height:1.35}
-#mainApp .alnum-cycle-step p{margin:5px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted,#64748b)}
-#mainApp .alnum-cycle-arrow{align-self:center;font-size:23px;font-weight:700;color:var(--muted,#64748b)}
+#mainApp .alnum-cycle-steps{display:flex;flex-direction:column;gap:8px}
+#mainApp .alnum-cycle-step{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid var(--line);border-left:5px solid #4779bd;border-radius:9px;background:var(--card)}
+#mainApp .alnum-cycle-step:nth-of-type(3){border-left-color:#29966b}
+#mainApp .alnum-cycle-step:nth-of-type(5){border-left-color:#d18a28}
+#mainApp .alnum-cycle-step:nth-of-type(7){border-left-color:#8963b5}
+#mainApp .alnum-cycle-step:nth-of-type(9){border-left-color:#c45c62}
+#mainApp .alnum-cycle-number{flex:0 0 30px;height:30px;display:grid;place-items:center;border-radius:7px;background:#e8f0ff;color:#2456a6;font-weight:800;font-size:13px}
+#mainApp .alnum-cycle-step b{display:block;font-size:13px;line-height:1.35}
+#mainApp .alnum-cycle-step p{margin:3px 0 0;font-size:12px;line-height:1.45;color:var(--muted,#64748b)}
+#mainApp .alnum-cycle-arrow{display:none}
 #mainApp .alnum-cycle-loop{margin-top:11px;text-align:center;font-size:12px;font-weight:600;color:var(--muted,#64748b)}
-@media(max-width:760px){#mainApp .alnum-business-cycle{padding:13px}#mainApp .alnum-cycle-steps{display:grid;grid-template-columns:1fr;gap:6px}#mainApp .alnum-cycle-step{padding:10px}#mainApp .alnum-cycle-arrow{display:none}#mainApp .alnum-cycle-step b{font-size:13px}#mainApp .alnum-cycle-step p{font-size:12px}#mainApp .alnum-cycle-loop{font-size:11.5px}}
+@media(max-width:760px){#mainApp .alnum-business-cycle{padding:13px}#mainApp .alnum-cycle-step{padding:11px 12px;gap:10px}#mainApp .alnum-cycle-step b{font-size:13px}#mainApp .alnum-cycle-step p{font-size:12px}#mainApp .alnum-cycle-loop{font-size:11.5px}}
 </style>
 </body>
 </html>
