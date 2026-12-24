@@ -1693,6 +1693,49 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  margin:0!important;padding-top:0!important;
  border-top:0!important;border-bottom:1px solid #dddfe2!important;
 }
+
+/* Empat tab navigasi bergaya Facebook: rata, lega, dan jelas */
+#mainApp>.home-shortcut-row{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:stretch!important;min-height:66px!important;
+ padding:0 8px!important;gap:0!important;
+ background:#fff!important;border-top:1px solid #e4e6eb!important;
+ border-bottom:1px solid #e4e6eb!important;box-shadow:0 1px 2px #0000000d!important;
+}
+#mainApp>.home-shortcut-row>button{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ gap:4px!important;height:66px!important;min-height:66px!important;
+ margin:0!important;padding:6px 3px 8px!important;
+ border:0!important;border-bottom:3px solid transparent!important;
+ border-radius:0!important;background:#fff!important;
+ color:#65676b!important;box-shadow:none!important;
+ transition:background-color .15s ease,color .15s ease!important;
+}
+#mainApp>.home-shortcut-row>button span{
+ display:block!important;font-size:22px!important;line-height:25px!important;
+}
+#mainApp>.home-shortcut-row>button b{
+ display:block!important;font-size:12px!important;line-height:15px!important;
+ font-weight:600!important;letter-spacing:0!important;color:inherit!important;
+ white-space:nowrap!important;
+}
+#mainApp>.home-shortcut-row>button.is-active{
+ color:#0866ff!important;border-bottom-color:#0866ff!important;
+}
+#mainApp>.home-shortcut-row>button:hover,
+#mainApp>.home-shortcut-row>button:focus-visible{
+ background:#f0f2f5!important;outline:none!important;
+}
+@media(max-width:800px){
+ #mainApp>.home-shortcut-row{min-height:62px!important;padding:0 3px!important}
+ #mainApp>.home-shortcut-row>button{height:62px!important;min-height:62px!important;gap:3px!important}
+ #mainApp>.home-shortcut-row>button span{font-size:21px!important;line-height:24px!important}
+ #mainApp>.home-shortcut-row>button b{font-size:11px!important;line-height:14px!important}
+}
+@media(max-width:360px){
+ #mainApp>.home-shortcut-row>button b{font-size:10px!important}
+}
 </style>
 
 </body></html>');
