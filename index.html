@@ -2756,6 +2756,19 @@ body.alnum-login-active #mainApp{display:none!important}
 </script>
 
 
+
+<!-- ALNUM CENTER V68: pastikan panel informasi menempel di sisi kanan layar -->
+<style id="alnum-v68-right-edge-final">
+@media (min-width:1001px){
+ #mainApp>.layout{display:grid!important;grid-template-columns:minmax(190px,230px) minmax(0,1fr) 280px!important;gap:14px!important;align-items:start!important}
+ #mainApp>.layout>aside#alnumRightbar{grid-column:3!important;grid-row:1!important;justify-self:end!important;position:sticky!important;top:14px!important;left:auto!important;right:0!important;width:280px!important;min-width:280px!important;max-width:280px!important}
+}
+@media (max-width:1000px){
+ body>#alnumRightbar.app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;margin-left:auto!important;transform:translate3d(110%,0,0)!important}
+ body.right-panel-open>#alnumRightbar.app-rightbar{right:0!important;left:auto!important;transform:translate3d(0,0,0)!important}
+}
+</style>
+
 </body>
 </html>
 
