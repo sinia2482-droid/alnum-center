@@ -5161,3 +5161,61 @@ body.alnum-login-active #mainApp{display:none!important}
  }
 }
 </style>
+
+
+<style id="alnum-header-grid-centering-v41">
+@media(max-width:800px){
+ #mainApp>header.brand-header{
+  display:grid!important;
+  grid-template-columns:42px 36px minmax(0,1fr) auto!important;
+  grid-template-rows:52px 32px!important;
+  align-items:center!important;
+  column-gap:7px!important;
+  row-gap:0!important;
+  min-height:84px!important;
+  height:84px!important;
+  padding:0 8px!important;
+  box-sizing:border-box!important;
+ }
+ #mainApp>header.brand-header>.side-menu-toggle{
+  grid-column:1!important;grid-row:1!important;
+  align-self:center!important;justify-self:start!important;
+  margin:0!important;
+ }
+ #mainApp>header.brand-header>.brand-logo-wrap{
+  grid-column:2!important;grid-row:1!important;
+  align-self:center!important;justify-self:center!important;
+  transform:none!important;
+  width:36px!important;height:36px!important;min-width:36px!important;flex:0 0 36px!important;
+ }
+ #mainApp>header.brand-header>.brand-copy{
+  grid-column:3!important;grid-row:1!important;
+  align-self:center!important;justify-self:start!important;
+  min-width:0!important;margin:0!important;
+  transform:none!important;
+ }
+ #mainApp>header.brand-header>.brand-copy h1{
+  margin:0!important;font-size:16px!important;line-height:18px!important;
+ }
+ #mainApp>header.brand-header>.brand-copy p{
+  margin:0!important;font-size:9px!important;line-height:11px!important;
+ }
+ #mainApp>header.brand-header>.right-panel-toggle{
+  grid-column:4!important;grid-row:1!important;
+  align-self:center!important;justify-self:end!important;
+  margin:0!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row{
+  grid-column:1/-1!important;grid-row:2!important;
+  align-self:stretch!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  height:32px!important;min-height:32px!important;
+  margin:0!important;padding:0!important;
+  transform:none!important;position:relative!important;top:auto!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{
+  height:32px!important;min-height:32px!important;
+  margin:0!important;padding:0!important;gap:0!important;
+ }
+}
+</style>
