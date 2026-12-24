@@ -4808,3 +4808,82 @@ body.alnum-login-active #mainApp{display:none!important}
  }
 }
 </style>
+
+
+<style id="alnum-facebook-header-layout-confirmed-v25">
+/* Mengikuti contoh: identitas pada baris pertama, empat tab memenuhi baris kedua. */
+@media(max-width:800px){
+ #mainApp>header.brand-header{
+  position:sticky!important;top:0!important;z-index:2800!important;
+  display:grid!important;
+  grid-template-columns:28px 48px minmax(0,1fr) auto!important;
+  grid-template-rows:62px 52px!important;
+  align-items:center!important;column-gap:7px!important;row-gap:0!important;
+  width:100%!important;height:auto!important;min-height:114px!important;
+  padding:3px 7px 0!important;box-sizing:border-box!important;
+  overflow:visible!important;
+ }
+ #mainApp>header.brand-header>.side-menu-toggle{
+  grid-column:1!important;grid-row:1!important;min-width:25px!important;
+  margin:0!important;padding:2px!important;
+ }
+ #mainApp>header.brand-header>.brand-logo-wrap{
+  grid-column:2!important;grid-row:1!important;
+  width:46px!important;height:46px!important;min-width:46px!important;
+  flex:0 0 46px!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;border-radius:0!important;
+  box-shadow:none!important;overflow:hidden!important;
+ }
+ #mainApp>header.brand-header>.brand-logo-wrap img{
+  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ }
+ #mainApp>header.brand-header>.brand-copy{
+  grid-column:3!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;
+  min-width:0!important;max-width:none!important;margin:0!important;
+  align-self:center!important;
+ }
+ #mainApp>header.brand-header>.brand-copy h1{
+  margin:0!important;font-size:17px!important;line-height:21px!important;white-space:nowrap!important;
+ }
+ #mainApp>header.brand-header>.brand-copy p{
+  margin:2px 0 0!important;padding:0!important;font-size:10px!important;
+  line-height:13px!important;text-align:left!important;white-space:nowrap!important;
+ }
+ #mainApp>header.brand-header>.right-panel-toggle{
+  grid-column:4!important;grid-row:1!important;position:static!important;
+  transform:none!important;margin:0!important;padding:4px!important;
+  font-size:9px!important;white-space:nowrap!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row{
+  grid-column:1/-1!important;grid-row:2!important;
+  position:static!important;top:auto!important;right:auto!important;
+  transform:none!important;display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  width:100%!important;max-width:none!important;min-width:0!important;
+  height:52px!important;min-height:52px!important;margin:0!important;padding:0!important;
+  gap:0!important;box-sizing:border-box!important;
+  background:transparent!important;border:0!important;
+  border-top:1px solid #ffffff35!important;border-bottom:1px solid #ffffff35!important;
+  border-radius:0!important;box-shadow:none!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;height:51px!important;min-height:51px!important;
+  margin:0!important;padding:2px 1px!important;gap:1px!important;
+  border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;
+  background:transparent!important;box-shadow:none!important;color:#e5e7eb!important;
+  text-align:center!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button span{
+  display:block!important;font-size:20px!important;line-height:23px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button b{
+  display:block!important;width:100%!important;font-size:10px!important;line-height:12px!important;
+  white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button.is-active{
+  color:#fff!important;border-bottom-color:#1877f2!important;
+ }
+}
+</style>
