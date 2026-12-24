@@ -1813,7 +1813,7 @@ function renderAlnumHomeCurriculum(){
 }
 function renderHomeOverview(counts){
   const activity=document.getElementById('homeActivities'), notices=document.getElementById('homeNotifications'), date=document.getElementById('homeDate'), now=new Date();
-  const dateText=now.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline){const dayEl=dateInline.querySelector('.home-date-day'),dateTextEl=dateInline.querySelector('.home-date-text');if(dayEl)dayEl.textContent=now.toLocaleDateString('id-ID',{weekday:'long'});if(dateTextEl)dateTextEl.textContent=now.toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});}
+  const dateText=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline){const dayEl=dateInline.querySelector('.home-date-day'),dateTextEl=dateInline.querySelector('.home-date-text');if(dayEl)dayEl.textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',timeZone:'Asia/Makassar'}).format(now);if(dateTextEl)dateTextEl.textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);}
   const studentCount=DB.students.length, total=Object.values(counts||{}).reduce((a,n)=>a+n,0);
   renderAlnumBusinessCycle(counts);
   renderAlnumHomeCurriculum();
