@@ -6382,5 +6382,38 @@ body.alnum-login-active #mainApp{display:none!important}
 <script id="alnum-remove-program-class-bottom-link-final">
 (function(){function removeLink(){var p=document.getElementById('alnumRightbar');if(!p)return;p.querySelectorAll('.right-card-programs .right-module-link, .right-card-programs button, .right-card-programs a').forEach(function(e){var t=(e.innerText||e.textContent||'').replace(/[›>]/g,' ').replace(/\\s+/g,' ').trim().toLowerCase();if(t==='buka program kelas')e.remove();});}removeLink();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeLink);window.addEventListener('load',removeLink);if(window.MutationObserver)new MutationObserver(removeLink).observe(document.body,{childList:true,subtree:true});})();
 </script>
+
+<style id="alnum-neat-class-schedule">
+/* Jadwal kelas: kolom waktu dan nama program rapi, tidak saling bertumpuk. */
+#mainApp #alnumRightbar .right-card-schedule .right-schedule{
+ display:grid!important;
+ grid-template-columns:88px minmax(0,1fr)!important;
+ align-items:start!important;
+ justify-content:initial!important;
+ gap:8px!important;
+ padding:11px 0!important;
+ line-height:1.45!important;
+ font-size:12px!important;
+}
+#mainApp #alnumRightbar .right-card-schedule .right-schedule>span{
+ display:block!important;
+ white-space:nowrap!important;
+ font-weight:700!important;
+ color:#245da5!important;
+ font-variant-numeric:tabular-nums!important;
+}
+#mainApp #alnumRightbar .right-card-schedule .right-schedule>b{
+ display:block!important;
+ min-width:0!important;
+ text-align:left!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+ line-height:1.45!important;
+ color:#243b59!important;
+}
+#mainApp #alnumRightbar .right-card-schedule .right-schedule:last-child{border-bottom:0!important}
+#mainApp #alnumRightbar .right-card-schedule .right-lead{margin-bottom:6px!important}
+</style>
+
 </body>
 </html>
