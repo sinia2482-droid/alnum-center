@@ -3150,9 +3150,17 @@ body.alnum-login-active #mainApp{display:none!important}
    if(typeof window.showPage==='function')window.showPage('dashboard');
    else document.querySelectorAll('#mainApp .page').forEach(function(p){p.classList.toggle('active',p.id==='dashboard');});
    window.setTimeout(function(){
-    var target=document.getElementById('homeActivities')||document.getElementById('socialFeed');
-    if(target)target.scrollIntoView({behavior:'smooth',block:'center'});
-   },180);
+    var feed=document.getElementById('socialFeed');
+    var wrap=feed&&feed.closest('.dashboard-extra-hidden');
+    if(wrap)wrap.style.setProperty('display','block','important');
+    if(feed){
+     if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();
+     feed.scrollIntoView({behavior:'smooth',block:'center'});
+    }else{
+     var main=document.querySelector('#mainApp #dashboard');
+     if(main)main.scrollIntoView({behavior:'smooth',block:'start'});
+    }
+   },220);
    return;
   }
   if(typeof window.showPage==='function')window.showPage(action);
@@ -6309,5 +6317,6 @@ body.alnum-login-active #mainApp{display:none!important}
 #alnum-activity-modal{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
 
+<script id="alnum-v145-activities-target-fixed">document.documentElement.dataset.alnumBuild='alnum-center-v145-activities-target-fixed';</script>
 </body>
 </html>
