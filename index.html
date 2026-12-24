@@ -3911,3 +3911,19 @@ body.alnum-login-active #mainApp{display:none!important}
  #mainApp .brand-header .home-shortcut-row button b{font-size:10px!important}
 }
 </style>
+
+<!-- ALNUM CENTER: rapatkan tab navigasi ke header -->
+<style id="alnum-header-tabs-tight-gap">
+#mainApp>header.brand-header{
+ margin:0!important;padding-bottom:0!important;
+ border-bottom:0!important;min-height:0!important;
+}
+#mainApp>.home-shortcut-row{
+ margin-top:-6px!important;padding-top:0!important;
+ border-top:0!important;
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header{padding-bottom:0!important;margin-bottom:0!important}
+ #mainApp>.home-shortcut-row{margin-top:-5px!important}
+}
+</style>
