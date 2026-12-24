@@ -6970,5 +6970,34 @@ body.alnum-login-active #mainApp{display:none!important}
 #mainApp #dashboard>.alnum-business-cycle .alnum-cycle-column p{color:#475569!important}
 #mainApp #dashboard>.alnum-business-cycle .alnum-cycle-column small{color:#245fbd!important;font-weight:800!important}
 </style>
+<script id="alnum-live-home-clock-runtime">
+(function(){
+  function updateAlnumHomeClockRuntime(){
+    var now = new Date();
+    var day = document.querySelector("#homeDateInline .home-date-day");
+    var date = document.querySelector("#homeDateInline .home-date-text");
+    var clock = document.getElementById("homeClockWita");
+    try {
+      var fmt = function(options){
+        return new Intl.DateTimeFormat("id-ID", Object.assign({timeZone:"Asia/Makassar"}, options)).format(now);
+      };
+      if(day) day.textContent = fmt({weekday:"long"});
+      if(date) date.textContent = fmt({day:"numeric", month:"long", year:"numeric"});
+      if(clock) clock.textContent = fmt({hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
+    } catch(error) {
+      if(day) day.textContent = now.toLocaleDateString("id-ID", {weekday:"long"});
+      if(date) date.textContent = now.toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"});
+      if(clock) clock.textContent = now.toLocaleTimeString("id-ID", {hour12:false});
+    }
+  }
+  updateAlnumHomeClockRuntime();
+  if(!window.alnumHomeClockRuntimeTimer){
+    window.alnumHomeClockRuntimeTimer = window.setInterval(updateAlnumHomeClockRuntime, 1000);
+  }
+  if(document.readyState === "loading"){
+    document.addEventListener("DOMContentLoaded", updateAlnumHomeClockRuntime);
+  }
+})();
+</script>
 </body>
 </html>
