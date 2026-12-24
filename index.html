@@ -4090,3 +4090,21 @@ body.alnum-login-active #mainApp{display:none!important}
  }
 }
 </style>
+
+
+<style id="alnum-facebook-tabs-position-correction-v6">
+/* Koreksi posisi fisik baris ikon: geser ke atas 12px, bukan hanya mengubah margin. */
+#mainApp>header.brand-header + .home-shortcut-row{
+ position:relative!important;
+ top:-12px!important;
+ margin-top:0!important;
+ margin-bottom:-12px!important;
+ transform:none!important;
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header + .home-shortcut-row{
+  top:-12px!important;
+  margin-bottom:-12px!important;
+ }
+}
+</style>
