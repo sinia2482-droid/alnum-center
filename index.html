@@ -3648,6 +3648,20 @@ body.alnum-login-active #mainApp{display:none!important}
 })();
 </script>
 
+
+<!-- ALNUM FACEBOOK TAB OVERRIDE — prioritas terakhir agar tidak ditimpa CSS lama -->
+<style id="alnum-facebook-tabs-absolute-final">
+#mainApp>.home-shortcut-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0!important;width:100%!important;min-height:62px!important;margin:0!important;padding:0 4px!important;box-sizing:border-box!important;background:#fff!important;border:0!important;border-bottom:1px solid #e4e6eb!important;border-radius:0!important;box-shadow:0 1px 2px rgba(0,0,0,.06)!important}
+#mainApp>.home-shortcut-row>button{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:100%!important;min-width:0!important;height:62px!important;min-height:62px!important;margin:0!important;padding:5px 2px 7px!important;box-sizing:border-box!important;border:0!important;border-bottom:3px solid transparent!important;border-radius:0!important;background:#fff!important;color:#65676b!important;box-shadow:none!important;text-align:center!important;white-space:nowrap!important;cursor:pointer!important}
+#mainApp>.home-shortcut-row>button span{display:block!important;font-size:21px!important;line-height:24px!important}
+#mainApp>.home-shortcut-row>button b{display:block!important;width:100%!important;overflow:hidden!important;color:inherit!important;font-size:11px!important;font-weight:700!important;line-height:14px!important;white-space:nowrap!important;text-overflow:ellipsis!important}
+#mainApp>.home-shortcut-row>button.is-active{color:#1877f2!important;border-bottom-color:#1877f2!important;background:#fff!important}
+#mainApp>.home-shortcut-row>button:hover,#mainApp>.home-shortcut-row>button:focus-visible{background:#f0f2f5!important;outline:none!important}
+#mainApp>.home-shortcut-row>button:active{background:#e7f3ff!important;transform:none!important}
+@media(max-width:800px){#mainApp>.home-shortcut-row{min-height:60px!important;padding:0 2px!important}#mainApp>.home-shortcut-row>button{height:60px!important;min-height:60px!important}#mainApp>.home-shortcut-row>button span{font-size:21px!important}#mainApp>.home-shortcut-row>button b{font-size:10px!important}}
+@media(max-width:360px){#mainApp>.home-shortcut-row>button span{font-size:19px!important}#mainApp>.home-shortcut-row>button b{font-size:9px!important}}
+</style>
+
 </body>
 </html>
 <style id="alnum-sidebar-gap-12px">
