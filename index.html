@@ -897,6 +897,30 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 #mainApp .alnum-curriculum-item .alnum-curriculum-focus{font-size:11px;font-weight:800;color:#64748b;margin-bottom:5px}
 #mainApp .alnum-curriculum-item p{margin:0;font-size:12px;line-height:1.5;color:#475569}
 #mainApp .alnum-curriculum-note{margin:10px 0 0;font-size:11px;line-height:1.5;color:#64748b}
+#mainApp .alnum-curriculum-item{cursor:pointer;position:relative;transition:transform .16s ease,box-shadow .16s ease;border:1px solid transparent}
+#mainApp .alnum-curriculum-item:hover,#mainApp .alnum-curriculum-item:focus{transform:translateY(-2px);box-shadow:0 5px 16px #1e293b18;outline:2px solid #2563eb;outline-offset:2px}
+#mainApp .alnum-curriculum-item:nth-child(1){background:#eff6ff;border-color:#bfdbfe}
+#mainApp .alnum-curriculum-item:nth-child(1) h4{color:#1d4ed8}
+#mainApp .alnum-curriculum-item:nth-child(2){background:#ecfdf5;border-color:#a7f3d0}
+#mainApp .alnum-curriculum-item:nth-child(2) h4{color:#047857}
+#mainApp .alnum-curriculum-item:nth-child(3){background:#fff7ed;border-color:#fed7aa}
+#mainApp .alnum-curriculum-item:nth-child(3) h4{color:#c2410c}
+#mainApp .alnum-curriculum-item:nth-child(4){background:#f5f3ff;border-color:#ddd6fe}
+#mainApp .alnum-curriculum-item:nth-child(4) h4{color:#6d28d9}
+#mainApp .alnum-curriculum-item:nth-child(5){background:#fdf2f8;border-color:#fbcfe8}
+#mainApp .alnum-curriculum-item:nth-child(5) h4{color:#be185d}
+#mainApp .alnum-curriculum-open{display:inline-block;margin-top:9px;font-size:11px;font-weight:800;color:#1d4ed8}
+#mainApp .alnum-curriculum-detail{margin-top:12px;padding:15px;border:1px solid #cbd5e1;border-radius:13px;background:linear-gradient(135deg,#f8fbff,#eef6ff)}
+#mainApp .alnum-curriculum-detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#mainApp .alnum-curriculum-detail-head small{font-size:10px;font-weight:800;color:#2563eb}
+#mainApp .alnum-curriculum-detail-head h4{margin:4px 0;color:#173b70}
+#mainApp .alnum-curriculum-close{border:0;border-radius:8px;padding:7px 10px;background:#dbeafe;color:#1e40af;font-weight:800;cursor:pointer}
+#mainApp .alnum-curriculum-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:10px}
+#mainApp .alnum-curriculum-detail-grid>div{padding:10px;border-radius:9px;background:#fff;border:1px solid #dbe5f2}
+#mainApp .alnum-curriculum-detail-grid b{font-size:12px;color:#1e477f}
+#mainApp .alnum-curriculum-detail-grid p{font-size:12px;line-height:1.5;margin:5px 0 0;color:#475569}
+#mainApp .alnum-curriculum-detail[hidden]{display:none!important}
+@media(max-width:600px){#mainApp .alnum-curriculum-detail-grid{grid-template-columns:1fr}}
 @media(max-width:600px){#mainApp .alnum-home-curriculum{padding:12px!important}#mainApp .alnum-curriculum-grid{grid-template-columns:1fr}#mainApp .alnum-curriculum-heading h3{font-size:16px}#mainApp .alnum-curriculum-item{padding:10px}}
 </style>
 
@@ -982,6 +1006,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <article class="alnum-curriculum-item"><h4>ALNUM KIDS MATH</h4><div class="alnum-curriculum-focus">Konsep angka dan logika</div><p><b>Bilangan dan jumlah:</b> Menghubungkan angka dengan jumlah benda nyata.</p></article>
 <article class="alnum-curriculum-item"><h4>ALNUM KIDS ENGLISH</h4><div class="alnum-curriculum-focus">Kosakata dan percakapan</div><p><b>Greetings:</b> Mengenal sapaan sederhana seperti hello, good morning, dan goodbye.</p></article>
 </div>
+<div class="alnum-curriculum-detail" id="alnumCurriculumDetail" hidden></div>
 <p class="alnum-curriculum-note" id="alnumCurriculumNext">Materi disusun bertahap untuk delapan pekan dan akan berulang dari awal setelah satu siklus selesai.</p>
 </section>
 <section class="home-info-card home-summary-card"><h3>📊 Ringkasan Tercatat · Semua Unit ALNUM</h3><div class="home-summary-grid home-business-grid"><div><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></div><div><b>🖨️ ALNUM SERVICE</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></div><div><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></section>
@@ -1825,7 +1850,12 @@ function renderAlnumHomeCurriculum(){
  const dateFmt=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'long'});
  const weekEl=document.getElementById('alnumCurriculumWeek');
  if(weekEl)weekEl.textContent='Pekan '+(weekIndex+1)+' · '+dateFmt(weekStart)+'–'+dateFmt(new Date(nextStart.getTime()-86400000));
- root.innerHTML=curriculum.map(p=>{const w=p.weeks[weekIndex];return '<article class="alnum-curriculum-item"><h4>'+p.name+'</h4><div class="alnum-curriculum-focus">'+p.focus+'</div><p><b>'+w[0]+':</b> '+w[1]+'</p></article>';}).join('');
+ root.innerHTML=curriculum.map((p,i)=>{const w=p.weeks[weekIndex];return '<article class="alnum-curriculum-item" role="button" tabindex="0" data-curriculum-index="'+i+'" aria-label="Buka rincian '+p.name+'"><h4>'+p.name+'</h4><div class="alnum-curriculum-focus">'+p.focus+'</div><p><b>'+w[0]+':</b> '+w[1]+'</p><span class="alnum-curriculum-open">Lihat rincian pembelajaran →</span></article>';}).join('');
+ const detail=document.getElementById('alnumCurriculumDetail');
+ const openDetail=(i)=>{const p=curriculum[i];if(!p||!detail)return;const w=p.weeks[weekIndex];detail.hidden=false;detail.innerHTML='<div class="alnum-curriculum-detail-head"><div><small>RINCIAN PEMBELAJARAN · PEKAN '+(weekIndex+1)+'</small><h4>'+p.name+'</h4><b>'+w[0]+'</b></div><button type="button" class="alnum-curriculum-close" aria-label="Tutup rincian">Tutup ✕</button></div><p>'+w[1]+'</p><div class="alnum-curriculum-detail-grid"><div><b>🎯 Tujuan</b><p>Anak memahami '+w[0].toLowerCase()+' sesuai tahap perkembangan dan kemampuan masing-masing.</p></div><div><b>🧩 Kegiatan belajar</b><p>'+w[1]+' Dilanjutkan latihan bersama tutor dan praktik mandiri.</p></div><div><b>🧰 Alat dan bahan</b><p>Kartu belajar, buku/lembar aktivitas, alat tulis, serta benda atau gambar pendukung materi.</p></div><div><b>⭐ Penilaian</b><p>Pengamatan partisipasi, pemahaman materi, kemampuan mencoba sendiri, dan hasil latihan anak.</p></div></div>';
+ const close=detail.querySelector('.alnum-curriculum-close');if(close)close.addEventListener('click',()=>{detail.hidden=true;});
+ detail.scrollIntoView({behavior:'smooth',block:'nearest'});};
+ root.querySelectorAll('[data-curriculum-index]').forEach(card=>{const go=()=>openDetail(Number(card.dataset.curriculumIndex));card.addEventListener('click',go);card.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go();}});});
  const next=document.getElementById('alnumCurriculumNext');
  if(next)next.textContent='Materi berikutnya berganti otomatis pada Senin, '+dateFmt(nextStart)+'. Urutan materi disiapkan untuk delapan pekan; setelah pekan kedelapan, siklus dimulai kembali. Pengelola tidak perlu menghitung atau memilih pekan.';
 }
