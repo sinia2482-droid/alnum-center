@@ -4410,3 +4410,56 @@ body.alnum-login-active #mainApp{display:none!important}
  }
 }
 </style>
+
+
+<style id="alnum-facebook-header-integrated-v17">
+/* Header dan navigasi dibuat satu kesatuan seperti Facebook. */
+#mainApp>header.brand-header{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ row-gap:0!important;
+ column-gap:8px!important;
+ padding-bottom:0!important;
+ margin-bottom:0!important;
+ border-bottom:0!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row{
+ order:10!important;
+ flex:0 0 calc(100% + 0px)!important;
+ width:100%!important;
+ margin:0 -0px 0!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ border-radius:0!important;
+}
+#mainApp>.home-shortcut-row{position:static!important}
+@media(max-width:800px){
+ #mainApp>header.brand-header{
+  row-gap:0!important;
+  padding-bottom:0!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row{
+  position:relative!important;
+  top:auto!important;
+  z-index:2!important;
+  height:54px!important;
+  min-height:54px!important;
+ }
+}
+</style>
+<script id="alnum-facebook-header-integrated-v17-actions">
+(function(){
+ function placeTabsInsideHeader(){
+  var root=document.getElementById('mainApp');
+  var header=root&&root.querySelector(':scope > header.brand-header');
+  var tabs=root&&root.querySelector(':scope > .home-shortcut-row');
+  if(!tabs&&root) tabs=root.querySelector('.home-shortcut-row');
+  if(header&&tabs&&tabs.parentElement!==header) header.appendChild(tabs);
+ }
+ if(document.readyState==='loading'){
+  document.addEventListener('DOMContentLoaded',placeTabsInsideHeader,{once:true});
+ }else{placeTabsInsideHeader();}
+ window.addEventListener('load',placeTabsInsideHeader,{once:true});
+})();
+</script>
