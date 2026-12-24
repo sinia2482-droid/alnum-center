@@ -876,6 +876,20 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <section id="dashboard" class="page active"><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang Bersama</p></div></div>
 <div class="home-date-card"><div><span class="home-card-kicker">HARI & TANGGAL</span><strong id="homeDate">Memuat tanggal...</strong></div><span class="home-date-icon">📅</span></div>
 <section class="home-info-card home-summary-card"><h3>📊 Ringkasan Tercatat · Semua Unit ALNUM</h3><div class="home-summary-grid home-business-grid"><div><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></div><div><b>🖨️ ALNUM SERVICE</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></div><div><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></section>
+<section class="home-info-card alnum-business-cycle" aria-label="Siklus Peningkatan Usaha">
+<div class="alnum-cycle-heading"><div><span class="home-card-kicker">PENGEMBANGAN BERKELANJUTAN</span><h3>🔄 Siklus Peningkatan Usaha</h3><p class="sub">Langkah berulang untuk menjaga dan meningkatkan kinerja seluruh bidang ALNUM CENTER.</p></div></div>
+<div class="alnum-cycle-steps">
+<div class="alnum-cycle-step"><span class="alnum-cycle-number">1</span><div><b>Perencanaan</b><p>Tentukan target, kebutuhan, dan program usaha.</p></div></div>
+<span class="alnum-cycle-arrow" aria-hidden="true">›</span>
+<div class="alnum-cycle-step"><span class="alnum-cycle-number">2</span><div><b>Pelaksanaan</b><p>Jalankan kegiatan ALNUM KIDS, SHOP, SERVICE, dan NUTRITION.</p></div></div>
+<span class="alnum-cycle-arrow" aria-hidden="true">›</span>
+<div class="alnum-cycle-step"><span class="alnum-cycle-number">3</span><div><b>Pemantauan</b><p>Pantau penjualan, pelanggan, transaksi, dan perkembangan.</p></div></div>
+<span class="alnum-cycle-arrow" aria-hidden="true">›</span>
+<div class="alnum-cycle-step"><span class="alnum-cycle-number">4</span><div><b>Evaluasi</b><p>Tinjau hasil, kendala, dan hal yang perlu diperbaiki.</p></div></div>
+<span class="alnum-cycle-arrow" aria-hidden="true">›</span>
+<div class="alnum-cycle-step"><span class="alnum-cycle-number">5</span><div><b>Perbaikan & Pengembangan</b><p>Tetapkan tindakan perbaikan dan target peningkatan berikutnya.</p></div></div>
+</div><div class="alnum-cycle-loop">↻ Hasil evaluasi menjadi dasar perencanaan berikutnya</div>
+</section>
 <div class="home-info-grid"><section id="homeSchedule" class="home-info-card home-schedule-card"><h3>🗓️ Jadwal Kelas ALNUM KIDS</h3><div class="home-session-list"><div><b>Sesi 1 · 08.00–10.00</b><strong>Smart</strong></div><div><b>Sesi 2 · 10.00–12.00</b><strong>Ceria · Calistung</strong></div><div><b>Sesi 3 · 12.00–14.00</b><strong>Math · English</strong></div></div><p class="sub">Jadwal kegiatan Sabtu dan Minggu.</p></section></div>
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
 <div class="dashboard-extra-hidden"><div class="social-layout"><div class="social-main-column"><div class="social-feed-heading"><h3>📷 Foto Kegiatan & Informasi Terbaru</h3><span>Terbaru</span></div><p class="sub" style="margin:4px 0 10px">Dokumentasi kegiatan dan kabar terbaru ALNUM CENTER.</p><div class="tile home-feed-composer" style="margin:8px 0 12px;padding:12px">
@@ -6569,5 +6583,18 @@ body.alnum-login-active #mainApp{display:none!important}
 </style>
 
 <style id="alnum-home-activity-photo-style">#mainApp .home-feed-composer textarea{min-height:58px;padding:10px;border:1px solid #d8e2ef;border-radius:9px;font:inherit}#mainApp .home-feed-composer .btn{font-size:12px}#mainApp .social-post>img{height:auto}</style>
+<style id="alnum-business-cycle-style">
+#mainApp .alnum-business-cycle{margin:14px 0;padding:16px}
+#mainApp .alnum-cycle-heading h3{margin:3px 0 4px;font-size:17px}
+#mainApp .alnum-cycle-heading .sub{margin:0 0 13px;font-size:12.5px}
+#mainApp .alnum-cycle-steps{display:flex;align-items:stretch;gap:8px}
+#mainApp .alnum-cycle-step{flex:1;min-width:0;display:flex;align-items:flex-start;gap:9px;padding:11px 10px;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+#mainApp .alnum-cycle-number{flex:0 0 27px;height:27px;display:grid;place-items:center;border-radius:50%;background:#e8f0ff;color:#2456a6;font-weight:800;font-size:13px}
+#mainApp .alnum-cycle-step b{display:block;font-size:12.5px;line-height:1.35}
+#mainApp .alnum-cycle-step p{margin:5px 0 0;font-size:11.5px;line-height:1.45;color:var(--muted,#64748b)}
+#mainApp .alnum-cycle-arrow{align-self:center;font-size:23px;font-weight:700;color:var(--muted,#64748b)}
+#mainApp .alnum-cycle-loop{margin-top:11px;text-align:center;font-size:12px;font-weight:600;color:var(--muted,#64748b)}
+@media(max-width:760px){#mainApp .alnum-business-cycle{padding:13px}#mainApp .alnum-cycle-steps{display:grid;grid-template-columns:1fr;gap:6px}#mainApp .alnum-cycle-step{padding:10px}#mainApp .alnum-cycle-arrow{display:none}#mainApp .alnum-cycle-step b{font-size:13px}#mainApp .alnum-cycle-step p{font-size:12px}#mainApp .alnum-cycle-loop{font-size:11.5px}}
+</style>
 </body>
 </html>
