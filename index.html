@@ -892,6 +892,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 <div class="tile">
 <h3>Belajar, Berkembang Bersama</h3>
 <p><strong>ALNUM CENTER</strong> (Alfabet Number) merupakan pusat layanan pendidikan dan usaha terpadu yang tumbuh dari kegiatan belajar di lingkungan rumah dan dikembangkan untuk melayani kebutuhan masyarakat.</p>
+<p><strong>Tanggal Berdiri:</strong> Sabtu, 24 Mei 2025.</p>
 
 <p><strong>Alamat:</strong> Jl. Daeng Hayo Pattinuang, Lorong 8, Makassar, Sulawesi Selatan.</p>
 </div>
@@ -1808,7 +1809,11 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!w)return alert('Izinkan pop-up untuk mencetak.');
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'</body></html>');
+ w.document.close();
+ w.print();
+}</script>
+<style>'+css+'</style></head><body><h2>ALNUM CENTER</h2>'+el.innerHTML+'
 <style id="alnum-right-panel-final-position-20261224">
 /* Panel informasi benar-benar menempel di tepi kanan pada layar HP */
 @media(max-width:1000px){
@@ -1969,11 +1974,6 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:8px!important;line-height:11px!important}
 }
 </style>
-
-');
- w.document.close();w.print();
-}
-</script>
 <script id="alnum-program-link-final-cleaner-v130">
 (function(){
  function clean(){
