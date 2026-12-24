@@ -6097,5 +6097,93 @@ body.alnum-login-active #mainApp{display:none!important}
  #mainApp>header.brand-header>.right-panel-toggle{font-size:9px!important;padding:5px!important}
 }
 </style>
+
+<!-- ALNUM CENTER: NAVIGASI BENAR-BENAR MENJADI BARIS DI DALAM HEADER -->
+<style id="alnum-header-nav-in-flow-v138">
+#mainApp>header.brand-header{
+ display:flex!important;
+ flex-flow:row wrap!important;
+ align-items:center!important;
+ align-content:flex-start!important;
+ height:auto!important;
+ min-height:0!important;
+ padding:10px 14px 8px!important;
+ gap:8px!important;
+ overflow:visible!important;
+ box-sizing:border-box!important;
+ background:linear-gradient(120deg,#063f9f,#075bd6)!important;
+ position:relative!important;
+}
+#mainApp>header.brand-header>.side-menu-toggle{order:1!important}
+#mainApp>header.brand-header>.brand-logo-wrap{order:2!important}
+#mainApp>header.brand-header>.brand-copy{order:3!important;flex:1 1 100px!important;min-width:0!important}
+#mainApp>header.brand-header>.right-panel-toggle{order:4!important;margin-left:auto!important}
+#mainApp>header.brand-header>.home-shortcut-row{
+ order:5!important;
+ position:relative!important;
+ inset:auto!important;
+ flex:0 0 100%!important;
+ width:100%!important;
+ max-width:none!important;
+ height:48px!important;
+ min-height:48px!important;
+ margin:0!important;
+ padding:0 4px!important;
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:5px!important;
+ box-sizing:border-box!important;
+ transform:none!important;
+ background:transparent!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ height:46px!important;min-height:46px!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:2px!important;gap:0!important;
+ color:#fff!important;background:rgba(255,255,255,.14)!important;
+ border:0!important;border-bottom:3px solid rgba(255,255,255,.3)!important;
+ border-radius:6px 6px 0 0!important;box-shadow:none!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span{font-size:20px!important;line-height:22px!important;color:#fff!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b{font-size:10px!important;line-height:12px!important;color:#fff!important;white-space:nowrap!important}
+@media(max-width:800px){
+ #mainApp>header.brand-header{padding:7px 9px 6px!important;gap:6px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{height:44px!important;min-height:44px!important;gap:3px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button{height:43px!important;min-height:43px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:18px!important;line-height:20px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:9px!important;line-height:11px!important}
+}
+</style>
+<script id="alnum-header-nav-in-flow-controller-v138">
+(function(){
+ function lockInsideHeader(){
+  var header=document.querySelector('#mainApp>header.brand-header');
+  var row=header&&header.querySelector('.home-shortcut-row');
+  if(!header||!row)return;
+  if(row.parentElement!==header)header.appendChild(row);
+  header.style.setProperty('display','flex','important');
+  header.style.setProperty('flex-flow','row wrap','important');
+  header.style.setProperty('height','auto','important');
+  header.style.setProperty('min-height','0','important');
+  header.style.setProperty('padding-bottom','8px','important');
+  row.style.setProperty('position','relative','important');
+  row.style.setProperty('inset','auto','important');
+  row.style.setProperty('top','auto','important');
+  row.style.setProperty('right','auto','important');
+  row.style.setProperty('bottom','auto','important');
+  row.style.setProperty('left','auto','important');
+  row.style.setProperty('flex','0 0 100%','important');
+  row.style.setProperty('width','100%','important');
+  row.style.setProperty('margin','0','important');
+  row.style.setProperty('transform','none','important');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',lockInsideHeader);
+ else lockInsideHeader();
+ window.addEventListener('load',lockInsideHeader);
+ window.addEventListener('pageshow',lockInsideHeader);
+})();
+</script>
+
 </body>
 </html>
