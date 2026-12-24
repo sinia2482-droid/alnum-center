@@ -5386,3 +5386,192 @@ body.alnum-login-active #mainApp{display:none!important}
  }
 }
 </style>
+
+
+
+<style id="alnum-responsive-master-layout-v66">
+/* Tata letak utama ALNUM CENTER: konsisten di komputer, tablet, dan HP. */
+#mainApp>header.brand-header{
+ position:sticky!important;top:0!important;z-index:1200!important;
+ display:grid!important;
+ grid-template-columns:42px 68px minmax(0,1fr) auto!important;
+ grid-template-rows:76px 48px!important;
+ align-items:center!important;column-gap:12px!important;row-gap:0!important;
+ width:100%!important;min-height:124px!important;height:auto!important;
+ margin:0!important;padding:6px 18px 0!important;box-sizing:border-box!important;
+ overflow:visible!important;
+ background:linear-gradient(120deg,#063f9f,#075bd6)!important;
+ color:#fff!important;border:0!important;border-bottom:3px solid #ffd21c!important;
+ box-shadow:0 2px 12px #102a4d18!important;
+}
+#mainApp>header.brand-header>.side-menu-toggle{
+ grid-column:1!important;grid-row:1!important;justify-self:start!important;align-self:center!important;
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:38px!important;min-width:38px!important;height:38px!important;
+ margin:0!important;padding:0!important;font-size:22px!important;
+}
+#mainApp>header.brand-header>.brand-logo-wrap{
+ grid-column:2!important;grid-row:1!important;justify-self:center!important;align-self:center!important;
+ width:62px!important;height:62px!important;min-width:62px!important;flex:0 0 62px!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;overflow:hidden!important;
+}
+#mainApp>header.brand-header>.brand-logo-wrap .brand-logo{
+ width:100%!important;height:100%!important;object-fit:contain!important;
+}
+#mainApp>header.brand-header>.brand-copy{
+ grid-column:3!important;grid-row:1!important;align-self:center!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ min-width:0!important;margin:0!important;transform:none!important;
+}
+#mainApp>header.brand-header>.brand-copy h1{
+ margin:0!important;color:#fff!important;font-size:23px!important;line-height:1.15!important;
+ letter-spacing:.4px!important;white-space:nowrap!important;
+}
+#mainApp>header.brand-header>.brand-copy p{
+ margin:4px 0 0!important;padding:0!important;color:#fff!important;
+ font-size:12px!important;line-height:1.25!important;text-align:left!important;
+ white-space:normal!important;
+}
+#mainApp>header.brand-header>.right-panel-toggle{
+ grid-column:4!important;grid-row:1!important;justify-self:end!important;align-self:center!important;
+ margin:0!important;padding:9px 13px!important;border-radius:9px!important;
+ background:#ffd21c!important;color:#17306e!important;font-weight:700!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row{
+ grid-column:1/-1!important;grid-row:2!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-self:stretch!important;align-items:stretch!important;
+ position:static!important;top:auto!important;transform:none!important;
+ width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;
+ margin:0!important;padding:0!important;gap:0!important;box-sizing:border-box!important;
+ background:transparent!important;border:0!important;box-shadow:none!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;height:48px!important;min-height:48px!important;
+ margin:0!important;padding:2px 4px 3px!important;gap:1px!important;box-sizing:border-box!important;
+ color:#e5e7eb!important;background:transparent!important;border:0!important;
+ border-bottom:3px solid transparent!important;border-radius:0!important;box-shadow:none!important;
+ text-align:center!important;white-space:nowrap!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span{
+ display:block!important;margin:0!important;font-size:20px!important;line-height:23px!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button b{
+ display:block!important;width:100%!important;margin:0!important;overflow:hidden!important;
+ color:inherit!important;font-size:11px!important;font-weight:650!important;line-height:13px!important;
+ white-space:nowrap!important;text-overflow:ellipsis!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button.is-active{
+ color:#fff!important;border-bottom-color:#ffd21c!important;
+}
+.layout{max-width:1700px!important;margin:0 auto!important;min-width:0!important}
+@media(min-width:1201px){
+ .layout{
+  display:grid!important;grid-template-columns:250px minmax(0,1fr) 280px!important;
+  gap:18px!important;align-items:start!important;padding:16px!important;
+ }
+ .layout>.app-sidebar{
+  grid-column:1!important;grid-row:1!important;position:sticky!important;top:142px!important;
+  width:auto!important;min-width:0!important;height:calc(100vh - 158px)!important;
+  max-height:calc(100vh - 158px)!important;overflow-y:auto!important;
+ }
+ .layout>.main{grid-column:2!important;grid-row:1!important;width:auto!important;min-width:0!important;max-width:none!important;padding:4px!important}
+ .layout>.app-rightbar{
+  grid-column:3!important;grid-row:1!important;position:sticky!important;top:142px!important;
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-self:start!important;min-width:0!important;
+ }
+}
+@media(min-width:801px) and (max-width:1200px){
+ .layout{
+  display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;
+  gap:14px!important;align-items:start!important;padding:14px!important;
+ }
+ .layout>.app-sidebar{
+  grid-column:1!important;grid-row:1/span 2!important;position:sticky!important;top:142px!important;
+  width:auto!important;min-width:0!important;height:calc(100vh - 156px)!important;
+  max-height:calc(100vh - 156px)!important;overflow-y:auto!important;
+ }
+ .layout>.main{grid-column:2!important;grid-row:1!important;width:auto!important;min-width:0!important;padding:2px!important}
+ .layout>.app-rightbar{
+  grid-column:2!important;grid-row:2!important;position:static!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;min-width:0!important;
+ }
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header{
+  grid-template-columns:30px 44px minmax(0,1fr) auto!important;
+  grid-template-rows:56px 44px!important;
+  min-height:100px!important;height:auto!important;
+  padding:2px 8px 0!important;column-gap:7px!important;
+  border-bottom:0!important;box-shadow:0 1px 5px #102a4d16!important;
+ }
+ #mainApp>header.brand-header>.side-menu-toggle{
+  width:28px!important;min-width:28px!important;height:34px!important;
+  padding:0!important;font-size:20px!important;
+ }
+ #mainApp>header.brand-header>.brand-logo-wrap{
+  width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important;
+ }
+ #mainApp>header.brand-header>.brand-copy h1{
+  font-size:15px!important;line-height:18px!important;letter-spacing:.2px!important;
+ }
+ #mainApp>header.brand-header>.brand-copy p{
+  margin:2px 0 0!important;font-size:8px!important;line-height:10px!important;
+ }
+ #mainApp>header.brand-header>.right-panel-toggle{
+  padding:6px 7px!important;font-size:10px!important;white-space:nowrap!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row{
+  height:44px!important;min-height:44px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{
+  height:44px!important;min-height:44px!important;padding:0 1px 2px!important;gap:0!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button span{
+  font-size:17px!important;line-height:20px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button b{
+  font-size:9px!important;line-height:11px!important;
+ }
+ .layout{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-height:0!important;padding:8px!important;margin:0!important;
+ }
+ .layout>.app-sidebar{
+  position:fixed!important;z-index:1300!important;left:0!important;top:0!important;bottom:0!important;
+  width:278px!important;max-width:84vw!important;height:100dvh!important;max-height:100dvh!important;
+  overflow-y:auto!important;transform:translateX(-105%);transition:transform .22s ease;
+  border-radius:0 16px 16px 0!important;
+ }
+ body.side-menu-open .layout>.app-sidebar{transform:translateX(0)!important}
+ .side-menu-backdrop{z-index:1290!important}
+ .layout>.main{
+  display:block!important;width:100%!important;min-width:0!important;max-width:none!important;
+  margin:0!important;padding:0!important;
+ }
+ .layout>.main .page{
+  width:100%!important;min-width:0!important;max-width:none!important;
+  box-sizing:border-box!important;padding:12px!important;margin:0 0 12px!important;
+ }
+ .app-rightbar{
+  position:static!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+  gap:10px!important;width:100%!important;min-width:0!important;margin:12px 0 0!important;
+ }
+ .app-rightbar .right-card{width:100%!important;min-width:0!important;box-sizing:border-box!important}
+ .home-info-grid,.social-layout{grid-template-columns:minmax(0,1fr)!important}
+ .cards,.grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,145px),1fr))!important}
+ .tablewrap{max-width:100%!important;overflow-x:auto!important}
+ .alnum-global-footer{flex-direction:column!important;gap:6px!important;padding:16px 10px!important}
+}
+@media(max-width:380px){
+ #mainApp>header.brand-header{grid-template-columns:26px 38px minmax(0,1fr) auto!important;column-gap:5px!important}
+ #mainApp>header.brand-header>.brand-logo-wrap{width:36px!important;height:36px!important;min-width:36px!important;flex-basis:36px!important}
+ #mainApp>header.brand-header>.brand-copy h1{font-size:13px!important}
+ #mainApp>header.brand-header>.brand-copy p{font-size:7px!important}
+ #mainApp>header.brand-header>.right-panel-toggle{font-size:9px!important;padding:5px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:8px!important}
+}
+</style>
+
