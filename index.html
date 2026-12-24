@@ -3715,6 +3715,48 @@ body.alnum-login-active #mainApp{display:none!important}
 }
 </style>
 
+
+<style id="alnum-facebook-tabs-neat-v11">
+/* Rapikan empat tab seperti Facebook: sejajar, rata tengah, tanpa kotak tombol. */
+@media(max-width:800px){
+ #mainApp>header.brand-header + .home-shortcut-row{
+  position:sticky!important;top:66px!important;z-index:2700!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:0!important;width:100%!important;min-height:58px!important;height:58px!important;
+  margin:0!important;padding:0 4px!important;transform:none!important;
+  box-sizing:border-box!important;background:#fff!important;
+  border:0!important;border-bottom:1px solid #e4e6eb!important;
+  border-radius:0!important;box-shadow:0 1px 2px rgba(0,0,0,.06)!important;
+ }
+ #mainApp>header.brand-header + .home-shortcut-row>button{
+  display:flex!important;flex-direction:column!important;
+  align-items:center!important;justify-content:center!important;
+  gap:2px!important;width:100%!important;min-width:0!important;
+  height:58px!important;min-height:58px!important;margin:0!important;
+  padding:4px 2px 5px!important;box-sizing:border-box!important;
+  border:0!important;border-bottom:3px solid transparent!important;
+  border-radius:0!important;background:#fff!important;
+  color:#65676b!important;box-shadow:none!important;
+  text-align:center!important;white-space:nowrap!important;
+ }
+ #mainApp>header.brand-header + .home-shortcut-row>button span{
+  display:block!important;font-size:20px!important;line-height:23px!important;
+ }
+ #mainApp>header.brand-header + .home-shortcut-row>button b{
+  display:block!important;width:100%!important;overflow:hidden!important;
+  color:inherit!important;font-size:10px!important;font-weight:600!important;
+  line-height:13px!important;white-space:nowrap!important;text-overflow:ellipsis!important;
+ }
+ #mainApp>header.brand-header + .home-shortcut-row>button.is-active{
+  color:#1877f2!important;border-bottom-color:#1877f2!important;background:#fff!important;
+ }
+ #mainApp>header.brand-header + .home-shortcut-row>button:hover,
+ #mainApp>header.brand-header + .home-shortcut-row>button:focus-visible{
+  background:#f5f6f7!important;outline:0!important;
+ }
+}
+</style>
+
 </body>
 </html>
 <style id="alnum-sidebar-gap-12px">
