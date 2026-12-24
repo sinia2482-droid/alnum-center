@@ -3574,9 +3574,17 @@ body.alnum-login-active #mainApp{display:none!important}
 /* Naikkan seluruh panel navigasi kiri 12px pada tampilan desktop; jarak menu tetap 12px. */
 @media(min-width:1001px){
  #mainApp .layout>.app-sidebar{
-  top:72px!important;
-  height:calc(100vh - 84px)!important;
-  max-height:calc(100vh - 84px)!important;
+  top:60px!important;
+  height:calc(100vh - 72px)!important;
+  max-height:calc(100vh - 72px)!important;
  }
 }
+</style>
+
+
+<style id="alnum-sidebar-font-slightly-larger">
+/* Huruf navigasi sedikit diperbesar agar lebih mudah dibaca. */
+#mainApp .layout>.app-sidebar .sidebar-brand b{font-size:15px!important}
+#mainApp .layout>.app-sidebar nav .nav-group-label{font-size:11px!important}
+#mainApp .layout>.app-sidebar nav button{font-size:14px!important}
 </style>
