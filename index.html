@@ -3269,5 +3269,111 @@ body.alnum-login-active #mainApp{display:none!important}
  }
 }
 </style>
+
+<!-- ALNUM CENTER: gaya header Facebook diterapkan hanya pada header dan navigasi horizontal -->
+<style id="alnum-facebook-header-style">
+#mainApp>header.brand-header{
+ position:sticky!important;top:0!important;z-index:1000!important;
+ display:flex!important;align-items:center!important;flex-wrap:nowrap!important;
+ gap:10px!important;width:100%!important;min-height:64px!important;
+ margin:0!important;padding:8px 14px!important;box-sizing:border-box!important;
+ background:#fff!important;color:#1c1e21!important;
+ border:0!important;border-bottom:1px solid #e4e6eb!important;
+ border-radius:0!important;box-shadow:0 1px 3px rgba(0,0,0,.10)!important;
+}
+#mainApp>header.brand-header .side-menu-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 40px!important;width:40px!important;height:40px!important;
+ margin:0!important;padding:0!important;border:0!important;border-radius:50%!important;
+ background:#f0f2f5!important;color:#1c1e21!important;font-size:23px!important;
+ box-shadow:none!important;
+}
+#mainApp>header.brand-header .brand-logo-wrap{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 42px!important;width:42px!important;height:42px!important;
+ margin:0!important;padding:0!important;
+}
+#mainApp>header.brand-header .brand-logo{
+ display:block!important;width:40px!important;height:40px!important;
+ max-width:40px!important;max-height:40px!important;object-fit:contain!important;
+}
+#mainApp>header.brand-header .brand-copy{
+ display:flex!important;flex:1 1 auto!important;flex-direction:column!important;
+ justify-content:center!important;min-width:0!important;margin:0!important;padding:0!important;
+ text-align:left!important;gap:1px!important;
+}
+#mainApp>header.brand-header .brand-copy h1{
+ margin:0!important;padding:0!important;color:#1877f2!important;
+ font-size:clamp(16px,4.2vw,21px)!important;line-height:1.15!important;
+ font-weight:800!important;letter-spacing:-.35px!important;white-space:nowrap!important;
+}
+#mainApp>header.brand-header .brand-copy p{
+ margin:0!important;padding:0!important;color:#65676b!important;
+ font-size:10px!important;line-height:1.25!important;white-space:nowrap!important;
+}
+#mainApp>header.brand-header .right-panel-toggle{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 auto!important;min-width:40px!important;height:40px!important;
+ margin:0 0 0 auto!important;padding:0 11px!important;border:0!important;
+ border-radius:20px!important;background:#e7f3ff!important;color:#1877f2!important;
+ font-size:12px!important;font-weight:800!important;box-shadow:none!important;
+}
+#mainApp .home-shortcut-row{
+ position:sticky!important;top:64px!important;z-index:999!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:0!important;width:100%!important;min-height:62px!important;
+ margin:0!important;padding:4px 6px 0!important;box-sizing:border-box!important;
+ background:#fff!important;border:0!important;border-bottom:1px solid #e4e6eb!important;
+ border-radius:0!important;box-shadow:0 1px 2px rgba(0,0,0,.06)!important;
+}
+#mainApp .home-shortcut-row>button{
+ position:relative!important;display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;gap:3px!important;
+ min-width:0!important;width:100%!important;height:58px!important;min-height:58px!important;
+ margin:0!important;padding:5px 2px 8px!important;border:0!important;
+ border-bottom:3px solid transparent!important;border-radius:8px 8px 0 0!important;
+ background:transparent!important;color:#65676b!important;box-shadow:none!important;
+ text-align:center!important;cursor:pointer!important;
+}
+#mainApp .home-shortcut-row>button span{
+ display:block!important;font-size:21px!important;line-height:24px!important;
+}
+#mainApp .home-shortcut-row>button b{
+ display:block!important;width:100%!important;overflow:hidden!important;
+ color:inherit!important;font-size:clamp(9px,2.8vw,12px)!important;
+ font-weight:700!important;line-height:14px!important;white-space:nowrap!important;
+ text-overflow:ellipsis!important;
+}
+#mainApp .home-shortcut-row>button.is-active{
+ color:#1877f2!important;border-bottom-color:#1877f2!important;
+ background:#f5f9ff!important;
+}
+#mainApp .home-shortcut-row>button:active{background:#edf4ff!important;transform:none!important}
+@media(max-width:380px){
+ #mainApp>header.brand-header{gap:6px!important;padding-left:9px!important;padding-right:9px!important}
+ #mainApp>header.brand-header .brand-logo-wrap{flex-basis:36px!important;width:36px!important}
+ #mainApp>header.brand-header .brand-logo{width:35px!important;height:35px!important}
+ #mainApp>header.brand-header .right-panel-toggle{min-width:34px!important;padding:0 8px!important}
+ #mainApp .home-shortcut-row{top:60px!important}
+}
+</style>
+<script id="alnum-facebook-shortcut-active">
+(function(){
+ function bind(){
+  var row=document.querySelector('#mainApp .home-shortcut-row');if(!row)return;
+  var buttons=row.querySelectorAll('button[data-alnum-action]');
+  buttons.forEach(function(btn){
+   if(btn.dataset.fbStyleBound==='1')return;
+   btn.dataset.fbStyleBound='1';
+   btn.addEventListener('click',function(){
+    buttons.forEach(function(other){other.classList.toggle('is-active',other===btn);});
+   });
+  });
+  if(!row.querySelector('.is-active')&&buttons[0])buttons[0].classList.add('is-active');
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
+ window.addEventListener('load',bind);
+})();
+</script>
 </body>
 </html>
