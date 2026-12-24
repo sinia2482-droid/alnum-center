@@ -3568,3 +3568,15 @@ body.alnum-login-active #mainApp{display:none!important}
 <!-- ALNUM CENTER: SPASI MENU KIRI 12PX -->
 #mainApp .layout>.app-sidebar nav{row-gap:12px!important;gap:12px!important}
 </style>
+
+
+<style id="alnum-sidebar-raise-12px">
+/* Naikkan seluruh panel navigasi kiri 12px pada tampilan desktop; jarak menu tetap 12px. */
+@media(min-width:1001px){
+ #mainApp .layout>.app-sidebar{
+  top:72px!important;
+  height:calc(100vh - 84px)!important;
+  max-height:calc(100vh - 84px)!important;
+ }
+}
+</style>
