@@ -2079,17 +2079,17 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 (function(){
  function updateAlnumHomeClock(){
   var now=new Date();
-  var day=document.querySelector('#homeDateInline .home-date-day');
-  var date=document.querySelector('#homeDateInline .home-date-text');
-  var clock=document.getElementById('homeClockWita');
-  var fmt=function(options){return new Intl.DateTimeFormat('id-ID',Object.assign({timeZone:'Asia/Makassar'},options)).format(now);};
-  if(day)day.textContent=fmt({weekday:'long'});
-  if(date)date.textContent=fmt({day:'numeric',month:'long',year:'numeric'});
-  if(clock)clock.textContent=fmt({hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+  var day=document.querySelector("#homeDateInline .home-date-day");
+  var date=document.querySelector("#homeDateInline .home-date-text");
+  var clock=document.getElementById("homeClockWita");
+  var fmt=function(options){return new Intl.DateTimeFormat("id-ID",Object.assign({timeZone:"Asia/Makassar"},options)).format(now);};
+  if(day)day.textContent=fmt({weekday:"long"});
+  if(date)date.textContent=fmt({day:"numeric",month:"long",year:"numeric"});
+  if(clock)clock.textContent=fmt({hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"});
  }
  updateAlnumHomeClock();
  if(!window.alnumHomeClockTimer)window.alnumHomeClockTimer=window.setInterval(updateAlnumHomeClock,1000);
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',updateAlnumHomeClock);
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",updateAlnumHomeClock);
 })();
 <\/script>
 <style id="alnum-cycle-vertical-bars">
