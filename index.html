@@ -6317,6 +6317,39 @@ body.alnum-login-active #mainApp{display:none!important}
 #alnum-activity-modal{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
 
-<script id="alnum-v145-activities-target-fixed">document.documentElement.dataset.alnumBuild='alnum-center-v145-activities-target-fixed';</script>
+<script id="alnum-v146-activities-real-fix">
+(function(){
+ var BUILD='alnum-center-v146-activities-real-fix';
+ document.documentElement.dataset.alnumBuild=BUILD;
+ function openActivities(){
+  var app=document.getElementById('mainApp');
+  var dashboard=document.getElementById('dashboard');
+  if(!app||!dashboard)return;
+  if(typeof window.showPage==='function')window.showPage('dashboard');
+  else{
+   app.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='dashboard');});
+  }
+  var feed=document.getElementById('socialFeed');
+  var wrap=feed&&feed.closest('.dashboard-extra-hidden');
+  if(wrap)wrap.style.setProperty('display','block','important');
+  if(feed){
+   if(typeof window.renderSocialFeed==='function'){
+    try{window.renderSocialFeed();}catch(err){console.error('ALNUM Aktivitas:',err);}
+   }
+   feed.scrollIntoView({behavior:'smooth',block:'center'});
+  }else{
+   var heading=Array.from(dashboard.querySelectorAll('h1,h2,h3')).find(function(x){return /aktivitas/i.test(x.textContent||'');});
+   (heading||dashboard).scrollIntoView({behavior:'smooth',block:'start'});
+  }
+ }
+ window.addEventListener('click',function(e){
+  var btn=e.target&&e.target.closest?e.target.closest('#mainApp .home-shortcut-row button[data-alnum-action="activities"]'):null;
+  if(!btn)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  openActivities();
+ },true);
+ window.alnumOpenActivities=openActivities;
+})();
+</script>
 </body>
 </html>
