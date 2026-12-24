@@ -1084,7 +1084,27 @@ function showPage(id){
 function openAlnumPhotoDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window))return reject(new Error('Penyimpanan foto khusus tidak tersedia pada browser ini.'));const req=indexedDB.open('alnum-center-media',1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('assets'))db.createObjectStore('assets')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Database foto tidak dapat dibuka.'))})}
 function saveAlnumPhotoDB(data){return openAlnumPhotoDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').put(data,'manager-photo');tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||new Error('Foto gagal disimpan.'))};tx.onabort=()=>{db.close();reject(tx.error||new Error('Penyimpanan foto dibatalkan.'))}}))}
 function readAlnumPhotoDB(){return openAlnumPhotoDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction('assets','readonly'),req=tx.objectStore('assets').get('manager-photo');req.onsuccess=()=>{const value=req.result||'';db.close();resolve(value)};req.onerror=()=>{db.close();reject(req.error||new Error('Foto tidak dapat dibaca.'))}}))}
-async function renderManagerPhoto(){const img=document.getElementById('managerProfilePhoto'),placeholder=document.getElementById('managerProfilePlaceholder'),preview=document.getElementById('managerPhotoSettingsPreview');if(!img&&!placeholder&&!preview)return;let photo=DB&&DB.managerPhoto?DB.managerPhoto:'';if(!photo){try{photo=await readAlnumPhotoDB()}catch(e){photo=localStorage.getItem('alnum_manager_photo')||''}}if(!photo)photo=localStorage.getItem('alnum_manager_photo')||'';if(photo&&DB&&!DB.managerPhoto){DB.managerPhoto=photo;persist()}if(img){img.onload=()=>{img.style.display='block'};img.onerror=()=>{img.style.display='none';if(placeholder)placeholder.style.display='grid'};img.src=photo;img.style.display=photo?'block':'none'}if(placeholder)placeholder.style.display=photo?'none':'grid';if(preview)preview.innerHTML=photo?'<img src="'+photo+'" alt="Foto profil tersimpan" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #dbeafe">':'<span class="sub">Belum ada foto profil tersimpan.</span>'}
+async function renderManagerPhoto(){
+ const img=document.getElementById('managerProfilePhoto'),placeholder=document.getElementById('managerProfilePlaceholder'),preview=document.getElementById('managerPhotoSettingsPreview');
+ if(!img&&!placeholder&&!preview)return;
+ const candidates=[];
+ if(DB&&DB.managerPhoto)candidates.push(DB.managerPhoto);
+ try{const stored=await readAlnumPhotoDB();if(stored)candidates.push(stored)}catch(e){}
+ try{const local=localStorage.getItem('alnum_manager_photo')||'';if(local)candidates.push(local)}catch(e){}
+ let photo='';
+ for(const candidate of [...new Set(candidates)]){
+  const valid=await new Promise(resolve=>{const probe=new Image();probe.onload=()=>resolve(true);probe.onerror=()=>resolve(false);probe.src=candidate});
+  if(valid){photo=candidate;break}
+ }
+ if(photo&&DB&&DB.managerPhoto!==photo){DB.managerPhoto=photo;try{persist()}catch(e){}}
+ if(img){
+  img.onload=()=>{img.style.display='block';if(placeholder)placeholder.style.display='none'};
+  img.onerror=()=>{img.style.display='none';if(placeholder)placeholder.style.display='grid'};
+  if(photo){img.src=photo}else{img.removeAttribute('src');img.style.display='none'}
+ }
+ if(placeholder)placeholder.style.display=photo?'none':'grid';
+ if(preview)preview.innerHTML=photo?'<img src="'+photo+'" alt="Foto profil tersimpan" style="width:76px;height:76px;object-fit:cover;border-radius:50%;border:2px solid #dbeafe">':'<span class="sub">Belum ada foto profil tersimpan.</span>';
+}
 async function saveManagerPhoto(file){
  if(!file)return;
  try{
