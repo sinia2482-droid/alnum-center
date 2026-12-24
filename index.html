@@ -752,6 +752,55 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
  #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:8px!important}
 }
 </style>
+<style id="alnum-header-layout-v75">
+/* V75 — header dua baris: identitas di atas, empat navigasi di dalam bidang biru di bawahnya. */
+#mainApp>header.brand-header{
+ display:grid!important;
+ grid-template-columns:38px 54px minmax(0,1fr) auto!important;
+ grid-template-rows:68px 46px!important;
+ grid-template-areas:"menu logo brand panel" "nav nav nav nav"!important;
+ align-items:center!important;
+ align-content:center!important;
+ column-gap:9px!important;row-gap:3px!important;
+ width:100%!important;height:auto!important;min-height:120px!important;
+ box-sizing:border-box!important;padding:5px 12px 6px!important;
+ position:relative!important;overflow:hidden!important;
+ background:linear-gradient(120deg,#063f9f,#075bd6)!important;
+}
+#mainApp>header.brand-header>.side-menu-toggle{grid-area:menu!important;position:static!important;justify-self:center!important;align-self:center!important;width:36px!important;min-width:36px!important;height:38px!important;margin:0!important}
+#mainApp>header.brand-header>.brand-logo-wrap{grid-area:logo!important;position:static!important;width:52px!important;height:52px!important;min-width:52px!important;flex:none!important;margin:0!important}
+#mainApp>header.brand-header>.brand-copy{grid-area:brand!important;position:static!important;min-width:0!important;margin:0!important}
+#mainApp>header.brand-header>.brand-copy h1{font-size:clamp(14px,3.6vw,22px)!important;line-height:1.12!important;white-space:nowrap!important;margin:0!important}
+#mainApp>header.brand-header>.brand-copy p{font-size:clamp(8px,2.3vw,12px)!important;line-height:1.2!important;white-space:nowrap!important;margin:4px 0 0!important}
+#mainApp>header.brand-header>.right-panel-toggle{grid-area:panel!important;position:static!important;justify-self:end!important;align-self:center!important;margin:0!important;padding:6px 8px!important;font-size:10px!important}
+#mainApp>header.brand-header>.home-shortcut-row{
+ grid-area:nav!important;position:static!important;inset:auto!important;transform:none!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ width:100%!important;max-width:none!important;height:44px!important;min-height:44px!important;
+ margin:0!important;padding:0!important;gap:5px!important;box-sizing:border-box!important;
+ background:transparent!important;z-index:2!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:42px!important;min-height:42px!important;margin:0!important;padding:3px 2px!important;
+ gap:4px!important;border:1px solid rgba(255,255,255,.28)!important;border-radius:7px!important;
+ background:rgba(255,255,255,.14)!important;color:#fff!important;box-shadow:none!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span{font-size:17px!important;line-height:20px!important;color:#fff!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b{display:block!important;font-size:10px!important;line-height:12px!important;color:#fff!important;white-space:nowrap!important}
+@media(max-width:520px){
+ #mainApp>header.brand-header{grid-template-columns:30px 44px minmax(0,1fr) auto!important;grid-template-rows:60px 43px!important;column-gap:6px!important;row-gap:2px!important;min-height:107px!important;padding:4px 7px 5px!important}
+ #mainApp>header.brand-header>.side-menu-toggle{width:29px!important;min-width:29px!important;height:34px!important;padding:4px!important}
+ #mainApp>header.brand-header>.brand-logo-wrap{width:42px!important;height:42px!important;min-width:42px!important}
+ #mainApp>header.brand-header>.brand-copy h1{font-size:clamp(12px,3.7vw,17px)!important}
+ #mainApp>header.brand-header>.brand-copy p{font-size:clamp(7px,2.15vw,10px)!important;margin-top:3px!important}
+ #mainApp>header.brand-header>.right-panel-toggle{font-size:9px!important;padding:5px 6px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{height:42px!important;min-height:42px!important;gap:3px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button{height:40px!important;min-height:40px!important;flex-direction:column!important;gap:0!important;padding:1px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:16px!important;line-height:18px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:8px!important;line-height:10px!important}
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button type="button" class="btn" id="loginSubmit" onclick="window.loginAlnum && window.loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
