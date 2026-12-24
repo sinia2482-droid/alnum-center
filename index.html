@@ -5347,12 +5347,14 @@ body.alnum-login-active #mainApp{display:none!important}
 </style>
 
 
-<style id="alnum-nav-match-sidebar-gap-v61">
-/* Rapatkan baris navigasi ke identitas header mengikuti jarak rapat sidebar. */
+<style id="alnum-nav-real-row-gap-v62">
+/* Geser navigasi yang sudah berada di dalam header ke atas secara visual; ukuran dan posisi logo tidak berubah. */
 @media(max-width:800px){
  #mainApp>header.brand-header>.home-shortcut-row{
-  top:-27px!important;
-  margin-bottom:-27px!important;
+  position:relative!important;
+  top:auto!important;
+  margin:0!important;
+  transform:translateY(-2px)!important;
  }
 }
 </style>
