@@ -1921,6 +1921,55 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 }
 </style>
 
+
+<style id="alnum-header-nav-height-final-v77">
+/* V77: beri ruang nyata untuk identitas dan navigasi di dalam satu bidang header. */
+#mainApp>header.brand-header{
+ position:relative!important;
+ display:flex!important;
+ flex-flow:row nowrap!important;
+ align-items:center!important;
+ box-sizing:border-box!important;
+ height:148px!important;
+ min-height:148px!important;
+ padding:10px 18px 56px!important;
+ overflow:hidden!important;
+ background:linear-gradient(120deg,#063f9f,#075bd6)!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row{
+ position:absolute!important;
+ left:8px!important;right:8px!important;bottom:5px!important;top:auto!important;
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ width:auto!important;height:46px!important;min-height:46px!important;
+ margin:0!important;padding:0!important;gap:5px!important;
+ z-index:20!important;background:transparent!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ height:46px!important;min-height:46px!important;
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ margin:0!important;padding:2px!important;
+ color:#fff!important;background:rgba(255,255,255,.14)!important;
+ border:0!important;border-radius:6px 6px 0 0!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span{font-size:19px!important;line-height:21px!important;color:#fff!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b{font-size:9px!important;line-height:12px!important;color:#fff!important;white-space:nowrap!important}
+@media(max-width:800px){
+ #mainApp>header.brand-header{
+  height:120px!important;min-height:120px!important;
+  padding:6px 9px 51px!important;gap:7px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row{
+  left:6px!important;right:6px!important;bottom:4px!important;
+  height:43px!important;min-height:43px!important;gap:3px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{height:43px!important;min-height:43px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:18px!important;line-height:20px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:8px!important;line-height:11px!important}
+}
+</style>
+
 </body></html>');
  w.document.close();w.print();
 }
