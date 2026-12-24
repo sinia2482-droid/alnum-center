@@ -958,6 +958,85 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 #mainApp #dashboard .alnum-business-cycle .alnum-cycle-bar-5{background:#ea580c!important;background-image:linear-gradient(180deg,#fdba74 0%,#c2410c 100%)!important}
 </style>
 
+
+<style id="alnum-cycle-mobile-fallback-bars">
+/* HP: fallback siklus juga harus tampil sebagai diagram batang, bukan kartu sempit.
+   Aturan ini hanya aktif di layar kecil; tampilan komputer tetap dipertahankan. */
+@media screen and (max-width:700px){
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(0,1fr))!important;
+    align-items:end!important;
+    gap:6px!important;
+    width:100%!important;
+    min-width:0!important;
+    margin-top:14px!important;
+  }
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step{
+    display:flex!important;
+    flex-direction:column!important;
+    align-items:center!important;
+    justify-content:flex-end!important;
+    gap:0!important;
+    min-width:0!important;
+    width:100%!important;
+    min-height:0!important;
+    padding:0 1px 5px!important;
+    border:0!important;
+    border-bottom:2px solid #d8e2ef!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    text-align:center!important;
+    overflow:visible!important;
+  }
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step>.alnum-cycle-number{
+    display:flex!important;
+    align-items:flex-start!important;
+    justify-content:center!important;
+    width:min(100%,34px)!important;
+    height:var(--mobile-bar-height,30px)!important;
+    min-height:var(--mobile-bar-height,30px)!important;
+    margin:0 auto 7px!important;
+    padding-top:5px!important;
+    border:1px solid rgba(255,255,255,.65)!important;
+    border-radius:7px 7px 2px 2px!important;
+    color:#fff!important;
+    font-size:10px!important;
+    font-weight:800!important;
+    line-height:1.2!important;
+    box-shadow:0 4px 9px rgba(20,35,60,.18)!important;
+  }
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step:nth-child(1)>.alnum-cycle-number{--mobile-bar-height:30px;background:linear-gradient(180deg,#60a5fa,#1d4ed8)!important}
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step:nth-child(2)>.alnum-cycle-number{--mobile-bar-height:45px;background:linear-gradient(180deg,#4ade80,#15803d)!important}
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step:nth-child(3)>.alnum-cycle-number{--mobile-bar-height:60px;background:linear-gradient(180deg,#fbbf24,#b45309)!important}
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step:nth-child(4)>.alnum-cycle-number{--mobile-bar-height:75px;background:linear-gradient(180deg,#c4b5fd,#6d28d9)!important}
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step:nth-child(5)>.alnum-cycle-number{--mobile-bar-height:90px;background:linear-gradient(180deg,#fdba74,#c2410c)!important}
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step>div{
+    display:block!important;
+    width:100%!important;
+    min-width:0!important;
+    text-align:center!important;
+  }
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step>div>b{
+    display:block!important;
+    font-size:9px!important;
+    line-height:1.2!important;
+    overflow-wrap:normal!important;
+    word-break:normal!important;
+  }
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step>div>p,
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step>div>small,
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step>.alnum-cycle-status{
+    display:none!important;
+  }
+}
+@media screen and (max-width:380px){
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps{gap:3px!important}
+  #mainApp #dashboard>.alnum-business-cycle #alnumCycleSteps>.alnum-cycle-step>div>b{font-size:8px!important}
+}
+</style>
+
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button type="button" class="btn" id="loginSubmit" onclick="window.loginAlnum && window.loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
