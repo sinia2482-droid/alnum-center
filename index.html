@@ -6351,5 +6351,22 @@ body.alnum-login-active #mainApp{display:none!important}
  window.alnumOpenActivities=openActivities;
 })();
 </script>
+
+<style id="alnum-desktop-facebook-centered-tabs">
+/* Empat tombol horizontal dipusatkan seperti navigasi tengah Facebook pada komputer. */
+@media(min-width:801px){
+ #mainApp>header.brand-header>.home-shortcut-row{
+  left:50%!important;
+  right:auto!important;
+  width:min(780px,calc(100% - 390px))!important;
+  max-width:780px!important;
+  transform:translateX(-50%)!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:12px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{width:100%!important;min-width:0!important}
+}
+</style>
+
 </body>
 </html>
