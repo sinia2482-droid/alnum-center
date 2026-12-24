@@ -5575,3 +5575,48 @@ body.alnum-login-active #mainApp{display:none!important}
 }
 </style>
 
+
+
+<style id="alnum-nav-icons-visible-v67">
+/* Pastikan empat ikon navigasi tampil jelas di header HP dan komputer. */
+#mainApp header.brand-header .home-shortcut-row{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ grid-column:1/-1!important;grid-row:2!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ width:100%!important;height:48px!important;min-height:48px!important;
+ margin:0!important;padding:0!important;overflow:visible!important;
+ position:static!important;transform:none!important;
+}
+#mainApp header.brand-header .home-shortcut-row>button{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;height:48px!important;min-height:48px!important;
+ margin:0!important;padding:2px!important;gap:1px!important;
+ color:#fff!important;background:rgba(255,255,255,.13)!important;
+ border:0!important;border-bottom:3px solid rgba(255,255,255,.25)!important;
+ border-radius:7px 7px 0 0!important;box-shadow:none!important;
+}
+#mainApp header.brand-header .home-shortcut-row>button span{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#fff!important;font-size:21px!important;line-height:24px!important;
+}
+#mainApp header.brand-header .home-shortcut-row>button b{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ color:#fff!important;font-size:10px!important;line-height:12px!important;
+}
+#mainApp header.brand-header .home-shortcut-row>button.is-active{
+ background:rgba(255,255,255,.24)!important;border-bottom-color:#ffd21c!important;
+}
+@media(min-width:801px){
+ #mainApp header.brand-header{grid-template-rows:76px 48px!important;min-height:124px!important}
+ #mainApp header.brand-header .home-shortcut-row{max-width:720px!important;justify-self:center!important}
+}
+@media(max-width:800px){
+ #mainApp header.brand-header{grid-template-rows:56px 44px!important;min-height:100px!important}
+ #mainApp header.brand-header .home-shortcut-row,
+ #mainApp header.brand-header .home-shortcut-row>button{height:44px!important;min-height:44px!important}
+ #mainApp header.brand-header .home-shortcut-row>button span{font-size:18px!important;line-height:20px!important}
+ #mainApp header.brand-header .home-shortcut-row>button b{font-size:9px!important;line-height:11px!important}
+}
+</style>
+
