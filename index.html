@@ -4901,3 +4901,29 @@ body.alnum-login-active #mainApp{display:none!important}
  }
 }
 </style>
+
+
+<style id="alnum-facebook-tabs-clean-v26">
+/* Empat ikon berjajar mendatar seperti tab navigasi Facebook. Tanpa garis/bayangan pemisah. */
+@media(max-width:800px){
+ #mainApp>header.brand-header{
+  box-shadow:none!important;border:0!important;background-image:none!important;
+ }
+ #mainApp>header.brand-header::before,
+ #mainApp>header.brand-header::after,
+ #mainApp>header.brand-header>.home-shortcut-row::before,
+ #mainApp>header.brand-header>.home-shortcut-row::after{
+  content:none!important;display:none!important;box-shadow:none!important;border:0!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-template-rows:1fr!important;align-items:stretch!important;
+  border:0!important;border-top:0!important;border-bottom:0!important;
+  box-shadow:none!important;background:transparent!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{
+  border-top:0!important;border-left:0!important;border-right:0!important;
+  border-radius:0!important;box-shadow:none!important;
+ }
+}
+</style>
