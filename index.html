@@ -3029,15 +3029,15 @@ body.alnum-login-active #mainApp{display:none!important}
   var header=app.querySelector('header.brand-header');
   var row=app.querySelector('.home-shortcut-row');
   if(!header||!row)return;
-  if(header.nextElementSibling!==row)header.insertAdjacentElement('afterend',row);
+  if(header.nextElementSibling!==row)header.appendChild(row);
   row.hidden=false;
   row.style.setProperty('display','grid','important');
   row.style.setProperty('visibility','visible','important');
   row.style.setProperty('opacity','1','important');
   row.style.setProperty('width','100%','important');
   row.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');
-  row.style.setProperty('position','sticky','important');
-  row.style.setProperty('top','66px','important');
+  row.style.setProperty('position','absolute','important');
+  row.style.setProperty('top','auto','important');
   row.style.setProperty('z-index','20','important');
   row.querySelectorAll('button').forEach(function(b){
    b.style.setProperty('display','flex','important');
@@ -3105,7 +3105,7 @@ body.alnum-login-active #mainApp{display:none!important}
   var header=app.querySelector('header.brand-header');
   var row=app.querySelector('.home-shortcut-row');
   if(!header||!row)return;
-  if(header.nextElementSibling!==row)header.insertAdjacentElement('afterend',row);
+  if(header.nextElementSibling!==row)header.appendChild(row);
   row.hidden=false;
   row.style.setProperty('display','grid','important');
   row.style.setProperty('visibility','visible','important');
