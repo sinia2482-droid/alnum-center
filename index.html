@@ -6368,5 +6368,15 @@ body.alnum-login-active #mainApp{display:none!important}
 }
 </style>
 
+
+<style id="alnum-hide-program-class-bottom-link-final">
+/* Panel kanan: hilangkan tautan Buka Program Kelas; daftar program tetap tampil. */
+#mainApp #alnumRightbar .right-card-programs > .right-module-link,
+#mainApp #alnumRightbar .right-card-programs button.right-module-link,
+#mainApp #alnumRightbar .right-card-programs a.right-module-link{display:none!important;visibility:hidden!important;height:0!important;min-height:0!important;margin:0!important;padding:0!important;border:0!important}
+</style>
+<script id="alnum-remove-program-class-bottom-link-final">
+(function(){function removeLink(){var p=document.getElementById('alnumRightbar');if(!p)return;p.querySelectorAll('.right-card-programs .right-module-link, .right-card-programs button, .right-card-programs a').forEach(function(e){var t=(e.innerText||e.textContent||'').replace(/[›>]/g,' ').replace(/\\s+/g,' ').trim().toLowerCase();if(t==='buka program kelas')e.remove();});}removeLink();if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',removeLink);window.addEventListener('load',removeLink);if(window.MutationObserver)new MutationObserver(removeLink).observe(document.body,{childList:true,subtree:true});})();
+</script>
 </body>
 </html>
