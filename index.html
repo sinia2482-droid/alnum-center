@@ -2750,25 +2750,7 @@ body.right-panel-open>#alnumRightbar.app-rightbar{transform:translate3d(0,0,0)!i
 #alnum-activity-modal .activity-dialog-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
 #alnum-activity-modal .activity-close{border:0;border-radius:9px;padding:8px 12px;background:#edf3fb;color:#17458f;font-weight:700}
 </style>
-<div id="alnum-activity-modal" aria-hidden="true"><div class="activity-dialog" role="dialog" aria-modal="true"><div class="activity-dialog-head"><h3>🕘 Aktivitas ALNUM CENTER</h3><button type="button" class="activity-close" id="alnumActivityClose">Tutup ✕</button></div><div id="alnumActivityContent"></div></div></div>
-<script id="alnum-v106-actions">
-(function(){
-function init(){
-var modal=document.getElementById('alnum-activity-modal'),content=document.getElementById('alnumActivityContent');
-function close(){if(modal){modal.classList.remove('open');modal.setAttribute('aria-hidden','true');}}
-var x=document.getElementById('alnumActivityClose');if(x)x.onclick=close;
-if(modal)modal.addEventListener('click',function(e){if(e.target===modal)close();});
-document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
-document.querySelectorAll('#mainApp .home-shortcut-row [data-alnum-action="activities"]').forEach(function(btn){
-btn.onclick=function(e){e.preventDefault();e.stopPropagation();var feed=document.getElementById('socialFeed');if(content)content.innerHTML=feed&&feed.innerHTML.trim()?feed.innerHTML:'<p style="padding:14px;background:#f4f7fb;border-radius:10px;color:#64748b">Belum ada aktivitas terbaru yang dipublikasikan.</p>';if(modal){modal.classList.add('open');modal.setAttribute('aria-hidden','false');}};
-});
-var panel=document.getElementById('alnumRightbar'),toggle=document.querySelector('#mainApp .right-panel-toggle');
-if(toggle)toggle.onclick=function(e){e.preventDefault();e.stopPropagation();if(window.matchMedia('(max-width:1000px)').matches){var open=!document.body.classList.contains('right-panel-open');document.body.classList.toggle('right-panel-open',open);toggle.setAttribute('aria-expanded',String(open));}else{if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});}};
-var backdrop=document.querySelector('.right-panel-backdrop');if(backdrop)backdrop.onclick=function(){document.body.classList.remove('right-panel-open');if(toggle)toggle.setAttribute('aria-expanded','false');};
-}
-if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
-})();
-</script>
+
 
 
 <!-- ALNUM CENTER V110: satu pengatur posisi panel kanan (menggantikan patch V107/V108 yang bertumpuk) -->
@@ -6320,6 +6302,11 @@ body.alnum-login-active #mainApp{display:none!important}
  border:0!important;
  box-shadow:none!important;
 }
+</style>
+
+
+<style id="alnum-v144-no-activity-popup">
+#alnum-activity-modal{display:none!important;visibility:hidden!important;pointer-events:none!important}
 </style>
 
 </body>
