@@ -5796,3 +5796,72 @@ body.alnum-login-active #mainApp{display:none!important}
  #mainApp>header.brand-header>.right-panel-toggle{font-size:9px!important;padding:5px!important}
 }
 </style>
+
+<style id="alnum-header-nav-anchored-v73">
+/* V73: kunci navigasi sebagai anak visual header, menempel di sisi bawah bidang biru. */
+#mainApp>header.brand-header{
+ position:relative!important;
+ display:flex!important;
+ flex-flow:row nowrap!important;
+ align-items:center!important;
+ box-sizing:border-box!important;
+ min-height:146px!important;
+ height:auto!important;
+ padding:10px 18px 54px!important;
+ gap:12px!important;
+ overflow:hidden!important;
+ background:linear-gradient(120deg,#063f9f,#075bd6)!important;
+}
+#mainApp>header.brand-header>.side-menu-toggle{order:1!important;flex:0 0 auto!important;margin:0!important}
+#mainApp>header.brand-header>.brand-logo-wrap{order:2!important;flex:0 0 78px!important;margin:0!important}
+#mainApp>header.brand-header>.brand-copy{order:3!important;flex:1 1 auto!important;min-width:0!important}
+#mainApp>header.brand-header>.right-panel-toggle{order:4!important;flex:0 0 auto!important;margin-left:auto!important}
+#mainApp>header.brand-header>.home-shortcut-row{
+ position:absolute!important;
+ left:0!important;right:0!important;bottom:0!important;top:auto!important;
+ z-index:8!important;
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ width:100%!important;max-width:none!important;
+ height:48px!important;min-height:48px!important;
+ margin:0!important;padding:0 18px!important;gap:6px!important;
+ box-sizing:border-box!important;
+ transform:none!important;
+ background:transparent!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ width:100%!important;height:48px!important;min-height:48px!important;
+ margin:0!important;padding:1px!important;gap:0!important;
+ color:#fff!important;background:rgba(255,255,255,.13)!important;
+ border:0!important;border-bottom:3px solid rgba(255,255,255,.3)!important;
+ border-radius:6px 6px 0 0!important;box-shadow:none!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span{display:block!important;font-size:21px!important;line-height:24px!important;color:#fff!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b{display:block!important;font-size:10px!important;line-height:12px!important;color:#fff!important;white-space:nowrap!important}
+#mainApp>header.brand-header>.home-shortcut-row>button.is-active{background:rgba(255,255,255,.24)!important;border-bottom-color:#ffd21c!important}
+@media(max-width:800px){
+ #mainApp>header.brand-header{
+  min-height:110px!important;
+  padding:6px 9px 47px!important;
+  gap:7px!important;
+ }
+ #mainApp>header.brand-header>.brand-logo-wrap{width:48px!important;height:48px!important;min-width:48px!important;flex:0 0 48px!important}
+ #mainApp>header.brand-header>.brand-copy h1{font-size:clamp(14px,4.2vw,19px)!important;line-height:1.15!important}
+ #mainApp>header.brand-header>.brand-copy p{font-size:clamp(8px,2.5vw,11px)!important;line-height:1.25!important;margin-top:3px!important}
+ #mainApp>header.brand-header>.side-menu-toggle{padding:7px!important;min-width:32px!important}
+ #mainApp>header.brand-header>.right-panel-toggle{font-size:10px!important;padding:6px 7px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{height:44px!important;min-height:44px!important;padding:0 8px!important;gap:4px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button{height:44px!important;min-height:44px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:18px!important;line-height:20px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:9px!important;line-height:11px!important}
+}
+@media(max-width:360px){
+ #mainApp>header.brand-header{gap:5px!important}
+ #mainApp>header.brand-header>.brand-logo-wrap{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
+ #mainApp>header.brand-header>.brand-copy h1{font-size:13px!important}
+ #mainApp>header.brand-header>.brand-copy p{font-size:7px!important}
+ #mainApp>header.brand-header>.right-panel-toggle{font-size:9px!important;padding:5px!important}
+}
+</style>
