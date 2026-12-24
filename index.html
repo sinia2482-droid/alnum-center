@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALNUM CENTER V68 · BELAJAR • BERKEMBANG • BERSAMA</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALNUM CENTER V72 · BELAJAR • BERKEMBANG • BERSAMA</title>
 <style>
 :root{--brand:#245fbd;--brand2:#17458f;--bg:#f3f6fb;--ink:#1e293b;--muted:#64748b;--line:#e2e8f0;--white:#fff;--green:#15803d;--orange:#c2410c}*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}header{background:linear-gradient(120deg,var(--brand2),#3986d8);color:#fff;padding:20px 22px}header h1{margin:0;font-size:25px;letter-spacing:.5px}header p{margin:6px 0 0;opacity:.9}.layout{display:flex;min-height:calc(100vh - 82px)}aside{width:245px;background:#fff;border-right:1px solid var(--line);padding:14px;flex-shrink:0}aside .group{font-size:11px;color:var(--muted);font-weight:bold;letter-spacing:1px;margin:15px 8px 7px}nav{display:grid;gap:5px}nav button{border:0;background:transparent;text-align:left;padding:11px 12px;border-radius:9px;color:#334155;cursor:pointer;font-size:14px}nav button:hover,nav button.active{background:#eaf2ff;color:var(--brand2);font-weight:bold}.main{padding:22px;width:100%;max-width:1500px;margin:auto}.page{display:none}.page.active{display:block}.page h2{margin:0 0 5px;font-size:23px}.sub{color:var(--muted);margin:0 0 18px;font-size:13px}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px;margin:15px 0}.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:15px;box-shadow:0 2px 7px #0f172a08}.metric{font-size:12px;color:var(--muted)}.value{font-size:24px;font-weight:bold;margin-top:7px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}.tile{border:1px solid var(--line);border-radius:12px;background:#fff;padding:15px}.tile h3{margin:0 0 7px;font-size:16px}.tile p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}.btn{border:0;background:#e8eef8;color:#1e3a8a;border-radius:8px;padding:9px 12px;cursor:pointer;font-weight:600}.btn.primary{background:var(--brand);color:#fff}.btn.green{background:#dcfce7;color:#166534}.btn.danger{background:#fee2e2;color:#991b1b}.btn.small{padding:6px 9px;font-size:12px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}.tablewrap{overflow:auto;background:#fff;border:1px solid var(--line);border-radius:11px;margin-top:12px}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:11px 12px;border-bottom:1px solid var(--line);text-align:left;font-size:13px}th{background:#f8fafc;color:#475569}tr:last-child td{border-bottom:0}.tag{display:inline-block;padding:4px 8px;border-radius:20px;background:#eff6ff;color:#1d4ed8;font-size:11px}.muted{color:var(--muted);font-size:13px}.field{display:grid;gap:5px;margin:9px 0}.field label{font-size:12px;color:#475569;font-weight:bold}.field input,.field select,.field textarea,input.search,select.filter{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;font:inherit}.field textarea{min-height:75px}.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin:13px 0}.toolbar input{max-width:300px}.notice{padding:12px;border-radius:9px;background:#eff6ff;color:#1e40af;font-size:13px;margin:12px 0}.empty{text-align:center;color:var(--muted);padding:22px}.hidden{display:none!important}.modal{position:fixed;inset:0;background:#0f172a88;display:flex;align-items:center;justify-content:center;padding:15px;z-index:20}.modalbox{background:#fff;border-radius:14px;padding:20px;width:min(560px,100%);max-height:90vh;overflow:auto}.modalbox h3{margin-top:0}.modalfoot{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.pill{font-size:11px;padding:4px 8px;border-radius:20px;background:#f1f5f9}.footer{color:var(--muted);font-size:11px;margin-top:25px}@media(max-width:800px){.layout{display:block}aside{width:auto;border-right:0;border-bottom:1px solid var(--line);padding:8px}nav{display:flex;overflow:auto}nav button{white-space:nowrap;padding:9px}.group{display:none} .main{padding:15px}header{padding:16px}}
 
@@ -5722,5 +5722,77 @@ body.alnum-login-active #mainApp{display:none!important}
  #mainApp>header.brand-header>.home-shortcut-row>button b{
   display:block!important;font-size:9px!important;line-height:11px!important;color:#fff!important
  }
+}
+</style>
+
+
+<style id="alnum-header-layout-v72">
+/* V72: identitas dan empat navigasi menjadi dua baris di dalam satu header biru. */
+#mainApp>header.brand-header{
+ display:grid!important;
+ grid-template-columns:auto auto minmax(0,1fr) auto!important;
+ grid-template-rows:76px 48px!important;
+ align-items:center!important;
+ align-content:center!important;
+ column-gap:12px!important;
+ row-gap:4px!important;
+ width:100%!important;
+ min-height:128px!important;
+ height:auto!important;
+ padding:8px 18px 9px!important;
+ overflow:visible!important;
+ box-sizing:border-box!important;
+ background:linear-gradient(120deg,#063f9f,#075bd6)!important;
+}
+#mainApp>header.brand-header>.side-menu-toggle{grid-column:1!important;grid-row:1!important;justify-self:start!important;margin:0!important}
+#mainApp>header.brand-header>.brand-logo-wrap{grid-column:2!important;grid-row:1!important;justify-self:start!important;margin:0!important}
+#mainApp>header.brand-header>.brand-copy{grid-column:3!important;grid-row:1!important;min-width:0!important;justify-self:start!important}
+#mainApp>header.brand-header>.right-panel-toggle{grid-column:4!important;grid-row:1!important;justify-self:end!important;margin:0!important}
+#mainApp>header.brand-header>.home-shortcut-row{
+ grid-column:1/-1!important;grid-row:2!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ width:min(100%,760px)!important;max-width:760px!important;
+ height:48px!important;min-height:48px!important;
+ justify-self:center!important;align-self:stretch!important;
+ margin:0!important;padding:0!important;gap:6px!important;
+ position:static!important;transform:none!important;
+ background:transparent!important;overflow:visible!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ width:100%!important;height:48px!important;min-height:48px!important;
+ margin:0!important;padding:2px!important;gap:1px!important;
+ color:#fff!important;background:rgba(255,255,255,.12)!important;
+ border:0!important;border-bottom:3px solid rgba(255,255,255,.28)!important;
+ border-radius:7px 7px 0 0!important;box-shadow:none!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span{display:block!important;font-size:21px!important;line-height:24px!important;color:#fff!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b{display:block!important;font-size:10px!important;line-height:12px!important;color:#fff!important;white-space:nowrap!important}
+#mainApp>header.brand-header>.home-shortcut-row>button.is-active{background:rgba(255,255,255,.24)!important;border-bottom-color:#ffd21c!important}
+@media(max-width:800px){
+ #mainApp>header.brand-header{
+  grid-template-columns:auto 48px minmax(0,1fr) auto!important;
+  grid-template-rows:58px 44px!important;
+  min-height:108px!important;
+  padding:6px 9px 7px!important;
+  column-gap:7px!important;row-gap:3px!important;
+ }
+ #mainApp>header.brand-header>.brand-logo-wrap{width:48px!important;height:48px!important;min-width:48px!important;flex-basis:48px!important}
+ #mainApp>header.brand-header>.brand-copy h1{font-size:clamp(14px,4.2vw,19px)!important;line-height:1.15!important}
+ #mainApp>header.brand-header>.brand-copy p{font-size:clamp(8px,2.5vw,11px)!important;line-height:1.25!important;margin-top:3px!important;white-space:normal!important}
+ #mainApp>header.brand-header>.side-menu-toggle{padding:7px!important;min-width:32px!important}
+ #mainApp>header.brand-header>.right-panel-toggle{font-size:10px!important;padding:6px 7px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{width:100%!important;max-width:none!important;height:44px!important;min-height:44px!important;gap:4px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button{height:44px!important;min-height:44px!important;border-radius:5px 5px 0 0!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:18px!important;line-height:20px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:9px!important;line-height:11px!important}
+}
+@media(max-width:360px){
+ #mainApp>header.brand-header{grid-template-columns:27px 40px minmax(0,1fr) auto!important;column-gap:5px!important}
+ #mainApp>header.brand-header>.brand-logo-wrap{width:40px!important;height:40px!important;min-width:40px!important;flex-basis:40px!important}
+ #mainApp>header.brand-header>.brand-copy h1{font-size:13px!important}
+ #mainApp>header.brand-header>.brand-copy p{font-size:7px!important}
+ #mainApp>header.brand-header>.right-panel-toggle{font-size:9px!important;padding:5px!important}
 }
 </style>
