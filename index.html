@@ -2687,6 +2687,10 @@ function showAlnumAuthenticatedApp(session){
  document.body.classList.remove('alnum-login-active');
  if(login&&login.style.display!=='none')login.style.display='none';
  if(app&&getComputedStyle(app).display==='none')app.style.display='block';
+ /* Sesi sudah tervalidasi: tampilkan Beranda segera. Sinkronisasi data berjalan di latar belakang,
+    sehingga layar kosong tidak menunggu seluruh proses jaringan selesai. */
+ document.documentElement.classList.remove('alnum-auth-booting');
+ document.body.classList.remove('alnum-auth-booting');
  if(alnumAuthSyncUserId!==session.user.id){
   alnumAuthSyncUserId=session.user.id;
   Promise.resolve().then(()=>startAlnumCloudSync())
