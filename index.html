@@ -1044,6 +1044,31 @@ html.alnum-auth-checking body.alnum-login-active #mainApp,
 html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!important}
 </style>
 
+<style id="alnum-startup-screen-fix-20261226">
+/* Cegah layar putih saat sesi lama diperiksa: tampilkan layar pembuka bermerek. */
+html.alnum-auth-checking body::before{
+ content:"ALNUM CENTER\\A Belajar • Berkembang • Bersama\\A\\A Menyiapkan aplikasi dan memeriksa sesi...";
+ white-space:pre;
+ position:fixed!important;inset:0!important;z-index:2147483646!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-direction:column!important;text-align:center!important;
+ padding:24px!important;box-sizing:border-box!important;
+ color:#fff!important;font:700 20px/2 Arial,sans-serif!important;
+ letter-spacing:.3px!important;
+ background:radial-gradient(circle at 50% 35%,#2879dc 0%,#075bd6 48%,#063f9f 100%)!important;
+}
+html.alnum-auth-checking body::after{
+ content:"";position:fixed!important;z-index:2147483647!important;
+ width:34px!important;height:34px!important;left:calc(50% - 17px)!important;
+ top:calc(50% + 88px)!important;border:3px solid #ffffff66!important;
+ border-top-color:#ffd21c!important;border-radius:50%!important;
+ animation:alnum-startup-spin .8s linear infinite!important;
+ pointer-events:none!important;
+}
+@keyframes alnum-startup-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){html.alnum-auth-checking body::after{animation:none!important}}
+</style>
+
 <style id="alnum-beranda-detail-polish">
 /* Penyempurnaan visual Beranda saja; tidak menyentuh login, data, menu, atau siklus usaha */
 #dashboard .home-hero{border-radius:20px!important;padding:22px 22px!important;box-shadow:0 12px 28px rgba(18,52,107,.14)!important}
