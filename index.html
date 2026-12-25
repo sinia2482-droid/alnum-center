@@ -3654,6 +3654,11 @@ function showAlnumAuthenticatedApp(session){
  document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
  try{if(typeof renderDashboard==='function')renderDashboard();}
  catch(renderError){console.warn('Render awal Beranda ALNUM tertunda:',renderError);}
+ /* Pengaman tampilan: setelah sesi sah, pastikan Beranda tidak tertutup aturan startup lama. */
+ document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
+ if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');app.style.setProperty('opacity','1','important');}
+ if(login){login.style.setProperty('display','none','important');login.style.setProperty('visibility','hidden','important');}
+ setTimeout(()=>{document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');document.body.classList.add('alnum-authenticated');document.body.classList.remove('alnum-auth-transitioning');if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');app.style.setProperty('opacity','1','important');}if(login)login.style.setProperty('display','none','important');},1500);
  Promise.resolve()
   .then(()=>startAlnumCloudSync())
   .catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err))
@@ -3991,7 +3996,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=200',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=201',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
