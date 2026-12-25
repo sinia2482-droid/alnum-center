@@ -3841,7 +3841,7 @@ async function loadAlnumWhatsAppMessages(){
   if(body)body.innerHTML='';
   renderWhatsAppModuleOrders();
   renderDashboard(); // Perbarui badge Dashboard setiap kali pesan WhatsApp diperiksa.
-  waInboxStatus('Berhasil memuat '+rows.length+' pesan terakhir. '+(routedCount?routedCount+' pesan baru dimasukkan ke modul terkait.':'Pesan modul sudah diperiksa.'));
+  waInboxStatus('Berhasil memuat '+rows.length+' pesan terakhir. '+(routedCount?routedCount+' pesan/media baru diproses ke modul dan galeri.':'Pesan modul sudah diperiksa.'));
  }catch(err){waInboxStatus('Gagal memuat pesan: '+(err.message||'periksa izin tabel Supabase.'),true);}
 }
 function startAlnumWhatsAppPolling(){if(alnumWhatsAppPollTimer)clearInterval(alnumWhatsAppPollTimer);loadAlnumWhatsAppMessages();alnumWhatsAppPollTimer=setInterval(()=>{loadAlnumWhatsAppMessages()},20000)}
