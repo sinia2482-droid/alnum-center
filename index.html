@@ -3754,7 +3754,7 @@ drop policy if exists "ALNUM pemilik mengelola katalog" on public.alnum_shop_cat
 create policy "ALNUM publik melihat produk aktif" on public.alnum_shop_catalog for select to anon, authenticated using (active = true);
 create policy "ALNUM pemilik mengelola katalog" on public.alnum_shop_catalog for all to authenticated using (auth.uid() = owner_id) with check (auth.uid() = owner_id);
 grant select on public.alnum_shop_catalog to anon, authenticated;
-grant insert, update, delete on public.alnum_shop_catalog to authenticated;
+grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
