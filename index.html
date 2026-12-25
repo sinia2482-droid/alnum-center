@@ -1162,7 +1162,7 @@ window.setTimeout(function(){
  }
 },10000);
 </script>
-</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button type="button" class="btn" id="loginSubmit" onclick="window.loginAlnum && window.loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
+</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
   <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
@@ -2972,7 +2972,7 @@ grant select, update on public.alnum_public_orders to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=159',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=160',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -3519,8 +3519,8 @@ body.alnum-login-active #mainApp{display:none!important}
    document.body.classList.toggle('alnum-login-active',active);
    if(active&&app)app.style.display='none';
   }
-  if(btn){btn.type='button';btn.onclick=function(e){e.preventDefault();if(typeof window.loginAlnum==='function'){window.loginAlnum();}else{var box=document.getElementById('loginError');if(box){box.textContent='Fungsi login belum siap. Muat ulang halaman dan coba kembali.';box.style.display='block';}}};}
-  if(pass)pass.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();if(typeof window.loginAlnum==='function')window.loginAlnum();}});
+  if(btn){btn.type='button';btn.addEventListener('click',function(e){e.preventDefault();if(btn.disabled)return;if(typeof window.loginAlnum==='function'){window.loginAlnum();}else{var box=document.getElementById('loginError');if(box){box.textContent='Fungsi login belum siap. Muat ulang halaman dan coba kembali.';box.style.display='block';}}});}
+  if(pass)pass.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var btn=document.getElementById('loginSubmit');if(btn&&!btn.disabled)btn.click();}});
   if(email)email.setAttribute('autocomplete','username');
   if(pass)pass.setAttribute('autocomplete','current-password');
   syncMode();
@@ -3585,39 +3585,7 @@ body.alnum-login-active #mainApp{display:none!important}
 </style>
 
 
-<!-- ALNUM CENTER: PENGENDALI LOGIN TERPUSAT -->
-<script id="alnum-login-click-recovery">
-(function(){
- function show(message){
-  var box=document.getElementById('loginError');
-  if(box){box.textContent=message;box.style.display='block';}
- }
- document.addEventListener('click',function(event){
-  var button=event.target&&event.target.closest?event.target.closest('#loginSubmit'):null;
-  if(!button)return;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  if(button.disabled)return;
-  button.disabled=true;
-  button.textContent='⏳ Menjalankan tombol login...';
-  /* Hindari pesan status yang mengubah tinggi kartu login saat disentuh. */
-  var fn=window.loginAlnum;
-  if(typeof fn!=='function'){
-   button.disabled=false;
-   button.textContent='🔐 Masuk ke Dashboard';
-   show('Fungsi login belum tersedia. Muat ulang halaman melalui Chrome.');
-   return;
-  }
-  Promise.resolve().then(function(){return fn();}).catch(function(error){
-   console.error('Aksi login ALNUM:',error);
-   show('Login mengalami kendala: '+(error&&error.message?error.message:'silakan coba kembali.'));
-  }).finally(function(){
-   button.disabled=false;
-   button.textContent='🔐 Masuk ke Dashboard';
-  });
- },true);
-})();
-</script>
+<!-- Login dikendalikan satu handler pada alnum-login-button-controller. -->
 
 <!-- ALNUM HEADER: stabilkan tombol panel agar tidak melompat -->
 <!-- ALNUM: empat tombol navigasi tepat di bawah header -->
