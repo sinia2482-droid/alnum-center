@@ -1037,6 +1037,81 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
 }
 </style>
 
+
+<style id="alnum-mobile-crisp-color-20261225">
+/* Warna HP dibuat lebih jernih dan tegas. Desktop tidak disentuh. */
+@media screen and (max-width:800px){
+  #mainApp>header.brand-header{
+    background:linear-gradient(120deg,#063b9b 0%,#075bd6 52%,#0878ed 100%)!important;
+    border-bottom:3px solid #ffd21c!important;
+    box-shadow:0 2px 8px rgba(7,35,83,.16)!important;
+  }
+  #mainApp>header.brand-header .home-shortcut-row>button{
+    background:rgba(255,255,255,.18)!important;
+    color:#fff!important;
+    text-shadow:none!important;
+  }
+  #mainApp>.layout>.main .page,
+  #mainApp #dashboard{
+    background:#f1f6ff!important;
+    border-color:#d5e5ff!important;
+    box-shadow:none!important;
+  }
+  #mainApp #dashboard>.home-hero{
+    background:linear-gradient(125deg,#0648b5 0%,#0874e8 58%,#16a0f5 100%)!important;
+    border:1px solid #65b9ff!important;
+    color:#fff!important;
+    box-shadow:0 3px 10px rgba(5,64,145,.12)!important;
+    filter:none!important;
+    opacity:1!important;
+  }
+  #mainApp #dashboard>.home-hero h2{
+    color:#123f91!important;
+    background:#fff!important;
+    opacity:1!important;
+    text-shadow:none!important;
+  }
+  #mainApp #dashboard>.home-hero p,
+  #mainApp #dashboard>.home-hero strong,
+  #mainApp #dashboard>.home-hero span{color:#fff!important;text-shadow:none!important}
+  #mainApp #dashboard>.home-info-card,
+  #mainApp #dashboard>.card,
+  #mainApp #dashboard>.tile{
+    background:#fff!important;
+    color:#172b49!important;
+    border:1px solid #d6e4f7!important;
+    box-shadow:0 2px 7px rgba(20,55,100,.07)!important;
+    filter:none!important;
+    opacity:1!important;
+    backdrop-filter:none!important;
+    -webkit-backdrop-filter:none!important;
+  }
+  #mainApp #dashboard>.home-info-card h2,
+  #mainApp #dashboard>.home-info-card h3,
+  #mainApp #dashboard>.home-info-card b,
+  #mainApp #dashboard>.home-info-card strong{
+    color:#164b9b!important;
+    text-shadow:none!important;
+  }
+  #mainApp #dashboard>.home-info-card p,
+  #mainApp #dashboard>.home-info-card small,
+  #mainApp #dashboard>.home-info-card .muted{
+    color:#46566d!important;
+    opacity:1!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-bar{
+    filter:none!important;
+    opacity:1!important;
+    box-shadow:0 2px 5px rgba(20,45,85,.14)!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-bar-1{background:linear-gradient(180deg,#4da0ff,#075bd6)!important}
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-bar-2{background:linear-gradient(180deg,#45d68a,#0c9b55)!important}
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-bar-3{background:linear-gradient(180deg,#ffd34d,#e99a00)!important}
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-bar-4{background:linear-gradient(180deg,#b58aff,#7540d8)!important}
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-bar-5{background:linear-gradient(180deg,#ffad55,#e34c12)!important}
+}
+</style>
+
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button type="button" class="btn" id="loginSubmit" onclick="window.loginAlnum && window.loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
