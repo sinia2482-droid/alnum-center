@@ -2671,33 +2671,28 @@ if(!document.getElementById('alnum-auth-transition-stability')){
 function showAlnumAuthenticatedApp(session){
  if(!session||!session.user)return;
  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
- /* onAuthStateChange dan getSession dapat melaporkan sesi yang sama berdekatan; abaikan render login ganda. */
- if(app&&document.body.classList.contains('alnum-authenticated')&&getComputedStyle(app).display!=='none'&&alnumAuthSyncUserId===session.user.id)return;
- const alreadyVisible=!!(app&&getComputedStyle(app).display!=='none'&&document.body.classList.contains('alnum-authenticated'));
- /* Siapkan isi Beranda lebih dahulu selagi layar Login masih menutupinya.
-    Dengan begitu, layar putih tidak sempat terlihat di antara kedua halaman. */
+ const userId=session.user.id;
+ /* Abaikan notifikasi sesi ganda selama sinkronisasi awal atau setelah Beranda terbuka. */
+ if(alnumAuthSyncUserId===userId&&(document.body.classList.contains('alnum-auth-booting')||document.body.classList.contains('alnum-authenticated')))return;
+ /* Pertahankan Login sebagai layar penutup; siapkan Beranda dan data cloud di belakangnya. */
  if(app&&getComputedStyle(app).display==='none')app.style.display='block';
- try{if(typeof renderDashboard==='function')renderDashboard();}
- catch(renderError){console.warn('Render awal Beranda ALNUM tertunda:',renderError);}
- document.body.classList.add('alnum-auth-transitioning');
- const keepBootScreen=document.documentElement.classList.contains('alnum-auth-booting')||document.body.classList.contains('alnum-auth-booting');
+ document.documentElement.classList.add('alnum-auth-booting');
+ document.body.classList.add('alnum-auth-booting','alnum-auth-transitioning');
  document.body.classList.remove('alnum-login-active');
- /* Pastikan Beranda dibuka lebih dahulu ketika Login masih tetap terlihat. */
- document.documentElement.classList.remove('alnum-auth-booting');
- document.body.classList.remove('alnum-auth-booting');
- /* Setelah Beranda siap terlihat, barulah status autentikasi menutup layar Login. */
- document.body.classList.add('alnum-authenticated');
- if(login)login.style.display='none';
- if(alnumAuthSyncUserId!==session.user.id){
-  alnumAuthSyncUserId=session.user.id;
-  Promise.resolve().then(()=>startAlnumCloudSync())
-   .catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err))
-   .finally(()=>{document.documentElement.classList.remove('alnum-auth-booting');document.body.classList.remove('alnum-auth-booting');requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('alnum-auth-transitioning')));});
- }else if(!keepBootScreen){
-  document.body.classList.remove('alnum-auth-booting');
-  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('alnum-auth-transitioning')));
- }
- /* Jangan memaksa scroll atau menjalankan transisi frame; biarkan viewport tetap pada posisinya. */
+ alnumAuthSyncUserId=userId;
+ Promise.resolve()
+  .then(()=>startAlnumCloudSync())
+  .catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err))
+  .finally(()=>{
+   try{if(typeof renderDashboard==='function')renderDashboard();}
+   catch(renderError){console.warn('Render akhir Beranda ALNUM tertunda:',renderError);}
+   /* Tampilkan Beranda sekali saja setelah sinkronisasi awal selesai. */
+   document.body.classList.add('alnum-authenticated');
+   if(login)login.style.display='none';
+   document.documentElement.classList.remove('alnum-auth-booting');
+   document.body.classList.remove('alnum-auth-booting');
+   requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('alnum-auth-transitioning')));
+  });
 }
 function showAlnumLoginScreen(){
  document.documentElement.classList.remove('alnum-auth-booting');
@@ -2958,7 +2953,7 @@ grant select, update on public.alnum_public_orders to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=156',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=157',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
