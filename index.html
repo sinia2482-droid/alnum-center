@@ -3033,6 +3033,28 @@ function renderAlnumTrendChart(){
  const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=units.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('')+'<span><i class="alnum-trend-dot" style="background:#e17a55"></i>Pengeluaran</span>';
  if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'<span style="color:#bd583b">Pengeluaran: '+fmt(m.expense)+'</span></div>').join('');
 }
+/* V72 — pastikan grafik dashboard dirender setelah elemen halaman siap dan saat Beranda dibuka. */
+(function(){
+ function refreshTrendChart(){
+  try{
+   if(typeof renderAlnumTrendChart==='function') renderAlnumTrendChart();
+  }catch(error){
+   console.error('Grafik ALNUM CENTER gagal dirender:',error);
+   const root=document.getElementById('alnumTrendPlot');
+   if(root)root.innerHTML='<p class="alnum-trend-note" role="alert">Grafik belum dapat dimuat. Muat ulang aplikasi dan periksa koneksi data.</p>';
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refreshTrendChart,{once:true});
+ else refreshTrendChart();
+ window.addEventListener('pageshow',refreshTrendChart);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshTrendChart();});
+ const originalShowPage=window.showPage;
+ if(typeof originalShowPage==='function'&&!originalShowPage.__alnumTrendRefresh){
+  const wrapped=function(){const result=originalShowPage.apply(this,arguments);if(arguments[0]==='dashboard')refreshTrendChart();return result;};
+  wrapped.__alnumTrendRefresh=true;
+  window.showPage=wrapped;
+ }
+})();
 function renderDashboard(){
   renderAlnumRightPanelInfo();
   renderSocialFeed();
