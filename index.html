@@ -1124,6 +1124,17 @@ body{overflow-anchor:none!important}
  #mainApp>header.brand-header{scroll-margin-top:0!important}
 }
 </style>
+<style id="alnum-dashboard-no-flicker-v158">
+/* Stabilkan isi Beranda selepas login: hentikan animasi/transisi yang dapat membuat seluruh panel tampak berkedip. */
+body.alnum-authenticated #mainApp,
+body.alnum-authenticated #mainApp *,
+body.alnum-authenticated #mainApp *::before,
+body.alnum-authenticated #mainApp *::after{
+ animation:none!important;
+ transition:none!important;
+ scroll-behavior:auto!important;
+}
+</style>
 <style id="alnum-auth-first-paint-stability">
 /* Jangan tutup seluruh layar dengan lapisan biru saat sesi diperiksa.
    Login tetap terlihat sampai sesi tervalidasi; Beranda muncul setelah autentikasi. */
@@ -2953,7 +2964,7 @@ grant select, update on public.alnum_public_orders to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=157',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=158',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
