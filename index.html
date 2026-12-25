@@ -2661,6 +2661,41 @@ async function loginAlnum(){
  }
 }
 window.loginAlnum=loginAlnum;
+
+/* V167: tangkap sentuhan pada lapisan window sebelum panel/modal lain. */
+(function(){
+ if(window.__alnumWindowTouch167)return;
+ window.__alnumWindowTouch167=true;
+ var last=0;
+ function route(x,y,ev){
+  var screen=document.getElementById('loginScreen');
+  if(!screen||getComputedStyle(screen).display==='none'||getComputedStyle(screen).visibility==='hidden')return;
+  var targets=['loginSubmit',null];
+  var loginBtn=document.getElementById('loginSubmit');
+  var forgotBtn=screen.querySelector('.login-forgot');
+  var chosen=null;
+  [loginBtn,forgotBtn].forEach(function(btn){
+   if(!btn||chosen)return;
+   var r=btn.getBoundingClientRect();
+   if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)chosen=btn;
+  });
+  if(!chosen)return;
+  var now=Date.now();if(now-last<1000)return;last=now;
+  if(ev&&ev.cancelable)ev.preventDefault();
+  if(ev)ev.stopImmediatePropagation();
+  if(chosen.id==='loginSubmit'){
+   chosen.textContent='⏳ Memeriksa akun...';
+   chosen.style.outline='3px solid #f59e0b';
+   if(typeof window.loginAlnum==='function')window.loginAlnum();
+   else {var e=document.getElementById('loginError');if(e){e.textContent='Fungsi login belum siap. Muat ulang halaman.';e.style.display='block';}}
+  }else if(typeof window.requestAlnumPasswordReset==='function'){
+   window.requestAlnumPasswordReset();
+  }
+ }
+ window.addEventListener('pointerdown',function(e){route(e.clientX,e.clientY,e);},true);
+ window.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];if(t)route(t.clientX,t.clientY,e);},{capture:true,passive:false});
+})();
+
 /* V166: tombol login dan reset ditangani melalui satu jalur delegasi capture. */
 (function(){
  if(window.__alnumLoginActions166)return;
