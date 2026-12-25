@@ -2614,6 +2614,9 @@ async function loginAlnum(){
  const password=passwordInput?passwordInput.value:'';
  const errorBox=document.getElementById('loginError');
  if(!email||!password){showLoginError('Masukkan email dan password pengelola.');return;}
+ /* Login ulang: tahan layar pemuat sejak tombol ditekan sampai sinkronisasi awal selesai. */
+ document.documentElement.classList.add('alnum-auth-booting');
+ document.body.classList.add('alnum-auth-booting');
  if(button){button.disabled=true;button.textContent='⏳ Memeriksa akun...';}
  let timeoutId=null;
  try{
@@ -2629,6 +2632,8 @@ async function loginAlnum(){
   console.error('Login ALNUM gagal:',error);
   let message=error&&error.message?error.message:'Terjadi kendala saat login.';
   if(message==='Failed to fetch'||message.includes('NetworkError')) message='Tidak dapat terhubung ke layanan login. Periksa internet lalu coba lagi.';
+  document.documentElement.classList.remove('alnum-auth-booting');
+  document.body.classList.remove('alnum-auth-booting');
   showLoginError('Login belum berhasil: '+message);
  }finally{
   if(timeoutId)clearTimeout(timeoutId);
