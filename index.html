@@ -2333,6 +2333,47 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
   #mainApp .alnum-cycle-bar-wrap{padding-left:0!important;padding-right:0!important}
 }
 </style>
+
+<!-- ALNUM CENTER: stabilisasi posisi layar setelah login, tanpa mengubah tata letak -->
+<style id="alnum-post-login-scroll-stability">
+html{scroll-behavior:auto!important;overflow-anchor:none!important}
+body{overflow-anchor:none!important}
+#mainApp .layout,#mainApp .main,#mainApp .page{overflow-anchor:none!important}
+</style>
+<script id="alnum-post-login-scroll-stability-actions">
+(function(){
+  if(window.__alnumPostLoginStabilityInstalled)return;
+  window.__alnumPostLoginStabilityInstalled=true;
+  var originalShow=window.showAlnumAuthenticatedApp;
+  if(typeof originalShow!=='function')return;
+  window.showAlnumAuthenticatedApp=function(session){
+    originalShow.apply(this,arguments);
+    if(!session||!session.user)return;
+    var end=Date.now()+1400;
+    var oldScrollTo=window.scrollTo;
+    var proto=window.Element&&window.Element.prototype;
+    var oldInto=proto&&proto.scrollIntoView;
+    var oldBehavior=document.documentElement.style.scrollBehavior;
+    document.documentElement.style.scrollBehavior='auto';
+    if(typeof oldScrollTo==='function'){
+      window.scrollTo=function(){if(Date.now()<end)return;return oldScrollTo.apply(window,arguments);};
+    }
+    if(proto&&typeof oldInto==='function'){
+      proto.scrollIntoView=function(){if(Date.now()<end)return;return oldInto.apply(this,arguments);};
+    }
+    requestAnimationFrame(function(){
+      window.scrollTo(0,0);
+      requestAnimationFrame(function(){window.scrollTo(0,0);});
+    });
+    window.setTimeout(function(){
+      if(typeof oldScrollTo==='function')window.scrollTo=oldScrollTo;
+      if(proto&&oldInto)proto.scrollIntoView=oldInto;
+      document.documentElement.style.scrollBehavior=oldBehavior;
+    },1450);
+  };
+})();
+</script>
+
 </body></html>');
  w.document.close();
  w.focus();
