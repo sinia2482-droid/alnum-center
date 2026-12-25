@@ -2651,13 +2651,19 @@ function showAlnumAuthenticatedApp(session){
  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
  const alreadyVisible=!!(app&&getComputedStyle(app).display!=='none'&&document.body.classList.contains('alnum-authenticated'));
  document.body.classList.add('alnum-authenticated');
- document.body.classList.remove('alnum-auth-booting');
+ /* Saat refresh, tahan layar pemuat sampai sinkronisasi awal selesai agar Beranda tidak terlihat
+    berganti beberapa kali akibat render data lokal lalu data cloud. */
+ const keepBootScreen=document.body.classList.contains('alnum-auth-booting');
  document.body.classList.remove('alnum-login-active');
  if(login&&login.style.display!=='none')login.style.display='none';
  if(app&&getComputedStyle(app).display==='none')app.style.display='block';
  if(alnumAuthSyncUserId!==session.user.id){
   alnumAuthSyncUserId=session.user.id;
-  Promise.resolve().then(()=>startAlnumCloudSync()).catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err));
+  Promise.resolve().then(()=>startAlnumCloudSync())
+   .catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err))
+   .finally(()=>document.body.classList.remove('alnum-auth-booting'));
+ }else if(!keepBootScreen){
+  document.body.classList.remove('alnum-auth-booting');
  }
  /* Jangan memaksa scroll atau menjalankan transisi frame; biarkan viewport tetap pada posisinya. */
 }
