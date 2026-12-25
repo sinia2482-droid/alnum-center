@@ -3076,7 +3076,8 @@ function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'appli
  const reader=new FileReader();
  reader.onload=()=>{
   try{
-   const backup=JSON.parse(reader.result);
+   const parsed=JSON.parse(reader.result);
+   const backup=parsed&&parsed.data&&typeof parsed.data==='object'?parsed.data:parsed;
    if(!backup||typeof backup!=='object'||!Array.isArray(backup.students)||backup.students.length===0)throw new Error('File cadangan tidak berisi daftar siswa yang valid.');
    const snapshot=JSON.stringify({app:'ALNUM CENTER',createdAt:new Date().toISOString(),reason:'Cadangan otomatis sebelum pemulihan seluruh modul',data:DB},null,2);
    const link=document.createElement('a'),stamp=new Date().toISOString().replace(/[:.]/g,'-');
@@ -3094,8 +3095,9 @@ function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'appli
     return keys;
    };
    const report={added:0,completed:0,unchanged:0,skipped:0,tables:[]};
+   const supportedTables=new Set(Object.keys(DB));
    Object.entries(backup).forEach(([table,rows])=>{
-    if(!Array.isArray(rows))return;
+    if(!supportedTables.has(table)||!Array.isArray(rows))return;
     const current=Array.isArray(DB[table])?DB[table].map(x=>x&&typeof x==='object'?{...x}:x):[];
     const index=new Map();
     current.forEach((item,i)=>{if(!item||typeof item!=='object')return;keysFor(table,item).forEach(k=>{if(!index.has(k))index.set(k,i);});});
