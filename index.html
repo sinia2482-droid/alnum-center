@@ -8547,3 +8547,27 @@ html body #loginScreen #loginSubmit,html body #loginScreen .login-forgot{display
 }
 </style>
 </style>
+
+<style id="alnum-jadwal-program-final-fix-20261225">
+/* Beranda: tampilkan kartu jadwal yang sebelumnya tertutup aturan CSS lama. */
+#mainApp #dashboard .home-info-grid:has(>#homeSchedule){display:grid!important;visibility:visible!important;opacity:1!important}
+#mainApp #dashboard #homeSchedule{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important}
+/* Panel kanan: jadwal dan lima program selalu terlihat saat panel dibuka. */
+#alnumRightbar .right-card-schedule,
+#alnumRightbar .right-card-programs{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;width:100%!important;max-width:100%!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+ flex:0 0 auto!important;box-sizing:border-box!important;
+}
+#alnumRightbar .right-card-schedule .right-schedule,
+#alnumRightbar .right-card-programs .right-action{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;width:100%!important;min-height:0!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+ box-sizing:border-box!important;white-space:normal!important;
+}
+#alnumRightbar .right-card-programs .right-action{flex-direction:column!important;align-items:flex-start!important;gap:5px!important}
+#alnumRightbar .right-card-programs .right-action span,
+#alnumRightbar .right-card-programs .right-action b{display:block!important;width:100%!important;white-space:normal!important}
+</style>
