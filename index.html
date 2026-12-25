@@ -1125,15 +1125,10 @@ body{overflow-anchor:none!important}
 }
 </style>
 <style id="alnum-auth-first-paint-stability">
-/* Tahan tampilan sejak dokumen mulai dibaca, termasuk saat PWA baru dibuka. */
-html.alnum-auth-booting #loginScreen,
+/* Jangan tutup seluruh layar dengan lapisan biru saat sesi diperiksa.
+   Login tetap terlihat sampai sesi tervalidasi; Beranda muncul setelah autentikasi. */
+html.alnum-auth-booting #loginScreen{visibility:visible!important;opacity:1!important}
 html.alnum-auth-booting #mainApp{visibility:hidden!important;opacity:0!important}
-html.alnum-auth-booting:before{
- content:"";
- position:fixed;inset:0;z-index:2147483646;
- display:block;
- background:radial-gradient(circle at top right,#93c5fd,transparent 46%),linear-gradient(135deg,#bfdbfe,#dbeafe);
-}
 html:not(.alnum-auth-booting) #loginScreen,
 html:not(.alnum-auth-booting) #mainApp{opacity:1}
 /* Hindari efek fade pada pergantian layar login dan Beranda. */
