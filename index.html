@@ -3068,7 +3068,11 @@ function renderDashboard(){
   const counts={kids:countNewOrders('kids'),shop:countNewOrders('shop'),service:countNewOrders('service'),nutrition:countNewOrders('nutrition')};
   const totalNew=Object.values(counts).reduce((a,n)=>a+n,0);
   renderHomeOverview(counts);
-  renderAlnumTrendChart();
+  try{renderAlnumTrendChart();}catch(chartError){
+    console.error('Grafik ALNUM CENTER gagal dirender; dashboard tetap dilanjutkan:',chartError);
+    const chartRoot=document.getElementById('alnumTrendPlot');
+    if(chartRoot)chartRoot.innerHTML='<p class="alnum-trend-note" role="alert">Grafik sedang diperbaiki. Ringkasan dan data ALNUM CENTER tetap dapat digunakan.</p>';
+  }
   document.getElementById('dashCards').innerHTML=[['Siswa Aktif',DB.students.filter(s=>!s.status||['aktif','active'].includes(String(s.status).trim().toLowerCase())).length],['📦 Pesanan SHOP · SERVICE · NUTRITION',orders],['Notifikasi Baru',totalNew],['Produk ALNUM SHOP',DB.products.length],['Total Nilai Tercatat',money(allRecorded)]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
   const modules=[['kids','ALNUM KIDS',DB.students.length+' siswa',kidsPaid,'Pembayaran tercatat'],['shop','ALNUM SHOP',DB.shopOrders.length+' pesanan',shopValue,'Uang diterima'],['service','ALNUM SERVICE',DB.serviceOrders.length+' pesanan',serviceValue,'Uang diterima'],['nutrition','ALNUM NUTRITION',DB.nutritionOrders.length+' pesanan',nutritionValue,'Uang diterima']];
   const dashOwnerSummary=document.getElementById('dashOwnerSummary');if(dashOwnerSummary)dashOwnerSummary.innerHTML=`<div class="grid">${modules.map(m=>`<div class="tile"><h3>${m[1]}</h3><div class="value">${money(m[3])}</div><p>${m[2]} · ${m[4]}</p><p>Perlu diperiksa: ${counts[m[0]]||0} notifikasi baru</p></div>`).join('')}<div class="tile"><h3>Pengeluaran tercatat</h3><div class="value">${money(expense)}</div><p>Seluruh bidang usaha</p></div><div class="tile"><h3>Selisih sementara</h3><div class="value">${money(allRecorded-expense)}</div><p>Bukan laba bersih; biaya modal dan status pembayaran pesanan belum seluruhnya terverifikasi</p></div></div><div class="notice">Catatan: angka ALNUM SHOP, SERVICE, dan NUTRITION saat ini merupakan nilai pesanan, bukan otomatis uang yang sudah diterima. Gunakan laporan pembayaran untuk menghitung pemasukan kas secara akurat.</div>`;
