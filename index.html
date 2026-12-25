@@ -2787,7 +2787,7 @@ function renderSocialFeed(){
   const program=String(p.program||''),role=String(p.role||''),target=names[filter]||'';
   return program===filter||role.includes(target)||(filter==='center'&&role==='Informasi');
  });
- root.innerHTML=visible.length?visible.map(p=>'<article class="social-post"><div class="post-head"><div class="post-avatar">A</div><div><b>'+safe(p.author||'ALNUM CENTER')+'</b><small>'+safe(p.role||'Informasi')+' · '+safe(new Date(p.createdAt||Date.now()).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}))+'</small></div></div><p class="post-message">'+safe(p.message||'').replace(/\n/g,'<br>')+'</p>'+((p.photo||p.mediaStorage)?'<img src="'+safe(p.photo||'')+'" '+(p.mediaStorage?'data-alnum-bucket="'+safe(p.mediaStorage.bucket||'alnum-media')+'" data-alnum-path="'+safe(p.mediaStorage.path||'')+'"':'')+' alt="Foto kegiatan ALNUM CENTER" loading="lazy" style="display:block;width:100%;max-width:560px;max-height:360px;object-fit:contain;border-radius:10px;margin:8px 0">':'')+'<div class="post-footer"><span>📘 ALNUM CENTER</span><button type="button" class="btn small" onclick="editAlnumActivityCaption('+JSON.stringify(String(p.id))+')">Edit Keterangan</button>'+(p.photo?'<button type="button" class="btn small" onclick="downloadAlnumActivityPhoto('+JSON.stringify(String(p.id))+')">Simpan Foto</button>':'')+'<button type="button" class="btn small" onclick="shareAlnumActivityPost('+JSON.stringify(String(p.id))+')">Bagikan ke WhatsApp</button></div></article>').join(''):'<div class="social-empty"><div>📷</div><b>Belum ada dokumentasi pada kategori ini</b><p>Pilih program lain atau tambahkan foto kegiatan baru di atas.</p></div>';
+ root.innerHTML=visible.length?visible.map(p=>'<article class="social-post"><div class="post-head"><div class="post-avatar">A</div><div><b>'+safe(p.author||'ALNUM CENTER')+'</b><small>'+safe(p.role||'Informasi')+' · '+safe(new Date(p.createdAt||Date.now()).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}))+'</small></div></div><p class="post-message">'+safe(p.message||'').replace(/\n/g,'<br>')+'</p>'+((p.photo||p.mediaStorage)?(String(p.mediaStorage&&p.mediaStorage.mediaType||'').toLowerCase()==='video'?'<video controls playsinline src="'+safe(p.photo||'')+'" '+(p.mediaStorage?'data-alnum-bucket="'+safe(p.mediaStorage.bucket||'alnum-media')+'" data-alnum-path="'+safe(p.mediaStorage.path||'')+'"':'')+' style="display:block;width:100%;max-width:560px;max-height:360px;border-radius:10px;margin:8px 0"></video>':'<img src="'+safe(p.photo||'')+'" '+(p.mediaStorage?'data-alnum-bucket="'+safe(p.mediaStorage.bucket||'alnum-media')+'" data-alnum-path="'+safe(p.mediaStorage.path||'')+'"':'')+' alt="Foto kegiatan ALNUM CENTER" loading="lazy" style="display:block;width:100%;max-width:560px;max-height:360px;object-fit:contain;border-radius:10px;margin:8px 0">'):'')+'<div class="post-footer"><span>📘 ALNUM CENTER</span><button type="button" class="btn small" onclick="editAlnumActivityCaption('+JSON.stringify(String(p.id))+')">Edit Keterangan</button>'+(p.photo?'<button type="button" class="btn small" onclick="downloadAlnumActivityPhoto('+JSON.stringify(String(p.id))+')">Simpan Foto</button>':'')+'<button type="button" class="btn small" onclick="shareAlnumActivityPost('+JSON.stringify(String(p.id))+')">Bagikan ke WhatsApp</button></div></article>').join(''):'<div class="social-empty"><div>📷</div><b>Belum ada dokumentasi pada kategori ini</b><p>Pilih program lain atau tambahkan foto kegiatan baru di atas.</p></div>';
  // Ambil URL sementara dari bucket privat agar arsip cloud dapat dibuka lintas perangkat.
  const cloudImages=Array.from(root.querySelectorAll('img[data-alnum-path]'));
  if(cloudImages.length&&supabaseClient){
@@ -3704,21 +3704,42 @@ function classifyAlnumWhatsAppMessage(message){
  return 'unknown';
 }
 function routeAlnumWhatsAppMessages(rows){
- let added=0;
+ let added=0,mediaAdded=0;
  const buckets={kids:'kidsWhatsAppOrders',shop:'shopWhatsAppOrders',service:'serviceWhatsAppOrders',nutrition:'nutritionWhatsAppOrders'};
+ const programFromText=text=>{
+  const t=String(text||'').toLowerCase();
+  if(t.includes('smart'))return 'smart';
+  if(t.includes('ceria'))return 'ceria';
+  if(t.includes('calistung'))return 'calistung';
+  if(t.includes('math')||t.includes('matematika'))return 'math';
+  if(t.includes('english')||t.includes('inggris'))return 'english';
+  return 'center';
+ };
  for(const m of (rows||[])){
-  const module=classifyAlnumWhatsAppMessage(m.message_text);
-  if(module==='unknown')continue;
+  const message=String(m.message_text||''),module=classifyAlnumWhatsAppMessage(message);
   const key=buckets[module];
-  if(!Array.isArray(DB[key]))DB[key]=[];
-  if(!Array.isArray(DB.processedWhatsAppMessageIds))DB.processedWhatsAppMessageIds=[];
-  if(DB.processedWhatsAppMessageIds.some(x=>String(x)===String(m.id)))continue;
-  if(DB[key].some(x=>String(x.remote_id)===String(m.id)))continue;
-  DB[key].push({id:id(),remote_id:m.id,date:(m.message_time||m.created_at||new Date().toISOString()).slice(0,10),time:m.message_time||m.created_at||'',customer:m.sender_name||'Pelanggan WhatsApp',wa:m.sender_phone||'',message:m.message_text||'',source:'WhatsApp Business',status:'Pesan Baru'});
-  added++;
+  if(key){
+   if(!Array.isArray(DB[key]))DB[key]=[];
+   if(!Array.isArray(DB.processedWhatsAppMessageIds))DB.processedWhatsAppMessageIds=[];
+   if(!DB.processedWhatsAppMessageIds.some(x=>String(x)===String(m.id))&&!DB[key].some(x=>String(x.remote_id)===String(m.id))){
+    DB[key].push({id:id(),remote_id:m.id,date:(m.message_time||m.created_at||new Date().toISOString()).slice(0,10),time:m.message_time||m.created_at||'',customer:m.sender_name||'Pelanggan WhatsApp',wa:m.sender_phone||'',message,source:'WhatsApp Business',status:'Pesan Baru',media:m.media||null,media_error:m.media_error||''});
+    added++;
+   }
+  }
+  const media=m.media;
+  if(media&&media.path&&media.bucket&&!['audio','voice','document','sticker'].includes(String(media.media_type||m.raw_message_type||'').toLowerCase())){
+   DB.feedPosts=Array.isArray(DB.feedPosts)?DB.feedPosts:[];
+   const remoteKey=String(m.whatsapp_message_id||m.id);
+   if(!DB.feedPosts.some(p=>String(p.whatsappMessageId||'')===remoteKey)){
+    const program=programFromText(message+' '+String(media.caption||''));
+    const names={smart:'ALNUM KIDS SMART',ceria:'ALNUM KIDS CERIA',calistung:'ALNUM KIDS CALISTUNG',math:'ALNUM KIDS MATH',english:'ALNUM KIDS ENGLISH',center:'ALNUM CENTER'};
+    DB.feedPosts.unshift({id:id(),whatsappMessageId:remoteKey,message:message||media.caption||'Dokumentasi diterima melalui WhatsApp Business.',photo:'',mediaStorage:{bucket:media.bucket,path:media.path,contentType:media.mime_type||'',mediaType:media.media_type||m.raw_message_type||''},program,createdAt:m.message_time||new Date().toISOString(),author:'ALNUM CENTER',role:'Dokumentasi WhatsApp · '+names[program],source:'WhatsApp Business',senderPhone:m.sender_phone||''});
+    DB.feedPosts=DB.feedPosts.slice(0,100);mediaAdded++;
+   }
+  }
  }
- if(added){persist();renderWhatsAppModuleOrders();}
- return added;
+ if(added||mediaAdded){persist();renderWhatsAppModuleOrders();if(mediaAdded)renderSocialFeed();}
+ return added+mediaAdded;
 }
 function removeWhatsAppInboxItem(moduleKey,item){
  const remoteId=item.remote_id||item.id;
@@ -3812,7 +3833,7 @@ async function loadAlnumWhatsAppMessages(){
  if(!sessionData?.session){waInboxStatus('Silakan login sebagai pengelola terlebih dahulu.',true);return;}
  waInboxStatus('Memuat pesan WhatsApp...');
  try{
-  const {data,error}=await supabaseClient.from('alnum_whatsapp_messages').select('id,sender_phone,sender_name,message_text,message_time,device_name,source').order('message_time',{ascending:false}).limit(100);
+  const {data,error}=await supabaseClient.from('alnum_whatsapp_messages').select('id,whatsapp_message_id,sender_phone,sender_name,message_text,message_time,device_name,source,media,media_error,raw_message_type').order('message_time',{ascending:false}).limit(100);
   if(error)throw error;
   const rows=data||[];
   const routedCount=routeAlnumWhatsAppMessages(rows);
