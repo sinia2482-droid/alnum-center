@@ -50,9 +50,14 @@ async function saveMedia(mediaId: string, messageId: string, kind: string, mime:
   if (!metaRes.ok) throw new Error(`Gagal mengambil metadata media: ${metaRes.status}`);
   const meta = await metaRes.json();
   if (!meta.url) throw new Error("URL media WhatsApp tidak tersedia");
+  const maxBytes = 20 * 1024 * 1024;
+  if (Number(meta.file_size || 0) > maxBytes) throw new Error("Ukuran media melebihi batas penyimpanan ALNUM (20 MB)");
   const fileRes = await fetch(meta.url, { headers: { Authorization: `Bearer ${ACCESS_TOKEN}` } });
   if (!fileRes.ok) throw new Error(`Gagal mengunduh media WhatsApp: ${fileRes.status}`);
+  const declaredLength = Number(fileRes.headers.get("content-length") || 0);
+  if (declaredLength > maxBytes) throw new Error("Ukuran media melebihi batas penyimpanan ALNUM (20 MB)");
   const bytes = new Uint8Array(await fileRes.arrayBuffer());
+  if (bytes.byteLength > maxBytes) throw new Error("Ukuran media melebihi batas penyimpanan ALNUM (20 MB)");
   const ext = (filename?.split(".").pop() || mime.split("/").pop() || kind).replace(/[^a-zA-Z0-9]/g, "").slice(0, 8) || "bin";
   const path = `whatsapp/${new Date().toISOString().slice(0, 10)}/${messageId}-${mediaId}.${ext}`;
   const { error } = await db.storage.from(BUCKET).upload(path, bytes, {
