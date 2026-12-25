@@ -1837,6 +1837,23 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
  #mainApp .alnum-trend-plot svg{height:270px!important;min-height:270px!important}
 }
 </style>
+
+<style id="alnum-four-unit-cycle-20261225">
+#mainApp .alnum-four-unit-cycle{margin:8px 0 18px;padding:14px;border:1px solid #dbe7f5;border-radius:15px;background:linear-gradient(145deg,#f8fbff,#fff)}
+#mainApp .alnum-four-unit-heading{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px;margin-bottom:11px;color:#173f78}
+#mainApp .alnum-four-unit-heading b{font-size:12px;letter-spacing:.5px}
+#mainApp .alnum-four-unit-heading span{font-size:11px;color:#64748b}
+#mainApp .alnum-four-unit-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#mainApp .alnum-four-unit-card{min-width:0;padding:12px;border:1px solid #e1e9f4;border-top:4px solid var(--unit-color);border-radius:12px;background:#fff}
+#mainApp .alnum-four-unit-title{display:flex;align-items:center;gap:6px;color:var(--unit-color);font-size:12px}
+#mainApp .alnum-four-unit-title>span{font-size:18px}
+#mainApp .alnum-four-unit-card>strong{display:block;margin-top:10px;color:#183b67;font-size:15px}
+#mainApp .alnum-four-unit-card>small{display:block;margin-top:5px;color:#24558d;font-size:11px;font-weight:750;line-height:1.45}
+#mainApp .alnum-four-unit-card p{margin:7px 0 0;color:#64748b;font-size:10px;line-height:1.45}
+#mainApp .alnum-four-unit-flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px;margin-top:12px;padding:10px;border-radius:10px;background:#edf4fc;color:#234b79;font-size:11px;font-weight:750}
+#mainApp .alnum-four-unit-flow i{font-style:normal;color:#3975b5;font-size:15px}
+@media(max-width:700px){#mainApp .alnum-four-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#mainApp .alnum-four-unit-card{padding:10px}#mainApp .alnum-four-unit-title{font-size:11px}#mainApp .alnum-four-unit-card>strong{font-size:14px}}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
@@ -2732,8 +2749,19 @@ function renderAlnumBusinessCycle(counts){
     '<div class="alnum-cycle-ring"></div><div class="alnum-cycle-center"><strong>ALNUM</strong><span>CENTER</span><small>Terus berkembang</small></div>'+
     steps.map((x,i)=>'<div class="alnum-cycle-node" style="left:'+nodePositions[i][0]+';top:'+nodePositions[i][1]+';--cycle-color:'+cycleColors[i]+'"><span>'+(i+1)+'</span><b>'+safe(x.title)+'</b></div>').join('')+
     '</div>';
+  const kidsIncome=payments.reduce((a,x)=>a+(+x.amount||0),0);
+  const serviceIncome=service.reduce((a,x)=>a+(+x.paidAmount||0),0);
+  const shopIncome=shop.reduce((a,x)=>a+(+x.paidAmount||0),0);
+  const nutritionIncome=nutrition.reduce((a,x)=>a+(+x.paidAmount||0),0);
+  const units=[
+    {name:'ALNUM KIDS',icon:'👧',count:activeStudents+' siswa aktif',income:kidsIncome,color:'#1d4ed8',detail:'Pembelajaran, siswa, kehadiran, dan pembayaran.'},
+    {name:'ALNUM SERVICE',icon:'🖨️',count:service.length+' pesanan',income:serviceIncome,color:'#15803d',detail:'Layanan digital dan jasa.'},
+    {name:'ALNUM SHOP',icon:'🛍️',count:shop.length+' pesanan',income:shopIncome,color:'#b45309',detail:'Etalase mitra, pesanan, dan komisi.'},
+    {name:'ALNUM NUTRITION',icon:'🍎',count:nutrition.length+' pesanan',income:nutritionIncome,color:'#6d28d9',detail:'Layanan dan pesanan nutrisi.'}
+  ];
+  const unitCards='<div class="alnum-four-unit-cycle"><div class="alnum-four-unit-heading"><b>EMPAT UNIT PENGGERAK ALNUM CENTER</b><span>Semua unit berkontribusi pada satu pusat usaha</span></div><div class="alnum-four-unit-grid">'+units.map(u=>'<article class="alnum-four-unit-card" style="--unit-color:'+u.color+'"><div class="alnum-four-unit-title"><span>'+u.icon+'</span><b>'+u.name+'</b></div><strong>'+safe(u.count)+'</strong><small>Pemasukan tercatat: '+fmt(u.income)+'</small><p>'+safe(u.detail)+'</p></article>').join('')+'</div><div class="alnum-four-unit-flow"><span>📚 Layanan</span><i>→</i><span>🧾 Transaksi</span><i>→</i><span>📊 Pemantauan</span><i>→</i><span>🌱 Pengembangan bersama</span><i>↻</i></div></div>';
   const details='<div class="alnum-cycle-details">'+steps.map((x,i)=>'<article class="alnum-cycle-detail" style="--cycle-color:'+cycleColors[i]+'"><b><span>'+(i+1)+'</span>'+safe(x.title)+'</b><p>'+safe(x.detail)+'</p><small>'+safe(x.metric)+'</small></article>').join('')+'</div>';
-  root.innerHTML=orbit+details;
+  root.innerHTML=unitCards+orbit+details;
   const updated=document.getElementById('alnumCycleUpdated');if(updated)updated.textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   const advice=document.getElementById('alnumCycleAdvice');if(advice)advice.textContent='↻ Sistem menghitung ulang saat ringkasan Beranda diperbarui. Saran mengikuti data yang tersedia, bukan angka perkiraan.';
 }
