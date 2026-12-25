@@ -8785,3 +8785,55 @@ html body #loginScreen #loginSubmit,html body #loginScreen .login-forgot{display
  html body #mainApp #alnumRightbar .right-card-programs .right-action>b{display:block!important;width:auto!important;min-width:0!important;font-size:10.5px!important;line-height:1.25!important;overflow-wrap:anywhere!important}
 }
 </style>
+
+<style id="alnum-mobile-rightbar-flow-v183">
+/* V183: panel kanan harus mengalir di bawah konten pada HP, bukan tertutup sebagai drawer. */
+@media screen and (max-width:800px){
+ html body #mainApp>.layout{
+   display:flex!important;flex-direction:column!important;align-items:stretch!important;
+   width:100%!important;min-width:0!important;max-width:100%!important;
+ }
+ html body #mainApp>.layout>main#main{order:1!important;width:100%!important;min-width:0!important;max-width:100%!important}
+ html body #mainApp>.layout>aside#alnumRightbar{
+   order:2!important;position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;
+   display:flex!important;flex-direction:column!important;gap:8px!important;
+   width:100%!important;min-width:0!important;max-width:100%!important;
+   height:auto!important;min-height:0!important;max-height:none!important;
+   margin:10px 0 0!important;padding:10px!important;
+   overflow:visible!important;overflow-y:visible!important;
+   transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;
+   border-radius:12px!important;box-shadow:none!important;z-index:1!important;
+ }
+ html body #mainApp>.layout>aside#alnumRightbar .rightbar-mobile-head{display:none!important}
+ html body #mainApp>.layout>aside#alnumRightbar .right-card-schedule,
+ html body #mainApp>.layout>aside#alnumRightbar .right-card-programs{
+   display:block!important;visibility:visible!important;opacity:1!important;
+   width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;
+   padding:8px!important;margin:5px 0!important;overflow:visible!important;
+ }
+ html body #mainApp>.layout>aside#alnumRightbar .right-card-schedule .right-schedule{
+   display:grid!important;grid-template-columns:66px minmax(0,1fr)!important;
+   align-items:center!important;gap:6px!important;
+   min-height:0!important;height:auto!important;padding:5px 6px!important;margin:3px 0!important;
+   border-radius:7px!important;line-height:1.25!important;
+ }
+ html body #mainApp>.layout>aside#alnumRightbar .right-card-schedule .right-schedule>span{
+   display:block!important;width:auto!important;min-width:0!important;padding:3px 1px!important;
+   font-size:9px!important;line-height:1.2!important;white-space:nowrap!important;
+ }
+ html body #mainApp>.layout>aside#alnumRightbar .right-card-schedule .right-schedule>b{
+   display:block!important;min-width:0!important;font-size:10.5px!important;line-height:1.25!important;overflow-wrap:anywhere!important;
+ }
+ html body #mainApp>.layout>aside#alnumRightbar .right-card-programs .right-action{
+   display:grid!important;grid-template-columns:62px minmax(0,1fr)!important;
+   align-items:center!important;gap:6px!important;min-height:0!important;height:auto!important;
+   padding:5px 6px!important;margin:3px 0!important;border-radius:7px!important;
+ }
+ html body #mainApp>.layout>aside#alnumRightbar .right-card-programs .right-action>span{
+   display:block!important;width:auto!important;min-width:0!important;font-size:9px!important;line-height:1.2!important;
+ }
+ html body #mainApp>.layout>aside#alnumRightbar .right-card-programs .right-action>b{
+   display:block!important;width:auto!important;min-width:0!important;font-size:10px!important;line-height:1.25!important;overflow-wrap:anywhere!important;
+ }
+}
+</style>
