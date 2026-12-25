@@ -1129,11 +1129,10 @@ body{overflow-anchor:none!important}
 html.alnum-auth-booting #loginScreen,
 html.alnum-auth-booting #mainApp{visibility:hidden!important;opacity:0!important}
 html.alnum-auth-booting:before{
- content:"Memuat ALNUM CENTER…";
+ content:"";
  position:fixed;inset:0;z-index:2147483646;
- display:flex;align-items:center;justify-content:center;
- background:linear-gradient(135deg,#071c3d,#123d73 52%,#09294d);
- color:#fff;font:700 16px Arial,sans-serif;letter-spacing:.2px;
+ display:block;
+ background:radial-gradient(circle at top right,#dcecff,transparent 38%),linear-gradient(135deg,#edf4ff,#f8fbff);
 }
 html:not(.alnum-auth-booting) #loginScreen,
 html:not(.alnum-auth-booting) #mainApp{opacity:1}
