@@ -2674,16 +2674,17 @@ function showAlnumAuthenticatedApp(session){
  /* onAuthStateChange dan getSession dapat melaporkan sesi yang sama berdekatan; abaikan render login ganda. */
  if(app&&document.body.classList.contains('alnum-authenticated')&&getComputedStyle(app).display!=='none'&&alnumAuthSyncUserId===session.user.id)return;
  const alreadyVisible=!!(app&&getComputedStyle(app).display!=='none'&&document.body.classList.contains('alnum-authenticated'));
+ /* Siapkan isi Beranda lebih dahulu selagi layar Login masih menutupinya.
+    Dengan begitu, layar putih tidak sempat terlihat di antara kedua halaman. */
+ if(app&&getComputedStyle(app).display==='none')app.style.display='block';
+ try{if(typeof renderDashboard==='function')renderDashboard();}
+ catch(renderError){console.warn('Render awal Beranda ALNUM tertunda:',renderError);}
  document.body.classList.add('alnum-authenticated');
  document.body.classList.add('alnum-auth-transitioning');
- /* Saat refresh, tahan layar pemuat sampai sinkronisasi awal selesai agar Beranda tidak terlihat
-    berganti beberapa kali akibat render data lokal lalu data cloud. */
  const keepBootScreen=document.documentElement.classList.contains('alnum-auth-booting')||document.body.classList.contains('alnum-auth-booting');
  document.body.classList.remove('alnum-login-active');
- if(login&&login.style.display!=='none')login.style.display='none';
- if(app&&getComputedStyle(app).display==='none')app.style.display='block';
- /* Sesi telah tervalidasi. Tampilkan aplikasi tanpa menunggu jaringan; sinkronisasi awal
-    hanya memperbarui ringkasan Beranda agar seluruh modul tidak dirender ulang bersamaan. */
+ if(login)login.style.display='none';
+ /* Beranda sudah disiapkan. Lepaskan layar Login dan status pemeriksaan tanpa menunggu cloud. */
  document.documentElement.classList.remove('alnum-auth-booting');
  document.body.classList.remove('alnum-auth-booting');
  if(alnumAuthSyncUserId!==session.user.id){
