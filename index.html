@@ -2677,6 +2677,8 @@ if(!document.getElementById('alnum-auth-transition-stability')){
 function showAlnumAuthenticatedApp(session){
  if(!session||!session.user)return;
  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
+ /* onAuthStateChange dan getSession dapat melaporkan sesi yang sama berdekatan; abaikan render login ganda. */
+ if(app&&document.body.classList.contains('alnum-authenticated')&&getComputedStyle(app).display!=='none'&&alnumAuthSyncUserId===session.user.id)return;
  const alreadyVisible=!!(app&&getComputedStyle(app).display!=='none'&&document.body.classList.contains('alnum-authenticated'));
  document.body.classList.add('alnum-authenticated');
  document.body.classList.add('alnum-auth-transitioning');
