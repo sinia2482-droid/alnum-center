@@ -1507,7 +1507,102 @@ html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!importan
  #mainApp .alnum-trend-month{padding:8px}
 }
 </style>
-</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
+
+<style id="alnum-jadwal-program-rapi-20261225">
+/* Jadwal dan program kelas: kartu konsisten, mudah dipindai di layar HP. */
+#mainApp .home-schedule-card,
+#mainApp .right-card-schedule,
+#mainApp .right-card-programs{
+  border:1px solid #d9e5f4!important;
+  border-radius:16px!important;
+  background:linear-gradient(145deg,#fff 0%,#f7faff 100%)!important;
+  box-shadow:0 5px 18px rgba(25,65,115,.08)!important;
+  overflow:hidden!important;
+}
+#mainApp .home-schedule-card>h3,
+#mainApp .right-card-schedule>h3,
+#mainApp .right-card-programs>h3{
+  display:flex!important;align-items:center!important;gap:8px!important;
+  margin:0 0 12px!important;padding:12px 14px!important;
+  border-radius:11px!important;background:linear-gradient(110deg,#0b4ca3,#2678d4)!important;
+  color:#fff!important;font-size:15px!important;font-weight:900!important;
+  line-height:1.3!important;
+}
+#mainApp .home-schedule-card .sub,
+#mainApp .right-card-schedule .right-lead,
+#mainApp .right-card-programs .right-lead{
+  color:#52657d!important;font-size:12px!important;font-weight:700!important;
+  line-height:1.5!important;margin:10px 2px 2px!important;
+}
+#mainApp .home-session-list,
+#mainApp .right-card-schedule .right-schedule{
+  display:grid!important;gap:9px!important;margin:0!important;
+}
+#mainApp .home-session-list>div,
+#mainApp .right-card-schedule .right-schedule{
+  display:grid!important;grid-template-columns:minmax(88px,.72fr) minmax(0,1.5fr)!important;
+  align-items:center!important;gap:9px!important;
+  padding:11px 12px!important;margin:0!important;
+  border:1px solid #dce7f5!important;border-left:5px solid #2875ca!important;
+  border-radius:11px!important;background:#fff!important;
+  box-shadow:0 2px 7px rgba(20,55,95,.05)!important;
+}
+#mainApp .home-session-list>div:nth-child(2),
+#mainApp .right-card-schedule .right-schedule:nth-of-type(3){border-left-color:#0d9488!important}
+#mainApp .home-session-list>div:nth-child(3),
+#mainApp .right-card-schedule .right-schedule:nth-of-type(4){border-left-color:#8b5cf6!important}
+#mainApp .home-session-list>div>b,
+#mainApp .right-card-schedule .right-schedule>span{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  min-height:31px!important;padding:6px 8px!important;border-radius:8px!important;
+  background:#eaf2ff!important;color:#164b8c!important;
+  font-size:11px!important;font-weight:900!important;text-align:center!important;
+  white-space:nowrap!important;
+}
+#mainApp .home-session-list>div>strong,
+#mainApp .right-card-schedule .right-schedule>b{
+  color:#1e344f!important;font-size:12px!important;font-weight:800!important;
+  line-height:1.45!important;overflow-wrap:anywhere!important;
+}
+#mainApp .right-card-programs .right-action{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:4px!important;padding:10px 11px!important;margin:8px 0!important;
+  border:1px solid #e0e8f3!important;border-left:5px solid #2875ca!important;
+  border-radius:10px!important;background:#fff!important;
+  box-shadow:0 2px 7px rgba(20,55,95,.04)!important;
+}
+#mainApp .right-card-programs .right-action:nth-of-type(3){border-left-color:#ec4899!important}
+#mainApp .right-card-programs .right-action:nth-of-type(4){border-left-color:#0d9488!important}
+#mainApp .right-card-programs .right-action:nth-of-type(5){border-left-color:#8b5cf6!important}
+#mainApp .right-card-programs .right-action:nth-of-type(6){border-left-color:#d97706!important}
+#mainApp .right-card-programs .right-action>span{
+  color:#52657d!important;font-size:10px!important;font-weight:900!important;
+  letter-spacing:.35px!important;
+}
+#mainApp .right-card-programs .right-action>b{
+  color:#1e344f!important;font-size:12px!important;font-weight:800!important;
+  line-height:1.4!important;
+}
+@media(max-width:800px){
+  #mainApp .home-schedule-card,
+  #mainApp .right-card-schedule,
+  #mainApp .right-card-programs{padding:11px!important}
+  #mainApp .home-schedule-card>h3,
+  #mainApp .right-card-schedule>h3,
+  #mainApp .right-card-programs>h3{font-size:13px!important;padding:10px 11px!important}
+  #mainApp .home-session-list>div,
+  #mainApp .right-card-schedule .right-schedule{
+    grid-template-columns:minmax(88px,.78fr) minmax(0,1.35fr)!important;
+    gap:7px!important;padding:9px!important;
+  }
+  #mainApp .home-session-list>div>b,
+  #mainApp .right-card-schedule .right-schedule>span{font-size:10px!important}
+  #mainApp .home-session-list>div>strong,
+  #mainApp .right-card-schedule .right-schedule>b,
+  #mainApp .right-card-programs .right-action>b{font-size:11px!important}
+}
+</style>
+\n</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
   <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
