@@ -2755,7 +2755,7 @@ function renderAlnumBusinessCycle(counts){
   const nutritionIncome=nutrition.reduce((a,x)=>a+(+x.paidAmount||0),0);
   const units=[
     {name:'ALNUM KIDS',icon:'👧',count:activeStudents+' siswa aktif',income:kidsIncome,color:'#1d4ed8',detail:'Pembelajaran, siswa, kehadiran, dan pembayaran.'},
-    {name:'ALNUM SERVICE',icon:'🖨️',count:service.length+' pesanan',income:serviceIncome,color:'#15803d',detail:'Layanan digital dan jasa.'},
+    {name:'ALNUM DIGITAL',icon:'🖨️',count:service.length+' pesanan',income:serviceIncome,color:'#15803d',detail:'Layanan digital dan jasa.'},
     {name:'ALNUM SHOP',icon:'🛍️',count:shop.length+' pesanan',income:shopIncome,color:'#b45309',detail:'Etalase mitra, pesanan, dan komisi.'},
     {name:'ALNUM NUTRITION',icon:'🍎',count:nutrition.length+' pesanan',income:nutritionIncome,color:'#6d28d9',detail:'Layanan dan pesanan nutrisi.'}
   ];
@@ -2904,11 +2904,11 @@ function renderAlnumTrendChart(){
  const compact=n=>{if(n>=1000000000)return 'Rp'+(n/1000000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' M';if(n>=1000000)return 'Rp'+(n/1000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';if(n>=1000)return 'Rp'+(n/1000).toLocaleString('id-ID',{maximumFractionDigits:0})+' rb';return 'Rp'+Math.round(n).toLocaleString('id-ID');};
  summary.innerHTML=units.map(u=>'<div class="alnum-trend-stat" style="border-top:4px solid '+u.color+'"><b>'+u.label+'</b><strong>'+fmt(totals[u.key])+'</strong><small>Total tercatat · 6 bulan</small></div>').join('')+'<div class="alnum-trend-stat expense"><b>Total pengeluaran</b><strong>'+fmt(totalOut)+'</strong><small>Seluruh unit · 6 bulan</small></div>';
  const max=Math.max(1,...months.flatMap(m=>units.map(u=>m[u.key])));
- const x=i=>166+i*145,y=v=>350-(v/max)*270;
+ const x=i=>166+i*145,y=v=>455-(v/max)*360;
  const ticks=[0,.25,.5,.75,1];
  const grid=ticks.map(v=>{const yy=y(max*v);return '<line x1="150" y1="'+yy+'" x2="920" y2="'+yy+'" stroke="#dce7f4" stroke-width="1.5"/><text x="138" y="'+(yy+5)+'" text-anchor="end" font-size="15" font-weight="700" fill="#52677f">'+compact(max*v)+'</text>';}).join('');
  const lines=units.map(u=>{const pts=months.map((m,i)=>x(i)+','+y(m[u.key])).join(' ');const dots=months.map((m,i)=>'<circle cx="'+x(i)+'" cy="'+y(m[u.key])+'" r="7" fill="'+u.color+'" stroke="#fff" stroke-width="2.5"><title>'+m.label+' · '+u.label+': '+fmt(m[u.key])+'</title></circle>').join('');return '<polyline points="'+pts+'" fill="none" stroke="'+u.color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+dots;}).join('');
- root.innerHTML='<svg viewBox="0 0 980 430" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik perkembangan pemasukan empat unit ALNUM CENTER selama enam bulan terakhir">'+grid+lines+months.map((m,i)=>'<text x="'+x(i)+'" y="390" text-anchor="middle" font-size="15" font-weight="750" fill="#304b69">'+m.label+'</text>').join('')+'</svg>';
+ root.innerHTML='<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik perkembangan pemasukan empat unit ALNUM CENTER selama enam bulan terakhir">'+grid+lines+months.map((m,i)=>'<text x="'+x(i)+'" y="500" text-anchor="middle" font-size="15" font-weight="750" fill="#304b69">'+m.label+'</text>').join('')+'</svg>';
  const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=units.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('');
  if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'</div>').join('');
 }
@@ -9056,4 +9056,17 @@ html body #loginScreen #loginSubmit,html body #loginScreen .login-forgot{display
  #mainApp .alnum-trend-legend{font-size:11px!important;gap:9px 13px!important}
  #mainApp .alnum-trend-details{grid-template-columns:1fr!important}
 }
+</style>
+
+<style id="alnum-dashboard-graph-final-20261225">
+#mainApp #dashboard .alnum-trend-card{width:100%!important;max-width:none!important;padding:20px!important;border:1px solid #d5e3f4!important;border-radius:18px!important;box-shadow:0 8px 24px rgba(24,62,110,.09)!important}
+#mainApp #dashboard .alnum-trend-head h3{font-size:19px!important;font-weight:900!important}
+#mainApp #dashboard .alnum-trend-plot{width:100%!important;min-height:0!important;padding:12px 8px!important;overflow-x:auto!important;border:1px solid #e0e9f5!important;border-radius:14px!important;background:linear-gradient(180deg,#fff,#f9fbff)!important}
+#mainApp #dashboard .alnum-trend-plot svg{display:block!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important}
+#mainApp #dashboard .alnum-trend-stat strong{font-size:18px!important}
+#mainApp #dashboard .alnum-four-unit-cycle{padding:17px!important;border-radius:17px!important;box-shadow:0 6px 20px rgba(24,62,110,.07)!important}
+#mainApp #dashboard .alnum-four-unit-card{padding:14px!important}
+#mainApp #dashboard .alnum-four-unit-title{font-size:13px!important}
+#mainApp #dashboard .alnum-four-unit-card>strong{font-size:17px!important}
+@media(max-width:700px){#mainApp #dashboard .alnum-trend-card{padding:12px!important}#mainApp #dashboard .alnum-trend-head h3{font-size:16px!important}#mainApp #dashboard .alnum-trend-plot{padding:8px 3px!important}#mainApp #dashboard .alnum-trend-stat strong{font-size:15px!important}#mainApp #dashboard .alnum-four-unit-card{padding:10px!important}#mainApp #dashboard .alnum-four-unit-title{font-size:11px!important}#mainApp #dashboard .alnum-four-unit-card>strong{font-size:14px!important}}
 </style>
