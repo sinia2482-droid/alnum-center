@@ -2679,14 +2679,15 @@ function showAlnumAuthenticatedApp(session){
  if(app&&getComputedStyle(app).display==='none')app.style.display='block';
  try{if(typeof renderDashboard==='function')renderDashboard();}
  catch(renderError){console.warn('Render awal Beranda ALNUM tertunda:',renderError);}
- document.body.classList.add('alnum-authenticated');
  document.body.classList.add('alnum-auth-transitioning');
  const keepBootScreen=document.documentElement.classList.contains('alnum-auth-booting')||document.body.classList.contains('alnum-auth-booting');
  document.body.classList.remove('alnum-login-active');
- if(login)login.style.display='none';
- /* Beranda sudah disiapkan. Lepaskan layar Login dan status pemeriksaan tanpa menunggu cloud. */
+ /* Pastikan Beranda dibuka lebih dahulu ketika Login masih tetap terlihat. */
  document.documentElement.classList.remove('alnum-auth-booting');
  document.body.classList.remove('alnum-auth-booting');
+ /* Setelah Beranda siap terlihat, barulah status autentikasi menutup layar Login. */
+ document.body.classList.add('alnum-authenticated');
+ if(login)login.style.display='none';
  if(alnumAuthSyncUserId!==session.user.id){
   alnumAuthSyncUserId=session.user.id;
   Promise.resolve().then(()=>startAlnumCloudSync())
