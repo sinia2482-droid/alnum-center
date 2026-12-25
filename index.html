@@ -1289,6 +1289,35 @@ html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!importan
 }
 </style>
 
+<style id="alnum-judul-tebal-berwarna-20261225">
+/* ALNUM CENTER: judul tegas, berwarna lembut, dan konsisten */
+#mainApp h1:not(.brand-copy h1),
+#mainApp h2,
+#mainApp h3,
+#mainApp h4,
+#mainApp h5,
+#mainApp h6{
+  font-weight:800!important;
+  letter-spacing:.1px;
+  line-height:1.3;
+  text-wrap:pretty;
+}
+#mainApp h2{color:#173f78!important}
+#mainApp h3{color:#1d4f91!important}
+#mainApp h4,#mainApp h5,#mainApp h6{color:#285b91!important}
+#mainApp .dash-module-tile:nth-child(4n+1) h3{color:#2162b5!important}
+#mainApp .dash-module-tile:nth-child(4n+2) h3{color:#087f83!important}
+#mainApp .dash-module-tile:nth-child(4n+3) h3{color:#bd6a12!important}
+#mainApp .dash-module-tile:nth-child(4n+4) h3{color:#25804b!important}
+#mainApp #alnumRightbar .right-card-schedule h3{color:#2059a6!important}
+#mainApp #alnumRightbar .right-card-programs h3{color:#087f83!important}
+#mainApp .alnum-curriculum-item h4{font-weight:850!important}
+#mainApp .alnum-cycle-detail>b,
+#mainApp .alnum-cycle-node>b{font-weight:800!important}
+@media(max-width:600px){
+ #mainApp h2,#mainApp h3,#mainApp h4{letter-spacing:0!important}
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
