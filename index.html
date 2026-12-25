@@ -3826,7 +3826,7 @@ function renderWhatsAppModuleOrders(){
  }
  persist();
 }
-async function loadAlnumWhatsAppMessages(){
+async async function loadAlnumWhatsAppMessages(){
  const body=document.getElementById('waMessageRows');
  if(!initSupabaseAuth()){waInboxStatus('Koneksi Supabase belum tersedia.',true);return;}
  const {data:sessionData}=await supabaseClient.auth.getSession();
