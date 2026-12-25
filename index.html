@@ -2362,8 +2362,8 @@ body{overflow-anchor:none!important}
       proto.scrollIntoView=function(){if(Date.now()<end)return;return oldInto.apply(this,arguments);};
     }
     requestAnimationFrame(function(){
-      window.scrollTo(0,0);
-      requestAnimationFrame(function(){window.scrollTo(0,0);});
+      oldScrollTo.call(window,0,0);
+      requestAnimationFrame(function(){oldScrollTo.call(window,0,0);});
     });
     window.setTimeout(function(){
       if(typeof oldScrollTo==='function')window.scrollTo=oldScrollTo;
