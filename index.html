@@ -3519,7 +3519,7 @@ body.alnum-login-active #mainApp{display:none!important}
    document.body.classList.toggle('alnum-login-active',active);
    if(active&&app)app.style.display='none';
   }
-  if(btn){btn.type='button';btn.addEventListener('click',function(e){e.preventDefault();if(btn.disabled)return;if(typeof window.loginAlnum==='function'){window.loginAlnum();}else{var box=document.getElementById('loginError');if(box){box.textContent='Fungsi login belum siap. Muat ulang halaman dan coba kembali.';box.style.display='block';}}});}
+  if(btn){btn.type='button';btn.disabled=false;btn.onclick=function(e){if(e){e.preventDefault();e.stopPropagation();}if(btn.disabled)return false;if(typeof window.loginAlnum==='function'){window.loginAlnum();}else{var box=document.getElementById('loginError');if(box){box.textContent='Fungsi login belum siap. Muat ulang halaman dan coba kembali.';box.style.display='block';}else{alert('Fungsi login belum siap. Muat ulang halaman dan coba kembali.');}}return false;};}
   if(pass)pass.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();var btn=document.getElementById('loginSubmit');if(btn&&!btn.disabled)btn.click();}});
   if(email)email.setAttribute('autocomplete','username');
   if(pass)pass.setAttribute('autocomplete','current-password');
