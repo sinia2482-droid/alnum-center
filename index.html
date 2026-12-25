@@ -2701,7 +2701,7 @@ function renderAnnouncementsPage(){const root=document.getElementById('announcem
 const alnumMediaUrlCache=new Map();
 async function uploadAlnumKidsMedia(file,programKey){
  if(!file)return null;
- if(!alnumCloudUser||!supabaseClient)throw new Error('Akun pengelola belum terhubung. Login dan hubungkan database terlebih dahulu.');
+ if(!alnumCloudUser||!supabaseClient||!alnumCloudReady||alnumCloudConflict)throw new Error('Database ALNUM CENTER belum siap atau sedang memerlukan pemeriksaan. Hubungkan database dan pastikan status sinkronisasi aman sebelum mengunggah media.');
  const allowed=['image/jpeg','image/png','image/webp','video/mp4','video/webm'];
  if(!allowed.includes(file.type))throw new Error('Format media harus JPG, PNG, WEBP, MP4, atau WEBM.');
  if(file.size>50*1024*1024)throw new Error('Ukuran media maksimal 50 MB.');
@@ -2742,7 +2742,7 @@ async function publishFeedPost(){
   if(box)box.value='';
   if(mediaInput)mediaInput.value='';
   renderSocialFeed();
-  alert('Kegiatan berhasil disimpan. Media baru tersimpan di penyimpanan privat ALNUM CENTER.');
+  alert(file?'Kegiatan berhasil disimpan. Media tersimpan di penyimpanan privat ALNUM CENTER dan data galeri menunggu sinkronisasi.':'Informasi kegiatan berhasil disimpan di Galeri ALNUM CENTER.');
  }catch(err){alert(err&&err.message?err.message:'Media gagal disimpan. Data galeri lama tidak diubah.');}
  finally{if(button){button.disabled=false;button.textContent='Simpan di Galeri Kegiatan';}}
 }
