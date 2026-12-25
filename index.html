@@ -1125,23 +1125,24 @@ body{overflow-anchor:none!important}
 }
 </style>
 <style id="alnum-auth-first-paint-stability">
-/* Tahan pergantian tampilan saat sesi tersimpan sedang diperiksa ketika refresh. */
-body.alnum-auth-booting #loginScreen,
-body.alnum-auth-booting #mainApp{visibility:hidden!important;opacity:0!important}
-body.alnum-auth-booting:before{
+/* Tahan tampilan sejak dokumen mulai dibaca, termasuk saat PWA baru dibuka. */
+html.alnum-auth-booting #loginScreen,
+html.alnum-auth-booting #mainApp{visibility:hidden!important;opacity:0!important}
+html.alnum-auth-booting:before{
  content:"Memuat ALNUM CENTER…";
  position:fixed;inset:0;z-index:2147483646;
  display:flex;align-items:center;justify-content:center;
  background:linear-gradient(135deg,#071c3d,#123d73 52%,#09294d);
  color:#fff;font:700 16px Arial,sans-serif;letter-spacing:.2px;
 }
-body:not(.alnum-auth-booting) #loginScreen,
-body:not(.alnum-auth-booting) #mainApp{opacity:1}
+html:not(.alnum-auth-booting) #loginScreen,
+html:not(.alnum-auth-booting) #mainApp{opacity:1}
 </style>
 
-</head><body><script id="alnum-auth-first-paint-stability-init">
-document.body.classList.add('alnum-auth-booting');
-</script><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button type="button" class="btn" id="loginSubmit" onclick="window.loginAlnum && window.loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
+<script id="alnum-auth-first-paint-stability-init">
+document.documentElement.classList.add('alnum-auth-booting');
+</script>
+</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" onkeydown="if(event.key==='Enter')loginAlnum()"><button type="button" class="btn" id="loginSubmit" onclick="window.loginAlnum && window.loginAlnum()">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
   <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
@@ -2653,7 +2654,7 @@ function showAlnumAuthenticatedApp(session){
  document.body.classList.add('alnum-authenticated');
  /* Saat refresh, tahan layar pemuat sampai sinkronisasi awal selesai agar Beranda tidak terlihat
     berganti beberapa kali akibat render data lokal lalu data cloud. */
- const keepBootScreen=document.body.classList.contains('alnum-auth-booting');
+ const keepBootScreen=document.documentElement.classList.contains('alnum-auth-booting')||document.body.classList.contains('alnum-auth-booting');
  document.body.classList.remove('alnum-login-active');
  if(login&&login.style.display!=='none')login.style.display='none';
  if(app&&getComputedStyle(app).display==='none')app.style.display='block';
@@ -2661,7 +2662,7 @@ function showAlnumAuthenticatedApp(session){
   alnumAuthSyncUserId=session.user.id;
   Promise.resolve().then(()=>startAlnumCloudSync())
    .catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err))
-   .finally(()=>document.body.classList.remove('alnum-auth-booting'));
+   .finally(()=>document.documentElement.classList.remove('alnum-auth-booting');document.body.classList.remove('alnum-auth-booting'));
  }else if(!keepBootScreen){
   document.body.classList.remove('alnum-auth-booting');
  }
