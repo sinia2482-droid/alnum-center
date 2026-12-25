@@ -494,6 +494,13 @@ input:focus,select:focus,textarea:focus{outline:2px solid #9db8ff!important;bord
  .brand-copy p{font-size:9px!important}
 }
 
+
+/* ALNUM CENTER: peningkatan keterbacaan yang aman */
+:root{--brand:#1d4ed8;--brand2:#173b7a;--bg:#f1f5fb;--ink:#172033;--muted:#475569;--line:#cbd5e1}
+body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;text-rendering:optimizeLegibility;line-height:1.45}
+button,input,select,textarea{font:inherit}
+.metric,.sub,.tile p{color:#475569}
+
 </style>
 <meta name="theme-color" content="#075bd6">
 <meta name="mobile-web-app-capable" content="yes">
@@ -1942,8 +1949,9 @@ function renderAlnumHomeCurriculum(){
  const now=new Date(),yearStart=new Date(now.getFullYear(),0,1);
  const mondayOffset=(yearStart.getDay()+6)%7;
  const cycleStart=new Date(yearStart);cycleStart.setDate(yearStart.getDate()-mondayOffset);
- const weekIndex=Math.floor((now-cycleStart)/604800000)%8;
- const weekStart=new Date(cycleStart);weekStart.setDate(cycleStart.getDate()+weekIndex*7);
+ const absoluteWeekIndex=Math.floor((now-cycleStart)/604800000);
+ const weekIndex=((absoluteWeekIndex%8)+8)%8;
+ const weekStart=new Date(cycleStart);weekStart.setDate(cycleStart.getDate()+absoluteWeekIndex*7);
  const nextStart=new Date(weekStart);nextStart.setDate(weekStart.getDate()+7);
  const dateFmt=d=>d.toLocaleDateString('id-ID',{day:'numeric',month:'long'});
  const weekEl=document.getElementById('alnumCurriculumWeek');
