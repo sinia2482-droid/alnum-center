@@ -1602,6 +1602,56 @@ html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!importan
   #mainApp .right-card-programs .right-action>b{font-size:11px!important}
 }
 </style>
+
+<style id="alnum-panel-kanan-selalu-terlihat-20261225">
+/* Panel kanan dirapikan: jadwal dan kelima program tampil utuh tanpa perlu membuka drawer. */
+#mainApp #alnumRightbar{
+  display:grid!important;grid-template-columns:1fr!important;gap:10px!important;
+  height:auto!important;max-height:calc(100vh - 124px)!important;
+  overflow-y:auto!important;overflow-x:hidden!important;
+  align-self:start!important;min-width:0!important;
+  padding:12px!important;scrollbar-width:thin!important;
+}
+#mainApp #alnumRightbar .right-card{padding:12px!important;margin:0!important}
+#mainApp #alnumRightbar .right-card h3{
+  margin:0 0 7px!important;font-size:14px!important;font-weight:900!important;line-height:1.3!important
+}
+#mainApp #alnumRightbar .right-lead{margin:0 0 7px!important;font-size:11px!important;line-height:1.4!important}
+#mainApp #alnumRightbar .right-schedule{
+  display:flex!important;flex-direction:column!important;gap:4px!important;
+  padding:8px 10px!important;margin:6px 0!important
+}
+#mainApp #alnumRightbar .right-schedule span{font-size:11px!important;font-weight:900!important}
+#mainApp #alnumRightbar .right-schedule b{font-size:12px!important;line-height:1.4!important;font-weight:900!important}
+#mainApp #alnumRightbar .right-card-programs .right-action{
+  display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+  gap:3px!important;padding:8px 10px!important;margin:6px 0!important
+}
+#mainApp #alnumRightbar .right-card-programs .right-action span{
+  font-size:11px!important;font-weight:900!important
+}
+#mainApp #alnumRightbar .right-card-programs .right-action b{
+  font-size:11px!important;line-height:1.4!important;font-weight:800!important
+}
+@media(max-width:800px){
+  #mainApp>.layout{display:block!important}
+  #mainApp #alnumRightbar{
+    position:static!important;inset:auto!important;transform:none!important;
+    width:100%!important;max-width:100%!important;height:auto!important;
+    max-height:none!important;overflow:visible!important;
+    display:grid!important;grid-template-columns:1fr!important;
+    margin:12px 0 18px!important;border-radius:15px!important;
+    box-shadow:none!important;z-index:auto!important;
+  }
+  #mainApp #alnumRightbar .rightbar-mobile-head{display:none!important}
+  #mainApp #alnumRightbar .right-card{width:100%!important}
+  #mainApp .right-panel-backdrop{display:none!important}
+}
+@media(min-width:801px){
+  #mainApp #alnumRightbar{position:sticky!important;top:108px!important}
+}
+</style>
+
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
