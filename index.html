@@ -2662,11 +2662,19 @@ async function requestAlnumPasswordReset(){
 }
 let alnumAuthSubscription=null;
 let alnumAuthSyncUserId='';
+/* Stabilkan tampilan saat login menuju Beranda tanpa mengubah desain atau data. */
+if(!document.getElementById('alnum-auth-transition-stability')){
+ const authStableStyle=document.createElement('style');
+ authStableStyle.id='alnum-auth-transition-stability';
+ authStableStyle.textContent='body.alnum-auth-transitioning #mainApp,body.alnum-auth-transitioning #mainApp *,body.alnum-auth-transitioning #mainApp *:before,body.alnum-auth-transitioning #mainApp *:after{animation:none!important;transition:none!important;scroll-behavior:auto!important;scroll-snap-type:none!important}';
+ document.head.appendChild(authStableStyle);
+}
 function showAlnumAuthenticatedApp(session){
  if(!session||!session.user)return;
  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
  const alreadyVisible=!!(app&&getComputedStyle(app).display!=='none'&&document.body.classList.contains('alnum-authenticated'));
  document.body.classList.add('alnum-authenticated');
+ document.body.classList.add('alnum-auth-transitioning');
  /* Saat refresh, tahan layar pemuat sampai sinkronisasi awal selesai agar Beranda tidak terlihat
     berganti beberapa kali akibat render data lokal lalu data cloud. */
  const keepBootScreen=document.documentElement.classList.contains('alnum-auth-booting')||document.body.classList.contains('alnum-auth-booting');
@@ -2677,9 +2685,10 @@ function showAlnumAuthenticatedApp(session){
   alnumAuthSyncUserId=session.user.id;
   Promise.resolve().then(()=>startAlnumCloudSync())
    .catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err))
-   .finally(()=>{document.documentElement.classList.remove('alnum-auth-booting');document.body.classList.remove('alnum-auth-booting');});
+   .finally(()=>{document.documentElement.classList.remove('alnum-auth-booting');document.body.classList.remove('alnum-auth-booting');requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('alnum-auth-transitioning')));});
  }else if(!keepBootScreen){
   document.body.classList.remove('alnum-auth-booting');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('alnum-auth-transitioning')));
  }
  /* Jangan memaksa scroll atau menjalankan transisi frame; biarkan viewport tetap pada posisinya. */
 }
