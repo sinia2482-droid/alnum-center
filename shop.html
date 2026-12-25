@@ -4,45 +4,69 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b78">
-<title>ALNUM SHOP · Belanja Bebas di Shopee</title>
+<meta name="description" content="Etalase publik ALNUM SHOP. Jelajahi berbagai pilihan produk dan lanjutkan transaksi melalui Shopee.">
+<title>ALNUM SHOP · Etalase Belanja</title>
 <style>
-:root{color-scheme:light;--navy:#123b78;--blue:#2563c7;--ink:#17243b;--muted:#64748b;--line:#dce5f2}
+:root{color-scheme:light;--navy:#123b78;--blue:#2563c7;--ink:#17243b;--muted:#64748b;--line:#dce5f2;--pale:#eef4ff}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f6fc;color:var(--ink)}
-header{background:linear-gradient(135deg,#102f63,#2874cf);color:white;padding:28px 20px 34px;text-align:center}
-.brand{font-size:13px;letter-spacing:2px;font-weight:700;opacity:.9}
-h1{font-size:34px;margin:12px 0 8px}
-header p{margin:0 auto;max-width:540px;line-height:1.55;color:#e6efff}
-main{max-width:760px;margin:-18px auto 0;padding:0 16px 36px}
-.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 10px 30px #173b7014}
-h2{font-size:21px;margin:0 0 10px}
-.intro{color:var(--muted);line-height:1.6;margin:0 0 20px}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
-.step{background:#f5f8fe;border-radius:12px;padding:13px 10px;text-align:center;font-size:13px;line-height:1.45}
-.num{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e2edff;color:var(--navy);font-weight:700;margin-bottom:8px}
-.cta{display:block;text-align:center;text-decoration:none;background:#f58220;color:white;font-weight:800;padding:16px 20px;border-radius:12px;font-size:17px;box-shadow:0 5px 12px #f5822030}
-.note{font-size:12px;color:var(--muted);line-height:1.55;margin:16px 0 0}
+header{background:linear-gradient(135deg,#102f63,#2874cf);color:#fff;padding:30px 18px 56px;text-align:center}
+.brand{font-size:12px;letter-spacing:2px;font-weight:700;opacity:.92}
+h1{font-size:36px;letter-spacing:1px;margin:12px 0 8px}
+header p{margin:0 auto;max-width:580px;line-height:1.6;color:#e6efff}
+main{max-width:940px;margin:-27px auto 0;padding:0 16px 36px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 12px 32px #173b7014}
+h2{font-size:22px;margin:0 0 8px}
+.lead{color:var(--muted);line-height:1.6;margin:0 0 20px}
+.categories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.category{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:17px;background:#f7f9fe;border:1px solid #e4ebf6;border-radius:15px;min-height:150px}
+.symbol{display:grid;place-items:center;width:43px;height:43px;background:#e5efff;border-radius:13px;font-size:23px}
+.category h3{font-size:15px;margin:0}
+.category p{font-size:12px;color:var(--muted);line-height:1.45;margin:0;flex:1}
+.category a{font-size:12px;font-weight:700;color:var(--blue);text-decoration:none}
+.category a:focus-visible,.cta:focus-visible{outline:3px solid #f5a623;outline-offset:3px}
+.searchbox{margin-top:20px;padding:19px;border-radius:16px;background:var(--pale);text-align:center}
+.searchbox h2{font-size:19px}
+.searchbox p{font-size:13px;color:var(--muted);line-height:1.55;margin:7px auto 15px;max-width:580px}
+.cta{display:block;max-width:430px;margin:0 auto;text-align:center;text-decoration:none;background:#f58220;color:#fff;font-weight:800;padding:16px 20px;border-radius:12px;font-size:16px;box-shadow:0 5px 12px #f5822030}
+.how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.step{background:#f7f9fe;border-radius:12px;padding:13px;text-align:center;font-size:12px;line-height:1.5;color:#40516b}
+.num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e2edff;color:var(--navy);font-weight:700;margin:0 auto 7px}
+.note{font-size:11px;color:var(--muted);line-height:1.55;margin:16px 0 0;text-align:center}
 footer{text-align:center;color:#718096;font-size:12px;padding:18px}
-@media(max-width:520px){h1{font-size:29px}.panel{padding:19px}.steps{grid-template-columns:1fr}.step{text-align:left;display:flex;align-items:center;gap:10px}.num{flex:none;margin:0}}
+@media(max-width:650px){h1{font-size:31px}.panel{padding:18px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:1fr}.step{display:flex;align-items:center;text-align:left;gap:10px}.num{flex:none;margin:0}}
+@media(max-width:360px){.categories{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
   <div class="brand">BELAJAR • BERKEMBANG • BERSAMA</div>
   <h1>ALNUM SHOP</h1>
-  <p>Temukan berbagai produk dari banyak toko di Shopee. Bebas mencari dan memilih sesuai kebutuhan.</p>
+  <p>Etalase belanja pilihan untuk kebutuhan sehari-hari. Jelajahi produk dari berbagai toko dan lanjutkan transaksi dengan nyaman melalui Shopee.</p>
 </header>
 <main>
   <section class="panel">
-    <h2>Belanja lebih mudah</h2>
-    <p class="intro">Pilih sendiri produk yang Ibu atau Bapak cari. Ketuk tombol di bawah untuk membuka halaman pencarian Shopee.</p>
-    <div class="steps">
-      <div class="step"><span class="num">1</span><span>Buka pencarian produk Shopee</span></div>
-      <div class="step"><span class="num">2</span><span>Pilih produk dan toko favorit</span></div>
-      <div class="step"><span class="num">3</span><span>Lanjutkan belanja di Shopee</span></div>
+    <h2>Jelajahi kategori</h2>
+    <p class="lead">Pilih kategori yang ingin dicari. Anda akan diarahkan ke halaman Shopee, lalu ketik nama produk atau kebutuhan yang dicari. Tidak perlu menunggu daftar produk dimasukkan satu per satu.</p>
+    <div class="categories">
+      <article class="category"><div class="symbol">👗</div><h3>Pakaian Wanita</h3><p>Daster, atasan, busana harian, dan lainnya.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
+      <article class="category"><div class="symbol">🧒</div><h3>Pakaian Anak</h3><p>Pilihan pakaian dan perlengkapan anak.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
+      <article class="category"><div class="symbol">🏠</div><h3>Rumah Tangga</h3><p>Peralatan rumah, dapur, dan kebutuhan keluarga.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
+      <article class="category"><div class="symbol">🛒</div><h3>Sembako & Kebutuhan</h3><p>Kebutuhan harian dan perlengkapan rumah.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
+      <article class="category"><div class="symbol">💄</div><h3>Kecantikan</h3><p>Perawatan diri dan perlengkapan kecantikan.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
+      <article class="category"><div class="symbol">🎒</div><h3>Aksesori & Lainnya</h3><p>Beragam pilihan produk sesuai kebutuhan.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
     </div>
-    <a class="cta" href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">MULAI BELANJA DI SHOPEE</a>
-    <p class="note">Produk, harga, ketersediaan, pembayaran, dan pengiriman mengikuti informasi serta ketentuan yang berlaku di Shopee. ALNUM SHOP merupakan halaman pengarah; transaksi dilakukan di Shopee.</p>
+    <div class="searchbox">
+      <h2>Belum menemukan yang dicari?</h2>
+      <p>Buka pencarian Shopee untuk menjelajahi lebih banyak produk dari berbagai toko. Gunakan kolom pencarian di Shopee untuk mengetik nama barang.</p>
+      <a class="cta" href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">🛍️ MULAI BELANJA DI SHOPEE</a>
+    </div>
+    <div class="how">
+      <div class="step"><span class="num">1</span><span>Buka Shopee melalui tombol kategori atau tombol belanja.</span></div>
+      <div class="step"><span class="num">2</span><span>Ketik nama produk, lalu pilih produk dan toko.</span></div>
+      <div class="step"><span class="num">3</span><span>Periksa pesanan dan selesaikan pembayaran di Shopee.</span></div>
+    </div>
+    <p class="note">ALNUM SHOP adalah etalase pengarah belanja. Produk, harga, stok, ongkos kirim, pembayaran, dan pengiriman mengikuti informasi serta ketentuan Shopee. Komisi afiliasi mengikuti ketentuan dan atribusi resmi Shopee; tidak semua transaksi dijamin menghasilkan komisi.</p>
   </section>
 </main>
 <footer>ALNUM SHOP · Bagian dari ALNUM CENTER</footer>
