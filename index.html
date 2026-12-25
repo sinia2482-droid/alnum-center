@@ -1029,6 +1029,13 @@ window.setTimeout(function(){
  }
 },10000);
 </script>
+<style id="alnum-auth-checking-final-override">
+/* Aturan akhir: mengalahkan aturan Login lama yang memaksa display:flex saat sesi dipulihkan. */
+html.alnum-auth-checking body.alnum-login-active #loginScreen,
+html.alnum-auth-checking #loginScreen{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html.alnum-auth-checking body.alnum-login-active #mainApp,
+html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!important}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
