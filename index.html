@@ -1162,7 +1162,7 @@ window.setTimeout(function(){
  }
 },10000);
 </script>
-</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onpointerdown="this.dataset.touchSeen='1';this.style.outline='3px solid #f59e0b';this.textContent='Sentuhan diterima…';" onclick="try{if(typeof window.loginAlnum==='function'){window.loginAlnum();}else{var e=document.getElementById('loginError');if(e){e.textContent='Fungsi login belum dimuat. Muat ulang halaman dan coba kembali.';e.style.display='block';}}}catch(err){var e=document.getElementById('loginError');if(e){e.textContent='Tombol terdeteksi, tetapi proses login mengalami kendala: '+(err&&err.message?err.message:'kesalahan');e.style.display='block';}}return false;">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" onclick="requestAlnumPasswordReset()">Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
+</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" >🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
   <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
@@ -2663,87 +2663,7 @@ async function loginAlnum(){
 }
 window.loginAlnum=loginAlnum;
 
-/* V167: tangkap sentuhan pada lapisan window sebelum panel/modal lain. */
-(function(){
- if(window.__alnumWindowTouch167)return;
- window.__alnumWindowTouch167=true;
- var last=0;
- function route(x,y,ev){
-  var screen=document.getElementById('loginScreen');
-  if(!screen||getComputedStyle(screen).display==='none'||getComputedStyle(screen).visibility==='hidden')return;
-  var targets=['loginSubmit',null];
-  var loginBtn=document.getElementById('loginSubmit');
-  var forgotBtn=screen.querySelector('.login-forgot');
-  var chosen=null;
-  [loginBtn,forgotBtn].forEach(function(btn){
-   if(!btn||chosen)return;
-   var r=btn.getBoundingClientRect();
-   if(x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)chosen=btn;
-  });
-  if(!chosen)return;
-  var now=Date.now();if(now-last<1000)return;last=now;
-  if(ev&&ev.cancelable)ev.preventDefault();
-  if(ev)ev.stopImmediatePropagation();
-  if(chosen.id==='loginSubmit'){
-   chosen.textContent='⏳ Memeriksa akun...';
-   chosen.style.outline='3px solid #f59e0b';
-   if(typeof window.loginAlnum==='function')window.loginAlnum();
-   else {var e=document.getElementById('loginError');if(e){e.textContent='Fungsi login belum siap. Muat ulang halaman.';e.style.display='block';}}
-  }else if(typeof window.requestAlnumPasswordReset==='function'){
-   window.requestAlnumPasswordReset();
-  }
- }
- window.addEventListener('pointerdown',function(e){route(e.clientX,e.clientY,e);},true);
- window.addEventListener('touchstart',function(e){var t=e.touches&&e.touches[0];if(t)route(t.clientX,t.clientY,e);},{capture:true,passive:false});
-})();
-
-/* V166: tombol login dan reset ditangani melalui satu jalur delegasi capture. */
-(function(){
- if(window.__alnumLoginActions166)return;
- window.__alnumLoginActions166=true;
- document.addEventListener('click',function(ev){
-  var target=ev.target&&ev.target.closest?ev.target.closest('#loginScreen #loginSubmit, #loginScreen .login-forgot'):null;
-  if(!target)return;
-  ev.preventDefault();ev.stopPropagation();
-  if(target.id==='loginSubmit'){
-   if(typeof window.loginAlnum==='function')window.loginAlnum();
-   else showLoginError('Fungsi login belum siap. Muat ulang halaman.');
-  }else if(typeof window.requestAlnumPasswordReset==='function'){
-   window.requestAlnumPasswordReset();
-  }
- },true);
-})();
-
-/* V165: jalur sentuh cadangan pada fase capture. Dipakai hanya bila sentuhan jatuh pada area tombol login tetapi elemen lain menutupinya. */
-(function(){
- if(window.__alnumLoginTouchCapture165)return;
- window.__alnumLoginTouchCapture165=true;
- var lastRun=0;
- function routeLoginTouch(event){
-  var login=document.getElementById('loginScreen');
-  var button=document.getElementById('loginSubmit');
-  if(!login||!button||getComputedStyle(login).display==='none'||getComputedStyle(login).visibility==='hidden')return;
-  var x=event.clientX,y=event.clientY;
-  if(typeof x!=='number'||typeof y!=='number')return;
-  var rect=button.getBoundingClientRect();
-  if(x<rect.left||x>rect.right||y<rect.top||y>rect.bottom)return;
-  var now=Date.now();
-  if(now-lastRun<1200)return;
-  lastRun=now;
-  event.preventDefault();
-  event.stopImmediatePropagation();
-  button.style.outline='3px solid #f59e0b';
-  button.textContent='⏳ Memeriksa akun...';
-  if(typeof window.loginAlnum==='function')window.loginAlnum();
-  else showLoginError('Fungsi login belum siap. Muat ulang halaman.');
- }
- document.addEventListener('pointerdown',routeLoginTouch,true);
- document.addEventListener('touchstart',function(e){
-  var t=e.touches&&e.touches[0];if(!t)return;
-  routeLoginTouch({clientX:t.clientX,clientY:t.clientY,preventDefault:function(){},stopImmediatePropagation:function(){}});
- },{capture:true,passive:true});
-})();
-
+/* V170: handler sentuh lama yang bertumpuk dihapus; tombol memakai satu listener langsung. */
 async function logoutAlnum(){if(supabaseClient) await supabaseClient.auth.signOut();document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='flex';document.getElementById('loginPass').value='';}
 async function requestAlnumPasswordReset(){
  const email=document.getElementById('loginUser').value.trim();
@@ -2753,6 +2673,27 @@ async function requestAlnumPasswordReset(){
  if(error) return showLoginError('Gagal mengirim tautan: '+error.message);
  showLoginError('Tautan reset password dikirim. Periksa email dan folder Spam.');
 }
+/* Satu jalur klik langsung untuk dua tombol autentikasi. */
+(function(){
+ const loginButton=document.getElementById('loginSubmit');
+ const forgotButton=document.querySelector('#loginScreen .login-forgot');
+ if(loginButton&&!loginButton.dataset.alnumHandler170){
+  loginButton.dataset.alnumHandler170='1';
+  loginButton.addEventListener('click',function(event){
+   event.preventDefault();
+   if(loginButton.disabled)return;
+   loginAlnum();
+  });
+ }
+ if(forgotButton&&!forgotButton.dataset.alnumHandler170){
+  forgotButton.dataset.alnumHandler170='1';
+  forgotButton.addEventListener('click',function(event){
+   event.preventDefault();
+   requestAlnumPasswordReset();
+  });
+ }
+})();
+
 let alnumAuthSubscription=null;
 let alnumAuthSyncUserId='';
 /* Stabilkan tampilan saat login menuju Beranda tanpa mengubah desain atau data. */
