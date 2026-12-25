@@ -2908,7 +2908,7 @@ function renderAlnumTrendChart(){
  const totalIn=Object.values(totals).reduce((a,n)=>a+n,0),totalOut=months.reduce((a,m)=>a+m.expense,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
  const compact=n=>{if(n>=1000000000)return 'Rp'+(n/1000000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' M';if(n>=1000000)return 'Rp'+(n/1000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';if(n>=1000)return 'Rp'+(n/1000).toLocaleString('id-ID',{maximumFractionDigits:0})+' rb';return 'Rp'+Math.round(n).toLocaleString('id-ID');};
- summary.innerHTML=units.map(u=>'<div class="alnum-trend-stat" style="border-top:4px solid '+u.color+'"><b>'+u.label+'</b><strong>'+fmt(totals[u.key])+'</strong><small>Total tercatat · 6 bulan</small></div>').join('')+'<div class="alnum-trend-stat expense"><b>Total pengeluaran</b><strong>'+fmt(totalOut)+'</strong><small>Seluruh unit · 6 bulan</small></div>';
+ summary.innerHTML=units.map(u=>'<div class="alnum-trend-stat" style="border-top:4px solid '+u.color+'"><b>'+u.label+'</b><strong>'+fmt(totals[u.key])+'</strong><small>'+(u.key==='shop'||u.key==='nutrition'?'Komisi ALNUM · 6 bulan':'Pemasukan tercatat · 6 bulan')+'</small></div>').join('')+'<div class="alnum-trend-stat expense"><b>Total pengeluaran</b><strong>'+fmt(totalOut)+'</strong><small>Seluruh unit · 6 bulan</small></div>';
  const max=Math.max(1,...months.flatMap(m=>units.map(u=>m[u.key])));
  const x=i=>166+i*145,y=v=>455-(v/max)*360;
  const ticks=[0,.25,.5,.75,1];
