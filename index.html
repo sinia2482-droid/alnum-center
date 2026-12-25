@@ -2734,9 +2734,17 @@ async function bootAlnumAuth(){
    });
    alnumAuthSubscription=result.data?.subscription||null;
   }
-  const {data,error}=await supabaseClient.auth.getSession();
-  if(error)throw error;
-  if(data?.session)showAlnumAuthenticatedApp(data.session);
+  /* Pulihkan sesi tersimpan dengan pemeriksaan ulang singkat agar proses inisialisasi auth tidak kalah cepat dari pemulihan storage. */
+  let restoredSession=null;
+  let lastSessionError=null;
+  for(let attempt=0;attempt<3;attempt++){
+   const sessionResult=await supabaseClient.auth.getSession();
+   if(sessionResult.error)lastSessionError=sessionResult.error;
+   else if(sessionResult.data?.session){restoredSession=sessionResult.data.session;break;}
+   if(attempt<2)await new Promise(resolve=>setTimeout(resolve,700));
+  }
+  if(restoredSession)showAlnumAuthenticatedApp(restoredSession);
+  else if(lastSessionError)throw lastSessionError;
   else showAlnumLoginScreen();
  }catch(error){
   console.warn('Pemeriksaan sesi ALNUM gagal:',error);
