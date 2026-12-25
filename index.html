@@ -2885,23 +2885,25 @@ function showAlnumAuthenticatedApp(session){
  const userId=session.user.id;
  /* Abaikan notifikasi sesi ganda selama sinkronisasi awal atau setelah Beranda terbuka. */
  if(alnumAuthSyncUserId===userId&&(document.body.classList.contains('alnum-auth-booting')||document.body.classList.contains('alnum-authenticated')))return;
- /* Pertahankan Login sebagai layar penutup; siapkan Beranda dan data cloud di belakangnya. */
- if(app&&getComputedStyle(app).display==='none')app.style.display='block';
- document.documentElement.classList.add('alnum-auth-booting');
- document.body.classList.add('alnum-auth-booting','alnum-auth-transitioning');
- document.body.classList.remove('alnum-login-active');
  alnumAuthSyncUserId=userId;
+ /* Sesi sudah sah: tampilkan Beranda lokal segera agar tidak ada layar kosong.
+    Data cloud tetap digabungkan sesudahnya melalui proses sinkronisasi yang sama. */
+ if(app)app.style.display='block';
+ if(login)login.style.display='none';
+ document.body.classList.add('alnum-authenticated','alnum-auth-transitioning');
+ document.body.classList.remove('alnum-login-active','alnum-auth-booting');
+ document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
+ try{if(typeof renderDashboard==='function')renderDashboard();}
+ catch(renderError){console.warn('Render awal Beranda ALNUM tertunda:',renderError);}
  Promise.resolve()
   .then(()=>startAlnumCloudSync())
   .catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err))
   .finally(()=>{
    try{if(typeof renderDashboard==='function')renderDashboard();}
    catch(renderError){console.warn('Render akhir Beranda ALNUM tertunda:',renderError);}
-   /* Tampilkan Beranda sekali saja setelah sinkronisasi awal selesai. */
    document.body.classList.add('alnum-authenticated');
-   document.documentElement.classList.remove('alnum-auth-checking');
    if(login)login.style.display='none';
-   document.documentElement.classList.remove('alnum-auth-booting');
+   document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
    document.body.classList.remove('alnum-auth-booting');
    requestAnimationFrame(()=>requestAnimationFrame(()=>document.body.classList.remove('alnum-auth-transitioning')));
   });
