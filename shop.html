@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#123b78">
-<meta name="description" content="Etalase publik ALNUM SHOP. Jelajahi berbagai pilihan produk dan lanjutkan transaksi melalui Shopee.">
+<meta name="description" content="Etalase publik ALNUM SHOP. Lihat produk pilihan dan hubungi ALNUM CENTER untuk pemesanan.">
 <title>ALNUM SHOP · Etalase Belanja</title>
 <style>
 :root{color-scheme:light;--navy:#123b78;--blue:#2563c7;--ink:#17243b;--muted:#64748b;--line:#dce5f2;--pale:#eef4ff}
@@ -42,12 +42,12 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
 <header>
   <div class="brand">BELAJAR • BERKEMBANG • BERSAMA</div>
   <h1>ALNUM SHOP</h1>
-  <p>Etalase belanja pilihan untuk kebutuhan sehari-hari. Jelajahi produk dari berbagai toko dan lanjutkan transaksi dengan nyaman melalui Shopee.</p>
+  <p>Marketplace ALNUM SHOP. Jelajahi produk pilihan, produk toko mitra, dan produk afiliasi.</p>
 </header>
 <main>
   <section class="panel">
     <h2>Jelajahi kategori</h2>
-    <p class="lead">Pilih kategori yang ingin dicari. Anda akan diarahkan ke halaman Shopee, lalu ketik nama produk atau kebutuhan yang dicari. Tidak perlu menunggu daftar produk dimasukkan satu per satu.</p>
+    <p class="lead">Jelajahi kategori dan produk yang ditampilkan oleh pengelola ALNUM CENTER. Produk mitra akan muncul setelah disetujui.</p>
     <div class="categories">
       <article class="category"><div class="symbol">👗</div><h3>Pakaian Wanita</h3><p>Daster, atasan, busana harian, dan lainnya.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
       <article class="category"><div class="symbol">🧒</div><h3>Pakaian Anak</h3><p>Pilihan pakaian dan perlengkapan anak.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
@@ -56,7 +56,15 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
       <article class="category"><div class="symbol">💄</div><h3>Kecantikan</h3><p>Perawatan diri dan perlengkapan kecantikan.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
       <article class="category"><div class="symbol">🎒</div><h3>Aksesori & Lainnya</h3><p>Beragam pilihan produk sesuai kebutuhan.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
     </div>
-    <div style="margin-top:20px;padding:20px;border:1px solid #cfe0fb;border-radius:16px;background:#eef4ff;text-align:center">
+<section class="searchbox" style="margin-top:22px;background:#fff;border:1px solid var(--line);text-align:left">
+      <h2>Produk Pilihan ALNUM SHOP</h2>
+      <p>Produk yang ditampilkan langsung oleh pengelola ALNUM CENTER.</p>
+      <div id="publicProducts" class="categories" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));text-align:left">
+        <div class="step">Memuat katalog ALNUM SHOP...</div>
+      </div>
+      <p class="note" id="catalogNote">Katalog akan menampilkan produk yang telah diaktifkan oleh pengelola.</p>
+    </section>
+        <div style="margin-top:20px;padding:20px;border:1px solid #cfe0fb;border-radius:16px;background:#eef4ff;text-align:center">
       <h2 style="font-size:19px;margin:0 0 8px;color:#123b78">Punya toko atau usaha sendiri?</h2>
       <p style="font-size:13px;color:#64748b;line-height:1.55;margin:0 auto 15px;max-width:560px">Gabung sebagai Toko Mitra ALNUM SHOP. Daftarkan toko Anda untuk diperiksa dan dipertimbangkan tampil di etalase ALNUM CENTER.</p>
       <a href="mitra.html" style="display:inline-block;text-decoration:none;background:#123b78;color:#fff;font-weight:800;padding:14px 20px;border-radius:11px">DAFTAR TOKO MITRA</a>
@@ -75,5 +83,21 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
   </section>
 </main>
 <footer>ALNUM SHOP · Bagian dari ALNUM CENTER</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(async function(){
+ const target=document.getElementById('publicProducts');
+ const note=document.getElementById('catalogNote');
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ try{
+  const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
+  const {data,error}=await client.from('alnum_shop_catalog').select('product_id,name,category,price,stock').eq('active',true).gt('stock',0).order('updated_at',{ascending:false});
+  if(error)throw error;
+  if(!data||!data.length){target.innerHTML='<div class="step" style="grid-column:1/-1">Belum ada produk yang ditampilkan. Silakan kunjungi kembali nanti.</div>';return;}
+  target.innerHTML=data.map(p=>'<article class="category"><div class="symbol">🛍️</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.category||'Umum')+' · Stok tersedia: '+esc(p.stock)+'</p><strong style="color:#123b78">'+new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(p.price)||0)+'</strong><a href="https://wa.me/6285242684224?text='+encodeURIComponent('Halo ALNUM CENTER, saya ingin memesan: '+p.name)+'" target="_blank" rel="noopener noreferrer">Tanya / Pesan via WhatsApp ↗</a></article>').join('');
+  if(note)note.textContent='Pemesanan awal dilayani melalui WhatsApp ALNUM CENTER. Ketersediaan dan total pembayaran dikonfirmasi oleh admin.';
+ }catch(err){target.innerHTML='<div class="step" style="grid-column:1/-1">Katalog belum dapat dimuat. Pengelola perlu mengaktifkan database katalog publik terlebih dahulu.</div>';if(note)note.textContent='Periksa koneksi atau pengaturan database ALNUM SHOP.';console.warn('ALNUM public catalog:',err);}
+})();
+</script>
 </body>
 </html>
