@@ -1225,6 +1225,70 @@ html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!importan
 }
 </style>
 
+<style id="alnum-beranda-final-elegant-20261225">
+/* Penyatuan visual Beranda: rapi, cerah, dan mudah dibaca. Tidak mengubah siklus atau data. */
+#mainApp #dashboard>.home-info-card:not(.alnum-business-cycle){
+  border:1px solid #dbe6f3!important;border-radius:16px!important;
+  background:#fff!important;box-shadow:0 5px 16px rgba(20,48,84,.07)!important;
+}
+#mainApp #dashboard>.home-info-card:not(.alnum-business-cycle)>h3{
+  color:#153b68!important;font-weight:900!important;letter-spacing:.1px!important;
+}
+#mainApp #dashboard>.home-hero{
+  border:1px solid rgba(255,255,255,.25)!important;
+  background:linear-gradient(118deg,#102e55 0%,#174b83 52%,#347fc0 100%)!important;
+  box-shadow:0 9px 24px rgba(18,55,96,.18)!important;
+}
+#mainApp #dashboard>.home-date-card{
+  border:1px solid #d8e5f4!important;border-radius:14px!important;
+  background:linear-gradient(100deg,#f3f8ff,#fff)!important;
+}
+#mainApp #dashboard .home-summary-grid>div{
+  border:1px solid #d9e5f3!important;border-radius:13px!important;
+  box-shadow:0 3px 10px rgba(30,64,120,.05)!important;
+}
+#mainApp #dashboard .home-business-grid>div:nth-child(1){background:linear-gradient(145deg,#eaf3ff,#f8fbff)!important;border-top:4px solid #2563eb!important}
+#mainApp #dashboard .home-business-grid>div:nth-child(2){background:linear-gradient(145deg,#e9fbf7,#f8fffd)!important;border-top:4px solid #0d9488!important}
+#mainApp #dashboard .home-business-grid>div:nth-child(3){background:linear-gradient(145deg,#fff7e8,#fffdf8)!important;border-top:4px solid #d97706!important}
+#mainApp #dashboard .home-business-grid>div:nth-child(4){background:linear-gradient(145deg,#f4efff,#fcfaff)!important;border-top:4px solid #7c3aed!important}
+#mainApp #dashboard .home-summary-grid>div>b{font-weight:900!important}
+#mainApp #dashboard #homeSchedule .home-session-list>div{
+  border:1px solid #dce7f4!important;border-left:4px solid #3478bd!important;
+  border-radius:11px!important;background:#f4f8fd!important;
+}
+#mainApp #dashboard #homeSchedule .home-session-list>div:nth-child(2){border-left-color:#0d9488!important;background:#f0fbf8!important}
+#mainApp #dashboard #homeSchedule .home-session-list>div:nth-child(3){border-left-color:#d97706!important;background:#fff9ed!important}
+#mainApp #dashboard #homeNotifications{
+  padding:10px 12px!important;border-radius:10px!important;background:#f5f9ff!important;
+  color:#263d59!important;
+}
+#mainApp #dashboard .social-feed-heading{
+  padding:10px 12px!important;border-radius:12px!important;
+  background:linear-gradient(100deg,#e8f2ff,#f7faff)!important;
+  border:1px solid #d4e4f7!important;
+}
+#mainApp #dashboard .social-feed-heading h3{color:#153b68!important;font-weight:900!important}
+#mainApp #dashboard .home-feed-composer{
+  border:1px solid #d7e4f3!important;border-radius:14px!important;
+  background:#fbfdff!important;box-shadow:0 4px 13px rgba(20,48,84,.06)!important;
+}
+#mainApp #dashboard .home-feed-composer textarea,
+#mainApp #dashboard .home-feed-composer select{
+  border:1px solid #c7d8ec!important;border-radius:10px!important;
+  background:#fff!important;color:#193653!important;
+}
+#mainApp #dashboard .home-feed-composer button,
+#mainApp #dashboard .home-feed-composer label{
+  border-radius:9px!important;font-weight:800!important;
+}
+@media(max-width:700px){
+  #mainApp #dashboard>.home-info-card:not(.alnum-business-cycle){padding:12px!important}
+  #mainApp #dashboard .home-summary-grid>div{padding:11px!important}
+  #mainApp #dashboard .home-summary-grid strong{font-size:19px!important}
+  #mainApp #dashboard .social-feed-heading{align-items:center!important;gap:8px!important}
+}
+</style>
+
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
