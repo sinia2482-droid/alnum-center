@@ -7921,3 +7921,65 @@ body.alnum-login-active #mainApp{display:none!important}
   #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-column small{font-size:7px!important}
 }
 </style>
+
+
+<style id="alnum-responsive-final-20261225">
+/* Penyelarasan akhir layar HP: tidak mengubah tata letak desktop atau data aplikasi. */
+@media screen and (max-width:800px){
+  html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+  #mainApp{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:clip!important}
+  #mainApp>.layout,#mainApp>.layout>.main,
+  #mainApp>.layout>.main>.page,#mainApp .page,
+  #mainApp #dashboard{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  #mainApp>.layout{padding:7px!important}
+  #mainApp>.layout>.main>.page,#mainApp .page{padding:10px!important}
+  #mainApp #dashboard>*{max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+  #mainApp #dashboard>.home-info-card,
+  #mainApp #dashboard>.card,
+  #mainApp #dashboard>.home-hero{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  #mainApp #dashboard>.home-info-card{padding:12px!important;margin:9px 0!important}
+  #mainApp img,#mainApp video,#mainApp canvas,#mainApp svg{max-width:100%;height:auto}
+  #mainApp input,#mainApp select,#mainApp textarea,#mainApp button{max-width:100%;box-sizing:border-box}
+  #mainApp .tablewrap,#mainApp .table-wrap{width:100%!important;max-width:100%!important;overflow-x:auto!important}
+  #mainApp table{max-width:100%!important}
+  #mainApp .grid,#mainApp .stats-grid,#mainApp .summary-grid{min-width:0!important;max-width:100%!important}
+  #mainApp .alnum-business-cycle{max-width:100%!important;min-width:0!important;overflow-x:auto!important}
+}
+/* Diagram siklus tetap berupa lima batang vertikal; bila sempit, geser diagramnya,
+   bukan memperkecil seluruh halaman atau mematahkan tulisan. */
+@media screen and (max-width:700px){
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-steps,
+  #mainApp #dashboard #alnumCycleSteps{
+    display:grid!important;
+    grid-template-columns:repeat(5,minmax(66px,1fr))!important;
+    width:100%!important;
+    min-width:350px!important;
+    max-width:none!important;
+    gap:5px!important;
+    align-items:end!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-column,
+  #mainApp #dashboard #alnumCycleSteps>.alnum-cycle-column{
+    min-width:0!important;
+    overflow:visible!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-title,
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-title{
+    font-size:9px!important;line-height:1.25!important;
+    overflow-wrap:normal!important;word-break:normal!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-column p,
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-column p,
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-column small,
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-column small{
+    font-size:8px!important;line-height:1.25!important;
+    overflow-wrap:normal!important;word-break:normal!important;
+  }
+}
+</style>
