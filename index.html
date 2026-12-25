@@ -1425,6 +1425,38 @@ html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!importan
  #mainApp .app-rightbar .right-card{padding:14px!important}
 }
 </style>
+
+<style id="alnum-panel-kanan-polish-20261225">
+/* Panel kanan: warna lembut per bagian, teks tegas, tanpa animasi. */
+#alnumRightbar{gap:14px!important;padding:14px!important;background:linear-gradient(180deg,#f1f6ff 0%,#f8fbff 100%)!important}
+#alnumRightbar .right-card{border:1px solid #dce6f2!important;border-radius:16px!important;padding:15px!important;background:#fff!important;box-shadow:0 5px 16px rgba(24,55,92,.08)!important;overflow:hidden!important}
+#alnumRightbar .right-card h3{font-size:15px!important;line-height:1.35!important;font-weight:900!important;margin:0 0 9px!important;color:#17365d!important;letter-spacing:.1px!important}
+#alnumRightbar .right-card .right-lead{font-size:12px!important;line-height:1.5!important;color:#52647b!important;font-weight:600!important}
+#alnumRightbar .right-card-schedule{border-top:4px solid #2563eb!important;background:linear-gradient(145deg,#f3f8ff 0%,#fff 65%)!important}
+#alnumRightbar .right-card-schedule h3{color:#174a91!important}
+#alnumRightbar .right-card-schedule .right-schedule{display:flex!important;flex-direction:column!important;gap:4px!important;padding:10px 11px!important;margin:8px 0!important;border:1px solid #d9e8ff!important;border-left:4px solid #3b82f6!important;border-radius:11px!important;background:#fff!important}
+#alnumRightbar .right-card-schedule .right-schedule span{font-size:11px!important;font-weight:800!important;color:#2563eb!important}
+#alnumRightbar .right-card-schedule .right-schedule b{font-size:12px!important;line-height:1.4!important;color:#1e3553!important;font-weight:900!important}
+#alnumRightbar .right-card-programs{border-top:4px solid #0f9d86!important;background:linear-gradient(145deg,#effcf9 0%,#fff 65%)!important}
+#alnumRightbar .right-card-programs h3{color:#087f70!important}
+#alnumRightbar .right-card-programs .right-action{display:flex!important;flex-direction:column!important;gap:4px!important;padding:9px 11px!important;margin:7px 0!important;border:1px solid #d5f1e9!important;border-left:4px solid #14a38b!important;border-radius:11px!important;background:#fff!important}
+#alnumRightbar .right-card-programs .right-action span{font-size:11px!important;color:#0c8878!important;font-weight:800!important}
+#alnumRightbar .right-card-programs .right-action b{font-size:12px!important;line-height:1.4!important;color:#1e3553!important;font-weight:900!important}
+#alnumRightbar .right-card-promotions{border-top:4px solid #f59e0b!important;background:linear-gradient(145deg,#fff8e9 0%,#fff 65%)!important}
+#alnumRightbar .right-card-promotions h3{color:#a85b08!important}
+#alnumRightbar .right-card-promotions select,#alnumRightbar .right-card-promotions textarea{box-sizing:border-box!important;width:100%!important;border:1px solid #e8cf9d!important;border-radius:10px!important;background:#fff!important;color:#26364a!important;font-size:12px!important;line-height:1.5!important;padding:10px!important;outline-color:#d97706!important}
+#alnumRightbar .right-card-promotions textarea{min-height:100px!important;resize:vertical!important;margin:7px 0!important}
+#alnumRightbar .right-card-promotions button{width:100%!important;min-height:40px!important;margin:6px 0!important;border:0!important;border-radius:10px!important;background:#b96b0c!important;color:#fff!important;font-size:12px!important;font-weight:900!important;box-shadow:0 3px 8px rgba(185,107,12,.16)!important}
+#alnumRightbar .right-card-promotions button+button{background:#174a91!important}
+#alnumRightbar .right-card-promotions small{display:block!important;margin-top:9px!important;color:#6b5a3d!important;font-size:10px!important;line-height:1.5!important}
+#alnumRightbar .rightbar-mobile-head button{border-radius:10px!important;background:#e7eef8!important;color:#17365d!important;font-weight:900!important}
+@media(max-width:760px){
+ #alnumRightbar{padding:12px!important;gap:12px!important}
+ #alnumRightbar .right-card{padding:13px!important;border-radius:14px!important}
+ #alnumRightbar .right-card h3{font-size:14px!important}
+}
+</style>
+
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
