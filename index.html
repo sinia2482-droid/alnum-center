@@ -7983,3 +7983,62 @@ body.alnum-login-active #mainApp{display:none!important}
   }
 }
 </style>
+
+
+<style id="alnum-touch-responsive-final-20261225">
+/* Sentuhan HP: area tekan jelas, tidak bergantung pada hover, dan scroll tetap alami. */
+@media (hover:none) and (pointer:coarse){
+  #mainApp button,
+  #mainApp a,
+  #mainApp [role="button"],
+  #mainApp input,
+  #mainApp select,
+  #mainApp textarea{
+    touch-action:manipulation!important;
+    -webkit-tap-highlight-color:rgba(30,90,180,.16);
+  }
+  #mainApp button,
+  #mainApp a,
+  #mainApp [role="button"]{
+    -webkit-user-select:none;
+    user-select:none;
+  }
+  #mainApp button:active,
+  #mainApp a:active,
+  #mainApp [role="button"]:active{
+    filter:brightness(.96);
+  }
+}
+@media screen and (max-width:800px){
+  html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  body{overscroll-behavior-y:auto!important}
+  #mainApp .app-sidebar,
+  #mainApp #alnumRightbar,
+  #mainApp .app-rightbar{
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior:contain!important;
+    padding-bottom:calc(18px + env(safe-area-inset-bottom))!important;
+  }
+  #mainApp .side-menu-toggle,
+  #mainApp .right-panel-toggle,
+  #mainApp .home-shortcut-row button,
+  #mainApp #nav button,
+  #mainApp .app-sidebar nav button{
+    touch-action:manipulation!important;
+    -webkit-tap-highlight-color:rgba(255,255,255,.2);
+  }
+  #mainApp .side-menu-toggle,
+  #mainApp .right-panel-toggle,
+  #mainApp #nav button,
+  #mainApp .app-sidebar nav button{
+    min-height:42px!important;
+  }
+  #mainApp .tablewrap,
+  #mainApp .table-wrap,
+  #mainApp .alnum-business-cycle{
+    -webkit-overflow-scrolling:touch!important;
+    overscroll-behavior-x:contain!important;
+  }
+}
+/* Jangan menonaktifkan zoom/pinch pengguna. */
+</style>
