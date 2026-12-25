@@ -671,7 +671,7 @@ th{background:linear-gradient(100deg,#eaf2ff,#f3efff)!important;color:#254777!im
  .brand-header:before{left:174px}
 }
 </style>
-<style>#loginScreen{position:relative!important;z-index:2147483000!important;pointer-events:auto!important}#loginScreen .login-card,#loginScreen .form{position:relative!important;z-index:2147483001!important;pointer-events:auto!important}#loginSubmit{position:relative!important;z-index:2147483647!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}</style><style id="alnum-header-final-grid-v74">
+<style id="alnum-login-layer-repair-v166">/* Login harus berada di atas semua panel aplikasi agar tombol menerima sentuhan. */#loginScreen{position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:auto!important;isolation:isolate!important}#loginScreen .login-card,#loginScreen .form{position:relative!important;z-index:1!important;pointer-events:auto!important}#loginScreen .form button,#loginScreen .form input{position:relative!important;pointer-events:auto!important;touch-action:manipulation!important;z-index:2!important}#loginScreen #loginSubmit,#loginScreen .login-forgot{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;cursor:pointer!important;min-height:48px!important}</style><style id="alnum-header-final-grid-v74">
 /* V74: empat navigasi menjadi baris kedua dalam alur header biru, bukan posisi mengambang. */
 #mainApp>header.brand-header{
  display:grid!important;
@@ -2661,6 +2661,23 @@ async function loginAlnum(){
  }
 }
 window.loginAlnum=loginAlnum;
+/* V166: tombol login dan reset ditangani melalui satu jalur delegasi capture. */
+(function(){
+ if(window.__alnumLoginActions166)return;
+ window.__alnumLoginActions166=true;
+ document.addEventListener('click',function(ev){
+  var target=ev.target&&ev.target.closest?ev.target.closest('#loginScreen #loginSubmit, #loginScreen .login-forgot'):null;
+  if(!target)return;
+  ev.preventDefault();ev.stopPropagation();
+  if(target.id==='loginSubmit'){
+   if(typeof window.loginAlnum==='function')window.loginAlnum();
+   else showLoginError('Fungsi login belum siap. Muat ulang halaman.');
+  }else if(typeof window.requestAlnumPasswordReset==='function'){
+   window.requestAlnumPasswordReset();
+  }
+ },true);
+})();
+
 /* V165: jalur sentuh cadangan pada fase capture. Dipakai hanya bila sentuhan jatuh pada area tombol login tetapi elemen lain menutupinya. */
 (function(){
  if(window.__alnumLoginTouchCapture165)return;
