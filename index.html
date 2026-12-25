@@ -2674,6 +2674,7 @@ function showAlnumAuthenticatedApp(session){
  /* Jangan memaksa scroll atau menjalankan transisi frame; biarkan viewport tetap pada posisinya. */
 }
 function showAlnumLoginScreen(){
+ document.documentElement.classList.remove('alnum-auth-booting');
  document.body.classList.remove('alnum-authenticated','alnum-auth-booting');
  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
  if(app)app.style.display='none';
