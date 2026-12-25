@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123b78">
+<meta name="theme-color" content="#0755a5">
 <meta name="description" content="Etalase publik ALNUM SHOP. Lihat produk pilihan dan hubungi ALNUM CENTER untuk pemesanan.">
 <title>ALNUM SHOP · Etalase Belanja</title>
 <style>
-:root{color-scheme:light;--navy:#123b78;--blue:#2563c7;--ink:#17243b;--muted:#64748b;--line:#dce5f2;--pale:#eef4ff}
+:root{color-scheme:light;--navy:#0755a5;--blue:#168dd0;--orange:#f5a000;--green:#36a832;--ink:#17243b;--muted:#64748b;--line:#dce5f2;--pale:#eef7ff}
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,Helvetica,sans-serif;background:#f3f6fc;color:var(--ink)}
-header{background:linear-gradient(135deg,#102f63,#2874cf);color:#fff;padding:30px 18px 56px;text-align:center}
+header{background:linear-gradient(135deg,#0755a5,#168dd0);color:#fff;padding:30px 18px 56px;text-align:center}
 .brand{font-size:12px;letter-spacing:2px;font-weight:700;opacity:.92}
 h1{font-size:36px;letter-spacing:1px;margin:12px 0 8px}
 header p{margin:0 auto;max-width:580px;line-height:1.6;color:#e6efff}
@@ -28,10 +28,10 @@ h2{font-size:22px;margin:0 0 8px}
 .searchbox{margin-top:20px;padding:19px;border-radius:16px;background:var(--pale);text-align:center}
 .searchbox h2{font-size:19px}
 .searchbox p{font-size:13px;color:var(--muted);line-height:1.55;margin:7px auto 15px;max-width:580px}
-.cta{display:block;max-width:430px;margin:0 auto;text-align:center;text-decoration:none;background:#f58220;color:#fff;font-weight:800;padding:16px 20px;border-radius:12px;font-size:16px;box-shadow:0 5px 12px #f5822030}
+.cta{display:block;max-width:430px;margin:0 auto;text-align:center;text-decoration:none;background:var(--orange);color:#17243b;font-weight:800;padding:16px 20px;border-radius:12px;font-size:16px;box-shadow:0 5px 12px #f5a00030}
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
 .step{background:#f7f9fe;border-radius:12px;padding:13px;text-align:center;font-size:12px;line-height:1.5;color:#40516b}
-.num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e2edff;color:var(--navy);font-weight:700;margin:0 auto 7px}
+.num{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e4f3df;color:var(--green);font-weight:700;margin:0 auto 7px}
 .note{font-size:11px;color:var(--muted);line-height:1.55;margin:16px 0 0;text-align:center}
 footer{text-align:center;color:#718096;font-size:12px;padding:18px}
 @media(max-width:650px){h1{font-size:31px}.panel{padding:18px}.categories{grid-template-columns:repeat(2,minmax(0,1fr))}.how{grid-template-columns:1fr}.step{display:flex;align-items:center;text-align:left;gap:10px}.num{flex:none;margin:0}}
@@ -40,7 +40,7 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
 </head>
 <body>
 <header>
-  <div class="brand">BELAJAR • BERKEMBANG • BERSAMA</div>
+  <div class="brand">Belajar • Berkembang • Bersama</div>
   <h1>ALNUM SHOP</h1>
   <p>Marketplace ALNUM SHOP. Jelajahi produk pilihan, produk toko mitra, dan produk afiliasi.</p>
 </header>
@@ -64,10 +64,10 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
       </div>
       <p class="note" id="catalogNote">Katalog akan menampilkan produk yang telah diaktifkan oleh pengelola.</p>
     </section>
-        <div style="margin-top:20px;padding:20px;border:1px solid #cfe0fb;border-radius:16px;background:#eef4ff;text-align:center">
-      <h2 style="font-size:19px;margin:0 0 8px;color:#123b78">Punya toko atau usaha sendiri?</h2>
+        <div style="margin-top:20px;padding:20px;border:1px solid #d5ebce;border-radius:16px;background:#f2faef;text-align:center">
+      <h2 style="font-size:19px;margin:0 0 8px;color:#0755a5">Punya toko atau usaha sendiri?</h2>
       <p style="font-size:13px;color:#64748b;line-height:1.55;margin:0 auto 15px;max-width:560px">Gabung sebagai Toko Mitra ALNUM SHOP. Daftarkan toko Anda untuk diperiksa dan dipertimbangkan tampil di etalase ALNUM CENTER.</p>
-      <a href="mitra.html" style="display:inline-block;text-decoration:none;background:#123b78;color:#fff;font-weight:800;padding:14px 20px;border-radius:11px">DAFTAR TOKO MITRA</a>
+      <a href="mitra.html" style="display:inline-block;text-decoration:none;background:#0755a5;color:#fff;font-weight:800;padding:14px 20px;border-radius:11px">DAFTAR TOKO MITRA</a>
     </div>
     <div class="searchbox">
       <h2>Belum menemukan yang dicari?</h2>
@@ -94,7 +94,7 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
   const {data,error}=await client.from('alnum_shop_catalog').select('product_id,name,category,price,stock').eq('active',true).gt('stock',0).order('updated_at',{ascending:false});
   if(error)throw error;
   if(!data||!data.length){target.innerHTML='<div class="step" style="grid-column:1/-1">Belum ada produk yang ditampilkan. Silakan kunjungi kembali nanti.</div>';return;}
-  target.innerHTML=data.map(p=>'<article class="category"><div class="symbol">🛍️</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.category||'Umum')+' · Stok tersedia: '+esc(p.stock)+'</p><strong style="color:#123b78">'+new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(p.price)||0)+'</strong><a href="https://wa.me/6285242684224?text='+encodeURIComponent('Halo ALNUM CENTER, saya ingin memesan: '+p.name)+'" target="_blank" rel="noopener noreferrer">Tanya / Pesan via WhatsApp ↗</a></article>').join('');
+  target.innerHTML=data.map(p=>'<article class="category"><div class="symbol">🛍️</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.category||'Umum')+' · Stok tersedia: '+esc(p.stock)+'</p><strong style="color:#0755a5">'+new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(p.price)||0)+'</strong><a href="https://wa.me/6285242684224?text='+encodeURIComponent('Halo ALNUM CENTER, saya ingin memesan: '+p.name)+'" target="_blank" rel="noopener noreferrer">Tanya / Pesan via WhatsApp ↗</a></article>').join('');
   if(note)note.textContent='Pemesanan awal dilayani melalui WhatsApp ALNUM CENTER. Ketersediaan dan total pembayaran dikonfirmasi oleh admin.';
  }catch(err){target.innerHTML='<div class="step" style="grid-column:1/-1">Katalog belum dapat dimuat. Pengelola perlu mengaktifkan database katalog publik terlebih dahulu.</div>';if(note)note.textContent='Periksa koneksi atau pengaturan database ALNUM SHOP.';console.warn('ALNUM public catalog:',err);}
 })();
