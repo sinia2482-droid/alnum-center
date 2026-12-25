@@ -1043,6 +1043,81 @@ html.alnum-auth-checking #loginScreen{display:none!important;visibility:hidden!i
 html.alnum-auth-checking body.alnum-login-active #mainApp,
 html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!important}
 </style>
+<style id="alnum-beranda-elegan-preview">
+/* Pratinjau visual aman: hanya kartu ringkasan unit usaha dan keterbacaan Beranda */
+:root{
+  --alnum-navy:#12346b;
+  --alnum-blue:#2563eb;
+  --alnum-sky:#eaf3ff;
+  --alnum-ink:#172b4d;
+  --alnum-muted:#52647d;
+}
+#dashboard .home-summary-card{
+  background:linear-gradient(145deg,#ffffff 0%,#f7faff 100%)!important;
+  border:1px solid #d7e5f7!important;
+  border-radius:20px!important;
+  box-shadow:0 8px 24px rgba(20,55,105,.08)!important;
+  padding:16px!important;
+}
+#dashboard .home-summary-card h3{
+  color:var(--alnum-navy)!important;
+  font-weight:800!important;
+  letter-spacing:.1px;
+  margin-bottom:13px!important;
+}
+#dashboard .home-business-grid{gap:11px!important}
+#dashboard .home-business-grid>div{
+  position:relative;
+  min-width:0;
+  overflow:hidden;
+  padding:14px 12px!important;
+  border:1px solid #dce8f7!important;
+  border-top:4px solid var(--alnum-blue)!important;
+  border-radius:15px!important;
+  background:linear-gradient(160deg,#fff 0%,#f1f6ff 100%)!important;
+  box-shadow:0 4px 13px rgba(23,58,110,.07)!important;
+}
+#dashboard .home-business-grid>div:nth-child(2){border-top-color:#0e9f9a!important}
+#dashboard .home-business-grid>div:nth-child(3){border-top-color:#d97706!important}
+#dashboard .home-business-grid>div:nth-child(4){border-top-color:#7c3aed!important}
+#dashboard .home-business-grid>div b{
+  display:block;
+  color:var(--alnum-navy)!important;
+  font-size:12px!important;
+  font-weight:800!important;
+  line-height:1.4!important;
+  margin-bottom:8px!important;
+}
+#dashboard .home-business-grid>div strong{
+  display:block;
+  color:#163f83!important;
+  font-size:20px!important;
+  font-weight:850!important;
+  line-height:1.25!important;
+  margin:2px 0 5px!important;
+  overflow-wrap:anywhere;
+}
+#dashboard .home-business-grid>div span{
+  display:block;
+  color:var(--alnum-muted)!important;
+  font-size:11px!important;
+  font-weight:600!important;
+  line-height:1.45!important;
+}
+#dashboard .home-info-card h3{
+  color:var(--alnum-navy);
+  font-weight:800;
+}
+#dashboard .sub,#dashboard .home-summary-card p{
+  color:var(--alnum-muted)!important;
+}
+@media(max-width:520px){
+  #dashboard .home-summary-card{padding:13px!important}
+  #dashboard .home-business-grid{gap:9px!important}
+  #dashboard .home-business-grid>div{padding:12px 10px!important;border-radius:13px!important}
+  #dashboard .home-business-grid>div strong{font-size:18px!important}
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
