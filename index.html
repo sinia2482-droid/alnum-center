@@ -2895,34 +2895,31 @@ function renderAlnumRightPanelInfo(){
 function renderAlnumTrendChart(){
  const root=document.getElementById('alnumTrendPlot'),summary=document.getElementById('alnumTrendSummary'),details=document.getElementById('alnumTrendDetails');
  if(!root||!summary)return;
- const now=new Date(),months=[];
- for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short',year:'2-digit'}).format(d),kids:0,digital:0,shop:0,nutrition:0,expense:0});}
- const byKey=new Map(months.map(m=>[m.key,m]));
- const keyOf=value=>{if(!value)return '';const d=new Date(String(value).length===10?String(value)+'T12:00:00':value);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
- const add=(arr,field,target)=>{(Array.isArray(arr)?arr:[]).forEach(x=>{const m=byKey.get(keyOf(x.date||x.createdAt||x.tanggal));if(m)m[target]+=Math.max(0,Number(x[field])||0);});};
- add(DB.payments,'amount','kids');
- add(DB.shopOrders,'commissionAmount','shop');
- add(DB.serviceOrders,'paidAmount','digital');
- add(DB.nutritionOrders,'commissionAmount','nutrition');
- add(DB.expenses,'amount','expense');
- const units=[{key:'kids',label:'ALNUM Kids',color:'#1677e8'},{key:'digital',label:'ALNUM Digital',color:'#159447'},{key:'shop',label:'ALNUM Shop',color:'#f08a18'},{key:'nutrition',label:'ALNUM Nutrition',color:'#8744cf'}];
- const totals=Object.fromEntries(units.map(u=>[u.key,months.reduce((a,m)=>a+m[u.key],0)]));
- const totalIn=Object.values(totals).reduce((a,n)=>a+n,0),totalOut=months.reduce((a,m)=>a+m.expense,0);
- const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
- const compact=n=>{if(n>=1000000000)return 'Rp'+(n/1000000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' M';if(n>=1000000)return 'Rp'+(n/1000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';if(n>=1000)return 'Rp'+(n/1000).toLocaleString('id-ID',{maximumFractionDigits:0})+' rb';return 'Rp'+Math.round(n).toLocaleString('id-ID');};
- summary.innerHTML=units.map(u=>'<div class="alnum-trend-stat" style="border-top:4px solid '+u.color+'"><b>'+u.label+'</b><strong>'+fmt(totals[u.key])+'</strong><small>'+(u.key==='shop'||u.key==='nutrition'?'Komisi ALNUM · 6 bulan':'Pemasukan tercatat · 6 bulan')+'</small></div>').join('')+'<div class="alnum-trend-stat expense"><b>Total pengeluaran</b><strong>'+fmt(totalOut)+'</strong><small>Seluruh unit · 6 bulan</small></div>';
- const max=Math.max(1,...months.flatMap(m=>units.map(u=>m[u.key])));
- const x=i=>166+i*145,y=v=>455-(v/max)*360;
- const ticks=[0,.25,.5,.75,1];
- const grid=ticks.map(v=>{const yy=y(max*v);return '<line x1="150" y1="'+yy+'" x2="920" y2="'+yy+'" stroke="#dce7f4" stroke-width="1.5"/><text x="138" y="'+(yy+5)+'" text-anchor="end" font-size="15" font-weight="700" fill="#52677f">'+compact(max*v)+'</text>';}).join('');
- const lines=units.map(u=>{const pts=months.map((m,i)=>x(i)+','+y(m[u.key])).join(' ');const dots=months.map((m,i)=>'<circle cx="'+x(i)+'" cy="'+y(m[u.key])+'" r="7" fill="'+u.color+'" stroke="#fff" stroke-width="2.5"><title>'+m.label+' · '+u.label+': '+fmt(m[u.key])+'</title></circle>').join('');return '<polyline points="'+pts+'" fill="none" stroke="'+u.color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+dots;}).join('');
- root.innerHTML='<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik perkembangan pemasukan empat unit ALNUM CENTER selama enam bulan terakhir">'+grid+lines+months.map((m,i)=>'<text x="'+x(i)+'" y="500" text-anchor="middle" font-size="15" font-weight="750" fill="#304b69">'+m.label+'</text>').join('')+'</svg>';
- const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=units.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('');
- if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'</div>').join('');
+ try{
+  const now=new Date(),months=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short',year:'2-digit'}).format(d),kids:0,digital:0,shop:0,nutrition:0,expense:0});}
+  const byKey=new Map(months.map(m=>[m.key,m]));
+  const keyOf=value=>{if(!value)return '';const raw=String(value).trim();let d;if(/^\d{4}-\d{2}-\d{2}$/.test(raw))d=new Date(raw+'T12:00:00');else if(/^\d{2}\/\d{2}\/\d{4}$/.test(raw)){const p=raw.split('/');d=new Date(+p[2],+p[1]-1,+p[0],12);}else d=new Date(raw);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
+  const add=(arr,field,target)=>(Array.isArray(arr)?arr:[]).forEach(x=>{if(!x||typeof x!=='object')return;const m=byKey.get(keyOf(x.date||x.createdAt||x.tanggal||x.paidAt||x.paymentDate||x.created_at||x.transactionDate));if(m)m[target]+=Math.max(0,Number(x[field])||0);});
+  add(DB.payments,'amount','kids');add(DB.serviceOrders,'paidAmount','digital');add(DB.shopOrders,'commissionAmount','shop');add(DB.nutritionOrders,'commissionAmount','nutrition');add(DB.expenses,'amount','expense');
+  const series=[{key:'kids',label:'ALNUM Kids',color:'#1677e8'},{key:'digital',label:'ALNUM Digital',color:'#159447'},{key:'shop',label:'Komisi Shop',color:'#f08a18'},{key:'nutrition',label:'Komisi Nutrition',color:'#8744cf'},{key:'expense',label:'Pengeluaran',color:'#d65b45'}];
+  const totals=Object.fromEntries(series.map(u=>[u.key,months.reduce((a,m)=>a+m[u.key],0)]));
+  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+  const compact=n=>n>=1000000?'Rp'+(n/1000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt':n>=1000?'Rp'+Math.round(n/1000)+' rb':'Rp'+Math.round(n);
+  summary.innerHTML=series.map(u=>'<div class="alnum-trend-stat '+(u.key==='expense'?'expense':'')+'" style="border-top:4px solid '+u.color+'"><b>'+u.label+'</b><strong>'+fmt(totals[u.key])+'</strong><small>Enam bulan terakhir · berdasarkan tanggal</small></div>').join('');
+  const max=Math.max(1,...months.flatMap(m=>series.map(u=>m[u.key]))),x=i=>166+i*145,y=v=>430-(v/max)*330;
+  const grid=[0,.25,.5,.75,1].map(v=>{const yy=y(max*v);return '<line x1="150" y1="'+yy+'" x2="920" y2="'+yy+'" stroke="#dce7f4" stroke-width="1.5"/><text x="138" y="'+(yy+5)+'" text-anchor="end" font-size="15" font-weight="700" fill="#52677f">'+compact(max*v)+'</text>';}).join('');
+  const lines=series.map(u=>{const pts=months.map((m,i)=>x(i)+','+y(m[u.key])).join(' '),dots=months.map((m,i)=>'<circle cx="'+x(i)+'" cy="'+y(m[u.key])+'" r="7" fill="'+u.color+'" stroke="#fff" stroke-width="2.5"><title>'+m.label+' · '+u.label+': '+fmt(m[u.key])+'</title></circle>').join('');return '<polyline points="'+pts+'" fill="none" stroke="'+u.color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" '+(u.key==='expense'?'stroke-dasharray="10 7"':'')+'/>'+dots;}).join('');
+  const labels=months.map((m,i)=>'<text x="'+x(i)+'" y="472" text-anchor="middle" font-size="15" font-weight="750" fill="#304b69">'+m.label+'</text>').join('');
+  root.innerHTML='<svg viewBox="0 0 980 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik pemasukan empat unit dan pengeluaran enam bulan terakhir">'+grid+lines+labels+'</svg>';
+  const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=series.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('');
+  if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b>'+series.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'</div>').join('');
+  if(!series.some(u=>totals[u.key]>0))root.insertAdjacentHTML('beforeend','<p class="alnum-trend-note">Belum ada transaksi bertanggal dalam enam bulan terakhir. Grafik tetap ditampilkan sebagai garis dasar nol.</p>');
+ }catch(error){console.error('Grafik ALNUM gagal dirender:',error);root.innerHTML='<div role="status">Grafik belum dapat ditampilkan. Periksa data tanggal transaksi dan muat ulang Beranda.</div>';}
 }
 function renderDashboard(){
-  renderAlnumRightPanelInfo();
-  renderSocialFeed();
+  try{renderAlnumRightPanelInfo();}catch(error){console.error('Panel informasi ALNUM:',error);}
+  try{renderSocialFeed();}catch(error){console.error('Aktivitas Beranda ALNUM:',error);}
   const orders=DB.shopOrders.length+DB.serviceOrders.length+DB.nutritionOrders.length;
   const kidsPaid=DB.payments.reduce((a,p)=>a+(+p.amount||0),0);
   const shopValue=DB.shopOrders.reduce((a,o)=>a+(+o.paidAmount||0),0);
@@ -2932,7 +2929,9 @@ function renderDashboard(){
   const legacyCash=DB.legacyTransactions.reduce((a,t)=>a+(+t.paidAmount||0),0);const allRecorded=kidsPaid+shopValue+serviceValue+nutritionValue+legacyCash;
   const counts={kids:countNewOrders('kids'),shop:countNewOrders('shop'),service:countNewOrders('service'),nutrition:countNewOrders('nutrition')};
   const totalNew=Object.values(counts).reduce((a,n)=>a+n,0);
-  renderHomeOverview(counts);
+  try{renderHomeOverview(counts);}catch(error){console.error('Ringkasan Beranda ALNUM:',error);}
+  try{renderAlnumBusinessCycle(counts);}catch(error){console.error('Siklus usaha ALNUM:',error);}
+  try{renderAlnumHomeCurriculum();}catch(error){console.error('Kurikulum Beranda ALNUM:',error);}
   renderAlnumTrendChart();
   document.getElementById('dashCards').innerHTML=[['Siswa Aktif',DB.students.filter(s=>!s.status||['aktif','active'].includes(String(s.status).trim().toLowerCase())).length],['📦 Pesanan SHOP · SERVICE · NUTRITION',orders],['Notifikasi Baru',totalNew],['Produk ALNUM SHOP',DB.products.length],['Total Nilai Tercatat',money(allRecorded)]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
   const modules=[['kids','ALNUM KIDS',DB.students.length+' siswa',kidsPaid,'Pembayaran tercatat'],['shop','ALNUM SHOP',DB.shopOrders.length+' pesanan',shopValue,'Uang diterima'],['service','ALNUM SERVICE',DB.serviceOrders.length+' pesanan',serviceValue,'Uang diterima'],['nutrition','ALNUM NUTRITION',DB.nutritionOrders.length+' pesanan',nutritionValue,'Uang diterima']];
@@ -3767,7 +3766,7 @@ async function startAlnumCloudSync(){if(!initSupabaseAuth())return;const {data,e
 function persistLocalOnly(){Object.entries(DB).forEach(([k,v])=>localStorage.setItem('alnum_'+k,JSON.stringify(v)));localStorage.acS=JSON.stringify(DB.students);localStorage.acP=JSON.stringify(DB.products);localStorage.acExpense=JSON.stringify(DB.expenses);localStorage.acStockIn=JSON.stringify(DB.stockIn)}
 function scheduleAlnumCloudSync(){if(!alnumCloudReady||!alnumCloudUser)return;clearTimeout(alnumSyncTimer);alnumSyncTimer=setTimeout(()=>{alnumSyncTimer=null;saveAlnumCloud(false)},1200)}
 async function saveAlnumCloud(first=false){if(!alnumCloudReady||!alnumCloudUser||alnumSyncBusy||alnumCloudConflict)return;alnumSyncBusy=true;cloudStatus('Menyimpan perubahan ke database bersama...');try{const payload={user_id:alnumCloudUser.id,data:DB,updated_at:new Date().toISOString()};let result;if(first||!alnumLastCloudUpdatedAt){result=await supabaseClient.from('alnum_center_data').insert(payload).select('updated_at').maybeSingle();}else{result=await supabaseClient.from('alnum_center_data').update({data:DB,updated_at:payload.updated_at}).eq('user_id',alnumCloudUser.id).eq('updated_at',alnumLastCloudUpdatedAt).select('updated_at').maybeSingle();}if(result.error)throw result.error;if(!result.data){alnumCloudConflict=true;cloudStatus('PERLU PEMERIKSAAN: data online berubah dari perangkat lain. Penyimpanan otomatis dihentikan agar tidak ada data yang tertimpa. Muat ulang dan periksa data sebelum melanjutkan.',true);return;}alnumLastCloudUpdatedAt=result.data.updated_at||payload.updated_at;cloudStatus('Tersinkron. Terakhir disimpan: '+new Date(alnumLastCloudUpdatedAt).toLocaleString('id-ID'));}catch(err){if(first||!alnumLastCloudUpdatedAt){alnumCloudConflict=true;cloudStatus('Data awal belum dapat disimpan dengan aman. Tidak ada data yang ditimpa: '+(err.message||'periksa koneksi / kebijakan database'),true)}else{cloudStatus('Gagal sinkron: '+(err.message||'periksa koneksi / kebijakan database'),true)}}finally{alnumSyncBusy=false}}
-async function pullAlnumCloud(){if(!alnumCloudReady||!alnumCloudUser||alnumSyncBusy||alnumSyncTimer||alnumCloudConflict)return;try{const {data:row,error}=await supabaseClient.from('alnum_center_data').select('data,updated_at').eq('user_id',alnumCloudUser.id).maybeSingle();if(error)throw error;if(row&&row.data&&row.updated_at&&row.updated_at!==alnumLastCloudUpdatedAt){if(alnumLastCloudUpdatedAt){alnumCloudConflict=true;cloudStatus('PERLU PEMERIKSAAN: perangkat lain menyimpan perubahan. Penyimpanan dan penggantian data otomatis dijeda agar perubahan tidak hilang. Muat ulang untuk mengambil data terbaru setelah memastikan perubahan lokal sudah dicadangkan.',true);return;}DB={...DB,...row.data};persistLocalOnly();renderAll();alnumLastCloudUpdatedAt=row.updated_at;cloudStatus('Data terbaru diterima dari database bersama: '+new Date(row.updated_at).toLocaleString('id-ID'));}}catch(err){cloudStatus('Pemeriksaan data perangkat lain gagal: '+(err.message||'periksa koneksi'),true)}}
+async function pullAlnumCloud(){if(!alnumCloudReady||!alnumCloudUser||alnumSyncBusy||alnumSyncTimer||alnumCloudConflict)return;try{const {data:row,error}=await supabaseClient.from('alnum_center_data').select('data,updated_at').eq('user_id',alnumCloudUser.id).maybeSingle();if(error)throw error;if(row&&row.data&&row.updated_at&&row.updated_at!==alnumLastCloudUpdatedAt){if(alnumLastCloudUpdatedAt){alnumCloudConflict=true;cloudStatus('PERLU PEMERIKSAAN: perangkat lain menyimpan perubahan. Penyimpanan dan penggantian data otomatis dijeda agar perubahan tidak hilang. Muat ulang untuk mengambil data terbaru setelah memastikan perubahan lokal sudah dicadangkan.',true);return;}DB=mergeAlnumLocalAndCloud(row.data,DB);persistLocalOnly();renderAll();alnumLastCloudUpdatedAt=row.updated_at;cloudStatus('Data terbaru diterima dari database bersama: '+new Date(row.updated_at).toLocaleString('id-ID'));}}catch(err){cloudStatus('Pemeriksaan data perangkat lain gagal: '+(err.message||'periksa koneksi'),true)}}
 function startAlnumCloudPolling(){if(alnumPollTimer)clearInterval(alnumPollTimer);alnumPollTimer=setInterval(pullAlnumCloud,15000);}
 async function syncAlnumNow(){if(!alnumCloudUser){await startAlnumCloudSync();return}await saveAlnumCloud(false);await pullAlnumCloud();}
 function downloadAlnumSQL(){const sql=`-- ALNUM CENTER: jalankan di Supabase SQL Editor setelah mengganti UUID pemilik di bawah.
