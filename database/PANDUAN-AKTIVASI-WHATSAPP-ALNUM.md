@@ -21,7 +21,7 @@ supabase secrets set WHATSAPP_VERIFY_TOKEN="BUAT_TOKEN_ACAK_SENDIRI"
 supabase secrets set WHATSAPP_APP_SECRET="APP_SECRET_DARI_META"
 supabase secrets set WHATSAPP_ACCESS_TOKEN="ACCESS_TOKEN_WHATSAPP_CLOUD_API"
 supabase secrets set WHATSAPP_PHONE_NUMBER_ID="PHONE_NUMBER_ID_DARI_META"
-supabase secrets set WHATSAPP_GRAPH_VERSION="v23.0"
+supabase secrets set WHATSAPP_GRAPH_VERSION="v26.0"
 ```
 
 Supabase menyediakan `SUPABASE_URL` dan `SUPABASE_SERVICE_ROLE_KEY` untuk Edge Functions. Jangan pernah menaruh service-role key di `index.html`, aplikasi HP, atau membagikannya melalui chat.
