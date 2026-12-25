@@ -8057,3 +8057,71 @@ html body #loginScreen .login-card,html body #loginScreen .form{position:relativ
 html body #loginScreen .form button,html body #loginScreen .form input{position:relative!important;z-index:2!important;pointer-events:auto!important;touch-action:manipulation!important}
 html body #loginScreen #loginSubmit,html body #loginScreen .login-forgot{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:48px!important}
 </style>
+
+<style id="alnum-cycle-clarity-final-20261225">
+/* Siklus usaha: lima batang vertikal dengan warna dan tulisan lebih tegas. */
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-steps,
+#mainApp #dashboard #alnumCycleSteps{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  align-items:end!important;
+  gap:10px!important;
+  overflow-x:auto!important;
+  padding:12px 2px 8px!important;
+}
+#mainApp #dashboard #alnumCycleSteps>.alnum-cycle-column{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:flex-end!important;gap:7px!important;text-align:center!important;
+  min-width:0!important;padding:8px 5px!important;border:1px solid #d6e2f1!important;
+  border-radius:12px!important;background:#f8fbff!important;
+}
+#mainApp #dashboard #alnumCycleSteps .alnum-cycle-bar-wrap{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;height:142px!important;min-height:142px!important;
+  align-items:flex-end!important;justify-content:center!important;
+  padding:0 3px!important;border-bottom:2px solid #9fb4d0!important;
+  background:repeating-linear-gradient(to top,transparent 0,transparent 34px,#dce7f4 35px,#dce7f4 36px)!important;
+}
+#mainApp #dashboard #alnumCycleSteps .alnum-cycle-bar{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  width:46px!important;max-width:46px!important;min-width:38px!important;
+  border:1px solid rgba(255,255,255,.95)!important;border-radius:9px 9px 2px 2px!important;
+  box-shadow:0 5px 12px rgba(20,40,70,.24)!important;
+}
+#mainApp #dashboard #alnumCycleSteps .alnum-cycle-title{
+  display:block!important;color:#102d50!important;font-size:12px!important;
+  font-weight:900!important;line-height:1.3!important;text-align:center!important;
+  overflow-wrap:anywhere!important;
+}
+#mainApp #dashboard #alnumCycleSteps .alnum-cycle-column p{
+  color:#26384d!important;font-size:10px!important;font-weight:600!important;
+  line-height:1.4!important;text-align:center!important;
+}
+#mainApp #dashboard #alnumCycleSteps .alnum-cycle-column small{
+  color:#174f91!important;font-size:10px!important;font-weight:800!important;
+  line-height:1.3!important;text-align:center!important;
+}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-heading h3{
+  color:#12345a!important;font-weight:900!important;
+}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-heading .sub{
+  color:#334155!important;font-weight:600!important;
+}
+@media(max-width:700px){
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle{overflow-x:auto!important}
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-steps,
+  #mainApp #dashboard #alnumCycleSteps{
+    grid-template-columns:repeat(5,minmax(94px,1fr))!important;
+    min-width:500px!important;gap:7px!important;
+  }
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-bar-wrap{height:112px!important;min-height:112px!important}
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-bar-1{height:30px!important;min-height:30px!important}
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-bar-2{height:45px!important;min-height:45px!important}
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-bar-3{height:60px!important;min-height:60px!important}
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-bar-4{height:75px!important;min-height:75px!important}
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-bar-5{height:90px!important;min-height:90px!important}
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-title{font-size:11px!important}
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-column p{font-size:10px!important}
+  #mainApp #dashboard #alnumCycleSteps .alnum-cycle-column small{font-size:9px!important}
+}
+</style>
