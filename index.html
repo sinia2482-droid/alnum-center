@@ -1127,7 +1127,7 @@ body{overflow-anchor:none!important}
 <style id="alnum-auth-first-paint-stability">
 /* Jangan tutup seluruh layar dengan lapisan biru saat sesi diperiksa.
    Login tetap terlihat sampai sesi tervalidasi; Beranda muncul setelah autentikasi. */
-html.alnum-auth-booting #loginScreen{visibility:visible!important;opacity:1!important}
+html.alnum-auth-booting #loginScreen{display:flex!important;visibility:visible!important;opacity:1!important}
 html.alnum-auth-booting #mainApp{visibility:hidden!important;opacity:0!important}
 html:not(.alnum-auth-booting) #loginScreen,
 html:not(.alnum-auth-booting) #mainApp{opacity:1}
