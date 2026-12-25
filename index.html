@@ -2667,7 +2667,7 @@ function showAlnumAuthenticatedApp(session){
   alnumAuthSyncUserId=session.user.id;
   Promise.resolve().then(()=>startAlnumCloudSync())
    .catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err))
-   .finally(()=>document.documentElement.classList.remove('alnum-auth-booting');document.body.classList.remove('alnum-auth-booting'));
+   .finally(()=>{document.documentElement.classList.remove('alnum-auth-booting');document.body.classList.remove('alnum-auth-booting');});
  }else if(!keepBootScreen){
   document.body.classList.remove('alnum-auth-booting');
  }
