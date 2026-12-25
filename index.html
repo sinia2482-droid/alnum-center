@@ -3765,8 +3765,23 @@ drop policy if exists "ALNUM pemilik mengelola katalog" on public.alnum_shop_cat
 create policy "ALNUM publik melihat produk aktif" on public.alnum_shop_catalog for select to anon, authenticated using (active = true);
 create policy "ALNUM pemilik mengelola katalog" on public.alnum_shop_catalog for all to authenticated using (auth.uid() = owner_id) with check (auth.uid() = owner_id);
 grant select on public.alnum_shop_catalog to anon, authenticated;
-grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
-const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
+grant insert, update, delete on public.alnum_shop_catalog to authenticated;
+
+-- Penyimpanan privat dokumentasi ALNUM KIDS (foto/video).
+-- File tidak dibuat publik; aplikasi harus memakai signed URL setelah autentikasi.
+insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
+values ('alnum-kids-media', 'alnum-kids-media', false, 52428800, array['image/jpeg','image/png','image/webp','video/mp4','video/webm'])
+on conflict (id) do update set public = false, file_size_limit = 52428800, allowed_mime_types = excluded.allowed_mime_types;
+
+drop policy if exists "ALNUM KIDS media owner read" on storage.objects;
+drop policy if exists "ALNUM KIDS media owner insert" on storage.objects;
+drop policy if exists "ALNUM KIDS media owner update" on storage.objects;
+drop policy if exists "ALNUM KIDS media owner delete" on storage.objects;
+create policy "ALNUM KIDS media owner read" on storage.objects for select to authenticated using (bucket_id = 'alnum-kids-media' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "ALNUM KIDS media owner insert" on storage.objects for insert to authenticated with check (bucket_id = 'alnum-kids-media' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "ALNUM KIDS media owner update" on storage.objects for update to authenticated using (bucket_id = 'alnum-kids-media' and (storage.foldername(name))[1] = auth.uid()::text) with check (bucket_id = 'alnum-kids-media' and (storage.foldername(name))[1] = auth.uid()::text);
+create policy "ALNUM KIDS media owner delete" on storage.objects for delete to authenticated using (bucket_id = 'alnum-kids-media' and (storage.foldername(name))[1] = auth.uid()::text);`;
+const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_DATABASE_DAN_MEDIA_v5.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=178',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
