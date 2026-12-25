@@ -2741,6 +2741,15 @@ async function shareAlnumActivityPost(postId){
  window.open('https://wa.me/?text='+encodeURIComponent(textMessage),'_blank','noopener');
  alert(post.photo?'Teks kegiatan dibuka di WhatsApp. Jika foto belum ikut terbawa, lampirkan foto dari arsip/galeri HP.':'Teks kegiatan dibuka di WhatsApp.');
 }
+function downloadAlnumActivityPhoto(postId){
+ const post=(Array.isArray(DB.feedPosts)?DB.feedPosts:[]).find(p=>String(p.id)===String(postId));
+ if(!post||!post.photo){alert('Foto dokumentasi tidak ditemukan.');return;}
+ const link=document.createElement('a');
+ const stamp=new Date(post.createdAt||Date.now()).toISOString().slice(0,10);
+ const category=String(post.program||'center').replace(/[^a-z0-9_-]/gi,'-');
+ link.href=post.photo;link.download='ALNUM-'+category+'-'+stamp+'.jpg';
+ document.body.appendChild(link);link.click();link.remove();
+}
 function renderSocialFeed(){
  const root=document.getElementById('socialFeed');if(!root)return;
  const posts=Array.isArray(DB.feedPosts)?DB.feedPosts:[];
@@ -2753,7 +2762,7 @@ function renderSocialFeed(){
   const program=String(p.program||''),role=String(p.role||''),target=names[filter]||'';
   return program===filter||role.includes(target)||(filter==='center'&&role==='Informasi');
  });
- root.innerHTML=visible.length?visible.map(p=>'<article class="social-post"><div class="post-head"><div class="post-avatar">A</div><div><b>'+safe(p.author||'ALNUM CENTER')+'</b><small>'+safe(p.role||'Informasi')+' · '+safe(new Date(p.createdAt||Date.now()).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}))+'</small></div></div><p class="post-message">'+safe(p.message||'').replace(/\n/g,'<br>')+'</p>'+(p.photo?'<img src="'+safe(p.photo)+'" alt="Foto kegiatan ALNUM CENTER" loading="lazy" style="display:block;width:100%;max-width:560px;max-height:360px;object-fit:contain;border-radius:10px;margin:8px 0">':'')+'<div class="post-footer"><span>📘 ALNUM CENTER</span><button type="button" class="btn small" onclick="shareAlnumActivityPost('+JSON.stringify(String(p.id))+')">Bagikan ke WhatsApp</button></div></article>').join(''):'<div class="social-empty"><div>📷</div><b>Belum ada dokumentasi pada kategori ini</b><p>Pilih program lain atau tambahkan foto kegiatan baru di atas.</p></div>';
+ root.innerHTML=visible.length?visible.map(p=>'<article class="social-post"><div class="post-head"><div class="post-avatar">A</div><div><b>'+safe(p.author||'ALNUM CENTER')+'</b><small>'+safe(p.role||'Informasi')+' · '+safe(new Date(p.createdAt||Date.now()).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'}))+'</small></div></div><p class="post-message">'+safe(p.message||'').replace(/\n/g,'<br>')+'</p>'+(p.photo?'<img src="'+safe(p.photo)+'" alt="Foto kegiatan ALNUM CENTER" loading="lazy" style="display:block;width:100%;max-width:560px;max-height:360px;object-fit:contain;border-radius:10px;margin:8px 0">':'')+'<div class="post-footer"><span>📘 ALNUM CENTER</span>'+(p.photo?'<button type="button" class="btn small" onclick="downloadAlnumActivityPhoto('+JSON.stringify(String(p.id))+')">Simpan Foto</button>':'')+'<button type="button" class="btn small" onclick="shareAlnumActivityPost('+JSON.stringify(String(p.id))+')">Bagikan ke WhatsApp</button></div></article>').join(''):'<div class="social-empty"><div>📷</div><b>Belum ada dokumentasi pada kategori ini</b><p>Pilih program lain atau tambahkan foto kegiatan baru di atas.</p></div>';
  const dateText=new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const date=document.getElementById('homeDate');if(date)date.textContent=dateText;
  const dateInline=document.getElementById('homeDateInline');if(dateInline)dateInline.querySelector('.home-date-text')&&(dateInline.querySelector('.home-date-text').textContent=dateText);
