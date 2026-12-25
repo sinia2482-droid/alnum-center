@@ -1457,6 +1457,28 @@ html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!importan
 }
 </style>
 
+<style id="alnum-trend-chart-20261225">
+#mainApp .alnum-trend-card{border:1px solid #d7e4f5!important;background:linear-gradient(160deg,#fff 0%,#f8fbff 100%)!important}
+#mainApp .alnum-trend-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+#mainApp .alnum-trend-kicker{font-size:10px;font-weight:850;letter-spacing:1.1px;color:#4775a9}
+#mainApp .alnum-trend-head h3{margin:4px 0;color:#173f78!important;font-weight:850}
+#mainApp .alnum-trend-period{padding:6px 10px;border-radius:20px;background:#eaf2ff;color:#24558d;font-size:11px;font-weight:800}
+#mainApp .alnum-trend-summary{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+#mainApp .alnum-trend-stat{flex:1 1 145px;padding:10px 12px;border-radius:12px;background:#f0f6ff;border:1px solid #dce8f8}
+#mainApp .alnum-trend-stat.expense{background:#fff5f2;border-color:#f6ddd5}
+#mainApp .alnum-trend-stat b{display:block;font-size:11px;color:#52677f}
+#mainApp .alnum-trend-stat strong{display:block;margin-top:4px;color:#174b8a;font-size:16px}
+#mainApp .alnum-trend-stat.expense strong{color:#b84b36}
+#mainApp .alnum-trend-plot{width:100%;overflow:hidden}
+#mainApp .alnum-trend-plot svg{display:block;width:100%;height:auto;min-height:170px}
+#mainApp .alnum-trend-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:11px;color:#52677f;margin-top:4px}
+#mainApp .alnum-trend-legend span{display:flex;align-items:center;gap:6px}
+#mainApp .alnum-trend-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+#mainApp .alnum-trend-dot.income{background:#2373cf}
+#mainApp .alnum-trend-dot.expense{background:#e17a55}
+#mainApp .alnum-trend-note{font-size:10px;color:#68798d;margin:10px 0 0;line-height:1.5}
+@media(max-width:600px){#mainApp .alnum-trend-stat strong{font-size:14px}#mainApp .alnum-trend-plot svg{min-height:145px}}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
@@ -1517,6 +1539,13 @@ html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!importan
 </div>
 <div class="alnum-curriculum-detail" id="alnumCurriculumDetail" hidden></div>
 <p class="alnum-curriculum-note" id="alnumCurriculumNext">Materi disusun bertahap untuk delapan pekan dan akan berulang dari awal setelah satu siklus selesai.</p>
+</section>
+<section class="home-info-card alnum-trend-card" id="alnumTrendChart">
+  <div class="alnum-trend-head"><div><span class="alnum-trend-kicker">ANALISIS PERKEMBANGAN</span><h3>📈 Grafik Peningkatan & Penurunan</h3><p class="sub">Perbandingan pemasukan dan pengeluaran berdasarkan transaksi yang memiliki tanggal.</p></div><span class="alnum-trend-period">6 bulan terakhir</span></div>
+  <div id="alnumTrendSummary" class="alnum-trend-summary"></div>
+  <div id="alnumTrendPlot" class="alnum-trend-plot" role="img" aria-label="Grafik pemasukan dan pengeluaran enam bulan terakhir"></div>
+  <div class="alnum-trend-legend"><span><i class="alnum-trend-dot income"></i>Pemasukan tercatat</span><span><i class="alnum-trend-dot expense"></i>Pengeluaran tercatat</span></div>
+  <p class="alnum-trend-note">Grafik memakai tanggal pada catatan pembayaran dan pengeluaran. Bulan tanpa catatan ditampilkan nol; grafik bukan proyeksi atau laba bersih.</p>
 </section>
 <section class="home-info-card home-summary-card"><h3>📊 Ringkasan Tercatat · Semua Unit ALNUM</h3><div class="home-summary-grid home-business-grid"><div><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></div><div><b>🖨️ ALNUM SERVICE</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></div><div><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></section>
 
@@ -2425,6 +2454,31 @@ function renderAlnumRightPanelInfo(){
  const agenda=document.getElementById('rightAgendaDate');
  if(agenda)agenda.textContent='Hari ini: '+new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'. Periksa agenda dan pembayaran melalui menu terkait.';
 }
+function renderAlnumTrendChart(){
+ const root=document.getElementById('alnumTrendPlot'),summary=document.getElementById('alnumTrendSummary');
+ if(!root||!summary)return;
+ const now=new Date(),months=[];
+ for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short'}).format(d),income:0,expense:0});}
+ const byKey=new Map(months.map(m=>[m.key,m]));
+ const keyOf=value=>{if(!value)return '';const d=new Date(String(value).length===10?String(value)+'T12:00:00':value);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
+ const add=(arr,field,target)=>{(Array.isArray(arr)?arr:[]).forEach(x=>{const m=byKey.get(keyOf(x.date||x.createdAt||x.tanggal));if(m)m[target]+=Math.max(0,Number(x[field])||0);});};
+ add(DB.payments,'amount','income');
+ add(DB.shopOrders,'paidAmount','income');
+ add(DB.serviceOrders,'paidAmount','income');
+ add(DB.nutritionOrders,'paidAmount','income');
+ add(DB.legacyTransactions,'paidAmount','income');
+ add(DB.expenses,'amount','expense');
+ const totalIn=months.reduce((a,m)=>a+m.income,0),totalOut=months.reduce((a,m)=>a+m.expense,0);
+ const trend=(field)=>{const vals=months.map(m=>m[field]);let first=vals.find(v=>v>0),last=[...vals].reverse().find(v=>v>0);if(first===undefined||last===undefined)return 'Belum cukup data';if(first===last)return 'Relatif tetap';return last>first?'Cenderung meningkat':'Cenderung menurun';};
+ const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+ summary.innerHTML='<div class="alnum-trend-stat"><b>Total pemasukan 6 bulan</b><strong>'+fmt(totalIn)+'</strong><small>'+trend('income')+'</small></div><div class="alnum-trend-stat expense"><b>Total pengeluaran 6 bulan</b><strong>'+fmt(totalOut)+'</strong><small>'+trend('expense')+'</small></div>';
+ const max=Math.max(1,...months.flatMap(m=>[m.income,m.expense]));
+ const x=i=>54+i*98, y=v=>170-(v/max)*132;
+ const points=field=>months.map((m,i)=>x(i)+','+y(m[field])).join(' ');
+ const grid=[0,.25,.5,.75,1].map(v=>'<line x1="45" y1="'+(170-v*132)+'" x2="555" y2="'+(170-v*132)+'" stroke="#e5edf7" stroke-width="1"/>').join('');
+ const dots=(field,color)=>months.map((m,i)=>'<circle cx="'+x(i)+'" cy="'+y(m[field])+'" r="4" fill="'+color+'"><title>'+m.label+': '+fmt(m[field])+'</title></circle>').join('');
+ root.innerHTML='<svg viewBox="0 0 600 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Pemasukan dan pengeluaran enam bulan terakhir"><g>'+grid+'</g><polyline points="'+points('income')+'" fill="none" stroke="#2373cf" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><polyline points="'+points('expense')+'" fill="none" stroke="#e17a55" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>'+dots('income','#2373cf')+dots('expense','#e17a55')+months.map((m,i)=>'<text x="'+x(i)+'" y="196" text-anchor="middle" font-size="11" fill="#52677f">'+m.label+'</text>').join('')+'</svg>';
+}
 function renderDashboard(){
   renderAlnumRightPanelInfo();
   renderSocialFeed();
@@ -2438,6 +2492,7 @@ function renderDashboard(){
   const counts={kids:countNewOrders('kids'),shop:countNewOrders('shop'),service:countNewOrders('service'),nutrition:countNewOrders('nutrition')};
   const totalNew=Object.values(counts).reduce((a,n)=>a+n,0);
   renderHomeOverview(counts);
+  renderAlnumTrendChart();
   document.getElementById('dashCards').innerHTML=[['Siswa Aktif',DB.students.filter(s=>!s.status||['aktif','active'].includes(String(s.status).trim().toLowerCase())).length],['📦 Pesanan SHOP · SERVICE · NUTRITION',orders],['Notifikasi Baru',totalNew],['Produk ALNUM SHOP',DB.products.length],['Total Nilai Tercatat',money(allRecorded)]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
   const modules=[['kids','ALNUM KIDS',DB.students.length+' siswa',kidsPaid,'Pembayaran tercatat'],['shop','ALNUM SHOP',DB.shopOrders.length+' pesanan',shopValue,'Uang diterima'],['service','ALNUM SERVICE',DB.serviceOrders.length+' pesanan',serviceValue,'Uang diterima'],['nutrition','ALNUM NUTRITION',DB.nutritionOrders.length+' pesanan',nutritionValue,'Uang diterima']];
   const dashOwnerSummary=document.getElementById('dashOwnerSummary');if(dashOwnerSummary)dashOwnerSummary.innerHTML=`<div class="grid">${modules.map(m=>`<div class="tile"><h3>${m[1]}</h3><div class="value">${money(m[3])}</div><p>${m[2]} · ${m[4]}</p><p>Perlu diperiksa: ${counts[m[0]]||0} notifikasi baru</p></div>`).join('')}<div class="tile"><h3>Pengeluaran tercatat</h3><div class="value">${money(expense)}</div><p>Seluruh bidang usaha</p></div><div class="tile"><h3>Selisih sementara</h3><div class="value">${money(allRecorded-expense)}</div><p>Bukan laba bersih; biaya modal dan status pembayaran pesanan belum seluruhnya terverifikasi</p></div></div><div class="notice">Catatan: angka ALNUM SHOP, SERVICE, dan NUTRITION saat ini merupakan nilai pesanan, bukan otomatis uang yang sudah diterima. Gunakan laporan pembayaran untuk menghitung pemasukan kas secara akurat.</div>`;
