@@ -2673,12 +2673,7 @@ function showAlnumAuthenticatedApp(session){
   alnumAuthSyncUserId=session.user.id;
   Promise.resolve().then(()=>startAlnumCloudSync()).catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err));
  }
- /* Satu kali penataan posisi setelah transisi login; tanpa animasi gulir. */
- if(!alreadyVisible){
-  const settle=()=>{try{document.documentElement.style.scrollBehavior='auto';window.scrollTo({top:0,left:0,behavior:'instant'});}catch(e){}};
-  settle();
-  requestAnimationFrame(()=>requestAnimationFrame(settle));
- }
+ /* Jangan memaksa scroll atau menjalankan transisi frame; biarkan viewport tetap pada posisinya. */
 }
 function showAlnumLoginScreen(){
  document.body.classList.remove('alnum-authenticated');
