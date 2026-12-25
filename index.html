@@ -3991,7 +3991,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=196',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=197',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -9342,15 +9342,11 @@ html.alnum-auth-checking body::after{
 }
 </style>
 
-<style id="alnum-startup-screen-no-blue-v196">
-/* Pengaman terakhir: jangan pernah menutup aplikasi dengan layar biru penuh. */
-html.alnum-auth-checking body::before{
-  background:#f8fbff!important;
-  color:#17458f!important;
-  text-shadow:none!important;
-}
+<style id="alnum-startup-screen-no-blue-v197">
+/* Hilangkan overlay pembuka yang menutupi login dan aplikasi. */
+html.alnum-auth-checking body::before,
 html.alnum-auth-checking body::after{
-  border-color:#d7e4f4!important;
-  border-top-color:#245fbd!important;
+  content:none!important;
+  display:none!important;
 }
 </style>
