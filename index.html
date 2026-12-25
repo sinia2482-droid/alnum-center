@@ -3472,7 +3472,7 @@ body.alnum-login-active #mainApp{display:none!important}
   if(pass)pass.setAttribute('autocomplete','current-password');
   syncMode();
   if(login&&window.MutationObserver){new MutationObserver(syncMode).observe(login,{attributes:true,attributeFilter:['style','class']});}
-  window.addEventListener('pageshow',syncMode);
+  /* Status login saat halaman dipulihkan tetap mengikuti pemeriksaan sesi utama. */
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
 })();
