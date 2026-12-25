@@ -1043,6 +1043,41 @@ html.alnum-auth-checking #loginScreen{display:none!important;visibility:hidden!i
 html.alnum-auth-checking body.alnum-login-active #mainApp,
 html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!important}
 </style>
+
+<style id="alnum-beranda-detail-polish">
+/* Penyempurnaan visual Beranda saja; tidak menyentuh login, data, menu, atau siklus usaha */
+#dashboard .home-hero{border-radius:20px!important;padding:22px 22px!important;box-shadow:0 12px 28px rgba(18,52,107,.14)!important}
+#dashboard .home-hero h2{color:#fff!important;font-size:clamp(21px,3vw,28px)!important;font-weight:850!important;line-height:1.25!important;text-shadow:0 1px 2px rgba(0,0,0,.12)}
+#dashboard .home-hero-copy>p{color:#edf5ff!important;font-weight:600!important}
+#dashboard .home-date-inline{border:1px solid rgba(255,255,255,.3)!important;background:rgba(255,255,255,.13)!important;border-radius:14px!important;padding:10px 13px!important}
+#dashboard .home-date-inline strong,#dashboard .home-date-inline span{color:#fff!important}
+#dashboard .home-info-card:not(.alnum-business-cycle){border:1px solid #dce7f5!important;border-radius:17px!important;box-shadow:0 6px 19px rgba(25,57,100,.07)!important;padding:16px!important}
+#dashboard .home-info-card:not(.alnum-business-cycle)>h3,
+#dashboard .social-feed-heading h3{color:#153b75!important;font-weight:850!important;letter-spacing:.1px}
+#dashboard .alnum-curriculum-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#dashboard .alnum-curriculum-week{background:#eaf2ff!important;color:#17458f!important;border:1px solid #cfe0fb!important;border-radius:999px!important;padding:7px 12px!important;font-weight:800!important;font-size:11px!important}
+#dashboard .alnum-curriculum-grid{gap:10px!important}
+#dashboard .alnum-curriculum-item{background:linear-gradient(150deg,#fff,#f2f7ff)!important;border:1px solid #dce8f8!important;border-radius:14px!important;padding:13px!important;box-shadow:0 3px 10px rgba(25,57,100,.045)!important}
+#dashboard .alnum-curriculum-item h4{color:#17458f!important;font-weight:850!important;line-height:1.35!important}
+#dashboard .alnum-curriculum-focus{color:#526b8b!important;font-weight:700!important}
+#dashboard .alnum-curriculum-item p{color:#334b6b!important;line-height:1.6!important}
+#dashboard .home-session-grid>div{border:1px solid #dce8f8!important;background:linear-gradient(145deg,#fff,#eff5ff)!important;border-radius:13px!important}
+#dashboard .home-session-grid>div strong{color:#17458f!important;font-weight:850!important}
+#dashboard .social-feed-heading{padding-bottom:9px;border-bottom:1px solid #e4edf8}
+#dashboard .home-feed-composer{border:1px solid #dce7f5!important;border-radius:15px!important;background:#f8fbff!important;box-shadow:none!important}
+#dashboard .home-feed-composer textarea,#dashboard #alnumPromoDraftText{border:1px solid #cbdcf1!important;border-radius:11px!important;background:#fff!important;color:#183454!important;line-height:1.5!important}
+#dashboard .home-feed-composer button,#dashboard .home-feed-composer label{border-radius:10px!important;font-weight:750!important}
+#dashboard .home-card-row{border-color:#e7eef7!important}
+#dashboard .home-card-row b{color:#1d426f!important}
+#dashboard .home-card-row small,#dashboard .home-info-card .sub{color:#5b6f89!important}
+@media(max-width:520px){
+ #dashboard .home-hero{padding:17px 14px!important;border-radius:16px!important}
+ #dashboard .home-info-card:not(.alnum-business-cycle){padding:13px!important;border-radius:14px!important}
+ #dashboard .alnum-curriculum-grid{gap:8px!important}
+ #dashboard .alnum-curriculum-item{padding:11px!important}
+ #dashboard .alnum-curriculum-week{padding:6px 9px!important}
+}
+</style>
 <style id="alnum-beranda-elegan-preview">
 /* Pratinjau visual aman: hanya kartu ringkasan unit usaha dan keterbacaan Beranda */
 :root{
