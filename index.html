@@ -1137,6 +1137,8 @@ html.alnum-auth-booting:before{
 }
 html:not(.alnum-auth-booting) #loginScreen,
 html:not(.alnum-auth-booting) #mainApp{opacity:1}
+/* Hindari efek fade pada pergantian layar login dan Beranda. */
+#loginScreen,#mainApp{transition:none!important;animation:none!important}
 </style>
 
 <script id="alnum-auth-first-paint-stability-init">
