@@ -2392,6 +2392,14 @@ body{overflow-anchor:none!important}
 </style>
 
 
+
+<style id="alnum-login-final-layer-v168">
+/* V168: aturan paling akhir agar layar login berada di atas semua overlay aplikasi. */
+html body #loginScreen{position:fixed!important;inset:0!important;z-index:2147483647!important;isolation:isolate!important;pointer-events:auto!important}
+html body #loginScreen .login-card,html body #loginScreen .form{position:relative!important;z-index:1!important;pointer-events:auto!important}
+html body #loginScreen .form button,html body #loginScreen .form input{position:relative!important;z-index:2!important;pointer-events:auto!important;touch-action:manipulation!important}
+html body #loginScreen #loginSubmit,html body #loginScreen .login-forgot{display:block!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;min-height:48px!important}
+</style>
 </body></html>');
  w.document.close();
  w.focus();
