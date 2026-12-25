@@ -8068,6 +8068,72 @@ body.alnum-login-active #mainApp{display:none!important}
   }
 }
 </style>
+
+<style id="alnum-kids-content-reorg-v1">
+#kids .kids-learning-tools{display:grid;gap:16px;margin-top:22px}
+#kids .kids-learning-tools>.kids-tools-heading{padding:16px;border:1px solid #d9e6f7;border-radius:16px;background:linear-gradient(135deg,#eff6ff,#fff)}
+#kids .kids-learning-tools>.kids-tools-heading h3{margin:0 0 6px;color:#12346b}
+#kids .kids-learning-tools>.kids-tools-heading p{margin:0;color:#52647d;font-size:13px;line-height:1.5}
+#kids .kids-learning-tools>.home-info-card,
+#kids .kids-learning-tools>.right-card,
+#kids .kids-learning-tools>.social-layout{min-width:0}
+#kids .kids-learning-tools .social-main-column{min-width:0;width:100%}
+#kids .kids-learning-tools .home-feed-composer{max-width:100%;box-sizing:border-box}
+#kids .kids-learning-tools #socialFeed{display:grid;gap:12px}
+#kids .kids-learning-tools .right-card-promotions{width:100%;box-sizing:border-box}
+#alnumRightbar .right-card-kids-shortcuts{border:1px solid #d9e6f7;border-radius:13px;padding:12px;background:#fff}
+#alnumRightbar .right-card-kids-shortcuts h3{margin:0 0 8px;color:#12346b}
+#alnumRightbar .right-card-kids-shortcuts button{width:100%;text-align:left;margin:4px 0}
+@media(max-width:700px){#kids .kids-learning-tools{gap:12px}#kids .kids-learning-tools>.kids-tools-heading{padding:13px}}
+</style>
+<script id="alnum-kids-content-reorg-v1-script">
+(function(){
+ function organizeAlnumKidsContent(){
+  const kids=document.getElementById('kids');
+  if(!kids||kids.dataset.contentReorganized==='yes')return;
+  const curriculum=document.getElementById('alnum-home-curriculum');
+  const gallery=document.querySelector('#dashboard .social-layout');
+  const promo=document.querySelector('#alnumRightbar .right-card-promotions')||document.querySelector('.right-card-promotions');
+  if(!curriculum||!gallery||!promo)return;
+  const tools=document.createElement('div');
+  tools.className='kids-learning-tools';
+  tools.id='kidsLearningTools';
+  const heading=document.createElement('div');
+  heading.className='kids-tools-heading';
+  heading.innerHTML='<h3>📚 Pembelajaran, Dokumentasi & Promosi</h3><p>Semua perangkat pendukung kegiatan ALNUM KIDS berada dalam satu modul dan tetap memakai data yang sudah tersimpan.</p>';
+  tools.appendChild(heading);
+  curriculum.id='alnum-kids-curriculum';
+  gallery.id='alnum-kids-gallery';
+  promo.id='alnum-kids-promotion';
+  tools.appendChild(curriculum);
+  tools.appendChild(gallery);
+  tools.appendChild(promo);
+  kids.appendChild(tools);
+  const rightbar=document.getElementById('alnumRightbar');
+  if(rightbar&&!rightbar.querySelector('.right-card-kids-shortcuts')){
+   const shortcut=document.createElement('section');
+   shortcut.className='right-card right-card-kids-shortcuts';
+   shortcut.innerHTML='<h3>👧 ALNUM KIDS</h3><button type="button" class="btn small" onclick="showPage(\'kids\');setTimeout(()=>document.getElementById(\'alnum-kids-curriculum\')?.scrollIntoView({behavior:\'smooth\',block:\'start\'}),80)">📚 Kurikulum & Materi</button><button type="button" class="btn small" onclick="showPage(\'kids\');setTimeout(()=>document.getElementById(\'alnum-kids-gallery\')?.scrollIntoView({behavior:\'smooth\',block:\'start\'}),80)">📷 Foto & Video Kegiatan</button><button type="button" class="btn small" onclick="showPage(\'kids\');setTimeout(()=>document.getElementById(\'alnum-kids-promotion\')?.scrollIntoView({behavior:\'smooth\',block:\'start\'}),80)">📣 Promosi ALNUM KIDS</button>';
+   rightbar.insertBefore(shortcut,rightbar.firstChild);
+  }
+  kids.dataset.contentReorganized='yes';
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',organizeAlnumKidsContent,{once:true});
+ else organizeAlnumKidsContent();
+ const priorShowPage=window.showPage;
+ if(typeof priorShowPage==='function'&&!window.__alnumKidsRenderHooked){
+  window.showPage=function(id){
+   priorShowPage(id);
+   if(id==='kids'){
+    if(typeof renderAlnumHomeCurriculum==='function')renderAlnumHomeCurriculum();
+    if(typeof renderSocialFeed==='function')renderSocialFeed();
+    if(typeof renderAlnumPromoDrafts==='function')renderAlnumPromoDrafts();
+   }
+  };
+  window.__alnumKidsRenderHooked=true;
+ }
+})();
+</script>
 </body>
 </html>
 
