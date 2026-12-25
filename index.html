@@ -1949,7 +1949,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px">
 <button type="button" class="btn small" onclick="generateAlnumActivityCaption()">✨ Buat Keterangan Otomatis</button>
 <label class="btn small" for="feedPhotoInput">📷 Tambah Foto Kegiatan</label>
-<input id="feedPhotoInput" type="file" accept="image/*" style="display:none">
+<input id="feedPhotoInput" type="file" accept="image/*" style="display:none" onchange="previewFeedPhoto(this)">
 <div id="feedPhotoPreview" class="alnum-promo-media-preview" hidden aria-live="polite"></div>
 <button type="button" class="btn primary small" onclick="publishFeedPost()">Simpan di Beranda</button>
 </div><small class="sub">Foto JPG, PNG, atau WEBP maksimal 8 MB.</small>
