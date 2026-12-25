@@ -1674,6 +1674,67 @@ html.alnum-auth-checking #mainApp{visibility:hidden!important;opacity:0!importan
 }
 </style>
 
+<style id="alnum-mobile-jadwal-program-final-20261225">
+/* HP saja: susun jadwal dan program secara vertikal, tanpa memotong isi. */
+@media screen and (max-width:800px){
+  #mainApp .layout>.app-rightbar{
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:12px!important;height:auto!important;min-height:0!important;max-height:none!important;
+    overflow:visible!important;overflow-y:visible!important;transform:none!important;
+    padding:10px!important;
+  }
+  #mainApp #alnumRightbar .right-card-schedule,
+  #mainApp #alnumRightbar .right-card-programs{
+    display:block!important;visibility:visible!important;position:relative!important;
+    width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;
+    max-height:none!important;overflow:visible!important;contain:none!important;
+    flex:none!important;padding:12px!important;margin:0!important;
+  }
+  #mainApp #alnumRightbar .right-card-schedule .right-schedule{
+    display:grid!important;grid-template-columns:minmax(104px, .82fr) minmax(0,1.4fr)!important;
+    align-items:center!important;justify-content:stretch!important;gap:9px!important;
+    width:100%!important;height:auto!important;min-height:58px!important;
+    padding:10px!important;margin:8px 0!important;white-space:normal!important;
+    overflow:visible!important;
+  }
+  #mainApp #alnumRightbar .right-card-schedule .right-schedule>span{
+    display:flex!important;align-items:center!important;justify-content:center!important;
+    min-width:0!important;white-space:normal!important;text-align:center!important;
+    font-size:clamp(10px,2.9vw,12px)!important;line-height:1.3!important;
+  }
+  #mainApp #alnumRightbar .right-card-schedule .right-schedule>b{
+    display:block!important;min-width:0!important;white-space:normal!important;
+    overflow:visible!important;overflow-wrap:anywhere!important;word-break:normal!important;
+    font-size:clamp(11px,3.1vw,13px)!important;line-height:1.5!important;
+  }
+  #mainApp #alnumRightbar .right-card-programs .right-action{
+    display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+    width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;
+    gap:5px!important;padding:11px!important;margin:8px 0!important;
+    white-space:normal!important;overflow:visible!important;flex:none!important;
+  }
+  #mainApp #alnumRightbar .right-card-programs .right-action>span,
+  #mainApp #alnumRightbar .right-card-programs .right-action>b{
+    display:block!important;width:100%!important;min-width:0!important;
+    white-space:normal!important;overflow:visible!important;overflow-wrap:anywhere!important;
+    line-height:1.5!important;
+  }
+  #mainApp #alnumRightbar .right-card-programs .right-action>b{
+    font-size:clamp(11px,3.1vw,13px)!important;
+  }
+  #mainApp #alnumRightbar .right-card-schedule>h3,
+  #mainApp #alnumRightbar .right-card-programs>h3{
+    height:auto!important;min-height:42px!important;white-space:normal!important;
+    overflow:visible!important;line-height:1.4!important;
+  }
+}
+@media screen and (max-width:380px){
+  #mainApp #alnumRightbar .right-card-schedule .right-schedule{
+    grid-template-columns:minmax(94px,.8fr) minmax(0,1.35fr)!important;
+    gap:7px!important;padding:8px!important;
+  }
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
