@@ -8837,3 +8837,39 @@ html body #loginScreen #loginSubmit,html body #loginScreen .login-forgot{display
  }
 }
 </style>
+
+
+<style id="alnum-mobile-rightbar-scroll-v184">
+/* V184: panel HP berada langsung di body; jadikan seluruh isinya dapat digulir. */
+@media screen and (max-width:1000px){
+ body>#alnumRightbar.app-rightbar{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(340px,88vw)!important;max-width:88vw!important;
+  height:100vh!important;height:100dvh!important;max-height:100vh!important;max-height:100dvh!important;
+  display:flex!important;flex-direction:column!important;flex-wrap:nowrap!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;overscroll-behavior-y:contain!important;
+  touch-action:pan-y!important;box-sizing:border-box!important;
+  padding:12px!important;gap:10px!important;
+ }
+ body.right-panel-open>#alnumRightbar.app-rightbar{
+  visibility:visible!important;pointer-events:auto!important;
+  transform:translate3d(0,0,0)!important;
+ }
+ body:not(.right-panel-open)>#alnumRightbar.app-rightbar{
+  visibility:hidden!important;pointer-events:none!important;
+ }
+ body>#alnumRightbar.app-rightbar>.rightbar-mobile-head{position:sticky!important;top:0!important;z-index:5!important;flex:0 0 auto!important}
+ body>#alnumRightbar.app-rightbar>.right-card,
+ body>#alnumRightbar.app-rightbar>.right-card-schedule,
+ body>#alnumRightbar.app-rightbar>.right-card-programs,
+ body>#alnumRightbar.app-rightbar>.right-card-promotions{
+  position:relative!important;flex:0 0 auto!important;flex-shrink:0!important;
+  height:auto!important;min-height:0!important;max-height:none!important;
+  overflow:visible!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+ }
+ body>#alnumRightbar.app-rightbar .right-schedule,
+ body>#alnumRightbar.app-rightbar .right-action{flex-shrink:0!important;height:auto!important;max-height:none!important}
+}
+</style>
