@@ -1918,7 +1918,14 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
 <div class="dashboard-extra-hidden">
 <p class="sub dashboard-summary-label">Ringkasan aktivitas seluruh bidang usaha ALNUM CENTER.</p><div class="cards" id="dashCards"></div><div id="dashOwnerSummary"></div></div></section>
-<section id="kids" class="page"><h2>👧 ALNUM KIDS</h2><p class="sub">Administrasi siswa, tutor, pembelajaran, kehadiran, dan pembayaran.</p><div class="module-wa-inbox" style="margin:18px 0"><h3>Kotak Masuk WhatsApp</h3><p class="sub">Pesan dengan kata ALNUM KIDS atau kata kunci bimbel/pendaftaran akan diarahkan ke sini.</p><div class="tablewrap"><table><thead><tr><th>Waktu</th><th>Pengirim</th><th>Pesan</th><th>Sumber</th><th>Aksi</th></tr></thead><tbody id="kidsWhatsAppRows"></tbody></table></div></div><div id="kidsWhatsAppHistoryPanel" class="module-wa-history" style="margin:12px 0 22px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)"><h3>Riwayat WhatsApp ALNUM KIDS</h3><p class="sub">Pesan yang sudah diproses akan tersimpan di sini. Data siswa dan transaksi tetap aman jika riwayat pesan dihapus.</p><div class="tablewrap"><table><thead><tr><th>Waktu</th><th>Pengirim</th><th>Pesan</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="kidsWhatsAppHistoryPanelRows"><tr><td colspan="5" class="empty">Belum ada riwayat pesan.</td></tr></tbody></table></div></div><div class="actions"><button class="btn primary" onclick="addStudent()">+ Tambah Siswa</button><button class="btn" onclick="addTutor()">+ Tambah Tutor</button><button class="btn" onclick="addPayment()">+ Catat Pembayaran</button><button class="btn" onclick="printSection('kids')">Cetak</button></div><div class="cards" id="kidsStats"></div><div id="studentDataSection"><h3>🎒 Data Siswa</h3><div class="toolbar"><input class="search" id="kidSearch" placeholder="Cari nama siswa..." oninput="renderKids()"><select class="filter" id="kidMode" onchange="renderKids()"><option value="">Semua jenis belajar</option><option>Offline</option><option>Online</option><option>Hybrid</option></select></div><div class="tablewrap"><table><thead><tr><th>Nama Siswa</th><th>Program</th><th>Jenis</th><th>Orang Tua</th><th>WhatsApp</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="kidRows"></tbody></table></div></div><h3 style="margin-top:24px">Kartu Siswa dan Kartu Pembayaran</h3><p class="sub">Pilih siswa untuk melihat, mencetak, atau menyimpan kartu. Data kartu mengikuti biodata dan pembayaran siswa.</p><div class="toolbar"><input class="search" id="cardSearch" placeholder="Cari siswa untuk membuat kartu..." oninput="renderStudentCards()"></div><div class="grid" id="studentCardList"></div><h3>Program Belajar</h3><div class="grid" id="programTiles"></div><h3>📚 Kurikulum dan Materi Pembelajaran</h3>
+<section id="kids" class="page"><h2>👧 ALNUM KIDS</h2><p class="sub">Administrasi siswa, tutor, pembelajaran, kehadiran, dan pembayaran.</p>
+<section id="alnumCurriculumLibrary" class="alnum-curriculum-library" aria-label="Kurikulum dan materi ALNUM KIDS">
+ <div class="alnum-library-head"><div><span class="alnum-library-kicker">PUSAT KURIKULUM & BAHAN AJAR</span><h3>📚 Kurikulum dan Materi ALNUM KIDS</h3><p>Pilih program untuk melihat rencana pembelajaran 12 pekan, tujuan, kegiatan, dan evaluasi tutor.</p></div><button type="button" class="btn small" onclick="printSection('alnumCurriculumLibrary')">Cetak Kurikulum</button></div>
+ <div class="alnum-library-controls"><label>Program pembelajaran<select id="alnumLibraryProgram" onchange="renderAlnumCurriculumLibrary()"><option value="smart">ALNUM KIDS SMART · Pra-TK</option><option value="ceria">ALNUM KIDS CERIA · TK</option><option value="calistung">ALNUM KIDS CALISTUNG · TK/SD</option><option value="math">ALNUM KIDS MATH · SD–SMA</option><option value="english">ALNUM KIDS ENGLISH · SD–SMA</option></select></label><label>Semester<select id="alnumLibrarySemester" onchange="renderAlnumCurriculumLibrary()"><option value="1">Semester 1 · Pekan 1–12</option><option value="2">Semester 2 · Penguatan dan penerapan</option></select></label></div>
+ <div id="alnumCurriculumPlan" aria-live="polite"></div>
+ <p class="alnum-library-foot">Catatan: tutor menyesuaikan kecepatan dan tingkat kesulitan dengan kemampuan siswa. Kenaikan materi tidak hanya berdasarkan jumlah pertemuan.</p>
+</section>
+<div class="module-wa-inbox" style="margin:18px 0"><h3>Kotak Masuk WhatsApp</h3><p class="sub">Pesan dengan kata ALNUM KIDS atau kata kunci bimbel/pendaftaran akan diarahkan ke sini.</p><div class="tablewrap"><table><thead><tr><th>Waktu</th><th>Pengirim</th><th>Pesan</th><th>Sumber</th><th>Aksi</th></tr></thead><tbody id="kidsWhatsAppRows"></tbody></table></div></div><div id="kidsWhatsAppHistoryPanel" class="module-wa-history" style="margin:12px 0 22px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--card)"><h3>Riwayat WhatsApp ALNUM KIDS</h3><p class="sub">Pesan yang sudah diproses akan tersimpan di sini. Data siswa dan transaksi tetap aman jika riwayat pesan dihapus.</p><div class="tablewrap"><table><thead><tr><th>Waktu</th><th>Pengirim</th><th>Pesan</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="kidsWhatsAppHistoryPanelRows"><tr><td colspan="5" class="empty">Belum ada riwayat pesan.</td></tr></tbody></table></div></div><div class="actions"><button class="btn primary" onclick="addStudent()">+ Tambah Siswa</button><button class="btn" onclick="addTutor()">+ Tambah Tutor</button><button class="btn" onclick="addPayment()">+ Catat Pembayaran</button><button class="btn" onclick="printSection('kids')">Cetak</button></div><div class="cards" id="kidsStats"></div><div id="studentDataSection"><h3>🎒 Data Siswa</h3><div class="toolbar"><input class="search" id="kidSearch" placeholder="Cari nama siswa..." oninput="renderKids()"><select class="filter" id="kidMode" onchange="renderKids()"><option value="">Semua jenis belajar</option><option>Offline</option><option>Online</option><option>Hybrid</option></select></div><div class="tablewrap"><table><thead><tr><th>Nama Siswa</th><th>Program</th><th>Jenis</th><th>Orang Tua</th><th>WhatsApp</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="kidRows"></tbody></table></div></div><h3 style="margin-top:24px">Kartu Siswa dan Kartu Pembayaran</h3><p class="sub">Pilih siswa untuk melihat, mencetak, atau menyimpan kartu. Data kartu mengikuti biodata dan pembayaran siswa.</p><div class="toolbar"><input class="search" id="cardSearch" placeholder="Cari siswa untuk membuat kartu..." oninput="renderStudentCards()"></div><div class="grid" id="studentCardList"></div><h3>Program Belajar</h3><div class="grid" id="programTiles"></div><h3>📚 Kurikulum dan Materi Pembelajaran</h3>
 <p class="sub">Kurikulum berada di dalam modul ALNUM KIDS. Materi mingguan tetap tersusun otomatis untuk lima program.</p>
 <section id="alnum-home-curriculum" class="home-info-card alnum-home-curriculum" aria-label="Kurikulum Otomatis ALNUM KIDS">
 <div class="alnum-curriculum-heading"><div><span class="home-card-kicker">MATERI BELAJAR TERJADWAL</span><h3>📚 Kurikulum Otomatis ALNUM KIDS</h3><p class="sub">Materi berganti otomatis setiap minggu sesuai urutan pembelajaran masing-masing program.</p></div><div class="alnum-curriculum-week" id="alnumCurriculumWeek">Materi pekan ini</div></div>
@@ -8138,6 +8145,92 @@ body.alnum-login-active #mainApp{display:none!important}
     box-sizing:border-box!important;
   }
 }
+</style>
+<script id="alnum-curriculum-library-v1">
+(function(){
+const plans={
+smart:{title:'SMART · Fondasi belajar Pra-TK',goal:'Membangun rasa ingin tahu, kemandirian, motorik, bahasa awal, dan konsep dasar melalui permainan.',weeks:[
+['Diriku dan namaku','Mengenal nama, anggota tubuh, dan identitas diri.','Bernyanyi, menunjuk anggota tubuh, menyebut nama sendiri.'],
+['Warna di sekitar kita','Mengenali dan mencocokkan warna dasar.','Berburu warna pada benda, mengelompokkan kartu warna.'],
+['Bentuk dasar','Mengenal lingkaran, segitiga, dan persegi.','Mencocokkan bentuk dengan benda nyata dan permainan sortir.'],
+['Motorik halus','Menguatkan koordinasi tangan dan mata.','Meremas, menjumput, meronce ukuran besar, menempel.'],
+['Huruf A–E','Mengenali bentuk dan bunyi awal huruf.','Kartu huruf, lagu alfabet, mencocokkan gambar awal.'],
+['Huruf F–J','Mengenali huruf melalui gambar dan bunyi.','Permainan mencari huruf dan menebalkan bentuk besar.'],
+['Huruf K–O','Memperluas pengenalan huruf.','Kartu pasangan huruf dan permainan sebut bunyi.'],
+['Huruf P–Z','Mengenali huruf berikutnya secara bertahap.','Lagu alfabet, puzzle huruf, mencari huruf pada poster.'],
+['Angka 1–3','Menghubungkan lambang angka dengan jumlah.','Menghitung benda nyata satu per satu.'],
+['Angka 4–5','Mengenal jumlah dan urutan angka 1–5.','Memasangkan kartu angka dengan benda.'],
+['Angka 6–10','Menghitung benda sampai sepuluh sesuai kesiapan.','Menghitung balok, mainan, dan gambar.'],
+['Pengulangan dan unjuk karya','Menunjukkan kemampuan yang mulai berkembang.','Permainan pilihan anak, mewarnai, dan observasi tutor.']]},
+ceria:{title:'CERIA · Kesiapan belajar TK',goal:'Mengembangkan bahasa, pra-literasi, pra-numerasi, kreativitas, sosial-emosional, dan kesiapan sekolah.',weeks:[
+['Bahasa dan cerita','Menyimak cerita pendek dan menjawab pertanyaan sederhana.','Membaca nyaring, menyebut tokoh, menceritakan kembali.'],
+['Huruf dan bunyi','Mengenali huruf dan bunyi awal kata.','Kartu huruf, tebak bunyi awal, permainan nama benda.'],
+['Suku kata awal','Mengenal gabungan bunyi sederhana sesuai kesiapan.','Tepuk suku kata, kartu ba-bi-bu, ma-mi-mu.'],
+['Menulis awal','Melatih garis, pola, dan bentuk huruf.','Menebalkan garis, menyalin bentuk dan huruf pilihan.'],
+['Bilangan 1–10','Mengurutkan angka dan memasangkan jumlah benda.','Menghitung benda konkret dan permainan kartu angka.'],
+['Bilangan 11–20','Mengenal urutan bilangan sampai 20 sesuai kesiapan.','Melengkapi angka yang hilang dan menghitung benda.'],
+['Bentuk dan pola','Mengelompokkan bentuk dan melanjutkan pola.','Sortir bentuk, pola warna AB/ABC.'],
+['Penjumlahan konkret','Memahami penambahan melalui benda.','Menggabungkan dua kelompok benda kecil.'],
+['Pengurangan konkret','Memahami pengurangan melalui kegiatan mengambil.','Mengurangi benda dan menceritakan hasilnya.'],
+['Lingkungan dan kebiasaan','Mengenal keluarga, sekolah, dan hidup bersih.','Bercerita, mencocokkan gambar, praktik kebiasaan baik.'],
+['Sosial dan kreativitas','Berbagi, bergiliran, mengenali emosi, dan berkarya.','Permainan kelompok, menggambar, dan bercerita.'],
+['Kesiapan sekolah','Menguatkan fokus, instruksi, dan kemandirian.','Tugas sederhana berurutan dan evaluasi bermain.']]},
+calistung:{title:'CALISTUNG · Membaca, menulis, dan berhitung',goal:'Mengembangkan kemampuan literasi dan numerasi secara berurutan dari kemampuan awal siswa.',weeks:[
+['Pemetaan kemampuan awal','Mengetahui penguasaan huruf, bunyi, angka, dan motorik tulis.','Asesmen ringan individual tanpa memberi tekanan.'],
+['Huruf vokal','Mengenal a, i, u, e, o dan bunyinya.','Kartu huruf, memasangkan bunyi dan gambar.'],
+['Huruf konsonan','Mengenal konsonan dan bunyi huruf.','Kartu huruf, permainan bunyi awal, menyalin huruf.'],
+['Suku kata terbuka','Membaca ba-bi-bu, ca-ci-cu dan pola sejenis.','Merangkai kartu suku kata dan membaca bergantian.'],
+['Kata sederhana','Membaca kata yang dekat dengan kehidupan anak.','Kartu kata, memasangkan kata dengan gambar.'],
+['Kalimat sederhana','Membaca kalimat pendek dan memahami makna.','Membaca nyaring dan menjawab pertanyaan.'],
+['Menulis huruf dan kata','Menulis huruf, suku kata, dan kata dengan terbaca.','Menebalkan lalu menyalin secara mandiri.'],
+['Menulis kalimat','Menyusun dan menulis kalimat sederhana.','Melengkapi kata dan menulis kalimat dari gambar.'],
+['Bilangan dan nilai tempat','Mengenal angka dan nilai tempat sesuai jenjang.','Kartu angka, benda hitung, tabel nilai tempat.'],
+['Penjumlahan','Menggunakan strategi konkret dan simbol.','Benda hitung, garis bilangan, latihan bertahap.'],
+['Pengurangan','Memahami pengurangan dan hubungan dengan penjumlahan.','Benda konkret, gambar, dan soal sederhana.'],
+['Pemahaman bacaan dan soal cerita','Menggabungkan membaca, memahami, dan berhitung.','Teks pendek, soal cerita, evaluasi individual.']]},
+math:{title:'MATH · Matematika SD–SMA',goal:'Menguatkan pemahaman konsep, ketelitian, penalaran, dan pemecahan masalah sesuai kelas siswa.',weeks:[
+['Asesmen dan bilangan','Memetakan kemampuan prasyarat dan bilangan.','Latihan diagnostik sesuai jenjang SD/SMP/SMA.'],
+['Operasi hitung','Menguatkan operasi dasar dan sifat operasi.','Strategi hitung, latihan bertingkat, diskusi cara.'],
+['Pecahan dan desimal','Memahami representasi dan operasi pecahan sesuai jenjang.','Model gambar, garis bilangan, soal kontekstual.'],
+['Perbandingan dan persen','Menerapkan rasio, skala, dan persen sesuai jenjang.','Contoh belanja, resep, peta, dan data.'],
+['Pola dan aljabar','Mengenali pola, variabel, dan bentuk aljabar.','Menemukan pola dan menyederhanakan ekspresi.'],
+['Persamaan dan pertidaksamaan','Menyelesaikan persamaan sesuai tingkat sekolah.','Langkah penyelesaian dan pemeriksaan jawaban.'],
+['Geometri dan pengukuran','Memahami bangun, sudut, luas, volume, dan sifat ruang.','Gambar, alat ukur, dan soal penerapan.'],
+['Fungsi dan grafik','Membaca relasi, fungsi, dan grafik sesuai jenjang.','Tabel nilai, koordinat, dan interpretasi grafik.'],
+['Statistika','Mengumpulkan, membaca, dan menganalisis data.','Tabel, diagram, mean, median, dan modus.'],
+['Peluang dan penalaran','Memahami peluang dan strategi pemecahan masalah.','Percobaan sederhana dan soal kontekstual.'],
+['Latihan terpadu','Menghubungkan beberapa konsep dalam satu masalah.','Latihan campuran dan pembahasan strategi.'],
+['Evaluasi dan tindak lanjut','Mengukur penguasaan dan menentukan materi penguatan.','Tes singkat, refleksi, dan rencana belajar berikutnya.']]},
+english:{title:'ENGLISH · Bahasa Inggris SD–SMA',goal:'Mengembangkan kosakata, pemahaman, keberanian berbicara, membaca, dan menulis sesuai jenjang.',weeks:[
+['Greetings and introduction','Menggunakan sapaan dan memperkenalkan diri.','Dialog hello, good morning, name, and how are you.'],
+['Numbers, colors, and classroom','Menggunakan kosakata dasar sesuai jenjang.','Flashcards, instruksi kelas, tanya jawab.'],
+['Family and daily activities','Mendeskripsikan keluarga dan rutinitas.','Kosakata, kalimat sederhana, percakapan.'],
+['Things and descriptions','Mendeskripsikan benda, orang, dan tempat.','Adjectives, this/that, latihan deskripsi.'],
+['Present tense','Menggunakan simple present sesuai tingkat.','Kalimat positif, negatif, tanya, dan kebiasaan.'],
+['Questions and conversations','Menyusun pertanyaan dan merespons percakapan.','Question words dan role-play.'],
+['Past experiences','Mengenali dan menggunakan bentuk lampau sesuai jenjang.','Cerita pengalaman dan latihan kata kerja.'],
+['Reading comprehension','Memahami teks sesuai tingkat kesulitan.','Mencari ide pokok, informasi rinci, kosakata.'],
+['Grammar in context','Menggunakan tata bahasa dalam konteks.','Latihan struktur kalimat dan koreksi bersama.'],
+['Speaking and presentation','Menyampaikan informasi secara lisan.','Dialog, deskripsi, dan presentasi singkat.'],
+['Writing practice','Menulis kalimat atau paragraf sesuai jenjang.','Menyusun kerangka dan menulis teks pendek.'],
+['Review and assessment','Mengintegrasikan listening, speaking, reading, writing.','Unjuk kerja, latihan terpadu, dan umpan balik.']]}
+};
+window.renderAlnumCurriculumLibrary=function(){
+ const program=document.getElementById('alnumLibraryProgram');const semester=document.getElementById('alnumLibrarySemester');const host=document.getElementById('alnumCurriculumPlan');if(!program||!semester||!host)return;
+ const p=plans[program.value]||plans.smart;const sem=semester.value;const start=sem==='1'?0:0;
+ const rows=p.weeks.map((w,i)=>{const no=i+1;const label=sem==='1'?'Pekan '+no:'Pekan '+no+' · Penguatan';return '<article class="alnum-plan-week"><div class="alnum-plan-week-no">'+label+'</div><div><h4>'+w[0]+'</h4><p><b>Tujuan:</b> '+w[1]+'</p><p><b>Kegiatan:</b> '+w[2]+'</p><p><b>Evaluasi tutor:</b> Amati partisipasi, pemahaman, kemandirian, dan hasil latihan siswa.</p></div></article>';}).join('');
+ host.innerHTML='<div class="alnum-plan-intro"><h4>'+p.title+'</h4><p>'+p.goal+'</p><span>12 pekan pembelajaran · Materi disesuaikan dengan kemampuan siswa</span></div><div class="alnum-plan-weeks">'+rows+'</div>';
+};
+document.addEventListener('DOMContentLoaded',function(){window.renderAlnumCurriculumLibrary();});
+})();
+</script>
+<style id="alnum-curriculum-library-style">
+.alnum-curriculum-library{margin:18px 0 24px;padding:16px;border:1px solid #cbdcf2;border-top:5px solid #2563eb;border-radius:16px;background:linear-gradient(145deg,#f0f7ff,#fff 70%);box-shadow:0 5px 18px #1e3a8a10}
+.alnum-library-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}.alnum-library-kicker{font-size:10px;font-weight:900;letter-spacing:1px;color:#2563eb}.alnum-library-head h3{margin:5px 0;color:#123b70}.alnum-library-head p,.alnum-plan-intro p{margin:4px 0;color:#52647e;font-size:13px;line-height:1.5}
+.alnum-library-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}.alnum-library-controls label{display:grid;gap:5px;font-size:12px;font-weight:800;color:#334b6b}.alnum-library-controls select{width:100%;padding:10px;border:1px solid #bfd0e5;border-radius:9px;background:#fff;font:inherit}
+.alnum-plan-intro{padding:13px;border-radius:12px;background:#e7f0ff;border:1px solid #c9dcf8}.alnum-plan-intro h4{margin:0 0 5px;color:#17458f}.alnum-plan-intro span{display:inline-block;margin-top:7px;font-size:11px;font-weight:800;color:#1d4ed8}
+.alnum-plan-weeks{display:grid;gap:8px;margin-top:12px}.alnum-plan-week{display:grid;grid-template-columns:105px minmax(0,1fr);gap:12px;padding:12px;border:1px solid #dbe5f1;border-radius:11px;background:#fff}.alnum-plan-week-no{font-size:12px;font-weight:900;color:#1d4ed8}.alnum-plan-week h4{margin:0 0 5px;color:#1e3a5f;font-size:14px}.alnum-plan-week p{margin:4px 0;font-size:12px;line-height:1.5;color:#475569}.alnum-library-foot{margin:12px 0 0;font-size:11px;line-height:1.5;color:#64748b}
+@media(max-width:600px){.alnum-library-controls{grid-template-columns:1fr}.alnum-plan-week{grid-template-columns:1fr;gap:5px}.alnum-curriculum-library{padding:12px}}
 </style>
 </body>
 </html>
