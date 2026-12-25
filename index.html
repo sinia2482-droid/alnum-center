@@ -3837,11 +3837,11 @@ async function loadAlnumWhatsAppMessages(){
   if(error)throw error;
   const rows=data||[];
   const routedCount=routeAlnumWhatsAppMessages(rows);
-  const stats=document.getElementById('waStats');if(stats)stats.innerHTML=[['Jumlah pesan ditampilkan',rows.length],['Pesan baru',rows.filter(x=>(x.status||'Pesan Baru')==='Pesan Baru').length]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
+  const mediaFailures=rows.filter(x=>!!x.media_error).length;const stats=document.getElementById('waStats');if(stats)stats.innerHTML=[['Jumlah pesan ditampilkan',rows.length],['Pesan baru',rows.filter(x=>(x.status||'Pesan Baru')==='Pesan Baru').length],['Media berhasil tersimpan',rows.filter(x=>!!x.media&&!!x.media.path).length],['Media gagal disimpan',mediaFailures]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');
   if(body)body.innerHTML='';
   renderWhatsAppModuleOrders();
   renderDashboard(); // Perbarui badge Dashboard setiap kali pesan WhatsApp diperiksa.
-  waInboxStatus('Berhasil memuat '+rows.length+' pesan terakhir. '+(routedCount?routedCount+' pesan/media baru diproses ke modul dan galeri.':'Pesan modul sudah diperiksa.'));
+  waInboxStatus('Berhasil memuat '+rows.length+' pesan terakhir. '+(routedCount?routedCount+' pesan/media baru diproses ke modul dan galeri.':'Pesan modul sudah diperiksa.')+(mediaFailures?' '+mediaFailures+' media gagal disimpan; periksa token/izin/ukuran file di Supabase.':''),mediaFailures>0);
  }catch(err){waInboxStatus('Gagal memuat pesan: '+(err.message||'periksa izin tabel Supabase.'),true);}
 }
 function startAlnumWhatsAppPolling(){if(alnumWhatsAppPollTimer)clearInterval(alnumWhatsAppPollTimer);loadAlnumWhatsAppMessages();alnumWhatsAppPollTimer=setInterval(()=>{loadAlnumWhatsAppMessages()},20000)}
