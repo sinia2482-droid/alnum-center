@@ -2661,6 +2661,36 @@ async function loginAlnum(){
  }
 }
 window.loginAlnum=loginAlnum;
+/* V165: jalur sentuh cadangan pada fase capture. Dipakai hanya bila sentuhan jatuh pada area tombol login tetapi elemen lain menutupinya. */
+(function(){
+ if(window.__alnumLoginTouchCapture165)return;
+ window.__alnumLoginTouchCapture165=true;
+ var lastRun=0;
+ function routeLoginTouch(event){
+  var login=document.getElementById('loginScreen');
+  var button=document.getElementById('loginSubmit');
+  if(!login||!button||getComputedStyle(login).display==='none'||getComputedStyle(login).visibility==='hidden')return;
+  var x=event.clientX,y=event.clientY;
+  if(typeof x!=='number'||typeof y!=='number')return;
+  var rect=button.getBoundingClientRect();
+  if(x<rect.left||x>rect.right||y<rect.top||y>rect.bottom)return;
+  var now=Date.now();
+  if(now-lastRun<1200)return;
+  lastRun=now;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  button.style.outline='3px solid #f59e0b';
+  button.textContent='⏳ Memeriksa akun...';
+  if(typeof window.loginAlnum==='function')window.loginAlnum();
+  else showLoginError('Fungsi login belum siap. Muat ulang halaman.');
+ }
+ document.addEventListener('pointerdown',routeLoginTouch,true);
+ document.addEventListener('touchstart',function(e){
+  var t=e.touches&&e.touches[0];if(!t)return;
+  routeLoginTouch({clientX:t.clientX,clientY:t.clientY,preventDefault:function(){},stopImmediatePropagation:function(){}});
+ },{capture:true,passive:true});
+})();
+
 async function logoutAlnum(){if(supabaseClient) await supabaseClient.auth.signOut();document.getElementById('mainApp').style.display='none';document.getElementById('loginScreen').style.display='flex';document.getElementById('loginPass').value='';}
 async function requestAlnumPasswordReset(){
  const email=document.getElementById('loginUser').value.trim();
