@@ -1144,10 +1144,13 @@ html:not(.alnum-auth-booting) #mainApp{opacity:1}
 /* Pengaman tambahan tetap dipertahankan untuk sesi yang memerlukan pemeriksaan. */
 window.setTimeout(function(){
  if(document.documentElement.classList.contains('alnum-auth-booting')){
-  document.documentElement.classList.remove('alnum-auth-booting');
-  if(document.body)document.body.classList.remove('alnum-auth-booting');
   var login=document.getElementById('loginScreen');
   var app=document.getElementById('mainApp');
+  /* Jika sesi sudah valid dan sinkronisasi Beranda sedang berjalan, jangan buka layar lebih awal.
+     Ini mencegah Beranda terlihat sebelum data cloud selesai dirender. */
+  if(document.body&&document.body.classList.contains('alnum-authenticated')&&app&&getComputedStyle(app).display!=='none')return;
+  document.documentElement.classList.remove('alnum-auth-booting');
+  if(document.body)document.body.classList.remove('alnum-auth-booting');
   if(login&&(!app||getComputedStyle(app).display==='none'))login.style.display='flex';
  }
 },2500);
