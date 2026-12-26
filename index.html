@@ -4321,7 +4321,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=212',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=213',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -5480,7 +5480,7 @@ body.alnum-login-active #mainApp{display:none!important}
   if(!t&&!x&&!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   if(t)setOpen(!document.body.classList.contains('right-panel-open'));else setOpen(false);
  }
- function bindShortcuts(){const root=document.getElementById('mainApp');if(!root)return;root.querySelectorAll('.home-shortcut-row button[data-alnum-action]').forEach(el=>{el.onclick=function(e){e.preventDefault();e.stopPropagation();const a=el.getAttribute('data-alnum-action');if(a==='dashboard'){showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}else if(a==='activities'){showPage('dashboard');window.setTimeout(()=>{const n=document.getElementById('homeActivities');if(n)n.scrollIntoView({behavior:'smooth',block:'center'});},150);}else if(a==='notifications')showPage('notifications');else if(a==='announcements')showPage('announcements');};});}
+ function bindShortcuts(){/* Navigasi cepat ditangani satu pengarah global V213; tidak memasang onclick kedua. */}
  function init(){place();document.addEventListener('click',onClick,true);bindShortcuts();window.toggleAlnumRightbar=()=>setOpen(!document.body.classList.contains('right-panel-open'));window.closeAlnumRightbar=()=>setOpen(false);window.addEventListener('resize',()=>{place();if(!mobile())setOpen(false)},{passive:true});window.addEventListener('pageshow',place);document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
@@ -9866,6 +9866,42 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 })();
 </script>
 
+<script id="alnum-v213-single-action-recovery">
+(function(){
+ if(window.__alnumV213ActionRecovery)return;
+ window.__alnumV213ActionRecovery=true;
+ function byId(id){return document.getElementById(id);}
+ function revealActivities(){
+  if(typeof window.showPage==='function')window.showPage('dashboard');
+  var feed=byId('socialFeed')||byId('feedComposer');
+  var wrap=feed&&feed.closest('.dashboard-extra-hidden');
+  if(wrap)wrap.style.setProperty('display','block','important');
+  if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();
+  window.setTimeout(function(){var current=byId('socialFeed')||byId('feedComposer');if(current)current.scrollIntoView({behavior:'smooth',block:'start'});},180);
+ }
+ window.alnumOpenActivities=revealActivities;
+ window.alnumOpenDashboard=function(){if(typeof window.showPage==='function')window.showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});};
+ window.alnumOpenNotifications=function(){if(typeof window.showPage==='function')window.showPage('notifications');};
+ window.alnumOpenAnnouncements=function(){if(typeof window.showPage==='function')window.showPage('announcements');};
+ window.toggleAlnumLearningCenter=window.toggleAlnumLearningCenter||function(){
+  var panel=byId('alnumCurriculumLibrary'),button=byId('alnumOpenLearningCenter');
+  if(!panel){alert('Pusat Belajar belum siap dimuat. Muat ulang aplikasi.');return;}
+  var opening=panel.hidden||getComputedStyle(panel).display==='none';panel.hidden=!opening;
+  if(button)button.textContent=opening?'✖ Tutup Pusat Belajar':'📚 Buka Pusat Belajar';
+  if(opening){if(typeof window.renderAlnumCurriculumLibrary==='function')window.renderAlnumCurriculumLibrary();setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'start'});},80);}
+ };
+ document.addEventListener('click',function(e){
+  var shortcut=e.target&&e.target.closest?e.target.closest('#mainApp .home-shortcut-row button[data-alnum-action]'):null;
+  if(!shortcut)return;
+  e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();
+  var action=shortcut.getAttribute('data-alnum-action');
+  if(action==='dashboard')window.alnumOpenDashboard();
+  else if(action==='activities')revealActivities();
+  else if(action==='notifications')window.alnumOpenNotifications();
+  else if(action==='announcements')window.alnumOpenAnnouncements();
+ },true);
+})();
+</script>
 <script id="alnum-v212-interaction-recovery">
 (function(){
  function byId(id){return document.getElementById(id);}
