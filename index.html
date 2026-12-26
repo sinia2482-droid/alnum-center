@@ -1978,6 +1978,40 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
  #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:clamp(6px,1.8vw,8px)!important;line-height:9px!important;letter-spacing:-.25px!important}
 }
 </style>
+<style id="alnum-four-nav-final-polish-v229">
+/* Empat navigasi utama: empat kolom seimbang, tanpa ruang kosong. */
+#mainApp>header.brand-header>.home-shortcut-row{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ grid-auto-columns:auto!important;
+ width:100%!important;
+ max-width:100%!important;
+ gap:6px!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ min-width:0!important;width:100%!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ box-sizing:border-box!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button b{
+ display:block!important;white-space:nowrap!important;text-align:center!important;
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header>.home-shortcut-row{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:4px!important;padding-left:5px!important;padding-right:5px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{
+  min-height:40px!important;height:40px!important;padding:3px 1px!important;
+  flex-direction:column!important;gap:1px!important;border-radius:7px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:16px!important;line-height:18px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{
+  font-size:clamp(8px,2.1vw,10px)!important;line-height:11px!important;
+ }
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
@@ -5072,7 +5106,7 @@ body.alnum-login-active #mainApp{display:none!important}
   row.style.setProperty('visibility','visible','important');
   row.style.setProperty('opacity','1','important');
   row.style.setProperty('width','100%','important');
-  row.style.setProperty('grid-template-columns','repeat(5,minmax(0,1fr))','important');
+  row.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');
   row.style.setProperty('position','absolute','important');
   row.style.setProperty('top','auto','important');
   row.style.setProperty('z-index','20','important');
