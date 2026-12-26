@@ -11426,5 +11426,32 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 }
 </style>
 
+<style id="alnum-mobile-header-layout-fix-v245">
+/* V245: override final khusus HP untuk mencegah aturan header lama saling bertabrakan. */
+@media screen and (max-width:800px){
+ #mainApp>header.brand-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:9px!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:10px 10px 11px!important;overflow:visible!important;position:relative!important;inset:auto!important;transform:none!important}
+ #mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:38px 48px minmax(0,1fr) auto!important;grid-template-areas:"menu logo identity panel"!important;grid-auto-flow:row!important;align-items:center!important;justify-content:stretch!important;gap:7px!important;width:100%!important;height:auto!important;min-height:48px!important;margin:0!important;padding:0!important;position:relative!important;inset:auto!important;transform:none!important;float:none!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-area:menu!important;position:static!important;inset:auto!important;transform:none!important;width:36px!important;min-width:36px!important;height:40px!important;margin:0!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-area:logo!important;position:static!important;inset:auto!important;transform:none!important;width:46px!important;min-width:46px!important;height:46px!important;flex:none!important;margin:0!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-area:identity!important;display:flex!important;position:static!important;inset:auto!important;transform:none!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;width:100%!important;min-width:0!important;min-height:46px!important;margin:0!important;padding:0!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{display:block!important;width:100%!important;margin:0!important;font-size:clamp(14px,3.8vw,21px)!important;line-height:1.15!important;white-space:nowrap!important;letter-spacing:0!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy p{display:block!important;margin:4px 0 0!important;font-size:clamp(8px,2.15vw,11px)!important;line-height:1.25!important;white-space:normal!important}
+ #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{grid-area:panel!important;display:inline-flex!important;position:static!important;inset:auto!important;transform:none!important;align-items:center!important;justify-content:center!important;justify-self:end!important;min-width:0!important;margin:0!important;padding:7px 8px!important;font-size:10px!important;white-space:nowrap!important}
+ #mainApp>header.brand-header>.home-shortcut-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row!important;align-items:stretch!important;justify-content:stretch!important;gap:5px!important;width:100%!important;max-width:100%!important;min-width:0!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;position:relative!important;inset:auto!important;transform:none!important;float:none!important;background:transparent!important;overflow:visible!important;box-sizing:border-box!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{display:flex!important;flex:initial!important;flex-direction:column!important;position:static!important;inset:auto!important;top:auto!important;right:auto!important;bottom:auto!important;left:auto!important;transform:none!important;float:none!important;grid-area:auto!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:100%!important;min-width:0!important;max-width:none!important;height:54px!important;min-height:54px!important;margin:0!important;padding:4px 2px!important;box-sizing:border-box!important;border:1px solid rgba(255,255,255,.3)!important;border-radius:9px!important;background:rgba(255,255,255,.13)!important;color:#fff!important;text-decoration:none!important;white-space:normal!important;overflow:hidden!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button span,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item span{display:block!important;font-size:18px!important;line-height:20px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;font-size:clamp(7px,1.85vw,10px)!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important;text-align:center!important}
+}
+@media screen and (max-width:380px){
+ #mainApp>header.brand-header{padding-left:6px!important;padding-right:6px!important}
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:32px 40px minmax(0,1fr) auto!important;gap:5px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{width:30px!important;min-width:30px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:39px!important;min-width:39px!important;height:39px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{gap:3px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{height:51px!important;min-height:51px!important;padding:3px 1px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:7px!important}
+}
+</style>
+
 </body>
 </html>
