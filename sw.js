@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alnum-center-v261-header-five-nav';
+const CACHE_NAME = 'alnum-center-v262-header-five-nav';
 const APP_SHELL=['./','./public.html','./index.html','./kids-online.html','./shop.html','./digital.html','./nutrition.html','./mitra.html','./manifest.json','./icon-192.png?v=7','./icon-512.svg?v=1','./icon.svg?v=220'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
