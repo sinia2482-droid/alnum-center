@@ -2335,7 +2335,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
-   <div class="brand-identity-stack"><div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div><a class="public-nav-item" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Halaman Publik"><span>🌐</span><b>Halaman Publik</b></a></div>
+   <div class="brand-identity-stack"><div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div></div>
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar • Berkembang • Bersama</p></div>
    <button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
   </div>
@@ -2344,6 +2344,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
    <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
    <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
    <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
+   <a class="public-nav-item" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik ALNUM CENTER"><span>🌐</span><b>Halaman Publik</b></a>
   </nav>
  </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar, Berkembang Bersama</small></div><nav id="nav">
@@ -4231,6 +4232,29 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 }
 </style>
 
+
+<style id="alnum-public-nav-icon-v252">
+/* V252: Halaman Publik menjadi tombol navigasi kelima, lengkap dengan ikon globe. */
+#mainApp>header.brand-header>.brand-top-row>.brand-identity-stack{display:block!important;grid-column:2!important;grid-row:1!important;width:54px!important;height:54px!important;}
+#mainApp>header.brand-header>.brand-identity-stack>.brand-logo-wrap{width:54px!important;height:54px!important;}
+#mainApp>header.brand-header>.home-shortcut-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;}
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{
+ display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:2px!important;position:static!important;top:auto!important;left:auto!important;
+ width:100%!important;height:44px!important;min-height:44px!important;margin:0!important;padding:3px 1px!important;
+ border:1px solid rgba(255,255,255,.28)!important;border-radius:8px!important;
+ background:rgba(255,255,255,.14)!important;color:#fff!important;text-decoration:none!important;
+ box-sizing:border-box!important;overflow:hidden!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item>span{display:block!important;font-size:17px!important;line-height:19px!important;}
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item>b{display:block!important;color:#fff!important;font-size:clamp(7px,1.25vw,11px)!important;line-height:1.1!important;white-space:nowrap!important;}
+@media(max-width:520px){
+ #mainApp>header.brand-header>.home-shortcut-row{gap:3px!important;}
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{height:46px!important;min-height:46px!important;}
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item>span{font-size:16px!important;line-height:18px!important;}
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item>b{font-size:clamp(6px,1.9vw,9px)!important;}
+}
+</style>
 </body></html>');
  w.document.close();
  w.focus();
