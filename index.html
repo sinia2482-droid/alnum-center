@@ -9468,3 +9468,58 @@ html.alnum-auth-checking body::after{
 })();
 </script>
 
+
+<!-- ALNUM LOGIN LAYER + DELEGATED TOUCH REPAIR 20261226 -->
+<style id="alnum-login-layer-delegated-fix">
+html body #loginScreen{
+ position:fixed!important;inset:0!important;width:100vw!important;height:100dvh!important;
+ min-height:100dvh!important;z-index:2147483647!important;isolation:isolate!important;
+ pointer-events:auto!important;
+}
+html body #loginScreen .login-card{position:relative!important;z-index:2!important;pointer-events:auto!important}
+html body #loginScreen .login-card .form,
+html body #loginScreen .login-card input,
+html body #loginScreen .login-card button{
+ position:relative!important;z-index:3!important;pointer-events:auto!important;touch-action:manipulation!important;
+}
+html body #loginScreen:before,html body #loginScreen:after{pointer-events:none!important}
+</style>
+<script id="alnum-login-delegated-touch-fix">
+(function(){
+ if(window.__alnumDelegatedLoginInstalled)return;
+ window.__alnumDelegatedLoginInstalled=true;
+ document.addEventListener('click',function(event){
+  var target=event.target;
+  var button=target&&target.closest?target.closest('#loginScreen #loginSubmit'):null;
+  if(!button)return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  if(button.dataset.alnumDelegatedBusy==='1')return;
+  button.dataset.alnumDelegatedBusy='1';
+  Promise.resolve().then(async function(){
+   var emailNode=document.getElementById('loginUser'),passNode=document.getElementById('loginPass');
+   var errorNode=document.getElementById('loginError');
+   function fail(message){if(errorNode){errorNode.textContent=message;errorNode.style.display='block';}}
+   var email=emailNode?emailNode.value.trim():'',password=passNode?passNode.value:'';
+   if(!email||!password){fail('Masukkan email dan password pengelola.');return;}
+   button.disabled=true;button.textContent='⏳ Menghubungkan...';
+   try{
+    var n=0;
+    while((!window.supabase||!window.supabase.createClient)&&n++<40)await new Promise(function(resolve){setTimeout(resolve,250);});
+    if(!window.supabase||!window.supabase.createClient)throw new Error('Layanan login belum termuat. Periksa koneksi internet lalu muat ulang halaman.');
+    var client=window.__alnumLoginRepairClient;
+    if(!client)client=window.__alnumLoginRepairClient=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    button.textContent='⏳ Memeriksa akun...';
+    var timer;
+    var response=await Promise.race([client.auth.signInWithPassword({email:email,password:password}),new Promise(function(_,reject){timer=setTimeout(function(){reject(new Error('Koneksi login melewati batas waktu. Coba periksa internet.'));},20000);})]);
+    clearTimeout(timer);
+    if(response.error)throw response.error;
+    if(!response.data||!response.data.session)throw new Error('Sesi login tidak diterima. Periksa akun pengelola.');
+    if(typeof window.showAlnumAuthenticatedApp==='function')window.showAlnumAuthenticatedApp(response.data.session);
+    else throw new Error('Halaman Beranda belum siap dimuat. Muat ulang aplikasi.');
+   }catch(error){console.error('ALNUM delegated login:',error);fail('Login belum berhasil: '+(error&&error.message?error.message:'Terjadi kendala.'));}
+   finally{button.disabled=false;button.textContent='🔐 Masuk ke Dashboard';button.dataset.alnumDelegatedBusy='0';}
+  });
+ },true);
+})();
+</script>
