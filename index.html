@@ -3171,6 +3171,35 @@ function renderAlnumTrendChart(){
   window.showPage=wrapped;
  }
 })();
+async function loadAlnumPartnerApplications(){
+ const table=document.getElementById('alnumPartnerPendingRows');
+ if(!table||!supabaseClient||!alnumCloudUser)return;
+ try{
+  const result=await supabaseClient.from('alnum_partner_applications').select('id,unit,business_name,owner_name,whatsapp,region,category,details,status,created_at').eq('status','pending').order('created_at',{ascending:false}).limit(100);
+  if(result.error)throw result.error;
+  const rows=Array.isArray(result.data)?result.data:[];
+  if(!rows.length)return;
+  const labels={shop:'ALNUM SHOP',digital:'ALNUM DIGITAL',nutrition:'ALNUM NUTRITION'};
+  const html=rows.map(function(x){
+   const detail=JSON.stringify(x.details||{});
+   return '<tr><td><b>'+safe(labels[x.unit]||x.unit)+'</b></td><td>'+safe(x.business_name)+'<br><small>'+safe(x.owner_name)+'</small></td><td>'+safe(x.whatsapp)+' · '+safe(x.region||'-')+'<br><small>'+safe(x.category||'-')+' · '+safe(detail)+'</small></td><td>'+statusTag('Menunggu Verifikasi')+'</td><td><button class="btn small primary" onclick="reviewAlnumPartnerApplication(\''+safe(x.id)+'\',\'approved\')">Setujui</button> <button class="btn small" onclick="reviewAlnumPartnerApplication(\''+safe(x.id)+'\',\'rejected\')">Tolak</button></td></tr>';
+  }).join('');
+  table.innerHTML+=html;
+ }catch(err){console.warn('Pengajuan mitra online belum dapat dimuat:',err);}
+}
+async function reviewAlnumPartnerApplication(applicationId,nextStatus){
+ if(!supabaseClient||!alnumCloudUser)return alert('Silakan login sebagai pengelola ALNUM CENTER.');
+ if(!['approved','rejected'].includes(nextStatus))return;
+ const label=nextStatus==='approved'?'menyetujui':'menolak';
+ if(!confirm('Anda akan '+label+' pengajuan mitra ini. Lanjutkan?'))return;
+ try{
+  const result=await supabaseClient.from('alnum_partner_applications').update({status:nextStatus,reviewed_at:new Date().toISOString(),reviewed_by:alnumCloudUser.id}).eq('id',applicationId).eq('status','pending').select('id').maybeSingle();
+  if(result.error)throw result.error;
+  if(!result.data)return alert('Pengajuan tidak berubah. Pastikan akun Anda terdaftar sebagai pengelola ALNUM.');
+  alert(nextStatus==='approved'?'Pengajuan disetujui. Lanjutkan verifikasi detail di modul terkait.':'Pengajuan ditolak.');
+  renderAlnumPartnerPipeline();
+ }catch(err){alert('Status belum berubah: '+(err.message||'periksa izin admin dan database.'));}
+}
 function renderAlnumPartnerPipeline(){
   const stores=Array.isArray(DB.merchantStores)?DB.merchantStores:[];
   const digital=Array.isArray(DB.digitalPartners)?DB.digitalPartners:[];
@@ -3197,6 +3226,7 @@ function renderAlnumPartnerPipeline(){
   pendingProducts.forEach(x=>rows.push({unit:'NUTRITION · PRODUK',name:x.name||'Produk tanpa nama',info:(x.partnerName||'Mitra belum tercantum')+' · '+(x.registration||'Nomor izin belum diisi'),status:x.status,go:'nutrition'}));
   const table=document.getElementById('alnumPartnerPendingRows');
   if(table)table.innerHTML=rows.length?rows.map(x=>'<tr><td><b>'+safe(x.unit)+'</b></td><td>'+safe(x.name)+'</td><td>'+safe(x.info)+'</td><td>'+statusTag(x.status)+'</td><td><button class="btn small primary" onclick="showPage(\''+x.go+'\')">Periksa →</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">Tidak ada pengajuan yang menunggu pemeriksaan.</td></tr>';
+  loadAlnumPartnerApplications();
 }
 function renderDashboard(){
   renderAlnumRightPanelInfo();
