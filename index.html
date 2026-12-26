@@ -3231,7 +3231,7 @@ function backupData(){let blob=new Blob([JSON.stringify(DB,null,2)],{type:'appli
     const keys=[];
     if(clean(item.id))keys.push('id:'+String(item.id));
     for(const field of ['sourceWhatsAppId','remote_id','orderNo','no pesanan'])if(clean(item[field]))keys.push(field+':'+String(item[field]));
-    if(table==='students'){const n=norm(item.name||item.nama||item.nama_murid||item.student_name||item.full_name);if(n)keys.push('student:'+n);}
+    /* Nama siswa bukan kunci unik: hindari penggabungan siswa berbeda hanya karena namanya sama. */
     if(!keys.length)keys.push('json:'+JSON.stringify(item,Object.keys(item).sort()));
     return keys;
    };
@@ -3966,7 +3966,7 @@ function mergeAlnumLocalAndCloud(cloudData,localData){
  const rowKeys=(table,row)=>{
   const keys=[];
   if(clean(row.id))keys.push('id:'+String(row.id));
-  if(table==='students'){const name=norm(row.name||row.nama||row.nama_murid||row.student_name||row.full_name);if(name)keys.push('student:'+name);}
+  /* Nama siswa bukan kunci unik: saudara/kembar dapat memiliki nama sama. Gunakan ID atau ID sumber WhatsApp saja. */
   for(const field of ['sourceWhatsAppId','remote_id','orderNo','no pesanan'])if(clean(row[field]))keys.push(field+':'+String(row[field]));
   if(!keys.length)keys.push('json:'+JSON.stringify(row,Object.keys(row).sort()));
   return keys;
