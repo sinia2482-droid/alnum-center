@@ -4509,7 +4509,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=241',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=242',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -10327,6 +10327,50 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 }
 </style>
 <!-- V241: seluruh tambahan CSS dipindahkan kembali ke dalam dokumen HTML. -->
+
+
+<style id="alnum-header-position-v242">
+/* V242: tombol Panel kanan tetap di baris identitas; Halaman Publik berada di baris lima ikon. */
+#mainApp>header.brand-header>.brand-top-row{
+ display:grid!important;
+ grid-template-columns:40px 66px minmax(0,1fr) auto!important;
+ grid-template-areas:"menu logo identity panel"!important;
+ align-items:center!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-area:menu!important;justify-self:start!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-area:logo!important;justify-self:center!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-area:identity!important;min-width:0!important}
+#mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{
+ grid-area:panel!important;justify-self:end!important;align-self:center!important;
+ margin:0!important;position:relative!important;inset:auto!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;align-items:stretch!important;justify-content:stretch!important;
+ width:100%!important;margin:0!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button,
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{
+ min-width:0!important;width:100%!important;justify-self:stretch!important;
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header>.brand-top-row{
+  grid-template-columns:34px 50px minmax(0,1fr) auto!important;
+  grid-template-areas:"menu logo identity panel"!important;gap:6px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{
+  justify-self:end!important;align-self:center!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row{
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;
+ }
+}
+@media(max-width:360px){
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:32px 46px minmax(0,1fr) auto!important;gap:5px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{gap:2px!important}
+}
+</style>
+<!-- V242: posisi panel kanan dan lima ikon navigasi ditegaskan. -->
 
 </body>
 </html>
