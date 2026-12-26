@@ -61,4 +61,12 @@ document.getElementById('nutritionPartnerForm').addEventListener('submit',async 
  try{const c=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');const {error}=await c.from('alnum_partner_applications').insert(row);if(error)throw error;note.textContent='Pendaftaran terkirim dan menunggu verifikasi ALNUM CENTER. Kami akan menghubungi nomor WhatsApp Anda.';note.style.color='#166534';f.reset();btn.textContent='PENDAFTARAN TERKIRIM';}
  catch(err){const msg=['PENDAFTARAN MITRA ALNUM NUTRITION','Nama usaha: '+row.business_name,'Penanggung jawab: '+row.owner_name,'WhatsApp: '+row.whatsapp,'Wilayah: '+row.region,'Jenis mitra: '+details.partner_type,'Legalitas: '+details.license,'Produk: '+details.products,'Tautan bukti/katalog: '+(details.proof_url||'-')].join('\\n');note.textContent='Pencatatan online belum tersedia. Tekan tombol untuk meneruskan pendaftaran melalui WhatsApp.';btn.disabled=false;btn.textContent='LANJUTKAN VIA WHATSAPP';btn.onclick=ev=>{ev.preventDefault();location.href='https://wa.me/6285242684224?text='+encodeURIComponent(msg);};}
 });
-</script></body></html>
+</script>
+<style id="alnum-nutrition-whatsapp-cta-style">
+#alnum-nutrition-whatsapp-cta{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;justify-content:center;gap:9px;max-width:calc(100vw - 32px);padding:14px 18px;border-radius:999px;background:#16845b;color:#fff;text-decoration:none;font:800 13px/1.2 Arial,sans-serif;box-shadow:0 9px 28px rgba(8,35,72,.28);border:2px solid rgba(255,255,255,.9);transition:transform .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}
+#alnum-nutrition-whatsapp-cta:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(8,35,72,.32)}
+#alnum-nutrition-whatsapp-cta:focus-visible{outline:3px solid #ffcf40;outline-offset:3px}
+@media(max-width:480px){#alnum-nutrition-whatsapp-cta{right:12px;bottom:12px;padding:12px 15px;font-size:12px}}
+</style>
+<a id="alnum-nutrition-whatsapp-cta" href="https://wa.me/6285242684224?text=Halo%20ALNUM%20CENTER%2C%20saya%20ingin%20bertanya%20tentang%20produk%20mitra%20ALNUM%20NUTRITION." target="_blank" rel="noopener noreferrer" aria-label="Tanya Produk Nutrisi"><span aria-hidden="true">●</span>Tanya Produk Nutrisi</a>
+</body></html>
