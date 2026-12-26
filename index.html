@@ -4325,7 +4325,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=208',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=209',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
