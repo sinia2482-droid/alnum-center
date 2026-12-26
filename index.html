@@ -3668,7 +3668,9 @@ function showAlnumAuthenticatedApp(session){
  /* Sesi yang sama boleh memanggil fungsi ini lebih dari sekali. Jangan pernah
     membiarkan pemeriksaan sesi menggantungkan layar pada kelas startup lama. */
  const sameUserAlreadyOpened=alnumAuthSyncUserId===userId&&document.body.classList.contains('alnum-authenticated');
- if(!sameUserAlreadyOpened)alnumAuthSyncUserId=userId;
+ /* Event INITIAL_SESSION dan SIGNED_IN dapat datang berdekatan. Satu sesi cukup membuka aplikasi dan memulai sinkronisasi sekali. */
+ if(sameUserAlreadyOpened)return;
+ alnumAuthSyncUserId=userId;
  /* Bersihkan semua kunci layar sebelum menampilkan aplikasi. */
  document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
  document.body.classList.remove('alnum-auth-booting','alnum-login-active');
