@@ -3586,6 +3586,23 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
   },false);
 })();
 </script>
+
+<style id="alnum-mobile-exact-four-nav-v231">
+/* HP: hanya empat navigasi utama; kontrol lain tidak ikut tampil sebagai tombol navigasi. */
+@media screen and (max-width:800px){
+ #mainApp>header.brand-header>.home-shortcut-row{
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;grid-auto-columns:auto!important;
+  gap:5px!important;width:100%!important;height:54px!important;min-height:54px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{display:flex!important;min-width:0!important;width:100%!important;height:52px!important;min-height:52px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:4px 1px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:21px!important;line-height:23px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:clamp(10px,2.8vw,12px)!important;line-height:14px!important;white-space:nowrap!important}
+ #mainApp>header.brand-header>a.btn[href*="public.html"],
+ #mainApp>header.brand-header>.right-panel-toggle{display:none!important}
+}
+</style>
+
 </body></html>');
  w.document.close();
  w.focus();
