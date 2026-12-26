@@ -4194,7 +4194,6 @@ async function bootAlnumAuth(){
   if(temporaryNetworkIssue){
    document.documentElement.classList.add('alnum-auth-checking');
    document.body.classList.remove('alnum-login-active');
-   const splash=document.querySelector('html.alnum-auth-checking body::before');
    console.warn('Sesi dipertahankan dalam status pemeriksaan; tidak menghapus sesi atau data lokal.');
   }else{
    showAlnumLoginScreen();
