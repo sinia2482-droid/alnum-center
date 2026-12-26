@@ -31,17 +31,17 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d8e7ff;border-color:#
 
 </head>
 <body>
-<div class="topline">ALNUM SHOP · PENDAFTARAN TOKO MITRA DIBUKA</div>
-<header><div class="brand">BELAJAR • BERKEMBANG • BERSAMA</div><h1>GABUNG DI ALNUM SHOP</h1><p><strong>Marketplace baru ALNUM CENTER telah hadir.</strong> Daftarkan toko atau usaha Anda, perkenalkan produk, dan perluas peluang ditemukan pelanggan baru.</p><p style="margin-top:14px"><a href="https://wa.me/?text=ALNUM%20SHOP%20telah%20hadir!%20Daftarkan%20toko%20atau%20UMKM%20Anda%20di%20marketplace%20baru%20ALNUM%20CENTER%3A%20https%3A%2F%2Fsinia2482-droid.github.io%2Falnum-center%2Fmitra.html" style="display:inline-block;padding:11px 15px;border-radius:10px;background:#ffcf40;color:#17366b;text-decoration:none;font-weight:800">Bagikan Info Pendaftaran</a></p></header>
+<div class="topline">ALNUM SHOP · PENDAFTARAN TOKO MITRA SELURUH INDONESIA</div>
+<header><div class="brand">BELAJAR • BERKEMBANG • BERSAMA</div><h1>GABUNG DI ALNUM SHOP</h1><p><strong>Marketplace baru ALNUM CENTER telah hadir.</strong> Pemilik toko dan UMKM dari seluruh Indonesia dapat mendaftarkan usaha, memperkenalkan produk, dan menjangkau calon pelanggan baru.</p><p style="margin-top:14px"><a href="https://wa.me/?text=ALNUM%20SHOP%20telah%20hadir!%20Daftarkan%20toko%20atau%20UMKM%20Anda%20di%20marketplace%20baru%20ALNUM%20CENTER%3A%20https%3A%2F%2Fsinia2482-droid.github.io%2Falnum-center%2Fmitra.html" style="display:inline-block;padding:11px 15px;border-radius:10px;background:#ffcf40;color:#17366b;text-decoration:none;font-weight:800">Bagikan Info Pendaftaran</a></p></header>
 <main><section class="panel">
 <div class="benefits"><div class="benefit"><b>Etalase usaha</b><span>Perkenalkan toko dan produk kepada pengunjung ALNUM SHOP.</span></div><div class="benefit"><b>Kelola sendiri</b><span>Penjual mengatur harga, stok, dan pengiriman.</span></div><div class="benefit"><b>Proses transparan</b><span>Verifikasi dan komisi disepakati sebelum toko aktif.</span></div></div><div class="form-head"><div class="form-mark">📝</div><div><h2>Formulir pendaftaran toko</h2><p class="lead" style="margin:3px 0 0">Lengkapi informasi usaha Anda dengan benar.</p></div></div>
-<div class="notice"><strong>Bagaimana proses bergabung?</strong><div class="process"><div><strong>01 · Daftar</strong>Isi formulir dan kontak toko yang aktif.</div><div><strong>02 · Verifikasi</strong>Tim ALNUM CENTER meninjau data toko.</div><div><strong>03 · Tayang</strong>Toko dapat tampil setelah disetujui dan ketentuan disepakati.</div></div><b>Skema komisi awal:</b> 20% untuk ALNUM dan 80% untuk mitra, dapat dibicarakan sesuai produk atau kesepakatan. Pendaftaran tahap awal tanpa biaya; persetujuan toko tidak otomatis.</div>
+<div class="notice"><strong>Bagaimana proses bergabung?</strong><div class="process"><div><strong>01 · Daftar</strong>Isi formulir, provinsi, kota/kabupaten, dan kontak toko yang aktif.</div><div><strong>02 · Verifikasi</strong>Tim ALNUM CENTER meninjau data toko.</div><div><strong>03 · Tayang</strong>Toko dapat tampil setelah disetujui dan ketentuan disepakati.</div></div><b>Skema komisi awal:</b> 20% untuk ALNUM dan 80% untuk mitra, dapat dibicarakan sesuai produk atau kesepakatan. Pendaftaran tahap awal tanpa biaya; persetujuan toko tidak otomatis.</div>
 <form id="merchantForm">
 <div class="grid">
 <div class="field"><label for="store">Nama toko *</label><input id="store" required maxlength="80" placeholder="Contoh: Toko Berkah"></div>
 <div class="field"><label for="owner">Nama pemilik / penanggung jawab *</label><input id="owner" required maxlength="80" placeholder="Nama lengkap"></div>
 <div class="field"><label for="wa">Nomor WhatsApp toko *</label><input id="wa" required inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"></div>
-<div class="field"><label for="city">Kota / Kabupaten *</label><input id="city" required maxlength="80" placeholder="Contoh: Makassar"></div>
+<div class="field"><label for="province">Provinsi *</label><input id="province" required maxlength="80" placeholder="Contoh: Sulawesi Selatan"></div>\n<div class="field"><label for="city">Kota / Kabupaten *</label><input id="city" required maxlength="80" placeholder="Contoh: Makassar"></div>
 <div class="field wide"><label for="category">Kategori utama *</label><select id="category" required><option value="">Pilih kategori</option><option>Pakaian & Fashion</option><option>Makanan & Sembako</option><option>Rumah Tangga</option><option>Kecantikan & Perawatan</option><option>Perlengkapan Anak & Pendidikan</option><option>Digital & Jasa</option><option>Lainnya</option></select></div>
 <div class="field wide"><label for="products">Contoh produk yang dijual *</label><textarea id="products" required maxlength="500" placeholder="Tuliskan beberapa produk, kisaran harga, atau keunggulan toko."></textarea></div>
 <div class="field wide"><label for="link">Link katalog / media sosial (opsional)</label><input id="link" type="url" maxlength="250" placeholder="https://..."></div>
@@ -58,7 +58,7 @@ document.getElementById('merchantForm').addEventListener('submit',async function
  const v=id=>document.getElementById(id).value.trim();
  const btn=this.querySelector('button[type="submit"]'),note=this.querySelector('.small');
  const details={products:v('products'),catalog_url:v('link')};
- const row={unit:'shop',business_name:v('store'),owner_name:v('owner'),whatsapp:v('wa'),region:v('city'),category:v('category'),details};
+ const row={unit:'shop',business_name:v('store'),owner_name:v('owner'),whatsapp:v('wa'),region:v('province')+' · '+v('city'),category:v('category'),details};
  btn.disabled=true;btn.textContent='Mengirim pendaftaran…';
  try{
   const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
@@ -67,7 +67,7 @@ document.getElementById('merchantForm').addEventListener('submit',async function
   note.textContent='Pendaftaran berhasil dikirim ke ALNUM CENTER dan berstatus menunggu verifikasi. Tim kami akan menghubungi nomor WhatsApp yang dicantumkan.';
   note.style.color='#166534';this.reset();btn.textContent='PENDAFTARAN TERKIRIM';return;
  }catch(err){
-  const msg=['PENDAFTARAN TOKO MITRA ALNUM SHOP','Nama toko: '+v('store'),'Pemilik/penanggung jawab: '+v('owner'),'WhatsApp toko: '+v('wa'),'Kota/Kabupaten: '+v('city'),'Kategori: '+v('category'),'Produk: '+v('products'),'Link katalog/media sosial: '+(v('link')||'-')].join('\\n');
+  const msg=['PENDAFTARAN TOKO MITRA ALNUM SHOP','Nama toko: '+v('store'),'Pemilik/penanggung jawab: '+v('owner'),'WhatsApp toko: '+v('wa'),'Provinsi: '+v('province'),'Kota/Kabupaten: '+v('city'),'Kategori: '+v('category'),'Produk: '+v('products'),'Link katalog/media sosial: '+(v('link')||'-')].join('\\n');
   note.textContent='Pencatatan online belum tersedia. Tekan tombol untuk meneruskan pendaftaran melalui WhatsApp.';
   btn.disabled=false;btn.textContent='LANJUTKAN VIA WHATSAPP';
   btn.onclick=function(ev){ev.preventDefault();location.href='https://wa.me/6285242684224?text='+encodeURIComponent(msg);};
