@@ -51,21 +51,26 @@ input:focus,select:focus,textarea:focus{outline:3px solid #d8e7ff;border-color:#
 <p class="small">Formulir ini mengirim data pendaftaran melalui WhatsApp admin ALNUM CENTER. Pendaftaran belum otomatis disetujui. Besaran komisi dan ketentuan kerja sama dibicarakan sebelum toko mulai berjualan. Jangan mengirim PIN, OTP, atau kata sandi.</p>
 </form></section><a class="back" href="shop.html">← Kembali ke ALNUM SHOP</a></main>
 <footer>ALNUM SHOP · Bagian dari ALNUM CENTER</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-document.getElementById('merchantForm').addEventListener('submit',function(e){
+document.getElementById('merchantForm').addEventListener('submit',async function(e){
  e.preventDefault();
  const v=id=>document.getElementById(id).value.trim();
- const msg=[
- 'PENDAFTARAN TOKO MITRA ALNUM SHOP',
- 'Nama toko: '+v('store'),
- 'Pemilik/penanggung jawab: '+v('owner'),
- 'WhatsApp toko: '+v('wa'),
- 'Kota/Kabupaten: '+v('city'),
- 'Kategori: '+v('category'),
- 'Produk: '+v('products'),
- 'Link katalog/media sosial: '+(v('link')||'-'),
- 'Mohon informasi proses verifikasi toko mitra ALNUM SHOP.'
- ].join('\n');
- window.open('https://wa.me/6285242684224?text='+encodeURIComponent(msg),'_blank','noopener');
+ const btn=this.querySelector('button[type="submit"]'),note=this.querySelector('.small');
+ const details={products:v('products'),catalog_url:v('link')};
+ const row={unit:'shop',business_name:v('store'),owner_name:v('owner'),whatsapp:v('wa'),region:v('city'),category:v('category'),details};
+ btn.disabled=true;btn.textContent='Mengirim pendaftaran…';
+ try{
+  const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
+  const {error}=await client.from('alnum_partner_applications').insert(row);
+  if(error)throw error;
+  note.textContent='Pendaftaran berhasil dikirim ke ALNUM CENTER dan berstatus menunggu verifikasi. Tim kami akan menghubungi nomor WhatsApp yang dicantumkan.';
+  note.style.color='#166534';this.reset();btn.textContent='PENDAFTARAN TERKIRIM';return;
+ }catch(err){
+  const msg=['PENDAFTARAN TOKO MITRA ALNUM SHOP','Nama toko: '+v('store'),'Pemilik/penanggung jawab: '+v('owner'),'WhatsApp toko: '+v('wa'),'Kota/Kabupaten: '+v('city'),'Kategori: '+v('category'),'Produk: '+v('products'),'Link katalog/media sosial: '+(v('link')||'-')].join('\\n');
+  note.textContent='Pencatatan online belum tersedia. Tekan tombol untuk meneruskan pendaftaran melalui WhatsApp.';
+  btn.disabled=false;btn.textContent='LANJUTKAN VIA WHATSAPP';
+  btn.onclick=function(ev){ev.preventDefault();location.href='https://wa.me/6285242684224?text='+encodeURIComponent(msg);};
+ }
 });
 </script></body></html>
