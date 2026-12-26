@@ -4587,6 +4587,23 @@ body.alnum-login-active #mainApp{display:none!important}
   var login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
   var btn=document.getElementById('loginSubmit'),email=document.getElementById('loginUser'),pass=document.getElementById('loginPass');
   function syncMode(){
+   /* Setelah sesi sah, pengamat login tidak boleh membuka layar login kembali
+      hanya karena perubahan tampilan halaman atau atribut elemen. */
+   var authenticated=document.body.classList.contains('alnum-authenticated');
+   if(authenticated){
+    document.body.classList.remove('alnum-login-active');
+    if(login){
+     login.style.setProperty('display','none','important');
+     login.style.setProperty('visibility','hidden','important');
+     login.style.setProperty('opacity','0','important');
+    }
+    if(app){
+     app.style.setProperty('display','block','important');
+     app.style.setProperty('visibility','visible','important');
+     app.style.setProperty('opacity','1','important');
+    }
+    return;
+   }
    var active=!!login&&getComputedStyle(login).display!=='none';
    document.body.classList.toggle('alnum-login-active',active);
    if(active&&app)app.style.display='none';
