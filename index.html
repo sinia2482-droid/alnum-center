@@ -2015,6 +2015,17 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
  }
 }
 </style>
+
+<style id="alnum-navigation-final-v233">
+/* Header hanya memiliki empat navigasi utama. Tombol utilitas tidak dihitung sebagai navigasi. */
+#mainApp>header.brand-header>.home-shortcut-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;grid-auto-columns:auto!important;gap:10px!important;width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#mainApp>header.brand-header>.home-shortcut-row>button{display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:row!important;gap:8px!important;width:100%!important;min-width:0!important;min-height:48px!important;padding:8px 10px!important;box-sizing:border-box!important}
+#mainApp>header.brand-header>.home-shortcut-row>button span{font-size:20px!important;line-height:24px!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b{font-size:13px!important;line-height:16px!important;white-space:nowrap!important}
+/* Halaman Publik dan Panel adalah utilitas header, bukan tombol navigasi utama; keduanya tetap dapat diakses dari menu terkait. */
+#mainApp>header.brand-header>a[href*="public.html"],#mainApp>header.brand-header>.right-panel-toggle{display:none!important}
+@media(max-width:800px){#mainApp>header.brand-header>.home-shortcut-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important}#mainApp>header.brand-header>.home-shortcut-row>button{flex-direction:column!important;gap:3px!important;min-height:56px!important;height:56px!important;padding:5px 2px!important}#mainApp>header.brand-header>.home-shortcut-row>button span{font-size:22px!important;line-height:25px!important}#mainApp>header.brand-header>.home-shortcut-row>button b{font-size:clamp(11px,2.8vw,13px)!important;line-height:16px!important}}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
@@ -4176,8 +4187,19 @@ async function bootAlnumAuth(){
   else showAlnumLoginScreen();
  }catch(error){
   console.warn('Pemeriksaan sesi ALNUM gagal:',error);
-  showAlnumLoginScreen();
-  showLoginError('Sesi belum dapat diperiksa. Periksa koneksi internet lalu muat ulang halaman.');
+  /* Gangguan jaringan atau timeout bukan bukti bahwa akun telah keluar.
+     Jangan tampilkan formulir login hanya karena Supabase sementara tidak terjangkau. */
+  const message=String(error&&error.message||error);
+  const temporaryNetworkIssue=/timeout|waktu pemeriksaan|failed to fetch|networkerror|fetch failed|network/i.test(message);
+  if(temporaryNetworkIssue){
+   document.documentElement.classList.add('alnum-auth-checking');
+   document.body.classList.remove('alnum-login-active');
+   const splash=document.querySelector('html.alnum-auth-checking body::before');
+   console.warn('Sesi dipertahankan dalam status pemeriksaan; tidak menghapus sesi atau data lokal.');
+  }else{
+   showAlnumLoginScreen();
+   showLoginError('Sesi belum dapat diperiksa. Periksa koneksi internet lalu muat ulang halaman.');
+  }
  }
 }
 bootAlnumAuth();
@@ -4442,7 +4464,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=228',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=233',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -10135,19 +10157,7 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 </style>
 
 <!-- ALNUM CENTER: lima navigasi utama dan pemulihan tampilan Siklus Usaha -->
-<style id="alnum-five-navigation-cycle-visible-v224">
-#mainApp>header.brand-header>.home-shortcut-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}
-#mainApp>header.brand-header>.home-shortcut-row>button{min-width:0!important;padding-left:1px!important;padding-right:1px!important}
-#mainApp>header.brand-header>.home-shortcut-row>button b{font-size:clamp(7px,1.1vw,10px)!important;letter-spacing:-.15px!important}
-#mainApp #dashboard>.home-info-card.alnum-business-cycle{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:12px 0!important}
-#mainApp #dashboard>.home-info-card.alnum-business-cycle #alnumCycleSteps{display:block!important;visibility:visible!important;opacity:1!important}
-@media(max-width:520px){
- #mainApp>header.brand-header>.home-shortcut-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
- #mainApp>header.brand-header>.home-shortcut-row>button{gap:0!important}
- #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:15px!important;line-height:17px!important}
- #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:7px!important;line-height:9px!important;white-space:normal!important;text-align:center!important}
-}
-</style>
+<!-- Blok navigasi lama v224 dihapus: jumlah kolom ditetapkan oleh aturan final v233. -->
 
 <style id="alnum-final-four-nav-all-screens-v232">
 /* Satu baris navigasi yang konsisten di komputer dan HP. */
