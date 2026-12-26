@@ -36,7 +36,7 @@ create table if not exists public.alnum_shop_stores (
   province text not null default '',
   status text not null default 'pending'
     check (status in ('pending','approved','rejected','suspended')),
-  commission_rate numeric(5,2) not null default 0
+  commission_rate numeric(5,2) not null default 20
     check (commission_rate >= 0 and commission_rate <= 100),
   created_at timestamptz not null default now(),
   updated_at timestamptz not null default now()
@@ -117,6 +117,21 @@ create table if not exists public.alnum_shop_messages (
   created_at timestamptz not null default now()
 );
 
+-- Katalog produk milik ALNUM CENTER (terpisah dari produk toko mitra).
+-- owner_id adalah akun pengelola yang menerbitkan produk ke etalase publik.
+create table if not exists public.alnum_shop_catalog (
+  id uuid primary key default gen_random_uuid(),
+  owner_id uuid not null references auth.users(id) on delete restrict,
+  product_id text not null,
+  name text not null check (length(trim(name)) between 2 and 160),
+  category text not null default 'Umum',
+  price numeric(14,2) not null default 0 check (price >= 0),
+  stock integer not null default 0 check (stock >= 0),
+  active boolean not null default false,
+  updated_at timestamptz not null default now(),
+  unique (owner_id, product_id)
+);
+
 create index if not exists alnum_shop_stores_owner_idx
   on public.alnum_shop_stores(owner_user_id);
 create index if not exists alnum_shop_products_store_idx
@@ -131,6 +146,7 @@ create index if not exists alnum_shop_messages_conversation_idx
   on public.alnum_shop_messages(conversation_id, created_at);
 
 alter table public.alnum_shop_admins enable row level security;
+alter table public.alnum_shop_catalog enable row level security;
 alter table public.alnum_shop_stores enable row level security;
 alter table public.alnum_shop_products enable row level security;
 alter table public.alnum_shop_orders enable row level security;
@@ -143,6 +159,23 @@ drop policy if exists "ALNUM admins read admin list" on public.alnum_shop_admins
 create policy "ALNUM admins read admin list"
   on public.alnum_shop_admins for select to authenticated
   using (public.alnum_shop_is_admin());
+
+drop policy if exists "Public reads active ALNUM catalog" on public.alnum_shop_catalog;
+create policy "Public reads active ALNUM catalog"
+  on public.alnum_shop_catalog for select to anon, authenticated
+  using (active = true and stock > 0);
+
+drop policy if exists "ALNUM account manages own catalog rows" on public.alnum_shop_catalog;
+create policy "ALNUM account manages own catalog rows"
+  on public.alnum_shop_catalog for all to authenticated
+  using (owner_id = auth.uid())
+  with check (owner_id = auth.uid());
+
+drop policy if exists "ALNUM admins manage catalog" on public.alnum_shop_catalog;
+create policy "ALNUM admins manage catalog"
+  on public.alnum_shop_catalog for all to authenticated
+  using (public.alnum_shop_is_admin())
+  with check (public.alnum_shop_is_admin());
 
 drop policy if exists "Public approved stores and store owners/admins read stores" on public.alnum_shop_stores;
 create policy "Public approved stores and store owners/admins read stores"
