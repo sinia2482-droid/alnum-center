@@ -539,6 +539,22 @@ button,input,select,textarea{font:inherit}
  .module-hero-actions .btn{width:100%}
 }
 
+
+/* ALNUM CENTER visual refinement: consistent, modern, responsive surfaces */
+:root{--brand:#0755a5;--brand2:#082f68;--bg:#f4f7fc;--line:#e3eaf4;--ink:#17243b;--muted:#66758c}
+body{background:linear-gradient(180deg,#eef4fc 0,#f7f9fd 260px);color:var(--ink)}
+header{background:radial-gradient(circle at 8% 0%,#2b83d4 0,transparent 34%),linear-gradient(115deg,#082e68,#0755a5 60%,#168dd0);box-shadow:0 5px 20px #0a397018}
+.brand-header{max-width:1500px;margin:auto;padding:10px 6px}.brand-logo-wrap{background:transparent;box-shadow:none;border-radius:0}.brand-logo{object-fit:contain}
+.brand-copy h1{letter-spacing:1px;text-shadow:0 2px 8px #001d4530}.brand-copy p{font-weight:500;letter-spacing:.2px}
+aside{background:#fff;border-right:1px solid #e5ebf4;box-shadow:4px 0 18px #173b7008}aside .group{color:#71819a;letter-spacing:1.15px;font-size:10px}
+nav button{transition:background .16s,color .16s,transform .16s}nav button:hover{transform:translateX(2px)}nav button.active{background:linear-gradient(90deg,#e5f0ff,#f1f7ff);color:#0755a5;border-left:3px solid #168dd0}
+.main{padding:24px clamp(14px,2vw,30px)}.page h2{color:#17365f;letter-spacing:-.25px}.sub{line-height:1.55;color:#708098}
+.card,.tile,.tablewrap,.modalbox{border-color:#e3eaf4;border-radius:15px;box-shadow:0 5px 18px #183b7009}.card{padding:17px}.metric{font-weight:600;letter-spacing:.15px}.value{color:#123f7c;letter-spacing:-.5px}.tile{transition:transform .18s,box-shadow .18s}.tile:hover{transform:translateY(-2px);box-shadow:0 10px 24px #183b7012}
+.btn{transition:filter .15s,transform .15s;border-radius:10px}.btn:hover{filter:brightness(.97);transform:translateY(-1px)}.btn.primary{background:linear-gradient(120deg,#0755a5,#168dd0)}
+.tablewrap{overflow-x:auto}th{background:#f2f6fc;color:#40536f;font-weight:700}td{color:#334155}input,select,textarea{border-color:#d5dfec;border-radius:10px}input:focus,select:focus,textarea:focus{outline:3px solid #dceaff;border-color:#3c85d5}
+.notice{border:1px solid #dce9fa;background:#f1f7ff;color:#244c7d;border-radius:12px;line-height:1.55}
+@media(max-width:800px){header{padding:12px}.brand-header{padding:8px 4px}.layout{background:#f4f7fc}aside{position:relative;z-index:2;box-shadow:0 4px 14px #173b7008}nav{gap:4px;padding:2px}nav button{border-radius:10px;font-size:12px;padding:10px 11px}.main{padding:14px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:13px}.value{font-size:21px}.grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
+@media(max-width:380px){.cards{grid-template-columns:1fr 1fr}.value{font-size:19px}.main{padding:12px 9px}}
 </style>
 <meta name="theme-color" content="#075bd6">
 <meta name="mobile-web-app-capable" content="yes">
