@@ -9700,6 +9700,65 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 </script>
 
 
+
+<!-- ALNUM MODULE NAVIGATION RECOVERY V206 -->
+<style id="alnum-module-navigation-recovery-style">
+@media(max-width:900px){
+ #mainApp #nav button[data-page="service"],
+ #mainApp #nav button[data-page="shop"],
+ #mainApp #nav button[data-page="nutrition"],
+ #mainApp #nav button[data-page="kids"]{
+  position:relative!important;z-index:2147483001!important;
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  pointer-events:auto!important;touch-action:manipulation!important;
+  -webkit-tap-highlight-color:transparent!important;
+ }
+ #mainApp #nav{pointer-events:auto!important}
+}
+</style>
+<script id="alnum-module-navigation-recovery">
+(function(){
+ if(window.__alnumModuleNavigationRecovery206)return;
+ window.__alnumModuleNavigationRecovery206=true;
+ var lastPage='',lastAt=0;
+ function routeModule(event){
+  var target=event.target;
+  var button=target&&target.closest?target.closest('#mainApp #nav button[data-page]'):null;
+  if(!button)return;
+  var page=button.getAttribute('data-page');
+  if(['kids','service','shop','nutrition'].indexOf(page)<0)return;
+  if(event.cancelable)event.preventDefault();
+  event.stopPropagation();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+  var now=Date.now();
+  if(lastPage===page&&now-lastAt<650)return;
+  lastPage=page;lastAt=now;
+  var targetPage=document.getElementById(page);
+  if(!targetPage){console.error('ALNUM: halaman modul tidak ditemukan:',page);return;}
+  try{
+   if(typeof window.showPage==='function')window.showPage(page);
+   else throw new Error('Pengatur halaman belum tersedia');
+  }catch(error){
+   console.warn('ALNUM navigasi modul, memakai tampilan langsung:',error);
+   document.querySelectorAll('#mainApp .page').forEach(function(p){
+    var active=p.id===page;
+    p.classList.toggle('active',active);
+    p.style.setProperty('display',active?'block':'none','important');
+    p.style.setProperty('visibility',active?'visible':'hidden','important');
+    p.style.setProperty('opacity',active?'1':'0','important');
+   });
+   document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===page);});
+   try{if(typeof window.renderAll==='function')window.renderAll();}catch(renderError){console.warn('ALNUM render modul:',renderError);}
+  }
+  document.body.classList.remove('side-menu-open');
+  var sidebar=document.querySelector('#mainApp .app-sidebar');
+  if(sidebar){sidebar.style.transform='';sidebar.style.visibility='';}
+ }
+ window.addEventListener('pointerup',routeModule,true);
+ window.addEventListener('click',routeModule,true);
+})();
+</script>
+
 <!-- ALNUM KIDS NAVIGATION RECOVERY -->
 <style id="alnum-kids-navigation-recovery-style">
 #mainApp #nav button[data-page="kids"]{position:relative!important;z-index:5!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
