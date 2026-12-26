@@ -2113,6 +2113,34 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
  #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:7px!important}
 }
 </style>
+
+<style id="alnum-header-alignment-v247">
+/* V247: luruskan identitas ALNUM CENTER terhadap logo. */
+#mainApp>header.brand-header>.brand-top-row{
+ align-items:center!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{
+ align-self:center!important;
+ display:flex!important;flex-direction:column!important;
+ justify-content:center!important;align-items:flex-start!important;
+ min-height:56px!important;margin:0!important;padding:0!important;
+ transform:translateY(0)!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy h1{
+ display:block!important;margin:0!important;padding:0!important;
+ line-height:1.12!important;text-align:left!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy p{
+ display:block!important;margin:4px 0 0!important;padding:0!important;
+ line-height:1.25!important;text-align:left!important;
+}
+@media(max-width:520px){
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{min-height:43px!important}
+}
+@media(max-width:360px){
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{min-height:38px!important}
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
