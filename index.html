@@ -9389,3 +9389,82 @@ html.alnum-auth-checking body::after{
 </style>
 
 <!-- Pengendali login tunggal: tombol memanggil loginAlnum langsung. -->
+
+
+<!-- ALNUM LOGIN REPAIR: independent click binding 20261226 -->
+<style id="alnum-login-click-repair-style">
+#loginScreen{position:relative!important;z-index:2147483600!important;pointer-events:auto!important}
+#loginScreen .login-card,#loginScreen .form,#loginScreen #loginSubmit{position:relative!important;z-index:2147483601!important;pointer-events:auto!important}
+#loginScreen #loginSubmit{touch-action:manipulation!important;cursor:pointer!important}
+</style>
+<script id="alnum-login-click-repair">
+(function(){
+ 'use strict';
+ function bindAlnumLoginRepair(){
+  var btn=document.getElementById('loginSubmit');
+  if(!btn||btn.dataset.alnumClickRepair==='1')return;
+  btn.dataset.alnumClickRepair='1';
+  btn.addEventListener('click',async function(event){
+   event.preventDefault();
+   event.stopImmediatePropagation();
+   var emailEl=document.getElementById('loginUser');
+   var passEl=document.getElementById('loginPass');
+   var errorEl=document.getElementById('loginError');
+   function showError(message){
+    if(errorEl){errorEl.textContent=message;errorEl.style.display='block';}
+   }
+   var email=emailEl?emailEl.value.trim():'';
+   var password=passEl?passEl.value:'';
+   if(!email||!password){showError('Masukkan email dan password pengelola.');return;}
+   btn.disabled=true;
+   btn.textContent='⏳ Menghubungkan ke layanan login...';
+   if(errorEl)errorEl.style.display='none';
+   try{
+    var attempts=0;
+    while(!window.supabase&&attempts<40){
+     await new Promise(function(resolve){setTimeout(resolve,250);});
+     attempts++;
+    }
+    if(!window.supabase||typeof window.supabase.createClient!=='function'){
+     throw new Error('Layanan login belum termuat. Periksa koneksi internet, lalu muat ulang halaman.');
+    }
+    var client=window.__alnumLoginRepairClient;
+    if(!client){
+     client=window.supabase.createClient(
+      'https://pqjfnridfyhxrysqcywz.supabase.co',
+      'sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv',
+      {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
+     );
+     window.__alnumLoginRepairClient=client;
+    }
+    btn.textContent='⏳ Memeriksa akun...';
+    var response=await Promise.race([
+     client.auth.signInWithPassword({email:email,password:password}),
+     new Promise(function(_,reject){setTimeout(function(){reject(new Error('Pemeriksaan akun melewati batas waktu. Periksa koneksi internet lalu coba lagi.'));},20000);})
+    ]);
+    if(response.error)throw response.error;
+    if(!response.data||!response.data.session)throw new Error('Sesi login tidak diterima. Periksa email dan password pengelola.');
+    if(typeof window.showAlnumAuthenticatedApp==='function'){
+     window.showAlnumAuthenticatedApp(response.data.session);
+    }else{
+     var app=document.getElementById('mainApp'),login=document.getElementById('loginScreen');
+     document.body.classList.add('alnum-authenticated');
+     if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');}
+     if(login){login.style.setProperty('display','none','important');}
+     var dash=document.getElementById('dashboard');
+     if(dash){dash.classList.add('active');dash.style.setProperty('display','block','important');}
+    }
+   }catch(error){
+    console.error('ALNUM login repair:',error);
+    showError('Login belum berhasil: '+(error&&error.message?error.message:'Terjadi kendala saat login.'));
+   }finally{
+    btn.disabled=false;
+    btn.textContent='🔐 Masuk ke Dashboard';
+   }
+  },true);
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bindAlnumLoginRepair,{once:true});
+ else bindAlnumLoginRepair();
+})();
+</script>
+
