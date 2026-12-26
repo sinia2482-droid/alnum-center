@@ -2027,7 +2027,9 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   <article class="tile"><h3>🧰 Mitra DIGITAL</h3><p id="alnumPipelineDigitalText">Memuat status mitra digital…</p><div class="actions"><button class="btn primary small" onclick="showPage('service')">Kelola ALNUM DIGITAL →</button></div></article>
   <article class="tile"><h3>🌿 Mitra NUTRITION</h3><p id="alnumPipelineNutritionText">Memuat status mitra nutrisi…</p><div class="actions"><button class="btn primary small" onclick="showPage('nutrition')">Kelola ALNUM NUTRITION →</button></div></article>
  </div>
- <p class="muted" style="margin:12px 0 0">Catatan: ringkasan ini membaca catatan lokal yang sudah ada. Pengajuan dari halaman publik/WhatsApp belum otomatis tersimpan di sini; integrasi database aman masih diperlukan.</p>
+ <h3 style="margin:18px 0 8px">Daftar Pengajuan yang Perlu Diperiksa</h3>
+ <div class="tablewrap"><table><thead><tr><th>Unit</th><th>Nama Pengajuan</th><th>Jenis / Informasi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="alnumPartnerPendingRows"><tr><td colspan="5" class="empty">Belum ada pengajuan yang menunggu pemeriksaan.</td></tr></tbody></table></div>
+ <p class="muted" style="margin:12px 0 0">Catatan: daftar ini membaca catatan lokal yang sudah ada di aplikasi. Pengajuan dari halaman publik/WhatsApp belum otomatis tersimpan di sini; integrasi database aman masih diperlukan.</p>
 </section>
 
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
@@ -3174,19 +3176,27 @@ function renderAlnumPartnerPipeline(){
   const digital=Array.isArray(DB.digitalPartners)?DB.digitalPartners:[];
   const nutrition=Array.isArray(DB.nutritionPartners)?DB.nutritionPartners:[];
   const nutritionProducts=Array.isArray(DB.nutritionPartnerProducts)?DB.nutritionPartnerProducts:[];
-  const shopPending=stores.filter(x=>['Menunggu Persetujuan','Menunggu Verifikasi','pending'].includes(String(x.status||''))).length;
-  const digitalPending=digital.filter(x=>x.status!=='Disetujui'&&x.status!=='Nonaktif').length;
-  const nutritionPending=nutrition.filter(x=>x.status==='Menunggu Verifikasi'||x.status==='pending').length;
-  const productPending=nutritionProducts.filter(x=>x.status!=='Disetujui'&&x.status!=='Ditolak').length;
-  const totalPending=shopPending+digitalPending+nutritionPending+productPending;
+  const isPending=(v)=>['Menunggu Persetujuan','Menunggu Verifikasi','Menunggu Verifikasi Produk','pending','Pending'].includes(String(v||''));
+  const pendingStores=stores.filter(x=>isPending(x.status));
+  const pendingDigital=digital.filter(x=>isPending(x.status));
+  const pendingNutrition=nutrition.filter(x=>isPending(x.status));
+  const pendingProducts=nutritionProducts.filter(x=>isPending(x.status));
+  const totalPending=pendingStores.length+pendingDigital.length+pendingNutrition.length+pendingProducts.length;
   const root=document.getElementById('alnumPartnerPipelineStats');
-  if(root)root.innerHTML=[['Pengajuan Perlu Ditinjau',totalPending],['Toko Mitra',stores.length],['Mitra DIGITAL',digital.length],['Mitra NUTRITION',nutrition.length],['Produk NUTRITION Menunggu',productPending]].map(x=>'<div class="card"><div class="metric">'+x[0]+'</div><div class="value">'+x[1]+'</div></div>').join('');
+  if(root)root.innerHTML=[['Pengajuan Perlu Ditinjau',totalPending],['Toko Mitra',stores.length],['Mitra DIGITAL',digital.length],['Mitra NUTRITION',nutrition.length],['Produk NUTRITION Menunggu',pendingProducts.length]].map(x=>'<div class="card"><div class="metric">'+x[0]+'</div><div class="value">'+x[1]+'</div></div>').join('');
   const shopText=document.getElementById('alnumPipelineShopText');
-  if(shopText)shopText.textContent=stores.length+' toko tercatat · '+shopPending+' menunggu persetujuan · '+stores.filter(x=>x.status==='Disetujui'||x.status==='approved').length+' disetujui.';
+  if(shopText)shopText.textContent=stores.length+' toko tercatat · '+pendingStores.length+' menunggu persetujuan · '+stores.filter(x=>x.status==='Disetujui').length+' disetujui.';
   const digitalText=document.getElementById('alnumPipelineDigitalText');
-  if(digitalText)digitalText.textContent=digital.length+' mitra tercatat · '+digitalPending+' menunggu verifikasi · '+digital.filter(x=>x.status==='Disetujui').length+' disetujui.';
+  if(digitalText)digitalText.textContent=digital.length+' mitra tercatat · '+pendingDigital.length+' menunggu verifikasi · '+digital.filter(x=>x.status==='Disetujui').length+' disetujui · '+(DB.digitalPartnerServices||[]).filter(x=>x.status==='Aktif').length+' layanan aktif.';
   const nutritionText=document.getElementById('alnumPipelineNutritionText');
-  if(nutritionText)nutritionText.textContent=nutrition.length+' mitra tercatat · '+nutritionPending+' menunggu verifikasi · '+productPending+' pengajuan produk menunggu.';
+  if(nutritionText)nutritionText.textContent=nutrition.length+' mitra tercatat · '+pendingNutrition.length+' menunggu verifikasi · '+pendingProducts.length+' produk menunggu pemeriksaan.';
+  const rows=[];
+  pendingStores.forEach(x=>rows.push({unit:'ALNUM SHOP',name:x.name||'Toko tanpa nama',info:(x.category||'Kategori belum diisi')+' · '+(x.city||'Wilayah belum diisi'),status:x.status,go:'shop'}));
+  pendingDigital.forEach(x=>rows.push({unit:'ALNUM DIGITAL',name:x.name||'Mitra tanpa nama',info:x.serviceTypes||'Jenis layanan belum diisi',status:x.status,go:'service'}));
+  pendingNutrition.forEach(x=>rows.push({unit:'ALNUM NUTRITION',name:x.name||'Mitra tanpa nama',info:(x.type||'Jenis mitra belum diisi')+' · '+(x.license||'Legalitas belum diisi'),status:x.status,go:'nutrition'}));
+  pendingProducts.forEach(x=>rows.push({unit:'NUTRITION · PRODUK',name:x.name||'Produk tanpa nama',info:(x.partnerName||'Mitra belum tercantum')+' · '+(x.registration||'Nomor izin belum diisi'),status:x.status,go:'nutrition'}));
+  const table=document.getElementById('alnumPartnerPendingRows');
+  if(table)table.innerHTML=rows.length?rows.map(x=>'<tr><td><b>'+safe(x.unit)+'</b></td><td>'+safe(x.name)+'</td><td>'+safe(x.info)+'</td><td>'+statusTag(x.status)+'</td><td><button class="btn small primary" onclick="showPage(\''+x.go+'\')">Periksa →</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">Tidak ada pengajuan yang menunggu pemeriksaan.</td></tr>';
 }
 function renderDashboard(){
   renderAlnumRightPanelInfo();
