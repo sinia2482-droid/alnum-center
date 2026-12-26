@@ -1879,7 +1879,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 #mainApp .alnum-four-unit-flow i{font-style:normal;color:#3975b5;font-size:15px}
 @media(max-width:700px){#mainApp .alnum-four-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#mainApp .alnum-four-unit-card{padding:10px}#mainApp .alnum-four-unit-title{font-size:11px}#mainApp .alnum-four-unit-card>strong{font-size:14px}}
 </style>
-</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
+</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="return window.alnumDirectLogin(event)" style="cursor:pointer;-webkit-tap-highlight-color:transparent">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
   <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
@@ -9389,36 +9389,31 @@ html.alnum-auth-checking body::after{
 </style>
 
 <script id="alnum-login-direct-controller">
-(function(){
- function setup(){
-  var btn=document.getElementById('loginSubmit');
-  if(!btn||btn.dataset.alnumDirectLogin==='1')return;
-  btn.dataset.alnumDirectLogin='1';
-  btn.type='button';
-  btn.addEventListener('click',async function(event){
-   event.preventDefault();event.stopPropagation();
-   var email=(document.getElementById('loginUser')||{}).value||'';
-   var password=(document.getElementById('loginPass')||{}).value||'';
-   var box=document.getElementById('loginError');
-   function showError(message){if(box){box.textContent=message;box.style.display='block';}}
-   if(!email.trim()||!password){showError('Masukkan email dan password pengelola.');return;}
-   if(!window.supabase||typeof window.supabase.createClient!=='function'){showError('Layanan login belum termuat. Periksa koneksi internet lalu muat ulang halaman.');return;}
-   btn.disabled=true;btn.textContent='Memeriksa akun...';
-   try{
-    var client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-    var result=await client.auth.signInWithPassword({email:email.trim(),password:password});
-    if(result.error)throw result.error;
-    if(!result.data||!result.data.session)throw new Error('Sesi login tidak diterima.');
-    if(box)box.style.display='none';
-    location.reload();
-   }catch(error){
-    var message=error&&error.message?error.message:'Terjadi kendala saat login.';
-    if(message==='Failed to fetch'||message.indexOf('NetworkError')>=0)message='Tidak dapat terhubung ke layanan login. Periksa koneksi internet.';
-    showError('Login belum berhasil: '+message);
-    btn.disabled=false;btn.textContent='🔐 Masuk ke Dashboard';
-   }
-  },false);
+window.alnumDirectLogin=async function(event){
+ if(event){event.preventDefault();}
+ var btn=document.getElementById('loginSubmit');
+ var email=(document.getElementById('loginUser')||{}).value||'';
+ var password=(document.getElementById('loginPass')||{}).value||'';
+ var box=document.getElementById('loginError');
+ function showError(message){if(box){box.textContent=message;box.style.display='block';}}
+ if(!btn)return false;
+ if(btn.dataset.alnumBusy==='1')return false;
+ if(!email.trim()||!password){showError('Masukkan email dan password pengelola.');return false;}
+ if(!window.supabase||typeof window.supabase.createClient!=='function'){showError('Layanan login belum termuat. Periksa koneksi internet lalu muat ulang halaman.');return false;}
+ btn.dataset.alnumBusy='1';btn.disabled=true;btn.textContent='Memeriksa akun...';
+ try{
+  var client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  var result=await client.auth.signInWithPassword({email:email.trim(),password:password});
+  if(result.error)throw result.error;
+  if(!result.data||!result.data.session)throw new Error('Sesi login tidak diterima.');
+  if(box)box.style.display='none';
+  location.reload();
+ }catch(error){
+  var message=error&&error.message?error.message:'Terjadi kendala saat login.';
+  if(message==='Failed to fetch'||message.indexOf('NetworkError')>=0)message='Tidak dapat terhubung ke layanan login. Periksa koneksi internet.';
+  showError('Login belum berhasil: '+message);
+  btn.dataset.alnumBusy='0';btn.disabled=false;btn.textContent='🔐 Masuk ke Dashboard';
  }
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',setup,{once:true});else setup();
-})();
+ return false;
+};
 </script>
