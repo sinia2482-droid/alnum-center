@@ -11130,5 +11130,29 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 
 
 
+
+<!-- ALNUM CENTER V243: header HP stabil dan pembersihan teks escape yang bocor -->
+<style id="alnum-header-mobile-final-v243">
+#mainApp>header.brand-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:36px 48px minmax(0,1fr) auto!important;align-items:center!important;gap:7px!important;width:100%!important;min-width:0!important;margin:0!important;box-sizing:border-box!important}
+#mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important;width:34px!important;height:38px!important;min-width:34px!important;margin:0!important;padding:4px!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important;width:46px!important;height:46px!important;min-width:46px!important;flex:0 0 46px!important;margin:0!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;min-width:0!important;width:auto!important;min-height:46px!important;margin:0!important;padding:0!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy h1{display:block!important;width:100%!important;margin:0!important;font-size:clamp(14px,4.3vw,20px)!important;line-height:1.15!important;white-space:nowrap!important;overflow-wrap:normal!important;word-break:normal!important;letter-spacing:0!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy p{display:block!important;margin:4px 0 0!important;font-size:clamp(8px,2.5vw,11px)!important;line-height:1.2!important;white-space:normal!important;overflow-wrap:normal!important}
+#mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{grid-column:4!important;grid-row:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;justify-self:end!important;min-width:0!important;margin:0!important;padding:7px 8px!important;white-space:nowrap!important;font-size:10px!important}
+#mainApp>header.brand-header>.home-shortcut-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#mainApp>header.brand-header>.home-shortcut-row>button,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;width:100%!important;height:46px!important;min-height:46px!important;margin:0!important;padding:3px 1px!important;box-sizing:border-box!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{display:block!important;max-width:100%!important;white-space:nowrap!important;font-size:clamp(7px,2.05vw,10px)!important;line-height:1.1!important}
+@media(max-width:360px){#mainApp>header.brand-header{padding-left:6px!important;padding-right:6px!important}#mainApp>header.brand-header>.brand-top-row{grid-template-columns:30px 40px minmax(0,1fr) auto!important;gap:5px!important}#mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{width:29px!important;min-width:29px!important}#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:39px!important;height:39px!important;min-width:39px!important;flex-basis:39px!important}#mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:14px!important}#mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{font-size:9px!important;padding:5px!important}}
+</style>
+<script id="alnum-remove-leaked-escape-text-v243">
+(function(){
+ function clean(root){if(!root)return;Array.prototype.slice.call(root.childNodes||[]).forEach(function(node){if(node.nodeType!==3)return;var value=(node.nodeValue||'').trim();if(value==='\\n\\n'||value==='\\n')node.parentNode.removeChild(node);});}
+ function run(){clean(document.body);var app=document.getElementById('mainApp');if(app)clean(app);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+})();
+</script>
+
 </body>
 </html>
