@@ -1,4 +1,4 @@
-const CACHE_NAME='alnum-center-v207-public-home';
+const CACHE_NAME='alnum-center-v208-dashboard-controls';
 const APP_SHELL=['./','./public.html','./index.html','./manifest.json','./icon-192.png?v=7','./icon-512.svg?v=1','./icon.svg?v=7'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
