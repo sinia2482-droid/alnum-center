@@ -4360,7 +4360,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=217',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=218',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -8819,6 +8819,67 @@ document.addEventListener('DOMContentLoaded',function(){window.renderAlnumCurric
  #mainApp #nutrition.page .actions .btn{flex:1 1 145px;min-height:46px}
  #mainApp #nutrition.page .tablewrap{overflow-x:auto}
  #mainApp #nutrition.page table{min-width:650px}
+}
+</style>
+<style id="alnum-v218-three-unit-color-refresh">
+/* Tiga unit lain ikut tampil ceria; struktur, data, dan alur kerja tidak diubah. */
+#mainApp #kids.page{
+ --unit-dark:#17458f;--unit-main:#2876d2;--unit-soft:#eaf3ff;
+ background:linear-gradient(180deg,#f1f7ff 0,#fff 240px)!important;border:1px solid #d8e7fb!important;border-radius:18px!important;
+}
+#mainApp #service.page{
+ --unit-dark:#075985;--unit-main:#0ea5e9;--unit-soft:#e8f7ff;
+ background:linear-gradient(180deg,#effaff 0,#fff 240px)!important;border:1px solid #d2edf9!important;border-radius:18px!important;
+}
+#mainApp #shop.page{
+ --unit-dark:#854d0e;--unit-main:#d97706;--unit-soft:#fff6df;
+ background:linear-gradient(180deg,#fff9e9 0,#fff 240px)!important;border:1px solid #f4e4bf!important;border-radius:18px!important;
+}
+#mainApp #kids.page:before{background:linear-gradient(90deg,#17458f,#3b82f6,#fbbf24)!important}
+#mainApp #service.page:before{background:linear-gradient(90deg,#075985,#0ea5e9,#67e8f9)!important}
+#mainApp #shop.page:before{background:linear-gradient(90deg,#854d0e,#d97706,#facc15)!important}
+#mainApp #kids.page>h2,#mainApp #service.page>h2,#mainApp #shop.page>h2{
+ display:flex;align-items:center;gap:10px;padding:16px 18px;margin:0 0 10px;
+ color:var(--unit-dark)!important;background:linear-gradient(115deg,var(--unit-soft),#fff 75%);
+ border:1px solid color-mix(in srgb,var(--unit-main) 22%,white);border-radius:16px;
+ font-size:clamp(22px,3vw,30px);
+}
+#mainApp #kids.page>.sub,#mainApp #service.page>.sub,#mainApp #shop.page>.sub{padding:0 5px;line-height:1.65;color:#526477}
+#mainApp #kids.page .module-hero{background:linear-gradient(125deg,#173f86,#2876d2 65%,#60a5fa)!important;color:#fff!important;border:0!important;border-radius:18px!important;box-shadow:0 10px 25px rgba(40,118,210,.16);padding:clamp(16px,3vw,24px)!important}
+#mainApp #service.page .module-hero{background:linear-gradient(125deg,#075985,#0284c7 62%,#38bdf8)!important;color:#fff!important;border:0!important;border-radius:18px!important;box-shadow:0 10px 25px rgba(14,165,233,.15);padding:clamp(16px,3vw,24px)!important}
+#mainApp #shop.page .module-hero{background:linear-gradient(125deg,#854d0e,#d97706 62%,#fbbf24)!important;color:#fff!important;border:0!important;border-radius:18px!important;box-shadow:0 10px 25px rgba(217,119,6,.15);padding:clamp(16px,3vw,24px)!important}
+#mainApp #kids.page .module-hero h3,#mainApp #kids.page .module-hero p,
+#mainApp #service.page .module-hero h3,#mainApp #service.page .module-hero p,
+#mainApp #shop.page .module-hero h3,#mainApp #shop.page .module-hero p{color:#fff!important}
+#mainApp #kids.page .tile,#mainApp #kids.page .module-wa-inbox,#mainApp #kids.page .module-wa-history,
+#mainApp #service.page .tile,#mainApp #service.page .module-wa-inbox,#mainApp #service.page .module-wa-history,
+#mainApp #shop.page .tile,#mainApp #shop.page .module-wa-inbox,#mainApp #shop.page .module-wa-history{
+ background:#fff!important;border-radius:15px!important;box-shadow:0 5px 17px rgba(25,55,90,.055);
+}
+#mainApp #kids.page .tile{border:1px solid #dce9fb!important;border-top:4px solid #3b82f6!important}
+#mainApp #service.page .tile{border:1px solid #d8edf8!important;border-top:4px solid #0ea5e9!important}
+#mainApp #shop.page .tile{border:1px solid #f2e6c9!important;border-top:4px solid #e5a11a!important}
+#mainApp #kids.page h3{color:#17458f}
+#mainApp #service.page h3{color:#075985}
+#mainApp #shop.page h3{color:#854d0e}
+#mainApp #kids.page .actions,#mainApp #service.page .actions,#mainApp #shop.page .actions{display:flex;flex-wrap:wrap;gap:9px}
+#mainApp #kids.page .actions .btn,#mainApp #service.page .actions .btn,#mainApp #shop.page .actions .btn{min-height:42px;border-radius:10px!important;font-weight:700}
+#mainApp #kids.page .btn.primary{background:linear-gradient(110deg,#17458f,#2876d2)!important}
+#mainApp #service.page .btn.primary{background:linear-gradient(110deg,#075985,#0ea5e9)!important}
+#mainApp #shop.page .btn.primary{background:linear-gradient(110deg,#92400e,#d97706)!important}
+#mainApp #kids.page .tablewrap,#mainApp #service.page .tablewrap,#mainApp #shop.page .tablewrap{border:1px solid #e1eaf3;border-radius:12px;background:#fff}
+#mainApp #kids.page table thead th{background:#eaf3ff;color:#17458f}
+#mainApp #service.page table thead th{background:#e8f7ff;color:#075985}
+#mainApp #shop.page table thead th{background:#fff6df;color:#854d0e}
+#mainApp #kids.page input,#mainApp #kids.page select,#mainApp #kids.page textarea,
+#mainApp #service.page input,#mainApp #service.page select,#mainApp #service.page textarea,
+#mainApp #shop.page input,#mainApp #shop.page select,#mainApp #shop.page textarea{border-radius:9px;min-height:40px}
+@media(max-width:700px){
+ #mainApp #kids.page,#mainApp #service.page,#mainApp #shop.page{padding:13px 11px!important}
+ #mainApp #kids.page>h2,#mainApp #service.page>h2,#mainApp #shop.page>h2{padding:14px}
+ #mainApp #kids.page .actions .btn,#mainApp #service.page .actions .btn,#mainApp #shop.page .actions .btn{flex:1 1 145px;min-height:46px}
+ #mainApp #kids.page .tablewrap,#mainApp #service.page .tablewrap,#mainApp #shop.page .tablewrap{overflow-x:auto}
+ #mainApp #kids.page table,#mainApp #service.page table,#mainApp #shop.page table{min-width:620px}
 }
 </style>
 </body>
