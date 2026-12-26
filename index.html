@@ -2029,11 +2029,11 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
-  <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
+  <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar • Berkembang • Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
   
   
   
-  <div class="home-shortcut-row" aria-label="Navigasi utama"><button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button><button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button><button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button><button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button><a class="btn public-nav-item" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Halaman Publik"><span>🌐</span><b>Publik</b></a></div>
+  <div class="home-shortcut-row" aria-label="Navigasi utama"><button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button><button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button><button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button><button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button><a class="btn public-nav-item" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Halaman Publik"><span>🌐</span><b>Halaman Publik</b></a></div>
   </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar, Berkembang Bersama</small></div><nav id="nav">
 <div class="nav-group-label">MENU UTAMA</div>
@@ -10234,5 +10234,35 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
  #mainApp>header.brand-header>.home-shortcut-row{gap:2px!important}
  #mainApp>header.brand-header>.home-shortcut-row>button b,
  #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:7px!important}
+}
+</style>
+
+
+<style id="alnum-header-nav-below-identity-v236">
+/* Navigasi lima ikon berada di bawah identitas ALNUM CENTER. */
+#mainApp>header.brand-header{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+ column-gap:16px!important;row-gap:9px!important;
+}
+#mainApp>header.brand-header>.side-menu-toggle,
+#mainApp>header.brand-header>.brand-logo-wrap,
+#mainApp>header.brand-header>.brand-copy,
+#mainApp>header.brand-header>.right-panel-toggle{flex:0 0 auto!important}
+#mainApp>header.brand-header>.brand-copy{min-width:0!important}
+#mainApp>header.brand-header>.home-shortcut-row{
+ order:10!important;flex:0 0 100%!important;width:100%!important;
+ max-width:100%!important;margin:2px 0 0!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{
+ white-space:normal!important;text-align:center!important;overflow-wrap:anywhere!important;
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header{column-gap:8px!important;row-gap:7px!important;padding:10px 12px!important}
+ #mainApp>header.brand-header>.brand-copy{flex:1 1 auto!important}
+ #mainApp>header.brand-header>.brand-copy h1{font-size:18px!important}
+ #mainApp>header.brand-header>.brand-copy p{font-size:10px!important;line-height:1.35!important}
+ #mainApp>header.brand-header>.right-panel-toggle{margin-left:auto!important}
+ #mainApp>header.brand-header>.home-shortcut-row{margin-top:3px!important;gap:4px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:7px!important;line-height:9px!important}
 }
 </style>
