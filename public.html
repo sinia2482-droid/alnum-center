@@ -11,6 +11,10 @@
 <meta property="og:url" content="https://sinia2482-droid.github.io/alnum-center/public.html">
 <title>ALNUM CENTER | One Platform, Four Opportunities</title>
 <link rel="manifest" href="./manifest.json">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ALNUM CENTER">
+<link rel="apple-touch-icon" href="./icon-192.png?v=7">
 <link rel="icon" href="./icon.svg?v=220">
 <style>
 :root{--navy:#092d63;--blue:#075bd6;--sky:#39a4df;--gold:#ffcf40;--ink:#152744;--muted:#60718b;--line:#e1e9f4;--paper:#f5f8fd;--green:#17845b}
@@ -89,5 +93,8 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 
 <script id="alnum-public-unit-card-click">
 document.querySelectorAll('.unit').forEach(function(card){var link=card.querySelector('a[href]');if(!link)return;card.setAttribute('role','link');card.setAttribute('tabindex','0');card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Unit ALNUM')+' - buka halaman unit');card.addEventListener('click',function(e){if(e.target.closest('a,button'))return;window.location.href=link.href});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();window.location.href=link.href}})});
+</script>
+<script id="alnum-public-pwa-register">
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js?v=220").catch(function (error) { console.warn("ALNUM offline setup:", error); }); }); }
 </script>
 </body></html>
