@@ -10022,6 +10022,36 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 @media(max-width:700px){#mainApp #shop.page,#mainApp #nutrition.page{padding:14px 12px!important}#mainApp #shop.page .module-hero,#mainApp #nutrition.page .module-hero{padding:15px!important}#mainApp #shop.page .actions .btn,#mainApp #nutrition.page .actions .btn{flex:1 1 145px;min-height:42px}#mainApp #shop.page .module-hero-actions .btn{flex:1 1 130px;text-align:center}#mainApp #shop.page .tile,#mainApp #nutrition.page .tile{padding:13px!important}}
 </style><script id="alnum-v214-single-navigation">(function(){if(window.__alnumV214Navigation)return;window.__alnumV214Navigation=true;document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('#mainApp #nav button[data-page]'):null;if(!b)return;e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();if(typeof window.showPage==='function')window.showPage(b.getAttribute('data-page'));document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(x){x.classList.toggle('active',x===b);});document.body.classList.remove('side-menu-open');},true);})();</script>
 
+
+<style id="alnum-home-polish-v225">
+/* Perapian ringan Beranda: empat unit, grafik, dan jarak antarkartu. Tidak mengubah data atau fungsi. */
+#mainApp #dashboard{min-width:0!important}
+#mainApp #dashboard>.home-hero{margin-bottom:14px!important;border-radius:18px!important}
+#mainApp #dashboard>.home-info-card{box-sizing:border-box!important;width:100%!important;min-width:0!important;margin:14px 0!important}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle{padding:clamp(14px,2vw,20px)!important}
+#mainApp #dashboard>.home-info-card.alnum-trend-card{padding:clamp(13px,2vw,20px)!important}
+#mainApp #dashboard .home-summary-card{padding:clamp(13px,2vw,18px)!important;border:1px solid #dbe6f4!important;border-radius:17px!important;background:linear-gradient(145deg,#fff,#f8fbff)!important;box-shadow:0 6px 18px rgba(25,57,100,.06)!important}
+#mainApp #dashboard .home-summary-card>h3{margin:0 0 13px!important;color:#173f78!important;font-size:clamp(15px,1.6vw,18px)!important;font-weight:900!important}
+#mainApp #dashboard .home-summary-grid.home-business-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+#mainApp #dashboard .home-summary-grid.home-business-grid>div{box-sizing:border-box!important;min-width:0!important;padding:13px 11px!important;border:1px solid #e0e9f5!important;border-radius:13px!important;background:#fff!important;box-shadow:0 3px 10px rgba(24,62,110,.045)!important}
+#mainApp #dashboard .home-summary-grid.home-business-grid>div>b{display:block!important;min-height:32px!important;color:#345477!important;font-size:11px!important;line-height:1.4!important}
+#mainApp #dashboard .home-summary-grid.home-business-grid>div>strong{display:block!important;margin:7px 0 4px!important;color:#153d76!important;font-size:clamp(14px,1.5vw,18px)!important;overflow-wrap:anywhere!important}
+#mainApp #dashboard .home-summary-grid.home-business-grid>div>span{display:block!important;color:#64748b!important;font-size:11px!important;line-height:1.45!important;overflow-wrap:anywhere!important}
+#mainApp #dashboard .alnum-trend-head{margin-bottom:10px!important}
+#mainApp #dashboard .alnum-trend-note{line-height:1.55!important}
+@media(max-width:700px){
+ #mainApp #dashboard .home-summary-grid.home-business-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #mainApp #dashboard .home-summary-grid.home-business-grid>div{padding:11px 9px!important}
+ #mainApp #dashboard .home-summary-grid.home-business-grid>div>b{min-height:0!important}
+ #mainApp #dashboard .home-summary-grid.home-business-grid>div>strong{font-size:15px!important}
+}
+@media(max-width:360px){
+ #mainApp #dashboard .home-summary-grid.home-business-grid{gap:6px!important}
+ #mainApp #dashboard .home-summary-grid.home-business-grid>div{padding:9px 7px!important}
+ #mainApp #dashboard .home-summary-grid.home-business-grid>div>b{font-size:10px!important}
+}
+</style>
+
 <!-- ALNUM CENTER: lima navigasi utama dan pemulihan tampilan Siklus Usaha -->
 <style id="alnum-five-navigation-cycle-visible-v224">
 #mainApp>header.brand-header>.home-shortcut-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}
