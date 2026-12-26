@@ -4957,9 +4957,9 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
    event.preventDefault();event.stopPropagation();
    if(event.stopImmediatePropagation)event.stopImmediatePropagation();
    var action=shortcut.getAttribute('data-alnum-action');
-   var pages={dashboard:'dashboard',activities:'dashboard',notifications:'notifications',announcements:'announcements',cycle:'dashboard'};
+   var pages={dashboard:'dashboard',activities:'kids',notifications:'notifications',announcements:'announcements',cycle:'dashboard'};
    activatePage(pages[action],null);
-   if(action==='activities')window.setTimeout(function(){var feed=document.getElementById('socialFeed')||document.getElementById('feedComposer');var wrap=feed&&feed.closest('.dashboard-extra-hidden');if(wrap)wrap.style.setProperty('display','block','important');if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});},220);
+   if(action==='activities')window.setTimeout(function(){var composer=document.getElementById('feedComposer');var feed=document.getElementById('socialFeed');if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();var target=composer||feed;if(target)target.scrollIntoView({behavior:'smooth',block:'start'});},320);
    else if(action==='dashboard')window.scrollTo({top:0,behavior:'smooth'});
   }
  },true);
