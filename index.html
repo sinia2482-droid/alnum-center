@@ -4509,7 +4509,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=239',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=241',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -9031,8 +9031,7 @@ document.addEventListener('DOMContentLoaded',function(){window.renderAlnumCurric
  #mainApp #kids.page table,#mainApp #service.page table,#mainApp #shop.page table{min-width:620px}
 }
 </style>
-</body>
-</html>
+
 
 
 <style id="alnum-mobile-fit-final-20261224">
@@ -10289,8 +10288,11 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 
 <!-- alnum-header-grid-clean-v237 dihapus: digantikan struktur header terpadu V239 -->
 
-<style id="alnum-header-structure-v239">
-/* V239: satu struktur header yang konsisten; baris identitas + lima navigasi. */
+
+<!-- V240: aturan header final ditempatkan setelah seluruh tambahan lama. -->
+
+<style id="alnum-header-clean-v241">
+/* Header akhir tunggal: identitas di atas, lima navigasi seimbang di bawah. */
 #mainApp>header.brand-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:10px!important;width:100%!important;min-width:0!important;padding:13px 20px 12px!important;min-height:0!important;box-sizing:border-box!important}
 #mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:40px 66px minmax(0,1fr) auto!important;align-items:center!important;gap:12px!important;width:100%!important;min-width:0!important}
 #mainApp>header.brand-header .side-menu-toggle{display:flex!important;align-items:center!important;justify-content:center!important;width:40px!important;min-width:40px!important;height:42px!important;margin:0!important;padding:0!important;font-size:22px!important;background:rgba(255,255,255,.15)!important;color:#fff!important;border:1px solid #ffffff45!important}
@@ -10324,4 +10326,7 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 #mainApp>header.brand-header>.home-shortcut-row>button b,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:7px!important}
 }
 </style>
-<!-- V240: aturan header final ditempatkan setelah seluruh tambahan lama. -->
+<!-- V241: seluruh tambahan CSS dipindahkan kembali ke dalam dokumen HTML. -->
+
+</body>
+</html>
