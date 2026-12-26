@@ -4483,6 +4483,53 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item>b{font-size:clamp(6px,1.9vw,9px)!important;}
 }
 </style>
+
+<!-- ALNUM CENTER V259: perbaikan header 5 navigasi, siklus, grafik, dan area sentuh -->
+<style id="alnum-center-v259-responsive-repair">
+#mainApp>header.brand-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important}
+#mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:44px 56px minmax(0,1fr) auto!important;align-items:center!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important}
+#mainApp>header.brand-header .brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important;width:40px!important;height:40px!important;min-width:40px!important;margin:0!important}
+#mainApp>header.brand-header .brand-top-row .brand-logo-wrap{grid-column:2!important;grid-row:1!important;width:52px!important;height:52px!important;min-width:52px!important;margin:0!important}
+#mainApp>header.brand-header .brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important;min-width:0!important;width:auto!important;margin:0!important;text-align:left!important}
+#mainApp>header.brand-header .brand-top-row>.brand-copy h1{margin:0!important;font-size:clamp(15px,2.2vw,21px)!important;line-height:1.15!important;white-space:normal!important;overflow-wrap:anywhere!important}
+#mainApp>header.brand-header .brand-top-row>.brand-copy p{margin:4px 0 0!important;font-size:clamp(9px,1.3vw,12px)!important;line-height:1.25!important;white-space:normal!important}
+#mainApp>header.brand-header .brand-top-row>.right-panel-toggle{grid-column:4!important;grid-row:1!important;min-width:0!important;margin:0!important}
+#mainApp>header.brand-header>.home-shortcut-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row!important;gap:6px!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;box-sizing:border-box!important}
+#mainApp>header.brand-header>.home-shortcut-row>button,
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;width:100%!important;min-height:44px!important;padding:4px 2px!important;box-sizing:border-box!important;white-space:nowrap!important;text-align:center!important}
+#mainApp>header.brand-header>.home-shortcut-row>button span,
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item span{font-size:17px!important;line-height:19px!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b,
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{display:block!important;font-size:clamp(8px,1vw,11px)!important;line-height:1.15!important;white-space:nowrap!important}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#mainApp #dashboard #alnumCycleSteps{display:flex!important;flex-direction:column!important;gap:12px!important;width:100%!important;min-width:0!important;overflow:visible!important}
+#mainApp #dashboard .alnum-four-unit-cycle{display:block!important;width:100%!important;box-sizing:border-box!important}
+#mainApp #dashboard .alnum-four-unit-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important}
+#mainApp #dashboard .alnum-four-unit-card{min-width:0!important;overflow-wrap:anywhere!important}
+#mainApp #dashboard .alnum-trend-card{display:block!important;visibility:visible!important;opacity:1!important;min-height:250px!important}
+#mainApp #dashboard .alnum-trend-plot{display:block!important;min-height:190px!important;width:100%!important;overflow:visible!important}
+#mainApp #dashboard .alnum-trend-summary,#mainApp #dashboard .alnum-trend-details{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+@media(max-width:700px){
+ #mainApp>header.brand-header{padding:9px 8px 8px!important;gap:7px!important}
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:36px 46px minmax(0,1fr) auto!important;gap:6px!important}
+ #mainApp>header.brand-header .brand-top-row>.side-menu-toggle{width:34px!important;height:36px!important;min-width:34px!important}
+ #mainApp>header.brand-header .brand-top-row .brand-logo-wrap{width:44px!important;height:44px!important;min-width:44px!important}
+ #mainApp>header.brand-header .brand-top-row>.brand-copy h1{font-size:clamp(14px,4vw,18px)!important}
+ #mainApp>header.brand-header .brand-top-row>.brand-copy p{font-size:clamp(8px,2.4vw,10px)!important}
+ #mainApp>header.brand-header .brand-top-row>.right-panel-toggle{font-size:9px!important;padding:6px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:3px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{min-height:42px!important;padding:3px 1px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:clamp(7px,2.1vw,9px)!important;letter-spacing:-.15px!important}
+ #mainApp #dashboard .alnum-four-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ #mainApp #dashboard .alnum-trend-card{min-height:230px!important}
+ #mainApp #dashboard .alnum-trend-plot{min-height:170px!important}
+}
+@media(max-width:360px){
+ #mainApp>header.brand-header>.home-shortcut-row{gap:2px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:7px!important}
+}
+</style>
+
 </body></html>');
  w.document.close();
  w.focus();
@@ -4539,7 +4586,7 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
    event.preventDefault();event.stopPropagation();
    if(event.stopImmediatePropagation)event.stopImmediatePropagation();
    var action=shortcut.getAttribute('data-alnum-action');
-   var pages={dashboard:'dashboard',activities:'kids',notifications:'notifications',announcements:'announcements',cycle:'dashboard'};
+   var pages={dashboard:'dashboard',activities:'dashboard',notifications:'notifications',announcements:'announcements',cycle:'dashboard'};
    activatePage(pages[action],null);
    if(action==='activities')window.setTimeout(function(){var feed=document.getElementById('socialFeed')||document.getElementById('feedComposer');var wrap=feed&&feed.closest('.dashboard-extra-hidden');if(wrap)wrap.style.setProperty('display','block','important');if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});},220);
    else if(action==='dashboard')window.scrollTo({top:0,behavior:'smooth'});
@@ -5012,8 +5059,8 @@ function showAlnumLoginScreen(){
  document.documentElement.classList.remove('alnum-auth-booting','alnum-auth-checking');
  document.body.classList.remove('alnum-authenticated','alnum-auth-booting');
  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
- if(app){app.style.display='none';app.style.visibility='hidden';app.style.opacity='0';}
- if(login){login.style.setProperty('display','flex','important');login.style.setProperty('visibility','visible','important');login.style.setProperty('opacity','1','important');}
+ if(app){app.style.setProperty('display','none','important');app.style.setProperty('visibility','hidden','important');app.style.setProperty('opacity','0','important');app.setAttribute('aria-hidden','true');}
+ if(login){login.style.setProperty('display','flex','important');login.style.setProperty('visibility','visible','important');login.style.setProperty('opacity','1','important');login.removeAttribute('aria-hidden');}
  document.body.classList.add('alnum-login-active');
 }
 async function bootAlnumAuth(){
