@@ -4619,6 +4619,112 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 }
 </style>
 
+
+<style id="alnum-header-five-nav-final-v262">
+/* V262: lima navigasi sejajar di dalam header; identitas tidak bertumpuk. */
+#mainApp>header.brand-header{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ gap:8px!important;width:100%!important;min-width:0!important;
+ padding:10px 12px!important;box-sizing:border-box!important;overflow:visible!important;
+}
+#mainApp>header.brand-header>.brand-top-row{
+ display:grid!important;grid-template-columns:38px 48px minmax(0,1fr)!important;
+ align-items:center!important;gap:8px!important;width:100%!important;
+ min-width:0!important;height:auto!important;min-height:48px!important;
+ margin:0!important;padding:0!important;position:static!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{
+ grid-column:1!important;grid-row:1!important;position:static!important;
+ width:36px!important;height:40px!important;min-width:36px!important;
+ margin:0!important;justify-self:center!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{
+ grid-column:2!important;grid-row:1!important;position:static!important;
+ display:flex!important;width:46px!important;height:46px!important;
+ min-width:46px!important;min-height:46px!important;flex:0 0 46px!important;
+ margin:0!important;padding:0!important;transform:none!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap>.brand-logo{
+ display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{
+ grid-column:3!important;grid-row:1!important;position:static!important;
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ justify-content:center!important;min-width:0!important;width:auto!important;
+ min-height:46px!important;margin:0!important;padding:0!important;transform:none!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy h1{
+ display:block!important;margin:0!important;padding:0!important;color:#fff!important;
+ font-size:clamp(15px,3.5vw,23px)!important;line-height:1.15!important;
+ white-space:nowrap!important;letter-spacing:0!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy p{
+ display:block!important;margin:4px 0 0!important;padding:0!important;color:#fff!important;
+ font-size:clamp(9px,2.1vw,12px)!important;line-height:1.2!important;
+ white-space:normal!important;opacity:1!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{display:none!important}
+#mainApp>header.brand-header>nav.home-shortcut-row{
+ display:grid!important;position:static!important;inset:auto!important;float:none!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;grid-auto-flow:row!important;
+ gap:4px!important;align-items:stretch!important;justify-items:stretch!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ height:auto!important;min-height:0!important;margin:0!important;padding:0!important;
+ overflow:visible!important;transform:none!important;box-sizing:border-box!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button,
+#mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item{
+ display:flex!important;position:static!important;inset:auto!important;float:none!important;
+ grid-column:auto!important;grid-row:auto!important;order:initial!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ gap:3px!important;width:100%!important;min-width:0!important;max-width:none!important;
+ height:48px!important;min-height:48px!important;margin:0!important;padding:3px 1px!important;
+ box-sizing:border-box!important;transform:none!important;border:0!important;
+ border-radius:9px!important;background:rgba(255,255,255,.12)!important;color:#fff!important;
+ text-decoration:none!important;white-space:normal!important;overflow:hidden!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button span,
+#mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item span{
+ display:block!important;position:static!important;visibility:visible!important;
+ margin:0!important;font-size:19px!important;line-height:21px!important;transform:none!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button b,
+#mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item b{
+ display:block!important;position:static!important;max-width:100%!important;
+ margin:0!important;padding:0!important;color:#fff!important;
+ font-size:clamp(8px,1.9vw,11px)!important;line-height:1.15!important;
+ text-align:center!important;white-space:nowrap!important;transform:none!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button:active,
+#mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item:active{
+ background:#ffd21c!important;color:#17306e!important;
+}
+@media(max-width:520px){
+ #mainApp>header.brand-header{padding:9px 7px!important;gap:7px!important}
+ #mainApp>header.brand-header>.brand-top-row{
+  grid-template-columns:31px 42px minmax(0,1fr)!important;gap:6px!important;min-height:43px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{
+  width:30px!important;min-width:30px!important;height:36px!important;padding:3px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{
+  width:41px!important;height:41px!important;min-width:41px!important;min-height:41px!important;flex-basis:41px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{min-height:43px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:clamp(14px,4.2vw,19px)!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy p{font-size:clamp(8px,2.5vw,10px)!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button,
+ #mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item{
+  height:45px!important;min-height:45px!important;padding:2px 0!important;gap:2px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>button span,
+ #mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item span{font-size:17px!important;line-height:19px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b,
+ #mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item b{font-size:clamp(7px,2vw,9px)!important}
+}
+</style>
+
 </body></html>');
  w.document.close();
  w.focus();
@@ -5480,7 +5586,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=260',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=261',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
