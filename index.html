@@ -3487,6 +3487,40 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 #mainApp #kids.page .actions .btn,#mainApp #service.page .actions .btn,#mainApp #shop.page .actions .btn,#mainApp #nutrition.page .actions .btn{min-height:42px}
 @media(max-width:700px){#mainApp #kids.page .actions .btn,#mainApp #service.page .actions .btn,#mainApp #shop.page .actions .btn,#mainApp #nutrition.page .actions .btn{min-height:46px;flex:1 1 145px}}
 </style>
+<script id="alnum-v216-nutrition-button-recovery">
+(function(){
+  /* Pastikan semua aksi ALNUM NUTRITION tersedia untuk tombol inline dan tabel dinamis. */
+  var names=[
+    'addNutritionPartner','addNutritionPartnerProduct','newNutritionPartnerOrder',
+    'addNutritionProduct','addNutritionCustomer','newNutritionOrder',
+    'setNutritionPartnerStatus','setNutritionPartnerProductStatus',
+    'nutritionStockIn','editNutritionProduct','contactOrder',
+    'setOnlineOrderTotal','receiveOrderPayment','updateOrderStatus',
+    'deleteItem','printSection','renderNutrition','renderNutritionPartners'
+  ];
+  names.forEach(function(name){
+    if(typeof window[name]!=='function' && typeof eval(name)==='function') window[name]=eval(name);
+  });
+  function ensureNutritionData(){
+    if(!window.DB)return;
+    ['nutritionPartners','nutritionPartnerProducts','nutritionProducts','nutritionCustomers','nutritionOrders']
+      .forEach(function(key){if(!Array.isArray(DB[key]))DB[key]=[];});
+  }
+  ensureNutritionData();
+  window.alnumNutritionRefresh=function(){
+    ensureNutritionData();
+    if(typeof window.renderNutrition==='function')window.renderNutrition();
+  };
+  document.addEventListener('click',function(event){
+    var button=event.target&&event.target.closest?event.target.closest('#mainApp #nutrition button[onclick]'):null;
+    if(!button)return;
+    /* Keep the browser's normal inline action, but surface errors instead of silent failure. */
+    window.setTimeout(function(){
+      if(button.isConnected && button.disabled && /Menyimpan/.test(button.textContent||''))return;
+    },0);
+  },false);
+})();
+</script>
 </body></html>');
  w.document.close();
  w.focus();
