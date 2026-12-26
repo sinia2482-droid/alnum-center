@@ -1957,7 +1957,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   
   
   
-  <div class="home-shortcut-row" aria-label="Navigasi cepat"><button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button><button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button><button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button><button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button></div>
+  <div class="home-shortcut-row" aria-label="Navigasi utama"><button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button><button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button><button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button><button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button><button type="button" data-alnum-action="cycle"><span>🔄</span><b>Siklus Usaha</b></button></div>
   </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar, Berkembang Bersama</small></div><nav id="nav">
 <div class="nav-group-label">MENU UTAMA</div>
@@ -3577,7 +3577,7 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
    event.preventDefault();event.stopPropagation();
    if(event.stopImmediatePropagation)event.stopImmediatePropagation();
    var action=shortcut.getAttribute('data-alnum-action');
-   var pages={dashboard:'dashboard',activities:'dashboard',notifications:'notifications',announcements:'announcements'};
+   var pages={dashboard:'dashboard',activities:'kids',notifications:'notifications',announcements:'announcements',cycle:'dashboard'};
    activatePage(pages[action],null);
    if(action==='activities')window.setTimeout(function(){var feed=document.getElementById('socialFeed')||document.getElementById('feedComposer');var wrap=feed&&feed.closest('.dashboard-extra-hidden');if(wrap)wrap.style.setProperty('display','block','important');if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});},220);
    else if(action==='dashboard')window.scrollTo({top:0,behavior:'smooth'});
@@ -5044,7 +5044,7 @@ body.alnum-login-active #mainApp{display:none!important}
   row.style.setProperty('visibility','visible','important');
   row.style.setProperty('opacity','1','important');
   row.style.setProperty('width','100%','important');
-  row.style.setProperty('grid-template-columns','repeat(4,minmax(0,1fr))','important');
+  row.style.setProperty('grid-template-columns','repeat(5,minmax(0,1fr))','important');
   row.style.setProperty('position','absolute','important');
   row.style.setProperty('top','auto','important');
   row.style.setProperty('z-index','20','important');
@@ -10021,3 +10021,18 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 #mainApp #shop.page h3,#mainApp #nutrition.page h3{line-height:1.35;margin-top:20px}
 @media(max-width:700px){#mainApp #shop.page,#mainApp #nutrition.page{padding:14px 12px!important}#mainApp #shop.page .module-hero,#mainApp #nutrition.page .module-hero{padding:15px!important}#mainApp #shop.page .actions .btn,#mainApp #nutrition.page .actions .btn{flex:1 1 145px;min-height:42px}#mainApp #shop.page .module-hero-actions .btn{flex:1 1 130px;text-align:center}#mainApp #shop.page .tile,#mainApp #nutrition.page .tile{padding:13px!important}}
 </style><script id="alnum-v214-single-navigation">(function(){if(window.__alnumV214Navigation)return;window.__alnumV214Navigation=true;document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('#mainApp #nav button[data-page]'):null;if(!b)return;e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();if(typeof window.showPage==='function')window.showPage(b.getAttribute('data-page'));document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(x){x.classList.toggle('active',x===b);});document.body.classList.remove('side-menu-open');},true);})();</script>
+
+<!-- ALNUM CENTER: lima navigasi utama dan pemulihan tampilan Siklus Usaha -->
+<style id="alnum-five-navigation-cycle-visible-v224">
+#mainApp>header.brand-header>.home-shortcut-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important}
+#mainApp>header.brand-header>.home-shortcut-row>button{min-width:0!important;padding-left:1px!important;padding-right:1px!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b{font-size:clamp(7px,1.1vw,10px)!important;letter-spacing:-.15px!important}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:12px 0!important}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle #alnumCycleSteps{display:block!important;visibility:visible!important;opacity:1!important}
+@media(max-width:520px){
+ #mainApp>header.brand-header>.home-shortcut-row{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:2px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button{gap:0!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:15px!important;line-height:17px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:7px!important;line-height:9px!important;white-space:normal!important;text-align:center!important}
+}
+</style>
