@@ -104,11 +104,11 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
   }
   target.innerHTML=data.map(p=>{
    const store=p.store||{};
-   let phone=String(store.whatsapp||'').replace(/\\D/g,'');
+   let phone=String(store.whatsapp||'').replace(/\D/g,'');
    if(phone.startsWith('0'))phone='62'+phone.slice(1);
    const wa=phone||'6285242684224';
    const message='Halo, saya ingin bertanya/memesan produk '+p.name+' dari toko '+(store.store_name||'mitra ALNUM SHOP')+'.';
-   const image=p.image_url&&/^https?:\\/\\//i.test(p.image_url)?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" style="width:100%;height:125px;object-fit:cover;border-radius:10px">':'<div class="symbol">🛍️</div>';
+   const image=p.image_url&&/^https?:\/\//i.test(p.image_url)?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" style="width:100%;height:125px;object-fit:cover;border-radius:10px">':'<div class="symbol">🛍️</div>';
    return '<article class="category">'+image+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.description||p.category||'Produk mitra')+'</p><p><b>Toko:</b> '+esc(store.store_name||'Toko Mitra')+' · '+esc(store.city||'')+'<br><b>Stok:</b> '+esc(p.stock)+'</p><strong style="color:#0755a5">'+new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(p.price)||0)+'</strong><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener noreferrer">Tanya / Pesan ke Toko ↗</a></article>';
   }).join('');
   if(note)note.textContent='Hubungi toko mitra untuk konfirmasi stok, ongkos kirim, dan pembayaran. ALNUM CENTER memantau etalase serta komisi sesuai kerja sama.';
