@@ -3484,105 +3484,72 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
  w.document.open();
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'
-<!-- ALNUM MOBILE DRAWER CLICK-LAYER FIX V207 -->
-<style id="alnum-mobile-drawer-click-layer-v207">
-@media(max-width:1000px){
- #mainApp .layout>.app-sidebar{
-  position:fixed!important;z-index:2147483646!important;
-  pointer-events:auto!important;isolation:isolate!important;
- }
- #mainApp .layout>.app-sidebar #nav,
- #mainApp .layout>.app-sidebar #nav button{
-  position:relative!important;z-index:2147483646!important;
-  pointer-events:auto!important;touch-action:pan-y!important;
- }
- #mainApp .side-menu-backdrop{
-  position:fixed!important;z-index:2147483645!important;
-  pointer-events:none!important;
- }
- body.side-menu-open #mainApp .side-menu-backdrop{
-  pointer-events:auto!important;
- }
-}
-</style>
-
-
-<!-- ALNUM DASHBOARD CONTROLS RECOVERY V208 -->
-<style id="alnum-dashboard-controls-v208">
-#mainApp .app-sidebar,#mainApp .app-sidebar nav,#mainApp .app-sidebar nav button,
-#mainApp .brand-header .home-shortcut-row,#mainApp .brand-header .home-shortcut-row button,
-#mainApp #alnumRightbar,#mainApp #alnumRightbar button,#mainApp #alnumRightbar select,
-#mainApp #alnumRightbar textarea,#mainApp #alnumRightbar label{
- pointer-events:auto!important;
-}
-#mainApp .app-sidebar{z-index:2147483000!important}
-#mainApp #alnumRightbar{z-index:2147482000!important}
-#mainApp .brand-header .home-shortcut-row{position:relative!important;z-index:2147481000!important}
-#mainApp .app-sidebar nav button,#mainApp .brand-header .home-shortcut-row button,
-#mainApp #alnumRightbar button,#mainApp #alnumRightbar label{
- touch-action:manipulation!important;cursor:pointer!important;
-}
-body #alnumRightbar,body #alnumRightbar button,body #alnumRightbar select,body #alnumRightbar textarea,body #alnumRightbar label{pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}body #alnumRightbar{z-index:2147482000!important}
-</style>
-<script id="alnum-dashboard-controls-recovery-v208">
-(function(){
- if(window.__alnumDashboardControlsRecovery208)return;
- window.__alnumDashboardControlsRecovery208=true;
- var lastAction='',lastAt=0;
- function run(event){
-  var target=event.target;
-  if(!target||!target.closest)return;
-  var nav=target.closest('#mainApp #nav button[data-page]');
-  var logout=target.closest('#mainApp #nav .nav-logout');
-  var shortcut=target.closest('#mainApp .home-shortcut-row button[data-alnum-action]');
-  if(!nav&&!logout&&!shortcut)return;
-  if(event.cancelable)event.preventDefault();
-  event.stopPropagation();
-  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
-  var action=logout?'logout':nav?('page:'+nav.getAttribute('data-page')):('shortcut:'+shortcut.getAttribute('data-alnum-action'));
-  var now=Date.now();
-  if(action===lastAction&&now-lastAt<500)return;
-  lastAction=action;lastAt=now;
-  if(logout){
-   if(typeof window.logoutAlnum==='function')Promise.resolve(window.logoutAlnum()).catch(function(err){alert('Keluar belum berhasil: '+(err&&err.message||err));});
-   return;
-  }
-  if(nav){
-   var page=nav.getAttribute('data-page');
-   if(!page||!document.getElementById(page))return;
-   if(typeof window.showPage==='function')window.showPage(page);
-   else{
-    document.querySelectorAll('#mainApp .page').forEach(function(p){
-     var active=p.id===page;p.classList.toggle('active',active);
-     p.style.setProperty('display',active?'block':'none','important');
-     p.style.setProperty('visibility',active?'visible':'hidden','important');
-     p.style.setProperty('opacity',active?'1':'0','important');
-    });
-    document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b===nav);});
-   }
-   document.body.classList.remove('side-menu-open');
-   var side=document.querySelector('#mainApp .app-sidebar');
-   if(side){side.style.transform='';side.style.visibility='';}
-   return;
-  }
-  var a=shortcut.getAttribute('data-alnum-action');
-  if(a==='dashboard'){window.showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
-  else if(a==='activities'){
-   window.showPage('dashboard');
-   window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},150);
-  }else if(a==='notifications')window.showPage('notifications');
-  else if(a==='announcements')window.showPage('announcements');
- }
- window.addEventListener('click',run,true);
-})();
-</script>
-
-</body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'</body></html>');
  w.document.close();
  w.focus();
  w.print();
 }</script>
+
+<!-- PERBAIKAN NAVIGASI GLOBAL ALNUM CENTER V209 -->
+<style id="alnum-navigation-recovery-v209">
+@media(max-width:1000px){
+ #mainApp .layout>.app-sidebar{position:fixed!important;z-index:2147483000!important;pointer-events:auto!important;isolation:isolate!important}
+ #mainApp .layout>.app-sidebar #nav,#mainApp .layout>.app-sidebar #nav button{position:relative!important;z-index:2147483000!important;pointer-events:auto!important;touch-action:manipulation!important}
+ #mainApp .side-menu-backdrop{z-index:2147482000!important}
+}
+#mainApp #nav button,#mainApp .home-shortcut-row button,#alnumRightbar button,#alnumRightbar select,#alnumRightbar textarea{pointer-events:auto!important;touch-action:manipulation!important}
+</style>
+<script id="alnum-navigation-recovery-script-v209">
+(function(){
+ if(window.__alnumNavigationRecovery209)return;
+ window.__alnumNavigationRecovery209=true;
+ function activatePage(id,button){
+  if(!id)return;
+  var page=document.getElementById(id);
+  if(!page)return;
+  if(typeof window.showPage==='function'){window.showPage(id);}
+  else{
+   document.querySelectorAll('#mainApp .page').forEach(function(p){
+    var active=p.id===id;
+    p.classList.toggle('active',active);
+    p.style.setProperty('display',active?'block':'none','important');
+    p.style.setProperty('visibility',active?'visible':'hidden','important');
+    p.style.setProperty('opacity',active?'1':'0','important');
+   });
+  }
+  document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b===button||b.getAttribute('data-page')===id);});
+  document.body.classList.remove('side-menu-open');
+ }
+ document.addEventListener('click',function(event){
+  var target=event.target;
+  if(!target||!target.closest)return;
+  var nav=target.closest('#mainApp #nav button[data-page]');
+  if(nav){
+   event.preventDefault();event.stopPropagation();
+   if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+   activatePage(nav.getAttribute('data-page'),nav);
+   return;
+  }
+  var logout=target.closest('#mainApp #nav .nav-logout');
+  if(logout){
+   event.preventDefault();event.stopPropagation();
+   if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+   if(typeof window.logoutAlnum==='function')window.logoutAlnum();
+   return;
+  }
+  var shortcut=target.closest('#mainApp .home-shortcut-row button[data-alnum-action]');
+  if(shortcut){
+   event.preventDefault();event.stopPropagation();
+   if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+   var action=shortcut.getAttribute('data-alnum-action');
+   var pages={dashboard:'dashboard',activities:'dashboard',notifications:'notifications',announcements:'announcements'};
+   activatePage(pages[action],null);
+   if(action==='activities')window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},160);
+   else if(action==='dashboard')window.scrollTo({top:0,behavior:'smooth'});
+  }
+ },true);
+})();
+</script>
 <style id="alnum-mobile-neat-only-v147">
 /* Perapian HP saja: desain dan warna dipertahankan, navigasi tetap di dalam header biru. */
 @media (max-width:600px){
