@@ -17,8 +17,8 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
 a{color:inherit}.top{background:#061e43;color:#e9f2ff;padding:8px 5vw;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:11px;letter-spacing:.04em}.top strong{color:var(--gold)}
 nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:13px max(5vw,18px);gap:15px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.07em;color:var(--navy)}.brand img{width:42px;height:42px;object-fit:contain}
-.navlinks{display:flex;align-items:center;gap:18px}.navlinks a{text-decoration:none;font-size:12px;font-weight:750;color:#38506f}.navlinks a:hover{color:var(--blue)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--navy);min-width:0}.brand img{width:54px;height:54px;object-fit:contain;flex:none}.brand-copy{display:flex;flex-direction:column;gap:3px;line-height:1.15}.brand-copy strong{font-size:15px;font-weight:900;letter-spacing:.045em}.brand-copy small{font-size:10px;font-weight:650;letter-spacing:.01em;color:#64748b;white-space:nowrap}
+.navlinks{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:center}.navlinks a{text-decoration:none;font-size:12px;font-weight:750;color:#38506f}.navlinks a:hover{color:var(--blue)}
 .lang{display:flex;gap:4px;background:#edf3fb;padding:4px;border-radius:30px}.lang button{border:0;background:transparent;padding:7px 10px;border-radius:20px;font-weight:800;font-size:11px;color:#4c607b;cursor:pointer}.lang button.active{background:var(--navy);color:#fff}
 .hero{position:relative;overflow:hidden;color:white;padding:78px max(7vw,22px) 88px;background:radial-gradient(circle at 85% 20%,#238bd2 0,transparent 28%),radial-gradient(circle at 5% 100%,#1456a5 0,transparent 35%),linear-gradient(120deg,#061e43,#0a438d 58%,#0876b8)}
 .hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #ffffff20;border-radius:50%;right:-130px;bottom:-270px;box-shadow:0 0 0 40px #ffffff08,0 0 0 85px #ffffff06}
@@ -30,7 +30,7 @@ nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var
 footer{background:#061e43;color:#d6e4f7;padding:32px max(5vw,20px);font-size:11px;line-height:1.8}footer .foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#fff;text-decoration:none}
 body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!important}
 @media(max-width:850px){.units{grid-template-columns:repeat(2,1fr)}.navlinks{gap:10px}.navlinks a{font-size:11px}.heading{display:block}.heading p{margin-top:12px}}
-@media(max-width:560px){.top{justify-content:center;text-align:center}.top span:last-child{display:none}nav{padding:10px 14px;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px}.navlinks a{font-size:10px}.brand{font-size:12px}.brand img{width:35px;height:35px}.hero{padding:58px 22px 65px}.wrap{padding:45px 17px}.units{gap:9px}.unit{padding:15px;min-height:205px}.unit h3{font-size:14px}.unit p{font-size:11px}.steps{grid-template-columns:1fr}.partner{padding:25px;display:block}.partner .btn{margin-top:18px}}
+@media(max-width:560px){.top{justify-content:center;text-align:center}.top span:last-child{display:none}nav{padding:10px 14px;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px}.navlinks a{font-size:10px}.brand-copy strong{font-size:13px}.brand-copy small{font-size:9px}.brand img{width:44px;height:44px}.hero{padding:58px 22px 65px}.wrap{padding:45px 17px}.units{gap:9px}.unit{padding:15px;min-height:205px}.unit h3{font-size:14px}.unit p{font-size:11px}.steps{grid-template-columns:1fr}.partner{padding:25px;display:block}.partner .btn{margin-top:18px}}
 </style>
 
 <style id="alnum-public-clickable-units">
@@ -41,8 +41,8 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 <body>
 <div class="top"><span><strong>ALNUM CENTER</strong> &nbsp; · &nbsp; BELAJAR • BERKEMBANG • BERSAMA</span><span data-id>Terbuka untuk pelanggan dan mitra di Indonesia dan mancanegara</span><span data-en>Connecting customers and partners across borders</span></div>
 <nav>
-<a class="brand" href="./public.html"><img src="./icon-192.png" alt="ALNUM CENTER logo"> ALNUM CENTER</a>
-<div class="navlinks"><a href="#units" data-id>Empat Unit</a><a href="#units" data-en>Our Units</a><a href="#how" data-id>Cara Bergabung</a><a href="#how" data-en>How It Works</a><a href="./mitra.html" data-id>Jadi Mitra</a><a href="./mitra.html" data-en>Become a Partner</a><a href="./index.html">Pengelola</a></div>
+<a class="brand" href="./public.html" aria-label="ALNUM CENTER Beranda"><img src="./icon.svg" alt="Logo resmi ALNUM CENTER"><span class="brand-copy"><strong>ALNUM CENTER</strong><small>Belajar • Berkembang • Bersama</small></span></a>
+<div class="navlinks"><a href="#units" data-id>Jelajahi Unit</a><a href="#units" data-en>Explore Units</a><a href="#how" data-id>Cara Bergabung</a><a href="#how" data-en>How It Works</a><a href="./index.html">Pengelola</a></div>
 <div class="lang" aria-label="Language"><button id="idBtn" class="active" type="button">ID</button><button id="enBtn" type="button">EN</button></div>
 </nav>
 <header class="hero"><div class="hero-inner">
