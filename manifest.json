@@ -1,10 +1,10 @@
 {
-  "id": "./",
+  "id": "./public.html",
   "name": "ALNUM CENTER",
   "short_name": "ALNUM",
   "description": "Pusat Usaha dan Layanan Terpadu · Belajar, Berkembang, Bersama",
   "lang": "id-ID",
-  "start_url": "./",
+  "start_url": "./public.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
