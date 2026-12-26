@@ -3706,8 +3706,9 @@ function showAlnumLoginScreen(){
  document.documentElement.classList.remove('alnum-auth-booting','alnum-auth-checking');
  document.body.classList.remove('alnum-authenticated','alnum-auth-booting');
  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
- if(app)app.style.display='none';
- if(login)login.style.display='flex';
+ if(app){app.style.display='none';app.style.visibility='hidden';app.style.opacity='0';}
+ if(login){login.style.setProperty('display','flex','important');login.style.setProperty('visibility','visible','important');login.style.setProperty('opacity','1','important');}
+ document.body.classList.add('alnum-login-active');
 }
 async function bootAlnumAuth(){
  try{
@@ -3750,7 +3751,8 @@ async function bootAlnumAuth(){
   let restoredSession=null;
   let lastSessionError=null;
   for(let attempt=0;attempt<3;attempt++){
-   const sessionResult=await supabaseClient.auth.getSession();
+   /* Batas waktu wajib: jangan biarkan layar biru pemuatan terkunci jika jaringan/Supabase tidak menjawab. */
+   const sessionResult=await Promise.race([supabaseClient.auth.getSession(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('Waktu pemeriksaan sesi habis. Silakan masuk kembali.')),8000))]);
    if(sessionResult.error)lastSessionError=sessionResult.error;
    else if(sessionResult.data?.session){restoredSession=sessionResult.data.session;break;}
    if(attempt<2)await new Promise(resolve=>setTimeout(resolve,700));
