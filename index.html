@@ -9488,7 +9488,7 @@ html body #loginScreen .login-card button{
 html body #loginScreen:before,html body #loginScreen:after{pointer-events:none!important}
 </style>
 <script id="alnum-login-delegated-touch-fix">
-/* Satu jalur login untuk desktop dan sentuhan HP: gunakan fungsi autentikasi utama aplikasi. */
+/* Jalur autentikasi mandiri untuk tombol login; tidak bergantung pada fungsi global yang mungkin belum siap. */
 (function(){
  if(window.__alnumDelegatedLoginInstalled)return;
  window.__alnumDelegatedLoginInstalled=true;
@@ -9501,15 +9501,52 @@ html body #loginScreen:before,html body #loginScreen:after{pointer-events:none!i
   if(button.dataset.alnumDelegatedBusy==='1')return;
   button.dataset.alnumDelegatedBusy='1';
   Promise.resolve().then(async function(){
+   var emailNode=document.getElementById('loginUser'),passNode=document.getElementById('loginPass');
+   var errorNode=document.getElementById('loginError');
+   function fail(message){if(errorNode){errorNode.textContent=message;errorNode.style.display='block';}}
+   var email=emailNode?emailNode.value.trim():'',password=passNode?passNode.value:'';
+   if(!email||!password){fail('Masukkan email dan password pengelola.');button.dataset.alnumDelegatedBusy='0';return;}
+   button.disabled=true;button.textContent='⏳ Memeriksa akun...';
    try{
-    if(typeof window.loginAlnum!=='function')throw new Error('Fungsi login utama belum siap dimuat. Muat ulang halaman.');
-    await window.loginAlnum();
+    var n=0;
+    while((!window.supabase||typeof window.supabase.createClient!=='function')&&n++<40)await new Promise(function(resolve){setTimeout(resolve,250);});
+    if(!window.supabase||typeof window.supabase.createClient!=='function')throw new Error('Layanan autentikasi belum termuat. Periksa koneksi internet.');
+    var client=window.__alnumLoginRepairClient;
+    if(!client){
+     client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+     window.__alnumLoginRepairClient=client;
+    }
+    var timer;
+    var response=await Promise.race([
+     client.auth.signInWithPassword({email:email,password:password}),
+     new Promise(function(_,reject){timer=setTimeout(function(){reject(new Error('Pemeriksaan akun melewati batas waktu. Periksa koneksi internet.'));},20000);})
+    ]);
+    if(timer)clearTimeout(timer);
+    if(response.error)throw response.error;
+    if(!response.data||!response.data.session)throw new Error('Sesi login tidak diterima. Periksa akun pengelola.');
+    var session=response.data.session;
+    if(typeof window.showAlnumAuthenticatedApp==='function'){
+     window.showAlnumAuthenticatedApp(session);
+    }else{
+     /* Tampilkan area aplikasi sebagai pemulihan; jangan menghapus atau menulis ulang data. */
+     var app=document.getElementById('mainApp'),login=document.getElementById('loginScreen');
+     document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
+     document.body.classList.remove('alnum-auth-booting','alnum-login-active');
+     document.body.classList.add('alnum-authenticated');
+     if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');app.style.setProperty('opacity','1','important');}
+     if(login){login.style.setProperty('display','none','important');login.style.setProperty('visibility','hidden','important');}
+     var dash=document.getElementById('dashboard');
+     if(dash){dash.classList.add('active');dash.style.setProperty('display','block','important');}
+     console.warn('ALNUM: autentikasi berhasil, fungsi inisialisasi dashboard utama belum tersedia.');
+    }
+    if(errorNode)errorNode.style.display='none';
    }catch(error){
-    console.error('ALNUM unified login:',error);
-    var box=document.getElementById('loginError');
-    if(box){box.textContent='Login belum berhasil: '+(error&&error.message?error.message:'Terjadi kendala.');box.style.display='block';}
+    console.error('ALNUM standalone login:',error);
+    var message=error&&error.message?error.message:'Terjadi kendala saat login.';
+    if(message==='Invalid login credentials')message='Email atau password pengelola tidak sesuai.';
+    fail('Login belum berhasil: '+message);
    }finally{
-    button.dataset.alnumDelegatedBusy='0';
+    button.disabled=false;button.textContent='🔐 Masuk ke Dashboard';button.dataset.alnumDelegatedBusy='0';
    }
   });
  },true);
