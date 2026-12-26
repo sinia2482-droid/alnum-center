@@ -3663,12 +3663,31 @@ function showAlnumAuthenticatedApp(session){
   document.querySelectorAll('#mainApp #nav button[data-page]').forEach(button=>button.classList.toggle('active',button.dataset.page==='dashboard'));
   if(typeof renderDashboard==='function')renderDashboard();
  }catch(renderError){console.warn('Render awal Beranda ALNUM tertunda:',renderError);}
- /* Pengaman tampilan: sesi sah selalu membuka aplikasi dan Beranda meski ada
-    aturan startup lama yang masih tertinggal dari versi sebelumnya. */
+ /* Pengaman tampilan final: buka seluruh wadah aplikasi dan paksa Beranda terlihat.
+    Tidak mengubah DB/localStorage maupun data cloud. */
  document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
  document.body.classList.remove('alnum-auth-booting');
- if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');app.style.setProperty('opacity','1','important');app.style.setProperty('min-height','100vh','important');}
- if(login){login.style.setProperty('display','none','important');login.style.setProperty('visibility','hidden','important');}
+ if(app){
+  app.style.setProperty('display','block','important');
+  app.style.setProperty('visibility','visible','important');
+  app.style.setProperty('opacity','1','important');
+  app.style.setProperty('min-height','100vh','important');
+  app.style.setProperty('height','auto','important');
+ }
+ const layout=document.querySelector('#mainApp .layout');
+ const main=document.getElementById('main');
+ const dashboard=document.getElementById('dashboard');
+ if(layout){layout.style.setProperty('display','flex','important');layout.style.setProperty('visibility','visible','important');layout.style.setProperty('opacity','1','important');}
+ if(main){main.style.setProperty('display','block','important');main.style.setProperty('visibility','visible','important');main.style.setProperty('opacity','1','important');}
+ document.querySelectorAll('#mainApp .page').forEach(page=>{
+  const active=page.id==='dashboard';
+  page.classList.toggle('active',active);
+  page.style.setProperty('display',active?'block':'none','important');
+  page.style.setProperty('visibility',active?'visible':'hidden','important');
+  page.style.setProperty('opacity',active?'1':'0','important');
+ });
+ if(dashboard){dashboard.style.setProperty('min-height','60vh','important');dashboard.style.setProperty('width','100%','important');}
+ if(login){login.style.setProperty('display','none','important');login.style.setProperty('visibility','hidden','important');login.style.setProperty('opacity','0','important');}
  setTimeout(()=>{document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');document.body.classList.add('alnum-authenticated');document.body.classList.remove('alnum-auth-transitioning');if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');app.style.setProperty('opacity','1','important');}if(login)login.style.setProperty('display','none','important');},1500);
  Promise.resolve()
   .then(()=>startAlnumCloudSync())
