@@ -3507,6 +3507,76 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 }
 </style>
 
+
+<!-- ALNUM DASHBOARD CONTROLS RECOVERY V208 -->
+<style id="alnum-dashboard-controls-v208">
+#mainApp .app-sidebar,#mainApp .app-sidebar nav,#mainApp .app-sidebar nav button,
+#mainApp .brand-header .home-shortcut-row,#mainApp .brand-header .home-shortcut-row button,
+#mainApp #alnumRightbar,#mainApp #alnumRightbar button,#mainApp #alnumRightbar select,
+#mainApp #alnumRightbar textarea,#mainApp #alnumRightbar label{
+ pointer-events:auto!important;
+}
+#mainApp .app-sidebar{z-index:2147483000!important}
+#mainApp #alnumRightbar{z-index:2147482000!important}
+#mainApp .brand-header .home-shortcut-row{position:relative!important;z-index:2147481000!important}
+#mainApp .app-sidebar nav button,#mainApp .brand-header .home-shortcut-row button,
+#mainApp #alnumRightbar button,#mainApp #alnumRightbar label{
+ touch-action:manipulation!important;cursor:pointer!important;
+}
+</style>
+<script id="alnum-dashboard-controls-recovery-v208">
+(function(){
+ if(window.__alnumDashboardControlsRecovery208)return;
+ window.__alnumDashboardControlsRecovery208=true;
+ var lastAction='',lastAt=0;
+ function run(event){
+  var target=event.target;
+  if(!target||!target.closest)return;
+  var nav=target.closest('#mainApp #nav button[data-page]');
+  var logout=target.closest('#mainApp #nav .nav-logout');
+  var shortcut=target.closest('#mainApp .home-shortcut-row button[data-alnum-action]');
+  if(!nav&&!logout&&!shortcut)return;
+  if(event.cancelable)event.preventDefault();
+  event.stopPropagation();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+  var action=logout?'logout':nav?('page:'+nav.getAttribute('data-page')):('shortcut:'+shortcut.getAttribute('data-alnum-action'));
+  var now=Date.now();
+  if(action===lastAction&&now-lastAt<500)return;
+  lastAction=action;lastAt=now;
+  if(logout){
+   if(typeof window.logoutAlnum==='function')Promise.resolve(window.logoutAlnum()).catch(function(err){alert('Keluar belum berhasil: '+(err&&err.message||err));});
+   return;
+  }
+  if(nav){
+   var page=nav.getAttribute('data-page');
+   if(!page||!document.getElementById(page))return;
+   if(typeof window.showPage==='function')window.showPage(page);
+   else{
+    document.querySelectorAll('#mainApp .page').forEach(function(p){
+     var active=p.id===page;p.classList.toggle('active',active);
+     p.style.setProperty('display',active?'block':'none','important');
+     p.style.setProperty('visibility',active?'visible':'hidden','important');
+     p.style.setProperty('opacity',active?'1':'0','important');
+    });
+    document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b===nav);});
+   }
+   document.body.classList.remove('side-menu-open');
+   var side=document.querySelector('#mainApp .app-sidebar');
+   if(side){side.style.transform='';side.style.visibility='';}
+   return;
+  }
+  var a=shortcut.getAttribute('data-alnum-action');
+  if(a==='dashboard'){window.showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});}
+  else if(a==='activities'){
+   window.showPage('dashboard');
+   window.setTimeout(function(){var el=document.getElementById('homeActivities');if(el)el.scrollIntoView({behavior:'smooth',block:'center'});},150);
+  }else if(a==='notifications')window.showPage('notifications');
+  else if(a==='announcements')window.showPage('announcements');
+ }
+ window.addEventListener('click',run,true);
+})();
+</script>
+
 </body></html>');
  w.document.close();
  w.focus();
