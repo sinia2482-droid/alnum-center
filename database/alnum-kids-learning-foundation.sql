@@ -191,10 +191,18 @@ create policy "ALNUM KIDS admins manage tutors"
   using (public.alnum_kids_is_admin()) with check (public.alnum_kids_is_admin());
 
 drop policy if exists "Guardians manage own student profiles" on public.alnum_kids_students;
-create policy "Guardians manage own student profiles"
+drop policy if exists "Guardians read own student profiles" on public.alnum_kids_students;
+create policy "Guardians read own student profiles"
+  on public.alnum_kids_students for select to authenticated
+  using (guardian_user_id = auth.uid() or public.alnum_kids_is_admin());
+drop policy if exists "Guardians register own child as pending" on public.alnum_kids_students;
+create policy "Guardians register own child as pending"
+  on public.alnum_kids_students for insert to authenticated
+  with check (guardian_user_id = auth.uid() and status = 'pending');
+drop policy if exists "ALNUM KIDS admins manage student profiles" on public.alnum_kids_students;
+create policy "ALNUM KIDS admins manage student profiles"
   on public.alnum_kids_students for all to authenticated
-  using (guardian_user_id = auth.uid() or public.alnum_kids_is_admin())
-  with check (guardian_user_id = auth.uid() or public.alnum_kids_is_admin());
+  using (public.alnum_kids_is_admin()) with check (public.alnum_kids_is_admin());
 
 drop policy if exists "Guardians and assigned tutors read enrollments" on public.alnum_kids_enrollments;
 create policy "Guardians and assigned tutors read enrollments"
