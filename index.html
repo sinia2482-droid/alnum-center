@@ -9670,8 +9670,29 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
    btn.textContent='⏳ Memeriksa akun...';
    var timer;var res=await Promise.race([client.auth.signInWithPassword({email:email,password:password}),new Promise(function(_,rej){timer=setTimeout(function(){rej(new Error('Pemeriksaan akun melewati batas waktu. Periksa koneksi internet.'));},20000);})]);if(timer)clearTimeout(timer);
    if(res.error)throw res.error;if(!res.data||!res.data.session)throw new Error('Sesi login tidak diterima. Periksa akun pengelola.');
-   if(typeof window.showAlnumAuthenticatedApp==='function')window.showAlnumAuthenticatedApp(res.data.session);
-   else throw new Error('Akun terverifikasi, tetapi fungsi pembuka dashboard belum siap. Muat ulang aplikasi.');
+   if(typeof window.showAlnumAuthenticatedApp==='function'){
+     window.showAlnumAuthenticatedApp(res.data.session);
+    }else{
+     /* Fallback: akun terverifikasi; tampilkan dashboard tanpa mengubah data tersimpan. */
+     var app=document.getElementById('mainApp'),login=document.getElementById('loginScreen');
+     if(!app)throw new Error('Wadah dashboard tidak ditemukan. Muat ulang aplikasi.');
+     document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
+     document.body.classList.remove('alnum-auth-booting','alnum-login-active');
+     document.body.classList.add('alnum-authenticated');
+     app.style.setProperty('display','block','important');
+     app.style.setProperty('visibility','visible','important');
+     app.style.setProperty('opacity','1','important');
+     if(login){login.style.setProperty('display','none','important');login.style.setProperty('visibility','hidden','important');}
+     app.querySelectorAll('.page').forEach(function(p){
+      var active=p.id==='dashboard';
+      p.classList.toggle('active',active);
+      p.style.setProperty('display',active?'block':'none','important');
+      p.style.setProperty('visibility',active?'visible':'hidden','important');
+      p.style.setProperty('opacity',active?'1':'0','important');
+     });
+     app.querySelectorAll('#nav button[data-page]').forEach(function(b){b.classList.toggle('active',b.dataset.page==='dashboard');});
+     if(typeof window.startAlnumCloudSync==='function')Promise.resolve().then(function(){return window.startAlnumCloudSync();}).catch(function(err){console.warn('Sinkronisasi ALNUM tertunda:',err);});
+    }
   }catch(e){console.error('ALNUM login button recovery:',e);var m=e&&e.message?e.message:'Terjadi kendala login.';if(m==='Invalid login credentials')m='Email atau password pengelola tidak sesuai.';fail('Login belum berhasil: '+m);}
   finally{btn.disabled=false;btn.textContent='🔐 Masuk ke Dashboard';btn.dataset.recoveryBusy='0';}
  },true);
