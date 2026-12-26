@@ -9677,3 +9677,54 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
  },true);
 })();
 </script>
+
+
+<!-- ALNUM KIDS NAVIGATION RECOVERY -->
+<style id="alnum-kids-navigation-recovery-style">
+#mainApp #nav button[data-page="kids"]{position:relative!important;z-index:5!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
+</style>
+<script id="alnum-kids-navigation-recovery">
+(function(){
+ if(window.__alnumKidsNavigationRecovery)return;
+ window.__alnumKidsNavigationRecovery=true;
+ function openKids(ev){
+  var button=ev.target&&ev.target.closest?ev.target.closest('#mainApp #nav button[data-page="kids"]'):null;
+  if(!button)return;
+  ev.preventDefault();
+  ev.stopPropagation();
+  if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
+  var pages=document.querySelectorAll('#mainApp .page');
+  var target=document.getElementById('kids');
+  if(!target){console.error('ALNUM KIDS: halaman tidak ditemukan');return;}
+  try{
+   if(typeof window.showPage==='function')window.showPage('kids');
+   else{
+    pages.forEach(function(p){
+     var active=p.id==='kids';
+     p.classList.toggle('active',active);
+     p.style.setProperty('display',active?'block':'none','important');
+     p.style.setProperty('visibility',active?'visible':'hidden','important');
+     p.style.setProperty('opacity',active?'1':'0','important');
+    });
+    document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b===button);});
+   }
+  }catch(err){
+   console.error('ALNUM KIDS navigation:',err);
+   pages.forEach(function(p){
+    var active=p.id==='kids';
+    p.classList.toggle('active',active);
+    p.style.setProperty('display',active?'block':'none','important');
+    p.style.setProperty('visibility',active?'visible':'hidden','important');
+    p.style.setProperty('opacity',active?'1':'0','important');
+   });
+   document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b===button);});
+  }
+  document.body.classList.remove('side-menu-open');
+  var sidebar=document.querySelector('#mainApp .app-sidebar');
+  if(sidebar){sidebar.style.transform='';sidebar.style.visibility='';}
+ }
+ window.addEventListener('pointerup',openKids,true);
+ window.addEventListener('click',openKids,true);
+ window.alnumOpenKidsPage=function(){var b=document.querySelector('#mainApp #nav button[data-page="kids"]');if(b)openKids({target:b,preventDefault:function(){},stopPropagation:function(){},stopImmediatePropagation:function(){}});};
+})();
+</script>
