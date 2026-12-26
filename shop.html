@@ -59,8 +59,8 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
       <article class="category"><div class="symbol">🎒</div><h3>Aksesori & Lainnya</h3><p>Beragam pilihan produk sesuai kebutuhan.</p><a href="https://s.shopee.co.id/9ARF8CdXyy" target="_blank" rel="noopener noreferrer">Cari di Shopee ↗</a></article>
     </div>
 <section class="searchbox" style="margin-top:22px;background:#fff;border:1px solid var(--line);text-align:left">
-      <h2>Produk Pilihan ALNUM SHOP</h2>
-      <p>Produk yang ditampilkan langsung oleh pengelola ALNUM CENTER.</p>
+      <h2>Produk Toko Mitra</h2>
+      <p>Produk dari toko mitra yang telah disetujui dan diaktifkan untuk tampil di etalase publik ALNUM SHOP.</p>
       <div id="publicProducts" class="categories" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));text-align:left">
         <div class="step">Memuat katalog ALNUM SHOP...</div>
       </div>
@@ -93,13 +93,30 @@ footer{text-align:center;color:#718096;font-size:12px;padding:18px}
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  try{
   const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
-  const {data,error}=await client.from('alnum_shop_catalog').select('product_id,name,category,price,stock').eq('active',true).gt('stock',0).order('updated_at',{ascending:false});
+  const {data,error}=await client.from('alnum_shop_products')
+   .select('id,name,description,category,price,stock,image_url,store:alnum_shop_stores(store_name,whatsapp,city)')
+   .eq('status','approved').eq('is_active',true).gt('stock',0).order('updated_at',{ascending:false});
   if(error)throw error;
-  if(!data||!data.length){target.innerHTML='<div class="step" style="grid-column:1/-1">Belum ada produk yang ditampilkan. Silakan kunjungi kembali nanti.</div>';return;}
-  target.innerHTML=data.map(p=>'<article class="category"><div class="symbol">🛍️</div><h3>'+esc(p.name)+'</h3><p>'+esc(p.category||'Umum')+' · Stok tersedia: '+esc(p.stock)+'</p><strong style="color:#0755a5">'+new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(p.price)||0)+'</strong><a href="https://wa.me/6285242684224?text='+encodeURIComponent('Halo ALNUM CENTER, saya ingin memesan: '+p.name)+'" target="_blank" rel="noopener noreferrer">Tanya / Pesan via WhatsApp ↗</a></article>').join('');
-  if(note)note.textContent='Pemesanan awal dilayani melalui WhatsApp ALNUM CENTER. Ketersediaan dan total pembayaran dikonfirmasi oleh admin.';
- }catch(err){target.innerHTML='<div class="step" style="grid-column:1/-1">Katalog belum dapat dimuat. Pengelola perlu mengaktifkan database katalog publik terlebih dahulu.</div>';if(note)note.textContent='Periksa koneksi atau pengaturan database ALNUM SHOP.';console.warn('ALNUM public catalog:',err);}
-})();
-</script>
+  if(!data||!data.length){
+   target.innerHTML='<div class="step" style="grid-column:1/-1">Belum ada produk toko mitra yang disetujui. Silakan kunjungi kembali nanti atau jelajahi produk afiliasi.</div>';
+   if(note)note.textContent='Hanya produk dari toko mitra yang disetujui yang ditampilkan di bagian ini.';
+   return;
+  }
+  target.innerHTML=data.map(p=>{
+   const store=p.store||{};
+   let phone=String(store.whatsapp||'').replace(/\\D/g,'');
+   if(phone.startsWith('0'))phone='62'+phone.slice(1);
+   const wa=phone||'6285242684224';
+   const message='Halo, saya ingin bertanya/memesan produk '+p.name+' dari toko '+(store.store_name||'mitra ALNUM SHOP')+'.';
+   const image=p.image_url&&/^https?:\\/\\//i.test(p.image_url)?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" style="width:100%;height:125px;object-fit:cover;border-radius:10px">':'<div class="symbol">🛍️</div>';
+   return '<article class="category">'+image+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.description||p.category||'Produk mitra')+'</p><p><b>Toko:</b> '+esc(store.store_name||'Toko Mitra')+' · '+esc(store.city||'')+'<br><b>Stok:</b> '+esc(p.stock)+'</p><strong style="color:#0755a5">'+new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(p.price)||0)+'</strong><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener noreferrer">Tanya / Pesan ke Toko ↗</a></article>';
+  }).join('');
+  if(note)note.textContent='Hubungi toko mitra untuk konfirmasi stok, ongkos kirim, dan pembayaran. ALNUM CENTER memantau etalase serta komisi sesuai kerja sama.';
+ }catch(err){
+  target.innerHTML='<div class="step" style="grid-column:1/-1">Katalog produk mitra belum dapat dimuat. Pengelola perlu mengaktifkan tabel marketplace ALNUM SHOP di Supabase terlebih dahulu.</div>';
+  if(note)note.textContent='Etalase ini mengambil produk dari tabel toko dan produk mitra, bukan dari arsip stok lama ALNUM.';
+  console.warn('ALNUM partner catalog:',err);
+ }
+})();</script>
 </body>
 </html>
