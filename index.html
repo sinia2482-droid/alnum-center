@@ -1952,9 +1952,9 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 </style>
 
 <style id="alnum-navigation-single-row-v226">
-/* V226: satu baris navigasi utama berisi lima tombol; cegah tombol kelima turun ke baris baru. */
+/* V228: satu baris navigasi utama berisi empat tombol. */
 #mainApp>header.brand-header>.home-shortcut-row{
-  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
   grid-auto-flow:column!important;grid-auto-columns:minmax(0,1fr)!important;
   left:8px!important;right:8px!important;bottom:5px!important;
   width:auto!important;max-width:none!important;gap:5px!important;
@@ -1985,7 +1985,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   
   
   
-  <div class="home-shortcut-row" aria-label="Navigasi utama"><button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button><button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button><button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button><button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button><button type="button" data-alnum-action="cycle"><span>🔄</span><b>Siklus Usaha</b></button></div>
+  <div class="home-shortcut-row" aria-label="Navigasi utama"><button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button><button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button><button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button><button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button></div>
   </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar, Berkembang Bersama</small></div><nav id="nav">
 <div class="nav-group-label">MENU UTAMA</div>
@@ -4388,7 +4388,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=220',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=228',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
