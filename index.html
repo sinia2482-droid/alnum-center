@@ -3083,9 +3083,9 @@ function renderDashboard(){
   renderSocialFeed();
   const orders=DB.shopOrders.length+DB.serviceOrders.length+DB.nutritionOrders.length;
   const kidsPaid=DB.payments.reduce((a,p)=>a+(+p.amount||0),0);
-  const shopValue=DB.shopOrders.reduce((a,o)=>a+(+o.paidAmount||0),0);
-  const serviceValue=DB.serviceOrders.reduce((a,o)=>a+(+o.paidAmount||0),0);
-  const nutritionValue=DB.nutritionOrders.reduce((a,o)=>a+(+o.paidAmount||0),0);
+  const shopValue=alnumNetOrderIncome('shopOrders',DB.shopOrders);
+  const serviceValue=alnumNetOrderIncome('serviceOrders',DB.serviceOrders)+(DB.digitalPartnerTransactions||[]).filter(o=>o.status==='Berhasil').reduce((a,o)=>a+(+o.alnumCommission||0),0);
+  const nutritionValue=alnumNetOrderIncome('nutritionOrders',DB.nutritionOrders);
   const expense=DB.expenses.reduce((a,e)=>a+(+e.amount||0),0);
   const legacyCash=DB.legacyTransactions.reduce((a,t)=>a+(+t.paidAmount||0),0);const allRecorded=kidsPaid+shopValue+serviceValue+nutritionValue+legacyCash;
   const counts={kids:countNewOrders('kids'),shop:countNewOrders('shop'),service:countNewOrders('service'),nutrition:countNewOrders('nutrition')};
