@@ -1,0 +1,27 @@
+{
+  "id": "./admin.html",
+  "name": "ALNUM CENTER Pengelola",
+  "short_name": "ALNUM Admin",
+  "description": "Aplikasi Pengelola ALNUM CENTER",
+  "lang": "id-ID",
+  "start_url": "./admin.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f3f6fb",
+  "theme_color": "#075bd6",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.svg",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
