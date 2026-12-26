@@ -2744,14 +2744,13 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
    <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar • Berkembang • Bersama</p></div>
-   <span class="brand-header-spacer" aria-hidden="true"></span>
+   <a class="public-header-link" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik" title="Halaman Publik">🌐<b>Publik</b></a>
   </div>
   <nav class="home-shortcut-row" aria-label="Navigasi utama">
    <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
    <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
    <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
    <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
-   <a class="public-nav-item" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik" title="Halaman Publik"><span>🌐</span><b>Publik</b></a>
   </nav>
   <div class="manager-panel-row"><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button></div>
  </header>
@@ -12078,6 +12077,42 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
  #mainApp #alnumRightbar .rightbar-mobile-head{display:flex!important;position:sticky!important;top:0!important;z-index:2!important}
  #mainApp .right-panel-backdrop,body>.right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:3000!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
  body.right-panel-open #mainApp .right-panel-backdrop,body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+</style>
+
+<style id="alnum-header-globe-under-logo-and-panel-grid-v274">
+/* Identitas tetap satu blok; tombol Publik tepat di bawah logo. */
+#mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:40px 54px minmax(0,1fr)!important;grid-template-rows:58px 27px!important;align-items:center!important;column-gap:9px!important;row-gap:2px!important}
+#mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important}
+#mainApp>header.brand-header>.brand-top-row>.public-header-link{grid-column:2!important;grid-row:2!important;display:flex!important;align-items:center!important;justify-content:center!important;gap:3px!important;width:54px!important;height:25px!important;margin:0!important;padding:2px!important;border:1px solid #ffffff70!important;border-radius:7px!important;background:#ffffff20!important;color:#fff!important;text-decoration:none!important;font-size:12px!important;line-height:1!important}
+#mainApp>header.brand-header>.brand-top-row>.public-header-link b{font-size:9px!important;color:#fff!important}
+#mainApp>header.brand-header>nav.home-shortcut-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;align-items:stretch!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;min-height:42px!important;height:42px!important;white-space:nowrap!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:clamp(9px,1.1vw,12px)!important}
+#mainApp>header.brand-header>.manager-panel-row{display:none!important}
+@media(max-width:520px){
+ #mainApp>header.brand-header{gap:6px!important;padding:8px 7px!important}
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:28px 40px minmax(0,1fr)!important;grid-template-rows:43px 24px!important;column-gap:5px!important;row-gap:1px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:39px!important;height:39px!important;min-width:39px!important}
+ #mainApp>header.brand-header>.brand-top-row>.public-header-link{width:40px!important;height:23px!important;font-size:10px!important}
+ #mainApp>header.brand-header>.brand-top-row>.public-header-link b{font-size:8px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:clamp(12px,3.8vw,17px)!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button{height:39px!important;min-height:39px!important;flex-direction:column!important;gap:1px!important;padding:2px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button span{font-size:15px!important;line-height:16px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:clamp(7px,2vw,9px)!important}
+}
+@media screen and (min-width:801px){
+ #mainApp>.layout{display:grid!important;grid-template-columns:245px minmax(0,1fr) 280px!important;grid-template-rows:minmax(0,1fr)!important;grid-auto-flow:row!important;align-items:start!important;gap:14px!important}
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
+ #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important}
+ #mainApp>.layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;align-self:start!important;position:sticky!important;top:108px!important;width:100%!important;max-width:280px!important;min-width:0!important;margin:0!important}
+}
+@media screen and (min-width:801px) and (max-width:1100px){
+ #mainApp>.layout{grid-template-columns:190px minmax(0,1fr) 220px!important;gap:9px!important}
+ #mainApp>.layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;max-width:220px!important}
 }
 </style>
 </body>
