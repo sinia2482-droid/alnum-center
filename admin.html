@@ -3952,19 +3952,20 @@ function renderAlnumTrendChart(){
   return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
  };
  const rows=(arr)=>Array.isArray(arr)?arr:[];
- const add=(arr,fields,target,include)=>{rows(arr).forEach(x=>{
+ const add=(arr,fields,target,include,valueOf)=>{rows(arr).forEach(x=>{
   if(typeof include==='function'&&!include(x))return;
   const rawDate=x.paymentDate||x.paidAt||x.date||x.tanggal||x.createdAt||x.created_at||x.updatedAt;
   const m=byKey.get(keyOf(rawDate));if(!m)return;
-  let value=0;for(const field of fields){if(x[field]!==undefined&&x[field]!==null&&x[field]!==''){value=Number(x[field])||0;break;}}
+  let value=typeof valueOf==='function'?Number(valueOf(x))||0:0;
+  if(typeof valueOf!=='function')for(const field of fields){if(x[field]!==undefined&&x[field]!==null&&x[field]!==''){value=Number(x[field])||0;break;}}
   m[target]+=Math.max(0,value);
  });};
  const eligiblePartnerOrder=(table,x)=>{const partner=table==='shopOrders'?!!x.partnerStoreId:!!x.partnerId;return !partner||(x.status==='Selesai'&&x.paymentStatus==='Lunas');};
  add(DB.payments,['amount','jumlah'],'kids');
- add(DB.shopOrders,['commissionAmount','paidAmount'],'shop',x=>eligiblePartnerOrder('shopOrders',x));
+ add(DB.shopOrders,[],'shop',x=>eligiblePartnerOrder('shopOrders',x),x=>alnumNetOrderIncome('shopOrders',[x]));
  add(DB.serviceOrders,['paidAmount','amount'],'digital');
  add(DB.digitalPartnerTransactions,['alnumCommission'],'digital',x=>x.status==='Berhasil');
- add(DB.nutritionOrders,['commissionAmount','paidAmount'],'nutrition',x=>eligiblePartnerOrder('nutritionOrders',x));
+ add(DB.nutritionOrders,[],'nutrition',x=>eligiblePartnerOrder('nutritionOrders',x),x=>alnumNetOrderIncome('nutritionOrders',[x]));
  add(DB.expenses,['amount','jumlah'],'expense');
  const units=[{key:'kids',label:'ALNUM Kids',color:'#1677e8'},{key:'digital',label:'ALNUM Digital',color:'#159447'},{key:'shop',label:'ALNUM Shop',color:'#f08a18'},{key:'nutrition',label:'ALNUM Nutrition',color:'#8744cf'}];
   const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#bd583b'}];
