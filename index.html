@@ -1950,7 +1950,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 #mainApp .page .badge-success,#mainApp .page .status-success{background:#e5f4eb;color:#12663a}
 @media(max-width:700px){#mainApp .page{border-radius:14px}}
 </style>
-</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit" onclick="return window.loginAlnum()" style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
+</head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
   <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
   <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang Bersama</p></div><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
@@ -9640,3 +9640,40 @@ html.alnum-auth-checking body::after{
   display:none!important;
 }
 </style>
+
+<!-- ALNUM LOGIN BUTTON RECOVERY: satu handler sentuh/klik mandiri -->
+<style id="alnum-login-button-recovery-style">
+html body #loginScreen{position:fixed!important;inset:0!important;z-index:2147483647!important;pointer-events:auto!important;isolation:isolate!important}
+html body #loginScreen:before,html body #loginScreen:after{pointer-events:none!important}
+html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:relative!important;z-index:2!important;pointer-events:auto!important;touch-action:manipulation!important}
+</style>
+<script id="alnum-login-button-recovery">
+(function(){
+ if(window.__alnumLoginButtonRecovery)return;
+ window.__alnumLoginButtonRecovery=true;
+ document.addEventListener('click',async function(ev){
+  var btn=ev.target&&ev.target.closest?ev.target.closest('#loginScreen #loginSubmit'):null;
+  if(!btn)return;
+  ev.preventDefault();ev.stopImmediatePropagation();
+  if(btn.dataset.recoveryBusy==='1')return;
+  btn.dataset.recoveryBusy='1';
+  var emailEl=document.getElementById('loginUser'),passEl=document.getElementById('loginPass'),err=document.getElementById('loginError');
+  function fail(m){if(err){err.textContent=m;err.style.display='block';}}
+  var email=emailEl?emailEl.value.trim():'',password=passEl?passEl.value:'';
+  if(!email||!password){fail('Masukkan email dan password pengelola.');btn.dataset.recoveryBusy='0';return;}
+  btn.disabled=true;btn.textContent='⏳ Menghubungkan...';if(err)err.style.display='none';
+  try{
+   var n=0;while((!window.supabase||typeof window.supabase.createClient!=='function')&&n++<40)await new Promise(function(r){setTimeout(r,250);});
+   if(!window.supabase||typeof window.supabase.createClient!=='function')throw new Error('Layanan login belum termuat. Periksa internet, lalu muat ulang halaman.');
+   var client=window.__alnumLoginButtonClient;
+   if(!client){client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.__alnumLoginButtonClient=client;}
+   btn.textContent='⏳ Memeriksa akun...';
+   var timer;var res=await Promise.race([client.auth.signInWithPassword({email:email,password:password}),new Promise(function(_,rej){timer=setTimeout(function(){rej(new Error('Pemeriksaan akun melewati batas waktu. Periksa koneksi internet.'));},20000);})]);if(timer)clearTimeout(timer);
+   if(res.error)throw res.error;if(!res.data||!res.data.session)throw new Error('Sesi login tidak diterima. Periksa akun pengelola.');
+   if(typeof window.showAlnumAuthenticatedApp==='function')window.showAlnumAuthenticatedApp(res.data.session);
+   else throw new Error('Akun terverifikasi, tetapi fungsi pembuka dashboard belum siap. Muat ulang aplikasi.');
+  }catch(e){console.error('ALNUM login button recovery:',e);var m=e&&e.message?e.message:'Terjadi kendala login.';if(m==='Invalid login credentials')m='Email atau password pengelola tidak sesuai.';fail('Login belum berhasil: '+m);}
+  finally{btn.disabled=false;btn.textContent='🔐 Masuk ke Dashboard';btn.dataset.recoveryBusy='0';}
+ },true);
+})();
+</script>
