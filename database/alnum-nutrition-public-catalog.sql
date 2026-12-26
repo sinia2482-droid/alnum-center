@@ -8,6 +8,9 @@ create table if not exists public.alnum_nutrition_public_products (
   partner_application_id uuid not null
     references public.alnum_partner_applications(id) on delete restrict,
   source_product_id text not null,
+  partner_name text not null default '',
+  partner_whatsapp text not null default '',
+  partner_region text not null default '',
   name text not null check (length(trim(name)) between 2 and 160),
   category text not null default 'Lainnya',
   registration text not null default '',
