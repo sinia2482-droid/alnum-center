@@ -3780,7 +3780,8 @@ function renderAlnumTrendChart(){
  add(DB.serviceOrders,['paidAmount','amount'],'digital');
  add(DB.nutritionOrders,['commissionAmount'],'nutrition');
  add(DB.expenses,['amount','jumlah'],'expense');
- const units=[{key:'kids',label:'ALNUM Kids',color:'#1677e8'},{key:'digital',label:'ALNUM Digital',color:'#159447'},{key:'shop',label:'ALNUM Shop',color:'#f08a18'},{key:'nutrition',label:'ALNUM Nutrition',color:'#8744cf'}];\n  const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#bd583b'}];
+ const units=[{key:'kids',label:'ALNUM Kids',color:'#1677e8'},{key:'digital',label:'ALNUM Digital',color:'#159447'},{key:'shop',label:'ALNUM Shop',color:'#f08a18'},{key:'nutrition',label:'ALNUM Nutrition',color:'#8744cf'}];
+  const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#bd583b'}];
  const totals=Object.fromEntries(units.map(u=>[u.key,months.reduce((a,m)=>a+m[u.key],0)]));
  const totalIn=Object.values(totals).reduce((a,n)=>a+n,0),totalOut=months.reduce((a,m)=>a+m.expense,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
