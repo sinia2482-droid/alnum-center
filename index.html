@@ -2278,6 +2278,60 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 }
 </style>
 
+
+<style id="alnum-five-header-columns-v252">
+/* V252: lima navigasi menjadi lima kolom sejajar dalam bidang header biru. */
+#mainApp>header.brand-header{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+ row-gap:9px!important;column-gap:0!important;
+}
+#mainApp>header.brand-header>.brand-top-row{
+ display:flex!important;align-items:center!important;width:100%!important;
+ min-width:0!important;flex:0 0 100%!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row{
+ display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;align-items:stretch!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ flex:0 0 100%!important;gap:6px!important;margin:0!important;
+ padding:0!important;height:auto!important;min-height:0!important;
+ box-sizing:border-box!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button,
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{
+ display:flex!important;flex-direction:column!important;
+ align-items:center!important;justify-content:center!important;
+ width:100%!important;min-width:0!important;max-width:none!important;
+ height:48px!important;min-height:48px!important;margin:0!important;
+ padding:3px 1px!important;gap:2px!important;box-sizing:border-box!important;
+ border:1px solid rgba(255,255,255,.3)!important;border-radius:9px!important;
+ background:rgba(255,255,255,.14)!important;color:#fff!important;
+ box-shadow:none!important;text-decoration:none!important;overflow:hidden!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span{
+ display:block!important;font-size:18px!important;line-height:20px!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item span{display:none!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b,
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{
+ display:block!important;max-width:100%!important;
+ font-size:clamp(7px,2.15vw,11px)!important;line-height:12px!important;
+ color:#fff!important;white-space:nowrap!important;text-align:center!important;
+}
+@media(max-width:520px){
+ #mainApp>header.brand-header{row-gap:7px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{gap:3px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button,
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{
+  height:46px!important;min-height:46px!important;padding:2px 0!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:17px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b,
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{
+  font-size:clamp(7px,2.05vw,9px)!important;letter-spacing:-.2px!important;
+ }
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
@@ -4763,7 +4817,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=248',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=252',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
