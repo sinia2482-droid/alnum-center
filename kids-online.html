@@ -8,7 +8,7 @@
 :root{--navy:#17458f;--blue:#245fbd;--gold:#ffb52e;--ink:#203047;--muted:#64748b;--bg:#f3f7fd}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.5}
 header{background:linear-gradient(115deg,#123b7e,var(--blue));color:white;padding:28px 18px 24px;border-bottom:5px solid var(--gold)}
-.wrap{max-width:980px;margin:auto}header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:7px 0 0}
+.wrap{max-width:980px;margin:auto}header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:7px 0 0}.kids-logo{display:block;width:90px;height:90px;object-fit:contain;background:#fff;border-radius:18px;padding:5px;margin:0 auto 12px}@media(max-width:600px){.kids-logo{width:78px;height:78px}}
 main{padding:22px 14px 48px}.hero,.panel,.program{background:#fff;border:1px solid #e1e9f4;border-radius:17px;padding:20px;box-shadow:0 5px 18px #173a7b0b;margin-bottom:15px}
 .hero h2{margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted);font-size:13px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
@@ -66,7 +66,7 @@ h1,h2,h3{letter-spacing:normal}
 <body>
 <nav class="alnum-ecosystem" data-active-unit="kids" aria-label="Jelajahi ALNUM CENTER"><a class="alnum-home" href="public.html">ALNUM CENTER</a><a href="kids-online.html">🎓 KIDS</a><a href="shop.html">🛍️ SHOP</a><a href="digital.html">💻 DIGITAL</a><a href="nutrition.html">🌿 NUTRITION</a></nav>
 <section class="alnum-invite"><b>Orang tua dan calon tutor, silakan bergabung!</b><span>Daftarkan anak untuk belajar, atau ajukan diri menjadi tutor ALNUM KIDS dari seluruh Indonesia.</span><a href="#studentForm">DAFTAR ANAK</a><a href="#tutorForm" onclick="switchForm('tutor')">DAFTAR TUTOR →</a></section>
-<header><div class="wrap"><h1>ALNUM KIDS</h1><p>Belajar • Berkembang • Bersama</p><p>Melayani siswa dan calon tutor dari seluruh Indonesia.</p></div></header>
+<header><div class="wrap"><img class="kids-logo" src="icon.svg" alt="Logo resmi ALNUM CENTER"><h1>ALNUM KIDS</h1><p>Belajar • Berkembang • Bersama</p><p>Melayani siswa dan calon tutor dari seluruh Indonesia.</p></div></header>
 <main class="wrap">
 <section class="hero"><h2>Belajar sesuai kebutuhan anak</h2><p>Pilih layanan tatap muka di ALNUM CENTER, kelas online, atau bimbel privat di lokasi yang disepakati.</p><div class="cards">
 <div class="program"><b>🏫 Tatap Muka</b><p class="muted">Belajar langsung di kelas ALNUM CENTER sesuai jadwal program.</p></div>
