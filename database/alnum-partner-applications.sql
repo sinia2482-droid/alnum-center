@@ -15,12 +15,12 @@ language sql
 stable
 security definer
 set search_path = public, auth
-as $
+as $function$
   select exists (
     select 1 from public.alnum_shop_admins a
     where a.user_id = auth.uid()
   );
-$;
+$function$;
 revoke all on function public.alnum_shop_is_admin() from public, anon;
 grant execute on function public.alnum_shop_is_admin() to authenticated;
 
@@ -32,7 +32,8 @@ create table if not exists public.alnum_partner_applications (
   whatsapp text not null check (length(trim(whatsapp)) between 8 and 24),
   region text not null default '' check (length(region) <= 100),
   category text not null default '' check (length(category) <= 100),
-  details jsonb not null default '{}'::jsonb,
+  details jsonb not null default '{}'::jsonb
+    check (jsonb_typeof(details) = 'object' and octet_length(details::text) <= 5000),
   status text not null default 'pending'
     check (status in ('pending','approved','rejected')),
   created_at timestamptz not null default now(),
