@@ -2708,7 +2708,8 @@ function renderReports(){
  const allOrders=[...(DB.shopOrders||[]),...(DB.serviceOrders||[]),...(DB.nutritionOrders||[])];
  const kidsPaid=(DB.payments||[]).reduce((a,p)=>a+(+p.amount||0),0);
  const orderReceived=received(allOrders), legacyReceived=received(DB.legacyTransactions||[]);
- const income=kidsPaid+orderReceived+legacyReceived;
+ const partnerCommissionReceived=(DB.digitalPartnerTransactions||[]).filter(x=>x.status==='Berhasil').reduce((a,x)=>a+(+x.alnumCommission||0),0);
+ const income=kidsPaid+orderReceived+legacyReceived+partnerCommissionReceived;
  const expenses=(DB.expenses||[]).reduce((a,e)=>a+(+e.amount||0),0);
  const receivable=outstanding(allOrders);
  const groups=[
