@@ -9392,13 +9392,33 @@ html.alnum-auth-checking body::after{
 (function(){
  if(window.__alnumLoginClickBridgeInstalled)return;
  window.__alnumLoginClickBridgeInstalled=true;
- document.addEventListener('click',function(event){
+ document.addEventListener('click',async function(event){
   var button=event.target&&event.target.closest?event.target.closest('#loginSubmit'):null;
   if(!button)return;
   event.preventDefault();event.stopImmediatePropagation();
   if(button.disabled)return;
-  if(typeof window.loginAlnum==='function')window.loginAlnum();
-  else{var box=document.getElementById('loginError');if(box){box.textContent='Fungsi login belum siap. Muat ulang halaman, lalu coba kembali.';box.style.display='block';}}
+  var email=(document.getElementById('loginUser')||{}).value||'';
+  var password=(document.getElementById('loginPass')||{}).value||'';
+  var box=document.getElementById('loginError');
+  function showError(message){if(box){box.textContent=message;box.style.display='block';}}
+  if(!email.trim()||!password){showError('Masukkan email dan password pengelola.');return;}
+  if(!window.supabase||typeof window.supabase.createClient!=='function'){
+   showError('Layanan login belum termuat. Periksa internet, lalu muat ulang halaman.');return;
+  }
+  button.disabled=true;button.textContent='Memeriksa akun...';
+  try{
+   var client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+   var result=await client.auth.signInWithPassword({email:email.trim(),password:password});
+   if(result.error)throw result.error;
+   if(!result.data||!result.data.session)throw new Error('Sesi login tidak diterima. Silakan coba kembali.');
+   if(box)box.style.display='none';
+   location.reload();
+  }catch(error){
+   var message=error&&error.message?error.message:'Terjadi kendala saat login.';
+   if(message==='Failed to fetch'||message.indexOf('NetworkError')>=0)message='Tidak dapat terhubung ke layanan login. Periksa koneksi internet.';
+   showError('Login belum berhasil: '+message);
+   button.disabled=false;button.textContent='🔐 Masuk ke Dashboard';
+  }
  },true);
 })();
 </script>
