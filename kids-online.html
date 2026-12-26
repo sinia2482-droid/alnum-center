@@ -92,4 +92,12 @@ function sendForm(form,title){if(!form.reportValidity())return;const data=new Fo
 document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();sendForm(e.currentTarget,'MINAT PENDAFTARAN SISWA');});
 document.getElementById('tutorForm').addEventListener('submit',e=>{e.preventDefault();sendForm(e.currentTarget,'MINAT PENDAFTARAN CALON TUTOR');});
 </script>
+
+<style id="alnum-kids-whatsapp-cta-style">
+#alnum-kids-whatsapp-cta{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;justify-content:center;gap:9px;max-width:calc(100vw - 32px);padding:14px 18px;border-radius:999px;background:#16845b;color:#fff;text-decoration:none;font:800 13px/1.2 Arial,sans-serif;box-shadow:0 9px 28px rgba(8,35,72,.28);border:2px solid rgba(255,255,255,.9);transition:transform .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}
+#alnum-kids-whatsapp-cta:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(8,35,72,.32)}
+#alnum-kids-whatsapp-cta:focus-visible{outline:3px solid #ffcf40;outline-offset:3px}
+@media(max-width:480px){#alnum-kids-whatsapp-cta{right:12px;bottom:12px;padding:12px 15px;font-size:12px}}
+</style>
+<a id="alnum-kids-whatsapp-cta" href="https://wa.me/6285242684224?text=Halo%20ALNUM%20CENTER%2C%20saya%20ingin%20bertanya%20atau%20mendaftar%20ALNUM%20KIDS." target="_blank" rel="noopener noreferrer" aria-label="Tanya & Daftar KIDS"><span aria-hidden="true">●</span>Tanya & Daftar KIDS</a>
 </body></html>
