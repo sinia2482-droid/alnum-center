@@ -2501,6 +2501,64 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 }
 </style>
 
+
+<style id="alnum-global-nav-position-fix-20261226">
+/* Lima navigasi sejajar di dalam header biru, termasuk GLOBAL. */
+#mainApp>header.brand-header>.home-shortcut-row{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  box-sizing:border-box!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button,
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-direction:column!important;gap:2px!important;
+  width:100%!important;min-width:0!important;min-height:44px!important;
+  height:44px!important;margin:0!important;padding:3px 1px!important;
+  box-sizing:border-box!important;text-decoration:none!important;
+  color:#fff!important;background:rgba(255,255,255,.13)!important;
+  border:0!important;border-bottom:2px solid transparent!important;
+  border-radius:7px!important;overflow:hidden!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span,
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item span{
+  display:block!important;font-size:18px!important;line-height:20px!important;color:#fff!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button b,
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{
+  display:block!important;max-width:100%!important;font-size:clamp(7px,1vw,10px)!important;
+  line-height:11px!important;white-space:nowrap!important;color:#fff!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{cursor:pointer!important}
+@media(max-width:800px){
+ #mainApp>header.brand-header{
+   grid-template-rows:42px 48px!important;
+   grid-template-areas:"menu logo brand panel" "shortcuts shortcuts shortcuts shortcuts"!important;
+   row-gap:5px!important;padding-bottom:7px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row{
+   grid-area:shortcuts!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+   height:46px!important;min-height:46px!important;gap:3px!important;
+   position:relative!important;inset:auto!important;transform:none!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button,
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{
+   height:44px!important;min-height:44px!important;flex-direction:column!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button span,
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item span{font-size:17px!important;line-height:19px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b,
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:clamp(7px,2vw,9px)!important;line-height:10px!important}
+}
+@media(max-width:360px){
+ #mainApp>header.brand-header>.home-shortcut-row{gap:2px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b,
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:7px!important;letter-spacing:-.2px!important}
+}
+</style>
+
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
