@@ -5247,6 +5247,7 @@ async function logoutAlnum(){
   if(login){login.style.setProperty('display','flex','important');login.removeAttribute('aria-hidden');}
   document.documentElement.classList.remove('alnum-auth-booting','alnum-auth-checking');
   document.body.classList.remove('alnum-auth-booting','alnum-authenticated','alnum-auth-transitioning');
+  document.body.classList.add('alnum-login-active');
  };
  /* Pindahkan layar segera agar tombol langsung terasa bekerja; jaringan tidak boleh menahan proses keluar. */
  showLogin();
@@ -5396,8 +5397,10 @@ async function bootAlnumAuth(){
     if(session&&(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='TOKEN_REFRESHED')){
      showAlnumAuthenticatedApp(session);
     }else if(event==='SIGNED_OUT'){
-     /* Periksa ulang sesi setelah event keluar agar event sementara tidak memutus Beranda. */
+     /* Logout manual tidak boleh dibatalkan oleh pemeriksaan sesi tertunda. */
+     const manualLogout=alnumManualLogoutInProgress;
      setTimeout(async()=>{
+      if(manualLogout){alnumAuthSyncUserId='';showAlnumLoginScreen();return;}
       try{
        const check=await supabaseClient.auth.getSession();
        if(check.data?.session){
