@@ -56,7 +56,7 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 <nav>
 <a class="brand" href="./public.html" aria-label="ALNUM CENTER Beranda"><img src="./icon.svg?v=220" alt="Logo resmi ALNUM CENTER"><span class="brand-copy"><strong>ALNUM CENTER</strong><small>Belajar • Berkembang • Bersama</small></span></a>
 <div class="navlinks"><a href="#units" data-id>Jelajahi Unit</a><a href="#units" data-en>Explore Units</a><a href="#how" data-id>Cara Bergabung</a><a href="#how" data-en>How It Works</a><a href="./index.html">Pengelola</a></div>
-<button class="install-app-btn" id="alnumInstallBtn" type="button">＋ Instal ALNUM CENTER</button>
+<button class="install-app-btn" id="alnumInstallBtn" type="button">＋ Pasang Aplikasi</button>
 <div class="lang" aria-label="Language"><button id="idBtn" class="active" type="button">ID</button><button id="enBtn" type="button">EN</button></div>
 </nav>
 <header class="hero"><div class="hero-inner">
@@ -97,7 +97,7 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 document.querySelectorAll('.unit').forEach(function(card){var link=card.querySelector('a[href]');if(!link)return;card.setAttribute('role','link');card.setAttribute('tabindex','0');card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Unit ALNUM')+' - buka halaman unit');card.addEventListener('click',function(e){if(e.target.closest('a,button'))return;window.location.href=link.href});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();window.location.href=link.href}})});
 
 
-if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js?v=222").catch(function (error) { console.warn("ALNUM offline setup:", error); }); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js?v=227").catch(function (error) { console.warn("ALNUM offline setup:", error); }); }); }
 
 
 (function(){
@@ -105,7 +105,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
  let installPrompt=null;
  const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
  if(standalone()){button.hidden=true;return;}
- window.addEventListener('beforeinstallprompt',function(event){event.preventDefault();installPrompt=event;button.textContent='＋ Instal ALNUM CENTER';});
+ window.addEventListener('beforeinstallprompt',function(event){event.preventDefault();installPrompt=event;button.textContent='＋ Pasang Aplikasi';});
  window.addEventListener('appinstalled',function(){installPrompt=null;button.hidden=true;});
  button.addEventListener('click',async function(){
   if(installPrompt){installPrompt.prompt();try{await installPrompt.userChoice;}catch(error){}installPrompt=null;return;}
