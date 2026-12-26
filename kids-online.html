@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ALNUM KIDS | Pendaftaran Online & Bimbel Privat</title>
+<meta name="description" content="Daftar ALNUM KIDS untuk kelas tatap muka, online, dan bimbel privat. Melayani siswa dan calon tutor dari seluruh Indonesia.">
+<style>
+:root{--navy:#17458f;--blue:#245fbd;--gold:#ffb52e;--ink:#203047;--muted:#64748b;--bg:#f3f7fd}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Arial,sans-serif;line-height:1.5}
+header{background:linear-gradient(115deg,#123b7e,var(--blue));color:white;padding:28px 18px 24px;border-bottom:5px solid var(--gold)}
+.wrap{max-width:980px;margin:auto}header h1{margin:0;font-size:clamp(25px,5vw,38px)}header p{margin:7px 0 0}
+main{padding:22px 14px 48px}.hero,.panel,.program{background:#fff;border:1px solid #e1e9f4;border-radius:17px;padding:20px;box-shadow:0 5px 18px #173a7b0b;margin-bottom:15px}
+.hero h2{margin:0 0 8px;color:var(--navy)}.muted{color:var(--muted);font-size:13px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}
+.program{margin:0;border-top:4px solid var(--gold)}.program b{color:var(--navy)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+.tabs button,.btn{border:0;border-radius:10px;padding:11px 14px;background:#eaf1fb;color:var(--navy);font-weight:700;cursor:pointer}
+.tabs button.active,.btn.primary{background:var(--blue);color:white}
+.formgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:12px;font-weight:700;color:#34445d}
+input,select,textarea{width:100%;border:1px solid #cbd7e7;border-radius:9px;padding:11px;font:inherit;background:white}
+textarea{min-height:80px;resize:vertical}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.note{background:#fff8df;border:1px solid #f5df9b;border-radius:10px;padding:12px;font-size:12px;color:#765800}
+.hidden{display:none!important}footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
+@media(max-width:600px){main{padding:14px 10px 35px}.hero,.panel{padding:16px}.formgrid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>ALNUM KIDS</h1><p>Belajar • Berkembang • Bersama</p><p>Melayani siswa dan calon tutor dari seluruh Indonesia.</p></div></header>
+<main class="wrap">
+<section class="hero"><h2>Belajar sesuai kebutuhan anak</h2><p>Pilih layanan tatap muka di ALNUM CENTER, kelas online, atau bimbel privat di lokasi yang disepakati.</p><div class="cards">
+<div class="program"><b>🏫 Tatap Muka</b><p class="muted">Belajar langsung di kelas ALNUM CENTER sesuai jadwal program.</p></div>
+<div class="program"><b>💻 Kelas Online</b><p class="muted">Belajar jarak jauh bersama tutor melalui sesi online terjadwal.</p></div>
+<div class="program"><b>📍 Bimbel Privat</b><p class="muted">Tutor dan keluarga menyepakati lokasi, jadwal, dan biaya sebelum sesi.</p></div>
+</div></section>
+<section class="panel"><h2>Program Pembelajaran</h2><div class="cards">
+<div class="program"><b>SMART · Pra-TK</b><p class="muted">Pengenalan dasar melalui aktivitas bermain.</p></div>
+<div class="program"><b>CERIA · TK</b><p class="muted">Kesiapan belajar dan pengembangan kemampuan awal.</p></div>
+<div class="program"><b>CALISTUNG</b><p class="muted">Membaca, menulis, dan berhitung.</p></div>
+<div class="program"><b>MATH · SD–SMA</b><p class="muted">Matematika sesuai jenjang dan kebutuhan.</p></div>
+<div class="program"><b>ENGLISH · SD–SMA</b><p class="muted">Bahasa Inggris sesuai tingkat kemampuan.</p></div>
+</div></section>
+<section class="panel"><h2>Formulir Minat ALNUM KIDS</h2><p class="muted">Pilih jenis pendaftaran. Setelah formulir dikirim, WhatsApp ALNUM CENTER akan terbuka dengan ringkasan permintaan. Pendaftaran belum otomatis menjadi siswa/tutor aktif sebelum dikonfirmasi admin.</p>
+<div class="tabs"><button type="button" class="active" id="studentTab" onclick="switchForm('student')">Pendaftaran Siswa</button><button type="button" id="tutorTab" onclick="switchForm('tutor')">Pendaftaran Tutor</button></div>
+<form id="studentForm">
+<div class="formgrid">
+<div class="field"><label>Nama siswa</label><input name="student" required maxlength="80" autocomplete="off"></div>
+<div class="field"><label>Nama orang tua / wali</label><input name="guardian" required maxlength="80"></div>
+<div class="field"><label>WhatsApp orang tua / wali</label><input name="phone" type="tel" required maxlength="20" placeholder="08xxxxxxxxxx"></div>
+<div class="field"><label>Jenjang / kelas</label><input name="grade" maxlength="50" placeholder="Contoh: TK B / Kelas 5 SD"></div>
+<div class="field"><label>Program</label><select name="program" required><option value="">Pilih program</option><option>Smart · Pra-TK</option><option>Ceria · TK</option><option>Calistung</option><option>Math</option><option>English</option></select></div>
+<div class="field"><label>Jenis layanan</label><select name="mode" required><option value="">Pilih layanan</option><option>Tatap muka di ALNUM CENTER</option><option>Kelas online</option><option>Privat di rumah siswa</option><option>Privat di lokasi yang disepakati</option></select></div>
+<div class="field"><label>Provinsi</label><input name="province" required maxlength="60"></div>
+<div class="field"><label>Kabupaten / kota</label><input name="city" required maxlength="60"></div>
+<div class="field full"><label>Waktu belajar yang diharapkan</label><input name="schedule" required maxlength="100" placeholder="Hari dan jam pilihan"></div>
+<div class="field full"><label>Catatan kebutuhan belajar (opsional)</label><textarea name="notes" maxlength="500"></textarea></div>
+</div>
+<p class="note">Untuk keamanan anak, jangan tuliskan alamat rumah lengkap pada formulir publik. Lokasi privat dibahas langsung oleh orang tua/wali dengan admin setelah permintaan diterima.</p>
+<div class="actions"><button class="btn primary" type="submit">Kirim Minat Siswa melalui WhatsApp</button></div>
+</form>
+<form id="tutorForm" class="hidden">
+<div class="formgrid">
+<div class="field"><label>Nama calon tutor</label><input name="name" required maxlength="80"></div>
+<div class="field"><label>WhatsApp</label><input name="phone" type="tel" required maxlength="20"></div>
+<div class="field"><label>Provinsi</label><input name="province" required maxlength="60"></div>
+<div class="field"><label>Kabupaten / kota</label><input name="city" required maxlength="60"></div>
+<div class="field"><label>Bidang yang dikuasai</label><select name="subject" required><option value="">Pilih bidang</option><option>Smart</option><option>Ceria</option><option>Calistung</option><option>Math</option><option>English</option></select></div>
+<div class="field"><label>Jenis layanan</label><select name="mode" required><option value="">Pilih layanan</option><option>Online</option><option>Privat</option><option>Tatap muka</option><option>Online dan Privat</option></select></div>
+<div class="field full"><label>Pendidikan, pengalaman, dan kualifikasi</label><textarea name="experience" required maxlength="700"></textarea></div>
+<div class="field full"><label>Ketersediaan jadwal</label><input name="schedule" maxlength="120" placeholder="Hari dan jam yang tersedia"></div>
+</div>
+<p class="note">Pendaftaran tutor akan melalui verifikasi identitas, kualifikasi, dan wawancara sebelum menerima siswa. Jangan kirim dokumen identitas sensitif melalui formulir publik.</p>
+<div class="actions"><button class="btn primary" type="submit">Kirim Minat Tutor melalui WhatsApp</button></div>
+</form>
+</section>
+<section class="panel"><h2>Informasi Layanan</h2><p class="muted">Jadwal, ketersediaan tutor, biaya, metode belajar, dan cakupan layanan akan dikonfirmasi oleh admin. Kelas tatap muka ALNUM CENTER tetap mengikuti jadwal yang berlaku.</p><p><b>WhatsApp Admin:</b> 085242684224</p></section>
+</main>
+<footer>© 2025 ALNUM CENTER · Belajar • Berkembang • Bersama</footer>
+<script>
+const ADMIN='6285242684224';
+function switchForm(which){const student=which==='student';document.getElementById('studentForm').classList.toggle('hidden',!student);document.getElementById('tutorForm').classList.toggle('hidden',student);document.getElementById('studentTab').classList.toggle('active',student);document.getElementById('tutorTab').classList.toggle('active',!student);}
+function sendForm(form,title){if(!form.reportValidity())return;const data=new FormData(form);const lines=[title,'ALNUM KIDS'];for(const [k,v] of data.entries()){if(String(v).trim())lines.push(k+': '+String(v).trim());}const url='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(lines.join('\n'));window.open(url,'_blank','noopener');}
+document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();sendForm(e.currentTarget,'MINAT PENDAFTARAN SISWA');});
+document.getElementById('tutorForm').addEventListener('submit',e=>{e.preventDefault();sendForm(e.currentTarget,'MINAT PENDAFTARAN CALON TUTOR');});
+</script>
+</body></html>
