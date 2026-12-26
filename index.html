@@ -2019,7 +2019,16 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
  <p class="muted" style="margin:10px 0 0">Catatan: halaman publik membantu promosi dan kontak. Data pendaftaran/penjualan belum otomatis masuk ke dashboard sampai integrasi database dan alur transaksi aman diaktifkan.</p>
 </section>
 
-
+<section id="alnumPartnerPipeline" class="home-info-card" style="border:1px solid #d9e5f5;background:#fff;padding:18px;border-radius:16px;margin:16px 0">
+ <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><span style="font-size:11px;font-weight:800;letter-spacing:1px;color:#075bd6">PUSAT KEMITRAAN</span><h3 style="margin:5px 0">🤝 Pemantauan Mitra &amp; Produk</h3><p class="sub" style="margin:0">Ringkasan pengajuan yang sudah tercatat di perangkat/dashboard ini. Periksa dan verifikasi sebelum mitra atau produk dipublikasikan.</p></div><span class="tag">Pantauan Pengelola</span></div>
+ <div class="cards" id="alnumPartnerPipelineStats" style="margin:14px 0"></div>
+ <div class="grid">
+  <article class="tile"><h3>🛍️ Toko Mitra</h3><p id="alnumPipelineShopText">Memuat status toko mitra…</p><div class="actions"><button class="btn primary small" onclick="showPage('shop')">Kelola ALNUM SHOP →</button></div></article>
+  <article class="tile"><h3>🧰 Mitra DIGITAL</h3><p id="alnumPipelineDigitalText">Memuat status mitra digital…</p><div class="actions"><button class="btn primary small" onclick="showPage('service')">Kelola ALNUM DIGITAL →</button></div></article>
+  <article class="tile"><h3>🌿 Mitra NUTRITION</h3><p id="alnumPipelineNutritionText">Memuat status mitra nutrisi…</p><div class="actions"><button class="btn primary small" onclick="showPage('nutrition')">Kelola ALNUM NUTRITION →</button></div></article>
+ </div>
+ <p class="muted" style="margin:12px 0 0">Catatan: ringkasan ini membaca catatan lokal yang sudah ada. Pengajuan dari halaman publik/WhatsApp belum otomatis tersimpan di sini; integrasi database aman masih diperlukan.</p>
+</section>
 
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
 <div class="dashboard-extra-hidden">
@@ -3160,9 +3169,29 @@ function renderAlnumTrendChart(){
   window.showPage=wrapped;
  }
 })();
+function renderAlnumPartnerPipeline(){
+  const stores=Array.isArray(DB.merchantStores)?DB.merchantStores:[];
+  const digital=Array.isArray(DB.digitalPartners)?DB.digitalPartners:[];
+  const nutrition=Array.isArray(DB.nutritionPartners)?DB.nutritionPartners:[];
+  const nutritionProducts=Array.isArray(DB.nutritionPartnerProducts)?DB.nutritionPartnerProducts:[];
+  const shopPending=stores.filter(x=>['Menunggu Persetujuan','Menunggu Verifikasi','pending'].includes(String(x.status||''))).length;
+  const digitalPending=digital.filter(x=>x.status!=='Disetujui'&&x.status!=='Nonaktif').length;
+  const nutritionPending=nutrition.filter(x=>x.status==='Menunggu Verifikasi'||x.status==='pending').length;
+  const productPending=nutritionProducts.filter(x=>x.status!=='Disetujui'&&x.status!=='Ditolak').length;
+  const totalPending=shopPending+digitalPending+nutritionPending+productPending;
+  const root=document.getElementById('alnumPartnerPipelineStats');
+  if(root)root.innerHTML=[['Pengajuan Perlu Ditinjau',totalPending],['Toko Mitra',stores.length],['Mitra DIGITAL',digital.length],['Mitra NUTRITION',nutrition.length],['Produk NUTRITION Menunggu',productPending]].map(x=>'<div class="card"><div class="metric">'+x[0]+'</div><div class="value">'+x[1]+'</div></div>').join('');
+  const shopText=document.getElementById('alnumPipelineShopText');
+  if(shopText)shopText.textContent=stores.length+' toko tercatat · '+shopPending+' menunggu persetujuan · '+stores.filter(x=>x.status==='Disetujui'||x.status==='approved').length+' disetujui.';
+  const digitalText=document.getElementById('alnumPipelineDigitalText');
+  if(digitalText)digitalText.textContent=digital.length+' mitra tercatat · '+digitalPending+' menunggu verifikasi · '+digital.filter(x=>x.status==='Disetujui').length+' disetujui.';
+  const nutritionText=document.getElementById('alnumPipelineNutritionText');
+  if(nutritionText)nutritionText.textContent=nutrition.length+' mitra tercatat · '+nutritionPending+' menunggu verifikasi · '+productPending+' pengajuan produk menunggu.';
+}
 function renderDashboard(){
   renderAlnumRightPanelInfo();
   renderSocialFeed();
+  renderAlnumPartnerPipeline();
   const orders=DB.shopOrders.length+DB.serviceOrders.length+DB.nutritionOrders.length;
   const kidsPaid=DB.payments.reduce((a,p)=>a+(+p.amount||0),0);
   const shopValue=alnumNetOrderIncome('shopOrders',DB.shopOrders);
