@@ -3476,7 +3476,18 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
  w.document.open();
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'</body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'
+<style id="alnum-v215-touch-and-module-polish">
+/* V215: kontrol modul mudah disentuh tanpa mengubah handler atau data */
+#mainApp .page button,#mainApp .page a.btn,#mainApp .page input,#mainApp .page select,#mainApp .page textarea{pointer-events:auto!important;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#mainApp .page button,#mainApp .page a.btn{cursor:pointer}
+#mainApp .page button:focus-visible,#mainApp .page a:focus-visible,#mainApp .page input:focus-visible,#mainApp .page select:focus-visible,#mainApp .page textarea:focus-visible{outline:3px solid #ffcf40!important;outline-offset:2px}
+#mainApp #kids.page .tile,#mainApp #service.page .tile,#mainApp #shop.page .tile,#mainApp #nutrition.page .tile{border-radius:16px;transition:box-shadow .18s,border-color .18s}
+#mainApp #kids.page .tile:hover,#mainApp #service.page .tile:hover,#mainApp #shop.page .tile:hover,#mainApp #nutrition.page .tile:hover{border-color:#9dbce7;box-shadow:0 8px 22px rgba(23,69,143,.10)}
+#mainApp #kids.page .actions .btn,#mainApp #service.page .actions .btn,#mainApp #shop.page .actions .btn,#mainApp #nutrition.page .actions .btn{min-height:42px}
+@media(max-width:700px){#mainApp #kids.page .actions .btn,#mainApp #service.page .actions .btn,#mainApp #shop.page .actions .btn,#mainApp #nutrition.page .actions .btn{min-height:46px;flex:1 1 145px}}
+</style>
+</body></html>');
  w.document.close();
  w.focus();
  w.print();
@@ -4315,7 +4326,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=214',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=215',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
