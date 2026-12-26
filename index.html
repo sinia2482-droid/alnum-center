@@ -2691,7 +2691,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 <button type="button" data-page="settings" onclick="showPage('settings')"><span class="nav-icon">⚙️</span><span class="nav-label">Pengaturan</span></button>
 <div class="nav-group-label">BANTUAN</div>
 <button type="button" data-page="help" onclick="showPage('help')"><span class="nav-icon">❓</span><span class="nav-label">Pusat Bantuan</span></button>
-<div class="nav-group-label">AKUN</div><button type="button" class="nav-logout" onclick="logoutAlnum()"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>
+<div class="nav-group-label">AKUN</div><button type="button" class="nav-logout" onclick="event.preventDefault();logoutAlnum()" style="cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>
 </nav><div class="footer">Pusat Usaha dan Layanan Terpadu</div></aside><main class="main" id="main">
 <section id="dashboard" class="page active"><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang Bersama</p><div id="homeDateInline" class="home-date-inline"><span class="home-date-icon" aria-hidden="true">▦</span><span class="home-date-copy"><strong class="home-date-day">Hari ini</strong><span class="home-date-text">Tanggal hari ini</span><span class="home-date-clock"><span>Waktu WITA</span><strong id="homeClockWita">--:--:--</strong></span></span></div></div></div>
 <section class="home-info-card alnum-business-cycle" aria-label="Siklus Peningkatan Usaha">
@@ -5233,17 +5233,32 @@ async function loginAlnum(){
 window.loginAlnum=loginAlnum;
 
 /* V170: handler sentuh lama yang bertumpuk dihapus; tombol memakai satu listener langsung. */
+let alnumManualLogoutInProgress=false;
 async function logoutAlnum(){
- /* Tutup sesi lokal lebih dahulu dan bersihkan kelas autentikasi agar layar Login tidak tertahan oleh CSS dashboard. */
+ if(alnumManualLogoutInProgress)return;
+ alnumManualLogoutInProgress=true;
  alnumAuthSyncUserId='';
- const pass=document.getElementById('loginPass');
- if(pass)pass.value='';
  document.body.classList.remove('side-menu-open','right-panel-open','alnum-authenticated','alnum-auth-transitioning','alnum-auth-booting');
  document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
- if(typeof showAlnumLoginScreen==='function')showAlnumLoginScreen();
- else{const app=document.getElementById('mainApp'),login=document.getElementById('loginScreen');if(app){app.style.setProperty('display','none','important');app.setAttribute('aria-hidden','true');}if(login){login.style.setProperty('display','flex','important');login.removeAttribute('aria-hidden');}}
- try{if(supabaseClient&&supabaseClient.auth){const result=await Promise.race([supabaseClient.auth.signOut(),new Promise(resolve=>setTimeout(()=>resolve({error:new Error('Waktu keluar server habis; sesi lokal sudah ditutup.')}),5000))]);if(result&&result.error)console.warn('Sesi lokal ditutup; sinkronisasi logout server tertunda.',result.error);}}
- catch(error){console.warn('Sesi lokal ditutup; sinkronisasi logout server tertunda.',error);}
+ const pass=document.getElementById('loginPass');if(pass)pass.value='';
+ const showLogin=()=>{
+  const app=document.getElementById('mainApp'),login=document.getElementById('loginScreen');
+  if(app){app.style.setProperty('display','none','important');app.setAttribute('aria-hidden','true');}
+  if(login){login.style.setProperty('display','flex','important');login.removeAttribute('aria-hidden');}
+  document.documentElement.classList.remove('alnum-auth-booting','alnum-auth-checking');
+  document.body.classList.remove('alnum-auth-booting','alnum-authenticated','alnum-auth-transitioning');
+ };
+ try{
+  if(supabaseClient&&supabaseClient.auth){
+   const result=await Promise.race([
+    supabaseClient.auth.signOut({scope:'local'}),
+    new Promise(resolve=>setTimeout(()=>resolve({error:new Error('Waktu keluar server habis.')}),8000))
+   ]);
+   if(result&&result.error)console.warn('Logout ALNUM:',result.error);
+  }
+ }catch(error){console.warn('Logout ALNUM:',error);}
+ showLogin();
+ alnumManualLogoutInProgress=false;
 }
 window.logoutAlnum=logoutAlnum;
 async function requestAlnumPasswordReset(){
@@ -5369,6 +5384,9 @@ async function bootAlnumAuth(){
     if(event==='PASSWORD_RECOVERY'){
      const login=document.getElementById('loginScreen');if(login)login.style.display='none';
      alert('Silakan lanjutkan pengaturan password melalui tautan pemulihan email.');
+     return;
+    }
+    if(alnumManualLogoutInProgress&&event!=='SIGNED_OUT'){
      return;
     }
     if(session&&(event==='INITIAL_SESSION'||event==='SIGNED_IN'||event==='TOKEN_REFRESHED')){
