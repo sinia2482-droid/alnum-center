@@ -35,6 +35,9 @@ footer{background:#061e43;color:#d6e4f7;padding:32px max(5vw,20px);font-size:11p
 body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!important}
 @media(max-width:850px){.units{grid-template-columns:repeat(2,1fr)}.navlinks{gap:10px}.navlinks a{font-size:11px}.heading{display:block}.heading p{margin-top:12px}}
 @media(max-width:560px){.top{justify-content:center;text-align:center}.top span:last-child{display:none}nav{padding:10px 14px;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px}.navlinks a{font-size:10px}.brand-copy strong{font-size:13px}.brand-copy small{font-size:9px}.brand img{width:44px;height:44px}.hero{padding:58px 22px 65px}.wrap{padding:45px 17px}.units{gap:9px}.unit{padding:15px;min-height:205px}.unit h3{font-size:14px}.unit p{font-size:11px}.steps{grid-template-columns:1fr}.partner{padding:25px;display:block}.partner .btn{margin-top:18px}}
+
+.install-app-btn{border:0;border-radius:10px;padding:10px 13px;background:#ffcf40;color:#17345e;font:850 11px/1.2 Inter,system-ui,sans-serif;cursor:pointer;white-space:nowrap;box-shadow:0 3px 10px #092d6318}.install-app-btn:hover{filter:brightness(.97);transform:translateY(-1px)}.install-app-btn:focus-visible{outline:3px solid #075bd6;outline-offset:3px}
+@media(max-width:560px){.install-app-btn{padding:9px 11px;font-size:10px}}
 </style>
 
 <style id="alnum-public-clickable-units">
@@ -47,6 +50,7 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 <nav>
 <a class="brand" href="./public.html" aria-label="ALNUM CENTER Beranda"><img src="./icon.svg?v=220" alt="Logo resmi ALNUM CENTER"><span class="brand-copy"><strong>ALNUM CENTER</strong><small>Belajar • Berkembang • Bersama</small></span></a>
 <div class="navlinks"><a href="#units" data-id>Jelajahi Unit</a><a href="#units" data-en>Explore Units</a><a href="#how" data-id>Cara Bergabung</a><a href="#how" data-en>How It Works</a><a href="./index.html">Pengelola</a></div>
+<button class="install-app-btn" id="alnumInstallBtn" type="button">＋ Instal ALNUM CENTER</button>
 <div class="lang" aria-label="Language"><button id="idBtn" class="active" type="button">ID</button><button id="enBtn" type="button">EN</button></div>
 </nav>
 <header class="hero"><div class="hero-inner">
@@ -95,6 +99,23 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 document.querySelectorAll('.unit').forEach(function(card){var link=card.querySelector('a[href]');if(!link)return;card.setAttribute('role','link');card.setAttribute('tabindex','0');card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Unit ALNUM')+' - buka halaman unit');card.addEventListener('click',function(e){if(e.target.closest('a,button'))return;window.location.href=link.href});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();window.location.href=link.href}})});
 </script>
 <script id="alnum-public-pwa-register">
-if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js?v=220").catch(function (error) { console.warn("ALNUM offline setup:", error); }); }); }
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js?v=221").catch(function (error) { console.warn("ALNUM offline setup:", error); }); }); }
+</script>
+
+<script id="alnum-public-install-button">
+(function(){
+ const button=document.getElementById('alnumInstallBtn');if(!button)return;
+ let installPrompt=null;
+ const standalone=()=>window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone===true;
+ if(standalone()){button.hidden=true;return;}
+ window.addEventListener('beforeinstallprompt',function(event){event.preventDefault();installPrompt=event;button.textContent='＋ Instal ALNUM CENTER';});
+ window.addEventListener('appinstalled',function(){installPrompt=null;button.hidden=true;});
+ button.addEventListener('click',async function(){
+  if(installPrompt){installPrompt.prompt();try{await installPrompt.userChoice;}catch(error){}installPrompt=null;return;}
+  const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  if(isIOS){alert('Untuk memasang ALNUM CENTER: tekan tombol Bagikan di Safari, lalu pilih “Tambahkan ke Layar Utama”.');}
+  else{alert('Jika pilihan instalasi belum muncul, buka halaman ini di Chrome, tunggu sampai selesai dimuat, lalu coba lagi. Anda juga dapat memilih “Instal aplikasi” dari menu Chrome.');}
+ });
+})();
 </script>
 </body></html>
