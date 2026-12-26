@@ -3968,6 +3968,43 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 
 
 
+
+<style id="alnum-right-panel-restore-v254">
+/* V254: pulihkan posisi panel kanan pada kolom paling kanan seperti tata letak awal. */
+@media(min-width:1201px){
+ #mainApp>.layout{
+  display:grid!important;
+  grid-template-columns:250px minmax(0,1fr) 280px!important;
+  align-items:start!important;
+  gap:18px!important;
+ }
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important}
+ #mainApp>.layout>main#main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:auto!important}
+ #mainApp>.layout>aside#alnumRightbar,
+ #mainApp>.layout>.app-rightbar{
+  grid-column:3!important;grid-row:1!important;
+  position:sticky!important;left:auto!important;right:auto!important;
+  justify-self:stretch!important;align-self:start!important;
+  width:100%!important;min-width:0!important;max-width:280px!important;
+  margin:0!important;transform:none!important;
+ }
+}
+@media(min-width:801px) and (max-width:1200px){
+ #mainApp>.layout{
+  display:grid!important;grid-template-columns:220px minmax(0,1fr)!important;
+  align-items:start!important;gap:14px!important;
+ }
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1/span 2!important}
+ #mainApp>.layout>main#main{grid-column:2!important;grid-row:1!important}
+ #mainApp>.layout>aside#alnumRightbar,
+ #mainApp>.layout>.app-rightbar{
+  grid-column:2!important;grid-row:2!important;position:static!important;
+  width:100%!important;max-width:none!important;margin:10px 0 0!important;
+  transform:none!important;
+ }
+}
+</style>
+
 </body></html>');
  w.document.close();
  w.focus();
