@@ -129,6 +129,7 @@ h1,h2,h3{letter-spacing:normal}
 <script>
 const ADMIN='6285242684224';
 function switchForm(which){const student=which==='student';document.getElementById('studentForm').classList.toggle('hidden',!student);document.getElementById('tutorForm').classList.toggle('hidden',student);document.getElementById('studentTab').classList.toggle('active',student);document.getElementById('tutorTab').classList.toggle('active',!student);}
+if(new URLSearchParams(location.search).get('type')==='tutor'){switchForm('tutor');}
 function sendForm(form,title){if(!form.reportValidity())return;const data=new FormData(form);const lines=[title,'ALNUM KIDS'];for(const [k,v] of data.entries()){if(String(v).trim())lines.push(k+': '+String(v).trim());}const url='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(lines.join('\n'));window.open(url,'_blank','noopener');}
 document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();sendForm(e.currentTarget,'MINAT PENDAFTARAN SISWA');});
 document.getElementById('tutorForm').addEventListener('submit',e=>{e.preventDefault();sendForm(e.currentTarget,'MINAT PENDAFTARAN CALON TUTOR');});
