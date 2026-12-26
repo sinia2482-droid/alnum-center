@@ -2332,6 +2332,70 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
  }
 }
 </style>
+
+<style id="alnum-header-position-correction-v258">
+/* V258: kunci ikon Halaman Publik di baris navigasi, logo dan identitas tetap sejajar. */
+#mainApp>header.brand-header{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+}
+#mainApp>header.brand-header>.brand-top-row{
+ position:relative!important;display:grid!important;
+ grid-template-columns:40px 56px minmax(0,1fr) auto!important;
+ align-items:center!important;justify-items:stretch!important;
+ min-height:56px!important;height:auto!important;gap:9px!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-identity-stack{
+ grid-column:2!important;grid-row:1!important;position:static!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;width:56px!important;height:56px!important;
+ min-width:56px!important;min-height:56px!important;margin:0!important;padding:0!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-identity-stack>.brand-logo-wrap{
+ position:static!important;display:flex!important;width:54px!important;height:54px!important;
+ margin:0!important;padding:0!important;transform:none!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{
+ grid-column:3!important;grid-row:1!important;position:static!important;
+ align-self:center!important;justify-self:start!important;transform:none!important;
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ align-items:flex-start!important;min-width:0!important;margin:0!important;padding:0!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{
+ grid-column:4!important;grid-row:1!important;position:static!important;transform:none!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row{
+ position:static!important;display:grid!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;align-items:stretch!important;
+ width:100%!important;margin:0!important;padding:0!important;gap:5px!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item{
+ position:static!important;inset:auto!important;float:none!important;
+ transform:none!important;grid-column:auto!important;grid-row:auto!important;
+ display:flex!important;flex-direction:column!important;align-items:center!important;
+ justify-content:center!important;width:100%!important;min-width:0!important;
+ height:48px!important;min-height:48px!important;margin:0!important;padding:3px 1px!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item>span{
+ display:block!important;visibility:visible!important;font-size:18px!important;line-height:20px!important;
+}
+@media(max-width:520px){
+ #mainApp>header.brand-header>.brand-top-row{
+  grid-template-columns:30px 44px minmax(0,1fr) auto!important;gap:6px!important;
+  min-height:46px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.brand-identity-stack{
+  width:44px!important;height:44px!important;min-width:44px!important;min-height:44px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.brand-identity-stack>.brand-logo-wrap{
+  width:42px!important;height:42px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item{
+  height:46px!important;min-height:46px!important;
+ }
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
