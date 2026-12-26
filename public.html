@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#092d63">
+<meta name="description" content="ALNUM CENTER — One connected platform for learning, shopping, digital services and nutrition. Belajar • Berkembang • Bersama.">
+<meta property="og:title" content="ALNUM CENTER | Belajar • Berkembang • Bersama">
+<meta property="og:description" content="Discover ALNUM KIDS, SHOP, DIGITAL and NUTRISI in one connected platform.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sinia2482-droid.github.io/alnum-center/public.html">
+<title>ALNUM CENTER | One Platform, Four Opportunities</title>
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon-192.png">
+<style>
+:root{--navy:#092d63;--blue:#075bd6;--sky:#39a4df;--gold:#ffcf40;--ink:#152744;--muted:#60718b;--line:#e1e9f4;--paper:#f5f8fd;--green:#17845b}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--paper)}
+a{color:inherit}.top{background:#061e43;color:#e9f2ff;padding:8px 5vw;display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:11px;letter-spacing:.04em}.top strong{color:var(--gold)}
+nav{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;padding:13px max(5vw,18px);gap:15px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:900;letter-spacing:.07em;color:var(--navy)}.brand img{width:42px;height:42px;object-fit:contain}
+.navlinks{display:flex;align-items:center;gap:18px}.navlinks a{text-decoration:none;font-size:12px;font-weight:750;color:#38506f}.navlinks a:hover{color:var(--blue)}
+.lang{display:flex;gap:4px;background:#edf3fb;padding:4px;border-radius:30px}.lang button{border:0;background:transparent;padding:7px 10px;border-radius:20px;font-weight:800;font-size:11px;color:#4c607b;cursor:pointer}.lang button.active{background:var(--navy);color:#fff}
+.hero{position:relative;overflow:hidden;color:white;padding:78px max(7vw,22px) 88px;background:radial-gradient(circle at 85% 20%,#238bd2 0,transparent 28%),radial-gradient(circle at 5% 100%,#1456a5 0,transparent 35%),linear-gradient(120deg,#061e43,#0a438d 58%,#0876b8)}
+.hero:after{content:"";position:absolute;width:440px;height:440px;border:1px solid #ffffff20;border-radius:50%;right:-130px;bottom:-270px;box-shadow:0 0 0 40px #ffffff08,0 0 0 85px #ffffff06}
+.hero-inner{position:relative;z-index:1;max-width:1120px;margin:auto}.eyebrow{font-size:11px;font-weight:850;letter-spacing:.22em;color:#ffdc70;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,70px);line-height:1.04;letter-spacing:-.045em;max-width:790px;margin:18px 0}.hero p{max-width:650px;color:#dceaff;font-size:clamp(15px,2vw,18px);line-height:1.75;margin:0}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}.btn{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;padding:14px 20px;border-radius:11px;font-weight:850;font-size:13px}.primary{background:var(--gold);color:#17345e}.secondary{border:1px solid #ffffff80;color:white;background:#ffffff10}.trust{display:flex;flex-wrap:wrap;gap:18px;margin-top:36px;color:#d6e7ff;font-size:11px}.trust span:before{content:"✓";color:#ffdc70;font-weight:900;margin-right:7px}
+.wrap{max-width:1120px;margin:auto;padding:62px 22px}.section-kicker{font-size:10px;letter-spacing:.2em;color:var(--blue);font-weight:900;text-transform:uppercase}.heading{display:flex;justify-content:space-between;gap:25px;align-items:end;margin-bottom:24px}.heading h2{font-size:clamp(27px,4vw,40px);letter-spacing:-.035em;margin:8px 0 0;color:var(--navy)}.heading p{max-width:450px;color:var(--muted);font-size:13px;line-height:1.7;margin:0}
+.units{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.unit{background:#fff;border:1px solid var(--line);border-radius:17px;padding:21px;min-height:220px;display:flex;flex-direction:column;box-shadow:0 8px 24px #183d6c08;transition:.2s}.unit:hover{transform:translateY(-4px);box-shadow:0 15px 30px #183d6c16}.unit-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:#eaf2ff;font-size:25px}.unit h3{font-size:17px;color:var(--navy);margin:17px 0 7px}.unit p{font-size:12px;line-height:1.65;color:var(--muted);margin:0 0 18px;flex:1}.unit a{font-size:12px;text-decoration:none;font-weight:900;color:var(--blue)}
+.band{background:#eaf2fc;border-top:1px solid #dce8f7;border-bottom:1px solid #dce8f7}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.step{background:#fff;border:1px solid var(--line);padding:20px;border-radius:15px}.step b{display:block;color:var(--navy);margin:10px 0 5px}.step p{font-size:12px;color:var(--muted);line-height:1.65;margin:0}.number{font-size:11px;font-weight:900;color:var(--blue);background:#eaf2ff;border-radius:20px;padding:6px 10px;display:inline-block}
+.partner{background:linear-gradient(115deg,#092d63,#075bd6);color:white;border-radius:22px;padding:34px;display:flex;align-items:center;justify-content:space-between;gap:25px}.partner h2{font-size:clamp(24px,4vw,36px);margin:0 0 9px}.partner p{font-size:13px;color:#d9e8ff;line-height:1.7;max-width:620px;margin:0}.partner .btn{flex:none}
+footer{background:#061e43;color:#d6e4f7;padding:32px max(5vw,20px);font-size:11px;line-height:1.8}footer .foot{max-width:1120px;margin:auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}footer a{color:#fff;text-decoration:none}
+body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!important}
+@media(max-width:850px){.units{grid-template-columns:repeat(2,1fr)}.navlinks{gap:10px}.navlinks a{font-size:11px}.heading{display:block}.heading p{margin-top:12px}}
+@media(max-width:560px){.top{justify-content:center;text-align:center}.top span:last-child{display:none}nav{padding:10px 14px;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px}.navlinks a{font-size:10px}.brand{font-size:12px}.brand img{width:35px;height:35px}.hero{padding:58px 22px 65px}.wrap{padding:45px 17px}.units{gap:9px}.unit{padding:15px;min-height:205px}.unit h3{font-size:14px}.unit p{font-size:11px}.steps{grid-template-columns:1fr}.partner{padding:25px;display:block}.partner .btn{margin-top:18px}}
+</style>
+</head>
+<body>
+<div class="top"><span><strong>ALNUM CENTER</strong> &nbsp; · &nbsp; BELAJAR • BERKEMBANG • BERSAMA</span><span data-id>Terbuka untuk pelanggan dan mitra di Indonesia dan mancanegara</span><span data-en>Connecting customers and partners across borders</span></div>
+<nav>
+<a class="brand" href="./public.html"><img src="./icon-192.png" alt="ALNUM CENTER logo"> ALNUM CENTER</a>
+<div class="navlinks"><a href="#units" data-id>Empat Unit</a><a href="#units" data-en>Our Units</a><a href="#how" data-id>Cara Bergabung</a><a href="#how" data-en>How It Works</a><a href="./mitra.html" data-id>Jadi Mitra</a><a href="./mitra.html" data-en>Become a Partner</a><a href="./index.html">Pengelola</a></div>
+<div class="lang" aria-label="Language"><button id="idBtn" class="active" type="button">ID</button><button id="enBtn" type="button">EN</button></div>
+</nav>
+<header class="hero"><div class="hero-inner">
+<div class="eyebrow">One connected platform · Four business units</div>
+<h1 data-id>Satu platform.<br>Empat peluang untuk berkembang.</h1><h1 data-en>One platform.<br>Four ways to grow.</h1>
+<p data-id>Temukan layanan belajar, belanja produk mitra, kebutuhan digital, dan produk nutrisi dalam satu ekosistem ALNUM CENTER. Dibangun untuk menghubungkan pelanggan, pelaku usaha, tutor, dan mitra.</p>
+<p data-en>Discover learning, partner stores, digital services and nutrition products in one connected ALNUM CENTER ecosystem. Built to bring customers, entrepreneurs, tutors and partners together.</p>
+<div class="hero-actions"><a class="btn primary" href="#units" data-id>Jelajahi ALNUM CENTER →</a><a class="btn primary" href="#units" data-en>Explore ALNUM CENTER →</a><a class="btn secondary" href="./mitra.html" data-id>Daftar sebagai Mitra</a><a class="btn secondary" href="./mitra.html" data-en>Become a Partner</a></div>
+<div class="trust"><span data-id>Satu akun untuk berbagai unit</span><span data-en>One account across units</span><span data-id>Akses melalui web dan perangkat mobile</span><span data-en>Web and mobile access</span><span data-id>Verifikasi mitra oleh pengelola</span><span data-en>Partner verification</span></div>
+</div></header>
+<main>
+<section class="wrap" id="units">
+<div class="heading"><div><div class="section-kicker" data-id>Ekosistem ALNUM</div><div class="section-kicker" data-en>The ALNUM ecosystem</div><h2 data-id>Empat unit. Satu pengalaman.</h2><h2 data-en>Four units. One experience.</h2></div><p data-id>Pilih kebutuhan Anda. Pelanggan dapat menjelajahi layanan, sedangkan calon mitra dapat mengajukan pendaftaran untuk ditinjau tim ALNUM CENTER.</p><p data-en>Choose what you need. Customers can explore services, while prospective partners can submit an application for review by the ALNUM CENTER team.</p></div>
+<div class="units">
+<article class="unit"><div class="unit-icon">🎓</div><h3>ALNUM KIDS</h3><p data-id>Bimbingan belajar tatap muka, kelas online, dan les privat untuk mendukung perjalanan belajar anak.</p><p data-en>In-person tutoring, online classes and private lessons to support every learner's journey.</p><a href="./kids-online.html" data-id>Jelajahi program →</a><a href="./kids-online.html" data-en>Explore learning →</a></article>
+<article class="unit"><div class="unit-icon">🛍️</div><h3>ALNUM SHOP</h3><p data-id>Etalase produk dari toko dan UMKM mitra. Temukan produk dan kenali penjualnya.</p><p data-en>A marketplace showcase for partner stores and small businesses. Discover products and sellers.</p><a href="./shop.html" data-id>Jelajahi toko →</a><a href="./shop.html" data-en>Explore stores →</a></article>
+<article class="unit"><div class="unit-icon">💻</div><h3>ALNUM DIGITAL</h3><p data-id>Layanan digital dan kebutuhan harian melalui jaringan layanan dan mitra.</p><p data-en>Digital services and everyday essentials through a growing service and partner network.</p><a href="./digital.html" data-id>Lihat layanan →</a><a href="./digital.html" data-en>View services →</a></article>
+<article class="unit"><div class="unit-icon">🌿</div><h3>ALNUM NUTRISI</h3><p data-id>Temukan produk nutrisi dari mitra dan informasi produk secara lebih mudah.</p><p data-en>Discover nutrition products from partners with accessible product information.</p><a href="./nutrition.html" data-id>Jelajahi nutrisi →</a><a href="./nutrition.html" data-en>Explore nutrition →</a></article>
+</div>
+</section>
+<div class="band"><section class="wrap" id="how">
+<div class="heading"><div><div class="section-kicker" data-id>Mulai dengan mudah</div><div class="section-kicker" data-en>Get started</div><h2 data-id>Terhubung dalam tiga langkah.</h2><h2 data-en>Connect in three simple steps.</h2></div><p data-id>ALNUM CENTER dirancang agar pelanggan dan mitra dapat menemukan jalur yang tepat sesuai kebutuhannya.</p><p data-en>ALNUM CENTER helps customers and partners find the right path for their needs.</p></div>
+<div class="steps"><div class="step"><span class="number">01</span><b data-id>Jelajahi unit</b><b data-en>Explore a unit</b><p data-id>Pilih KIDS, SHOP, DIGITAL, atau NUTRISI dari halaman utama.</p><p data-en>Choose KIDS, SHOP, DIGITAL or NUTRISI from the main page.</p></div><div class="step"><span class="number">02</span><b data-id>Daftar atau hubungi</b><b data-en>Register or connect</b><p data-id>Ikuti informasi pendaftaran atau hubungi pengelola untuk bantuan.</p><p data-en>Follow the registration information or contact the team for assistance.</p></div><div class="step"><span class="number">03</span><b data-id>Verifikasi dan mulai</b><b data-en>Get verified and begin</b><p data-id>Akses khusus mitra dan tutor diberikan setelah pemeriksaan pengelola.</p><p data-en>Special partner and tutor access is granted after administrator review.</p></div></div>
+</section></div>
+<section class="wrap"><div class="partner"><div><h2 data-id>Kembangkan usaha bersama ALNUM.</h2><h2 data-en>Grow your business with ALNUM.</h2><p data-id>Pemilik toko, penyedia layanan digital, mitra nutrisi, dan tutor dapat mengajukan kerja sama. Pendaftaran akan ditinjau oleh pengelola ALNUM CENTER.</p><p data-en>Store owners, digital service providers, nutrition partners and tutors are welcome to apply. Applications are reviewed by ALNUM CENTER management.</p></div><a class="btn primary" href="./mitra.html" data-id>Mulai pendaftaran →</a><a class="btn primary" href="./mitra.html" data-en>Apply to partner →</a></div></section>
+</main>
+<footer><div class="foot"><div><strong>ALNUM CENTER</strong><br>Belajar • Berkembang • Bersama<br><span data-id>Satu ekosistem untuk belajar dan berkembang.</span><span data-en>One ecosystem to learn, connect and grow.</span></div><div><a href="./kids-online.html">KIDS</a> · <a href="./shop.html">SHOP</a> · <a href="./digital.html">DIGITAL</a> · <a href="./nutrition.html">NUTRISI</a><br><a href="./mitra.html" data-id>Pendaftaran Mitra</a><a href="./mitra.html" data-en>Partner Registration</a></div><div>© ALNUM CENTER 2025–2026<br><span data-id>Jangkauan layanan dan transaksi internasional mengikuti ketersediaan di setiap negara.</span><span data-en>International service and transaction availability depends on each country.</span></div></div></footer>
+<script>
+(function(){
+ const body=document.body, idBtn=document.getElementById('idBtn'), enBtn=document.getElementById('enBtn');
+ function setLang(lang){const en=lang==='en';body.classList.toggle('en',en);document.documentElement.lang=en?'en':'id';idBtn.classList.toggle('active',!en);enBtn.classList.toggle('active',en);try{localStorage.setItem('alnum_public_lang',lang)}catch(e){}}
+ idBtn.addEventListener('click',()=>setLang('id'));enBtn.addEventListener('click',()=>setLang('en'));
+ let saved='id';try{saved=localStorage.getItem('alnum_public_lang')||'id'}catch(e){}setLang(saved);
+})();
+</script>
+</body></html>
