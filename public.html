@@ -32,6 +32,11 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 @media(max-width:850px){.units{grid-template-columns:repeat(2,1fr)}.navlinks{gap:10px}.navlinks a{font-size:11px}.heading{display:block}.heading p{margin-top:12px}}
 @media(max-width:560px){.top{justify-content:center;text-align:center}.top span:last-child{display:none}nav{padding:10px 14px;flex-wrap:wrap}.navlinks{order:3;width:100%;justify-content:space-between;border-top:1px solid var(--line);padding-top:9px}.navlinks a{font-size:10px}.brand{font-size:12px}.brand img{width:35px;height:35px}.hero{padding:58px 22px 65px}.wrap{padding:45px 17px}.units{gap:9px}.unit{padding:15px;min-height:205px}.unit h3{font-size:14px}.unit p{font-size:11px}.steps{grid-template-columns:1fr}.partner{padding:25px;display:block}.partner .btn{margin-top:18px}}
 </style>
+
+<style id="alnum-public-clickable-units">
+.unit{cursor:pointer;position:relative;outline-offset:4px}.unit:focus-visible{outline:3px solid #527aa6}.unit a{position:relative;z-index:1}.unit:hover{border-color:#b9c9dc}
+@media(max-width:560px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}.unit{min-width:0}}
+</style>
 </head>
 <body>
 <div class="top"><span><strong>ALNUM CENTER</strong> &nbsp; · &nbsp; BELAJAR • BERKEMBANG • BERSAMA</span><span data-id>Terbuka untuk pelanggan dan mitra di Indonesia dan mancanegara</span><span data-en>Connecting customers and partners across borders</span></div>
@@ -81,4 +86,8 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 @media(max-width:480px){#alnum-public-whatsapp-cta{right:12px;bottom:12px;padding:12px 15px;font-size:12px}}
 </style>
 <a id="alnum-public-whatsapp-cta" href="https://wa.me/6285242684224?text=Halo%20ALNUM%20CENTER%2C%20saya%20ingin%20mengetahui%20layanan%20ALNUM%20CENTER." target="_blank" rel="noopener noreferrer" aria-label="Hubungi ALNUM"><span aria-hidden="true">●</span>Hubungi ALNUM</a>
+
+<script id="alnum-public-unit-card-click">
+document.querySelectorAll('.unit').forEach(function(card){var link=card.querySelector('a[href]');if(!link)return;card.setAttribute('role','link');card.setAttribute('tabindex','0');card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Unit ALNUM')+' - buka halaman unit');card.addEventListener('click',function(e){if(e.target.closest('a,button'))return;window.location.href=link.href});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();window.location.href=link.href}})});
+</script>
 </body></html>
