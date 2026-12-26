@@ -3196,8 +3196,26 @@ async function reviewAlnumPartnerApplication(applicationId,nextStatus){
   const result=await supabaseClient.from('alnum_partner_applications').update({status:nextStatus,reviewed_at:new Date().toISOString(),reviewed_by:alnumCloudUser.id}).eq('id',applicationId).eq('status','pending').select('id').maybeSingle();
   if(result.error)throw result.error;
   if(!result.data)return alert('Pengajuan tidak berubah. Pastikan akun Anda terdaftar sebagai pengelola ALNUM.');
-  alert(nextStatus==='approved'?'Pengajuan disetujui. Lanjutkan verifikasi detail di modul terkait.':'Pengajuan ditolak.');
-  renderAlnumPartnerPipeline();
+  if(nextStatus==='approved'){
+   const {data:application,error:readError}=await supabaseClient.from('alnum_partner_applications').select('id,unit,business_name,owner_name,whatsapp,region,category,details').eq('id',applicationId).maybeSingle();
+   if(readError)throw readError;
+   if(application){
+    const d=application.details||{};
+    if(application.unit==='shop'){
+     DB.merchantStores=Array.isArray(DB.merchantStores)?DB.merchantStores:[];
+     if(!DB.merchantStores.some(x=>x.sourceApplicationId===application.id))DB.merchantStores.push({id:id(),sourceApplicationId:application.id,name:application.business_name,owner:application.owner_name,wa:application.whatsapp,city:application.region,category:application.category||'Umum',catalog:d.catalog_url||'',commissionRate:20,status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
+    }else if(application.unit==='digital'){
+     DB.digitalPartners=Array.isArray(DB.digitalPartners)?DB.digitalPartners:[];
+     if(!DB.digitalPartners.some(x=>x.sourceApplicationId===application.id))DB.digitalPartners.push({id:id(),sourceApplicationId:application.id,name:application.business_name,contact:application.whatsapp,serviceTypes:d.services||'',note:application.region||'',status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
+    }else if(application.unit==='nutrition'){
+     DB.nutritionPartners=Array.isArray(DB.nutritionPartners)?DB.nutritionPartners:[];
+     if(!DB.nutritionPartners.some(x=>x.sourceApplicationId===application.id))DB.nutritionPartners.push({id:id(),sourceApplicationId:application.id,name:application.business_name,owner:application.owner_name,wa:application.whatsapp,type:d.partner_type||'Mitra nutrisi',license:d.license||'',licenseProof:d.proof_url||'',commissionRate:20,status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
+    }
+    persist();
+   }
+  }
+  alert(nextStatus==='approved'?'Pengajuan disetujui dan dicatat ke modul mitra terkait. Lanjutkan pemeriksaan produk/layanan sebelum dipublikasikan.':'Pengajuan ditolak.');
+  renderMerchantStores();renderServices();renderNutritionPartners();renderAlnumPartnerPipeline();
  }catch(err){alert('Status belum berubah: '+(err.message||'periksa izin admin dan database.'));}
 }
 function renderAlnumPartnerPipeline(){
