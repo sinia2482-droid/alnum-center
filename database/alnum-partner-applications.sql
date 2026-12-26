@@ -2,6 +2,28 @@
 -- Jalankan setelah fondasi ALNUM SHOP (alnum_shop_admins + alnum_shop_is_admin) tersedia.
 -- Tabel terpisah: tidak mengubah data siswa, pembayaran, pesanan, atau katalog lama.
 
+-- Daftar pengelola berizin untuk membaca dan memeriksa pengajuan.
+create table if not exists public.alnum_shop_admins (
+  user_id uuid primary key references auth.users(id) on delete cascade,
+  created_at timestamptz not null default now()
+);
+revoke all on public.alnum_shop_admins from public, anon, authenticated;
+
+create or replace function public.alnum_shop_is_admin()
+returns boolean
+language sql
+stable
+security definer
+set search_path = public, auth
+as $
+  select exists (
+    select 1 from public.alnum_shop_admins a
+    where a.user_id = auth.uid()
+  );
+$;
+revoke all on function public.alnum_shop_is_admin() from public, anon;
+grant execute on function public.alnum_shop_is_admin() to authenticated;
+
 create table if not exists public.alnum_partner_applications (
   id uuid primary key default gen_random_uuid(),
   unit text not null check (unit in ('shop','digital','nutrition')),
