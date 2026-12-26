@@ -110,7 +110,7 @@ document.getElementById('nutritionPartnerForm').addEventListener('submit',async 
  try{
   const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
   const {data,error}=await client.from('alnum_nutrition_public_products')
-   .select('id,name,category,registration,registration_proof,price,description,image_url,application:alnum_partner_applications(business_name,whatsapp,region)')
+   .select('id,name,category,registration,registration_proof,price,description,image_url,partner_name,partner_whatsapp,partner_region')
    .eq('status','approved').order('updated_at',{ascending:false}).limit(60);
   if(error)throw error;
   if(!Array.isArray(data)||!data.length){
@@ -118,7 +118,7 @@ document.getElementById('nutritionPartnerForm').addEventListener('submit',async 
    return;
   }
   root.innerHTML=data.map(p=>{
-   const partner=p.application||{};
+   const partner={business_name:p.partner_name,whatsapp:p.partner_whatsapp,region:p.partner_region};
    let phone=String(partner.whatsapp||'').replace(/\D/g,'');
    if(phone.startsWith('0'))phone='62'+phone.slice(1);
    const wa=phone||'6285242684224';
