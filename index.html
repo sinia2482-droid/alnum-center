@@ -9389,31 +9389,11 @@ html.alnum-auth-checking body::after{
 </style>
 
 <script id="alnum-login-direct-controller">
-window.alnumDirectLogin=async function(event){
+window.alnumDirectLogin=function(event){
  if(event){event.preventDefault();}
- var btn=document.getElementById('loginSubmit');
- var email=(document.getElementById('loginUser')||{}).value||'';
- var password=(document.getElementById('loginPass')||{}).value||'';
- var box=document.getElementById('loginError');
- function showError(message){if(box){box.textContent=message;box.style.display='block';}}
- if(!btn)return false;
- if(btn.dataset.alnumBusy==='1')return false;
- if(!email.trim()||!password){showError('Masukkan email dan password pengelola.');return false;}
- if(!window.supabase||typeof window.supabase.createClient!=='function'){showError('Layanan login belum termuat. Periksa koneksi internet lalu muat ulang halaman.');return false;}
- btn.dataset.alnumBusy='1';btn.disabled=true;btn.textContent='Memeriksa akun...';
- try{
-  var client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-  var result=await client.auth.signInWithPassword({email:email.trim(),password:password});
-  if(result.error)throw result.error;
-  if(!result.data||!result.data.session)throw new Error('Sesi login tidak diterima.');
-  if(box)box.style.display='none';
-  location.reload();
- }catch(error){
-  var message=error&&error.message?error.message:'Terjadi kendala saat login.';
-  if(message==='Failed to fetch'||message.indexOf('NetworkError')>=0)message='Tidak dapat terhubung ke layanan login. Periksa koneksi internet.';
-  showError('Login belum berhasil: '+message);
-  btn.dataset.alnumBusy='0';btn.disabled=false;btn.textContent='🔐 Masuk ke Dashboard';
- }
+ if(window.__alnumLoginStarting)return false;
+ window.__alnumLoginStarting=true;
+ Promise.resolve(window.loginAlnum()).finally(function(){window.__alnumLoginStarting=false;});
  return false;
 };
 </script>
