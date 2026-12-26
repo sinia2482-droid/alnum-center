@@ -2744,13 +2744,14 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
    <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar • Berkembang • Bersama</p></div>
-   <a class="public-header-link" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik ALNUM CENTER" title="Halaman Publik">🌐</a>
+   <span class="brand-header-spacer" aria-hidden="true"></span>
   </div>
   <nav class="home-shortcut-row" aria-label="Navigasi utama">
    <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
    <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
    <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
    <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
+   <a class="public-nav-item" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik" title="Halaman Publik"><span>🌐</span><b>Publik</b></a>
   </nav>
   <div class="manager-panel-row"><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button></div>
  </header>
@@ -12047,6 +12048,16 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 #mainApp .alnum-recap-pair strong{font-size:15px;color:#173f78;overflow-wrap:anywhere}
 #mainApp .alnum-recap-pair span{font-size:10px;line-height:1.4;color:#64748b}
 @media(max-width:650px){#mainApp .alnum-three-recap-grid{grid-template-columns:minmax(0,1fr)!important}#mainApp .alnum-recap-card{padding:11px}#mainApp .alnum-recap-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style id="alnum-header-five-icons-v272">
+/* Lima ikon header; halaman publik menjadi tombol kelima. */
+#mainApp>header.brand-header>.brand-top-row>.brand-header-spacer{grid-column:4!important;grid-row:1!important;width:1px;height:1px}
+#mainApp>header.brand-header>nav.home-shortcut-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:5px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;overflow:visible!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button,#mainApp>header.brand-header>nav.home-shortcut-row>a{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;min-width:0!important;width:100%!important;height:48px!important;min-height:48px!important;margin:0!important;padding:3px 1px!important;box-sizing:border-box!important;border:1px solid #ffffff55!important;border-radius:8px!important;background:#ffffff20!important;color:#fff!important;text-decoration:none!important;white-space:nowrap!important;overflow:hidden!important}
+#mainApp>header.brand-header>nav.home-shortcut-row span{font-size:17px!important;line-height:19px!important}
+#mainApp>header.brand-header>nav.home-shortcut-row b{display:block!important;font-size:clamp(7px,1.6vw,10px)!important;line-height:1.1!important;color:#fff!important;white-space:nowrap!important}
+@media(max-width:520px){#mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important}#mainApp>header.brand-header>nav.home-shortcut-row>button,#mainApp>header.brand-header>nav.home-shortcut-row>a{height:43px!important;min-height:43px!important}#mainApp>header.brand-header>nav.home-shortcut-row span{font-size:15px!important;line-height:17px!important}#mainApp>header.brand-header>nav.home-shortcut-row b{font-size:clamp(6px,1.8vw,8px)!important}}
 </style>
 </body>
 </html>
