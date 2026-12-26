@@ -42,6 +42,8 @@ create table if not exists public.alnum_shop_stores (
   updated_at timestamptz not null default now()
 );
 
+alter table public.alnum_shop_stores alter column commission_rate set default 20;
+
 create table if not exists public.alnum_shop_products (
   id uuid primary key default gen_random_uuid(),
   store_id uuid not null references public.alnum_shop_stores(id) on delete cascade,
