@@ -2221,6 +2221,25 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 }
 </style>
 
+
+<style id="alnum-public-button-inset-v249">
+/* V249: tombol Halaman Publik sedikit diperkecil agar lebih masuk ke bidang header. */
+#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{
+ width:calc(100% - 8px)!important;
+ height:40px!important;min-height:40px!important;
+ justify-self:center!important;align-self:center!important;
+ margin:0 auto!important;padding:3px 2px!important;
+ border-radius:8px!important;
+}
+@media(max-width:520px){
+ #mainApp>header.brand-header>.home-shortcut-row>.public-nav-item{
+  width:calc(100% - 4px)!important;
+  height:42px!important;min-height:42px!important;
+  margin:0 auto!important;padding:1px!important;
+ }
+}
+</style>
+
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
