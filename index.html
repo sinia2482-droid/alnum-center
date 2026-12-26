@@ -2127,18 +2127,25 @@ function navigateRightbarTarget(pageId,targetId){
 function showClassSchedule(){showPage('dashboard');setTimeout(()=>{const target=document.getElementById('homeSchedule');if(target)target.scrollIntoView({behavior:'smooth',block:'center'});},120);}
 function showStudentData(){showPage('kids');setTimeout(()=>{const target=document.getElementById('studentDataSection');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});const search=document.getElementById('kidSearch');if(search)search.focus({preventScroll:true});},120);}
 function showPage(id){
- /* Bersihkan gaya paksa dari pemulihan login agar semua halaman dapat dinavigasi kembali. */
- document.querySelectorAll('#mainApp .page').forEach(p=>{
-  p.style.removeProperty('display');
-  p.style.removeProperty('visibility');
-  p.style.removeProperty('opacity');
-  p.classList.toggle('active',p.id===id);
+ /* Tetapkan halaman aktif secara eksplisit agar mengalahkan pengaman login lama yang memakai !important. */
+ const pages=document.querySelectorAll('#mainApp .page');
+ let targetFound=false;
+ pages.forEach(p=>{
+  const active=p.id===id;
+  p.classList.toggle('active',active);
+  p.style.setProperty('display',active?'block':'none','important');
+  p.style.setProperty('visibility',active?'visible':'hidden','important');
+  p.style.setProperty('opacity',active?'1':'0','important');
+  if(active)targetFound=true;
  });
- document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
- closeSideMenu();renderAll();
+ if(!targetFound){console.warn('Halaman ALNUM tidak ditemukan:',id);return;}
+ document.querySelectorAll('#mainApp #nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
+ closeSideMenu();
+ renderAll();
  if(id==='notifications')renderAlnumNotifications();
  if(id==='announcements')renderAnnouncementsPage();
 }
+window.showPage=showPage;
 function openAlnumPhotoDB(){return new Promise((resolve,reject)=>{if(!('indexedDB' in window))return reject(new Error('Penyimpanan foto khusus tidak tersedia pada browser ini.'));const req=indexedDB.open('alnum-center-media',1);req.onupgradeneeded=()=>{const db=req.result;if(!db.objectStoreNames.contains('assets'))db.createObjectStore('assets')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error||new Error('Database foto tidak dapat dibuka.'))})}
 function saveAlnumPhotoDB(data){return openAlnumPhotoDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction('assets','readwrite');tx.objectStore('assets').put(data,'manager-photo');tx.oncomplete=()=>{db.close();resolve(true)};tx.onerror=()=>{db.close();reject(tx.error||new Error('Foto gagal disimpan.'))};tx.onabort=()=>{db.close();reject(tx.error||new Error('Penyimpanan foto dibatalkan.'))}}))}
 function readAlnumPhotoDB(){return openAlnumPhotoDB().then(db=>new Promise((resolve,reject)=>{const tx=db.transaction('assets','readonly'),req=tx.objectStore('assets').get('manager-photo');req.onsuccess=()=>{const value=req.result||'';db.close();resolve(value)};req.onerror=()=>{db.close();reject(req.error||new Error('Foto tidak dapat dibaca.'))}}))}
