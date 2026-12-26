@@ -6495,13 +6495,7 @@ body.alnum-login-active #mainApp{display:none!important}
   }
   window.scrollTo({top:0,behavior:'smooth'});
  }
- document.addEventListener('click',function(e){
-  var b=e.target&&e.target.closest?e.target.closest('#mainApp .home-shortcut-row button[data-alnum-action]'):null;
-  if(!b)return;
-  var a=b.getAttribute('data-alnum-action');
-  if(['dashboard','activities','notifications','announcements'].indexOf(a)<0)return;
-  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();act(a);
- },true);
+ /* Pengendali klik shortcut lama dinonaktifkan. Semua tombol header ditangani V209 agar tidak saling memblokir. */
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',place);
  else place();
  window.addEventListener('load',place);
@@ -9668,12 +9662,7 @@ body.alnum-login-active #mainApp{display:none!important}
    (heading||dashboard).scrollIntoView({behavior:'smooth',block:'start'});
   }
  }
- window.addEventListener('click',function(e){
-  var btn=e.target&&e.target.closest?e.target.closest('#mainApp .home-shortcut-row button[data-alnum-action="activities"]'):null;
-  if(!btn)return;
-  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
-  openActivities();
- },true);
+ /* Listener Aktivitas lama dinonaktifkan; V209 menjadi satu-satunya pengendali klik. */
  window.alnumOpenActivities=openActivities;
 })();
 </script>
@@ -11342,10 +11331,7 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
    }catch(err){console.error('ALNUM promo:',err);alert('Fitur promosi mengalami kendala: '+(err&&err.message?err.message:'silakan coba lagi.'));}
    return;
   }
-  var logout=e.target&&e.target.closest?e.target.closest('#mainApp .nav-logout'):null;
-  if(logout){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();if(typeof window.logoutAlnum==='function')window.logoutAlnum();return;}
-  var act=e.target&&e.target.closest?e.target.closest('#mainApp .home-shortcut-row button[data-alnum-action="activities"]'):null;
-  if(act){e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();var dash=byId('dashboard');if(typeof window.showPage==='function')window.showPage('dashboard');var feed=byId('socialFeed')||byId('feedComposer');var wrap=feed&&feed.closest('.dashboard-extra-hidden');if(wrap)wrap.style.setProperty('display','block','important');if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();setTimeout(function(){if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});else if(dash)dash.scrollIntoView({behavior:'smooth'});},180);}
+  /* Tombol Keluar dan Aktivitas ditangani satu pengendali V209. */
  },true);
 })();
 </script>
