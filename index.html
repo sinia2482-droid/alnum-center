@@ -3642,9 +3642,13 @@ function showAlnumAuthenticatedApp(session){
  if(!session||!session.user)return;
  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
  const userId=session.user.id;
- /* Abaikan notifikasi sesi ganda selama sinkronisasi awal atau setelah Beranda terbuka. */
- if(alnumAuthSyncUserId===userId&&(document.body.classList.contains('alnum-auth-booting')||document.body.classList.contains('alnum-authenticated')))return;
- alnumAuthSyncUserId=userId;
+ /* Sesi yang sama boleh memanggil fungsi ini lebih dari sekali. Jangan pernah
+    membiarkan pemeriksaan sesi menggantungkan layar pada kelas startup lama. */
+ const sameUserAlreadyOpened=alnumAuthSyncUserId===userId&&document.body.classList.contains('alnum-authenticated');
+ if(!sameUserAlreadyOpened)alnumAuthSyncUserId=userId;
+ /* Bersihkan semua kunci layar sebelum menampilkan aplikasi. */
+ document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
+ document.body.classList.remove('alnum-auth-booting','alnum-login-active');
  /* Sesi sudah sah: tampilkan Beranda lokal segera agar tidak ada layar kosong.
     Data cloud tetap digabungkan sesudahnya melalui proses sinkronisasi yang sama. */
  if(app)app.style.display='block';
@@ -3652,11 +3656,18 @@ function showAlnumAuthenticatedApp(session){
  document.body.classList.add('alnum-authenticated','alnum-auth-transitioning');
  document.body.classList.remove('alnum-login-active','alnum-auth-booting');
  document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
- try{if(typeof renderDashboard==='function')renderDashboard();}
- catch(renderError){console.warn('Render awal Beranda ALNUM tertunda:',renderError);}
- /* Pengaman tampilan: setelah sesi sah, pastikan Beranda tidak tertutup aturan startup lama. */
+ /* Pastikan rute awal selalu Beranda. Pemilihan halaman ini hanya mengubah tampilan,
+    tidak menghapus atau menulis ulang data. */
+ try{
+  document.querySelectorAll('#mainApp .page').forEach(page=>page.classList.toggle('active',page.id==='dashboard'));
+  document.querySelectorAll('#mainApp #nav button[data-page]').forEach(button=>button.classList.toggle('active',button.dataset.page==='dashboard'));
+  if(typeof renderDashboard==='function')renderDashboard();
+ }catch(renderError){console.warn('Render awal Beranda ALNUM tertunda:',renderError);}
+ /* Pengaman tampilan: sesi sah selalu membuka aplikasi dan Beranda meski ada
+    aturan startup lama yang masih tertinggal dari versi sebelumnya. */
  document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
- if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');app.style.setProperty('opacity','1','important');}
+ document.body.classList.remove('alnum-auth-booting');
+ if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');app.style.setProperty('opacity','1','important');app.style.setProperty('min-height','100vh','important');}
  if(login){login.style.setProperty('display','none','important');login.style.setProperty('visibility','hidden','important');}
  setTimeout(()=>{document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');document.body.classList.add('alnum-authenticated');document.body.classList.remove('alnum-auth-transitioning');if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');app.style.setProperty('opacity','1','important');}if(login)login.style.setProperty('display','none','important');},1500);
  Promise.resolve()
