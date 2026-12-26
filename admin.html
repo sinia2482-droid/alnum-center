@@ -3782,8 +3782,10 @@ function renderAlnumBusinessCycle(counts){
   const payments=list(DB.payments),expenses=list(DB.expenses),legacy=list(DB.legacyTransactions);
   const activeStudents=students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
   const orderCount=shop.length+service.length+nutrition.length,attendanceCount=attendance.length;
-  const shopCommission=shop.reduce((a,x)=>a+(+x.commissionAmount||0),0),nutritionCommission=nutrition.reduce((a,x)=>a+(+x.commissionAmount||0),0);
-  const income=payments.reduce((a,x)=>a+(+x.amount||0),0)+service.reduce((a,x)=>a+(+x.paidAmount||0),0)+shopCommission+nutritionCommission+legacy.reduce((a,x)=>a+(+x.paidAmount||0),0);
+  const shopIncome=alnumNetOrderIncome('shopOrders',shop),nutritionIncome=alnumNetOrderIncome('nutritionOrders',nutrition);
+  const digitalPartnerIncome=list(DB.digitalPartnerTransactions).filter(x=>x.status==='Berhasil').reduce((a,x)=>a+(+x.alnumCommission||0),0);
+  const serviceIncome=service.reduce((a,x)=>a+(+x.paidAmount||0),0)+digitalPartnerIncome;
+  const income=payments.reduce((a,x)=>a+(+x.amount||0),0)+serviceIncome+shopIncome+nutritionIncome+legacy.reduce((a,x)=>a+(+x.paidAmount||0),0);
   const expense=expenses.reduce((a,x)=>a+(+x.amount||0),0),balance=income-expense;
   const newRequests=Object.values(counts||{}).reduce((a,n)=>a+(+n||0),0),fmt=n=>money(n);
   const steps=[
@@ -3802,14 +3804,13 @@ function renderAlnumBusinessCycle(counts){
     steps.map((x,i)=>'<div class="alnum-cycle-node" style="left:'+nodePositions[i][0]+';top:'+nodePositions[i][1]+';--cycle-color:'+cycleColors[i]+'"><span>'+(i+1)+'</span><b>'+safe(x.title)+'</b></div>').join('')+
     '</div>';
   const kidsIncome=payments.reduce((a,x)=>a+(+x.amount||0),0);
-  const serviceIncome=service.reduce((a,x)=>a+(+x.paidAmount||0),0);
-  const shopIncome=shopCommission;
-  const nutritionIncome=nutritionCommission;
+  const shopUnitIncome=shopIncome;
+  const nutritionUnitIncome=nutritionIncome;
   const units=[
     {name:'ALNUM KIDS',icon:'👧',count:activeStudents+' siswa aktif',income:kidsIncome,color:'#1d4ed8',detail:'Pembelajaran, siswa, kehadiran, dan pembayaran.'},
     {name:'ALNUM DIGITAL',icon:'🖨️',count:service.length+' pesanan',income:serviceIncome,color:'#15803d',detail:'Layanan digital dan jasa.'},
-    {name:'ALNUM SHOP',icon:'🛍️',count:shop.length+' pesanan',income:shopIncome,color:'#b45309',detail:'Komisi ALNUM dari transaksi mitra yang tercatat.'},
-    {name:'ALNUM NUTRITION',icon:'🍎',count:nutrition.length+' pesanan',income:nutritionIncome,color:'#6d28d9',detail:'Komisi ALNUM dari mitra Nutrition yang tercatat.'}
+    {name:'ALNUM SHOP',icon:'🛍️',count:shop.length+' pesanan',income:shopUnitIncome,color:'#b45309',detail:'Komisi ALNUM dari transaksi mitra yang tercatat.'},
+    {name:'ALNUM NUTRITION',icon:'🍎',count:nutrition.length+' pesanan',income:nutritionUnitIncome,color:'#6d28d9',detail:'Komisi ALNUM dari mitra Nutrition yang tercatat.'}
   ];
   const unitCards='<div class="alnum-four-unit-cycle"><div class="alnum-four-unit-heading"><b>EMPAT UNIT PENGGERAK ALNUM CENTER</b><span>Semua unit berkontribusi pada satu pusat usaha</span></div><div class="alnum-four-unit-grid">'+units.map(u=>'<article class="alnum-four-unit-card" style="--unit-color:'+u.color+'"><div class="alnum-four-unit-title"><span>'+u.icon+'</span><b>'+u.name+'</b></div><strong>'+safe(u.count)+'</strong><small>Pemasukan tercatat: '+fmt(u.income)+'</small><p>'+safe(u.detail)+'</p></article>').join('')+'</div><div class="alnum-four-unit-flow"><span>📚 Layanan</span><i>→</i><span>🧾 Transaksi</span><i>→</i><span>📊 Pemantauan</span><i>→</i><span>🌱 Pengembangan bersama</span><i>↻</i></div></div>';
   const details='<div class="alnum-cycle-details">'+steps.map((x,i)=>'<article class="alnum-cycle-detail" style="--cycle-color:'+cycleColors[i]+'"><b><span>'+(i+1)+'</span>'+safe(x.title)+'</b><p>'+safe(x.detail)+'</p><small>'+safe(x.metric)+'</small></article>').join('')+'</div>';
@@ -3951,16 +3952,19 @@ function renderAlnumTrendChart(){
   return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
  };
  const rows=(arr)=>Array.isArray(arr)?arr:[];
- const add=(arr,fields,target)=>{rows(arr).forEach(x=>{
-  const rawDate=x.date||x.tanggal||x.paymentDate||x.paidAt||x.createdAt||x.created_at||x.updatedAt;
+ const add=(arr,fields,target,include)=>{rows(arr).forEach(x=>{
+  if(typeof include==='function'&&!include(x))return;
+  const rawDate=x.paymentDate||x.paidAt||x.date||x.tanggal||x.createdAt||x.created_at||x.updatedAt;
   const m=byKey.get(keyOf(rawDate));if(!m)return;
   let value=0;for(const field of fields){if(x[field]!==undefined&&x[field]!==null&&x[field]!==''){value=Number(x[field])||0;break;}}
   m[target]+=Math.max(0,value);
  });};
+ const eligiblePartnerOrder=(table,x)=>{const partner=table==='shopOrders'?!!x.partnerStoreId:!!x.partnerId;return !partner||(x.status==='Selesai'&&x.paymentStatus==='Lunas');};
  add(DB.payments,['amount','jumlah'],'kids');
- add(DB.shopOrders,['commissionAmount'],'shop');
+ add(DB.shopOrders,['commissionAmount','paidAmount'],'shop',x=>eligiblePartnerOrder('shopOrders',x));
  add(DB.serviceOrders,['paidAmount','amount'],'digital');
- add(DB.nutritionOrders,['commissionAmount'],'nutrition');
+ add(DB.digitalPartnerTransactions,['alnumCommission'],'digital',x=>x.status==='Berhasil');
+ add(DB.nutritionOrders,['commissionAmount','paidAmount'],'nutrition',x=>eligiblePartnerOrder('nutritionOrders',x));
  add(DB.expenses,['amount','jumlah'],'expense');
  const units=[{key:'kids',label:'ALNUM Kids',color:'#1677e8'},{key:'digital',label:'ALNUM Digital',color:'#159447'},{key:'shop',label:'ALNUM Shop',color:'#f08a18'},{key:'nutrition',label:'ALNUM Nutrition',color:'#8744cf'}];
   const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#bd583b'}];
