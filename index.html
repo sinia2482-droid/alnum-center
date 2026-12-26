@@ -12059,5 +12059,26 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 #mainApp>header.brand-header>nav.home-shortcut-row b{display:block!important;font-size:clamp(7px,1.6vw,10px)!important;line-height:1.1!important;color:#fff!important;white-space:nowrap!important}
 @media(max-width:520px){#mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important}#mainApp>header.brand-header>nav.home-shortcut-row>button,#mainApp>header.brand-header>nav.home-shortcut-row>a{height:43px!important;min-height:43px!important}#mainApp>header.brand-header>nav.home-shortcut-row span{font-size:15px!important;line-height:17px!important}#mainApp>header.brand-header>nav.home-shortcut-row b{font-size:clamp(6px,1.8vw,8px)!important}}
 </style>
+
+<style id="alnum-right-panel-side-layout-v273">
+@media screen and (min-width:801px){
+ #mainApp>.layout{display:grid!important;grid-template-columns:clamp(190px,19vw,245px) minmax(0,1fr) clamp(225px,23vw,290px)!important;grid-template-rows:auto!important;align-items:start!important;gap:14px!important}
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important}
+ #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:auto!important}
+ #mainApp>.layout>.app-rightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:108px!important;left:auto!important;right:auto!important;width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:calc(100vh - 124px)!important;overflow-y:auto!important;overflow-x:hidden!important;display:flex!important;flex-direction:column!important;margin:0!important;transform:none!important;visibility:visible!important;opacity:1!important;pointer-events:auto!important;z-index:5!important}
+}
+@media screen and (min-width:801px) and (max-width:1100px){
+ #mainApp>.layout{grid-template-columns:190px minmax(0,1fr) 230px!important;gap:10px!important;padding:10px!important}
+ #mainApp>.layout>.app-rightbar{grid-column:3!important;grid-row:1!important}
+}
+@media screen and (max-width:800px){
+ #mainApp>.layout{display:block!important}
+ #mainApp>.layout>.app-rightbar,#mainApp .layout>.app-rightbar,body>.app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(340px,86vw)!important;max-width:86vw!important;height:100dvh!important;max-height:100dvh!important;display:flex!important;flex-direction:column!important;gap:12px!important;margin:0!important;padding:14px!important;overflow-y:auto!important;overflow-x:hidden!important;background:#f4f7fc!important;border-radius:16px 0 0 16px!important;box-shadow:-12px 0 34px #0f172a35!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;pointer-events:none!important;z-index:3001!important;transition:transform .22s ease,visibility .22s ease!important}
+ body.right-panel-open #mainApp>.layout>.app-rightbar,body.right-panel-open #mainApp .layout>.app-rightbar,body.right-panel-open>.app-rightbar{transform:translate3d(0,0,0)!important;visibility:visible!important;pointer-events:auto!important}
+ #mainApp #alnumRightbar .rightbar-mobile-head{display:flex!important;position:sticky!important;top:0!important;z-index:2!important}
+ #mainApp .right-panel-backdrop,body>.right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:3000!important;background:#0f172a70!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+ body.right-panel-open #mainApp .right-panel-backdrop,body.right-panel-open>.right-panel-backdrop{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+}
+</style>
 </body>
 </html>
