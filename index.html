@@ -2127,7 +2127,13 @@ function navigateRightbarTarget(pageId,targetId){
 function showClassSchedule(){showPage('dashboard');setTimeout(()=>{const target=document.getElementById('homeSchedule');if(target)target.scrollIntoView({behavior:'smooth',block:'center'});},120);}
 function showStudentData(){showPage('kids');setTimeout(()=>{const target=document.getElementById('studentDataSection');if(target)target.scrollIntoView({behavior:'smooth',block:'start'});const search=document.getElementById('kidSearch');if(search)search.focus({preventScroll:true});},120);}
 function showPage(id){
- document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));
+ /* Bersihkan gaya paksa dari pemulihan login agar semua halaman dapat dinavigasi kembali. */
+ document.querySelectorAll('#mainApp .page').forEach(p=>{
+  p.style.removeProperty('display');
+  p.style.removeProperty('visibility');
+  p.style.removeProperty('opacity');
+  p.classList.toggle('active',p.id===id);
+ });
  document.querySelectorAll('#nav button[data-page]').forEach(b=>b.classList.toggle('active',b.dataset.page===id));
  closeSideMenu();renderAll();
  if(id==='notifications')renderAlnumNotifications();
