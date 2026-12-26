@@ -3609,7 +3609,7 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  #mainApp>header.brand-header>.home-shortcut-row>button{display:flex!important;min-width:0!important;width:100%!important;height:52px!important;min-height:52px!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:4px 1px!important}
  #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:21px!important;line-height:23px!important}
  #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:clamp(10px,2.8vw,12px)!important;line-height:14px!important;white-space:nowrap!important}
- #mainApp>header.brand-header>a.btn[href*="public.html"],
+ #mainApp>header.brand-header>a.btn[href*="public.html"]{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;max-width:100%!important;margin:8px 0!important}
  #mainApp>header.brand-header>.right-panel-toggle{display:none!important}
 }
 </style>
@@ -4463,7 +4463,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=233',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=234',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
