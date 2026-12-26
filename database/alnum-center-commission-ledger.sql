@@ -231,7 +231,7 @@ end;
 $$;
 
 revoke all on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) from public, anon;
-grant execute on function public.alnum_record_commission(text,text,text,text,text,numeric,numeric,text) to authenticated;
+grant execute on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) to authenticated;
 
 -- Bootstrap: after review, insert the manager's Supabase Auth UUID:
 -- insert into public.alnum_commission_admins(user_id)
