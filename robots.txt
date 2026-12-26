@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://sinia2482-droid.github.io/alnum-center/sitemap.xml
+Disallow: /admin.html
