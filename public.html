@@ -44,6 +44,12 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 .unit{cursor:pointer;position:relative;outline-offset:4px}.unit:focus-visible{outline:3px solid #527aa6}.unit a{position:relative;z-index:1}.unit:hover{border-color:#b9c9dc}
 @media(max-width:560px){.units{grid-template-columns:repeat(2,minmax(0,1fr))}.unit{min-width:0}}
 </style>
+<style id="alnum-public-whatsapp-cta-style">
+#alnum-public-whatsapp-cta{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;justify-content:center;gap:9px;max-width:calc(100vw - 32px);padding:14px 18px;border-radius:999px;background:#16845b;color:#fff;text-decoration:none;font:800 13px/1.2 Arial,sans-serif;box-shadow:0 9px 28px rgba(8,35,72,.28);border:2px solid rgba(255,255,255,.9);transition:transform .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}
+#alnum-public-whatsapp-cta:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(8,35,72,.32)}
+#alnum-public-whatsapp-cta:focus-visible{outline:3px solid #ffcf40;outline-offset:3px}
+@media(max-width:480px){#alnum-public-whatsapp-cta{right:12px;bottom:12px;padding:12px 15px;font-size:12px}}
+</style>
 </head>
 <body>
 <div class="top"><span><strong>ALNUM CENTER</strong> &nbsp; · &nbsp; BELAJAR • BERKEMBANG • BERSAMA</span><span data-id>Terbuka untuk pelanggan dan mitra di Indonesia dan mancanegara</span><span data-en>Connecting customers and partners across borders</span></div>
@@ -77,32 +83,23 @@ body.en [data-id]{display:none!important}body:not(.en) [data-en]{display:none!im
 </section></div>
 <section class="wrap"><div class="partner"><div><h2 data-id>Kembangkan usaha bersama ALNUM.</h2><h2 data-en>Grow your business with ALNUM.</h2><p data-id>Pemilik toko, penyedia layanan digital, mitra nutrisi, dan tutor dapat mengajukan kerja sama. Pendaftaran akan ditinjau oleh pengelola ALNUM CENTER.</p><p data-en>Store owners, digital service providers, nutrition partners and tutors are welcome to apply. Applications are reviewed by ALNUM CENTER management.</p></div><a class="btn primary" href="./mitra.html" data-id>Mulai pendaftaran →</a><a class="btn primary" href="./mitra.html" data-en>Apply to partner →</a></div></section>
 </main>
-<footer><div class="foot"><div><strong>ALNUM CENTER</strong><br>Belajar • Berkembang • Bersama<br><span data-id>Dirintis sejak 24 Mei 2025.</span><span data-en>Founded on 24 May 2025.</span><br><span data-id>Satu ekosistem untuk belajar dan berkembang.</span><span data-en>One ecosystem to learn, connect and grow.</span></div><div><a href="./kids-online.html">KIDS</a> · <a href="./shop.html">SHOP</a> · <a href="./digital.html">DIGITAL</a> · <a href="./nutrition.html">NUTRISI</a><br><a href="./mitra.html" data-id>Pendaftaran Mitra</a><a href="./mitra.html" data-en>Partner Registration</a></div><div>© ALNUM CENTER 2025<br><span data-id>Jangkauan layanan dan transaksi internasional mengikuti ketersediaan di setiap negara.</span><span data-en>International service and transaction availability depends on each country.</span></div></div></footer>
-<script>
+<a id="alnum-public-whatsapp-cta" href="https://wa.me/6285242684224?text=Halo%20ALNUM%20CENTER%2C%20saya%20ingin%20mengetahui%20layanan%20ALNUM%20CENTER." target="_blank" rel="noopener noreferrer" aria-label="Hubungi ALNUM"><span aria-hidden="true">●</span>Hubungi ALNUM</a>
+<script id="alnum-public-scripts">
+
 (function(){
  const body=document.body, idBtn=document.getElementById('idBtn'), enBtn=document.getElementById('enBtn');
  function setLang(lang){const en=lang==='en';body.classList.toggle('en',en);document.documentElement.lang=en?'en':'id';idBtn.classList.toggle('active',!en);enBtn.classList.toggle('active',en);try{localStorage.setItem('alnum_public_lang',lang)}catch(e){}}
  idBtn.addEventListener('click',()=>setLang('id'));enBtn.addEventListener('click',()=>setLang('en'));
  let saved='id';try{saved=localStorage.getItem('alnum_public_lang')||'id'}catch(e){}setLang(saved);
 })();
-</script>
 
-<style id="alnum-public-whatsapp-cta-style">
-#alnum-public-whatsapp-cta{position:fixed;right:18px;bottom:18px;z-index:9999;display:inline-flex;align-items:center;justify-content:center;gap:9px;max-width:calc(100vw - 32px);padding:14px 18px;border-radius:999px;background:#16845b;color:#fff;text-decoration:none;font:800 13px/1.2 Arial,sans-serif;box-shadow:0 9px 28px rgba(8,35,72,.28);border:2px solid rgba(255,255,255,.9);transition:transform .18s,box-shadow .18s;-webkit-tap-highlight-color:transparent}
-#alnum-public-whatsapp-cta:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(8,35,72,.32)}
-#alnum-public-whatsapp-cta:focus-visible{outline:3px solid #ffcf40;outline-offset:3px}
-@media(max-width:480px){#alnum-public-whatsapp-cta{right:12px;bottom:12px;padding:12px 15px;font-size:12px}}
-</style>
-<a id="alnum-public-whatsapp-cta" href="https://wa.me/6285242684224?text=Halo%20ALNUM%20CENTER%2C%20saya%20ingin%20mengetahui%20layanan%20ALNUM%20CENTER." target="_blank" rel="noopener noreferrer" aria-label="Hubungi ALNUM"><span aria-hidden="true">●</span>Hubungi ALNUM</a>
 
-<script id="alnum-public-unit-card-click">
 document.querySelectorAll('.unit').forEach(function(card){var link=card.querySelector('a[href]');if(!link)return;card.setAttribute('role','link');card.setAttribute('tabindex','0');card.setAttribute('aria-label',(card.querySelector('h3')?.textContent||'Unit ALNUM')+' - buka halaman unit');card.addEventListener('click',function(e){if(e.target.closest('a,button'))return;window.location.href=link.href});card.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();window.location.href=link.href}})});
-</script>
-<script id="alnum-public-pwa-register">
-if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js?v=221").catch(function (error) { console.warn("ALNUM offline setup:", error); }); }); }
-</script>
 
-<script id="alnum-public-install-button">
+
+if ("serviceWorker" in navigator) { window.addEventListener("load", function () { navigator.serviceWorker.register("./sw.js?v=222").catch(function (error) { console.warn("ALNUM offline setup:", error); }); }); }
+
+
 (function(){
  const button=document.getElementById('alnumInstallBtn');if(!button)return;
  let installPrompt=null;
@@ -117,5 +114,7 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
   else{alert('Jika pilihan instalasi belum muncul, buka halaman ini di Chrome, tunggu sampai selesai dimuat, lalu coba lagi. Anda juga dapat memilih “Instal aplikasi” dari menu Chrome.');}
  });
 })();
+
 </script>
+<footer><div class="foot"><div><strong>ALNUM CENTER</strong><br>Belajar • Berkembang • Bersama<br><span data-id>Dirintis sejak 24 Mei 2025.</span><span data-en>Founded on 24 May 2025.</span><br><span data-id>Satu ekosistem untuk belajar dan berkembang.</span><span data-en>One ecosystem to learn, connect and grow.</span></div><div><a href="./kids-online.html">KIDS</a> · <a href="./shop.html">SHOP</a> · <a href="./digital.html">DIGITAL</a> · <a href="./nutrition.html">NUTRISI</a><br><a href="./mitra.html" data-id>Pendaftaran Mitra</a><a href="./mitra.html" data-en>Partner Registration</a></div><div>© ALNUM CENTER 2025<br><span data-id>Jangkauan layanan dan transaksi internasional mengikuti ketersediaan di setiap negara.</span><span data-en>International service and transaction availability depends on each country.</span></div></div></footer>
 </body></html>
