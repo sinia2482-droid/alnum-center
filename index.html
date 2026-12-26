@@ -3500,23 +3500,17 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(window.__alnumNavigationRecovery209)return;
  window.__alnumNavigationRecovery209=true;
  function activatePage(id,button){
-  if(!id)return;
-  var page=document.getElementById(id);
-  if(!page)return;
-  if(typeof window.showPage==='function'){window.showPage(id);}
-  else{
-   document.querySelectorAll('#mainApp .page').forEach(function(p){
-    var active=p.id===id;
-    p.classList.toggle('active',active);
-    p.style.setProperty('display',active?'block':'none','important');
-    p.style.setProperty('visibility',active?'visible':'hidden','important');
-    p.style.setProperty('opacity',active?'1':'0','important');
-   });
+   if(!id)return;
+   var page=document.getElementById(id);
+   if(!page){console.error('ALNUM: halaman tidak ditemukan:',id);return;}
+   try{if(typeof window.showPage==='function')window.showPage(id);else throw new Error('Pengarah halaman belum siap');}
+   catch(err){console.error('ALNUM gagal membuka '+id,err);document.querySelectorAll('#mainApp .page').forEach(function(p){var active=p.id===id;p.classList.toggle('active',active);p.style.setProperty('display',active?'block':'none','important');p.style.setProperty('visibility',active?'visible':'hidden','important');p.style.setProperty('opacity',active?'1':'0','important');});try{if(typeof window.renderAll==='function')window.renderAll();}catch(renderErr){console.warn(renderErr);}}
+   document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b===button||b.getAttribute('data-page')===id);});
+   document.body.classList.remove('side-menu-open');
+   var side=document.querySelector('#mainApp .app-sidebar');
+   if(side&&window.matchMedia('(max-width:1000px)').matches){side.style.transform='translateX(-105%)';side.style.visibility='';}
   }
-  document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b===button||b.getAttribute('data-page')===id);});
-  document.body.classList.remove('side-menu-open');
- }
- document.addEventListener('click',function(event){
+  document.addEventListener('click',function(event){
   var target=event.target;
   if(!target||!target.closest)return;
   var nav=target.closest('#mainApp #nav button[data-page]');
@@ -4321,7 +4315,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=213',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=214',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -9773,98 +9767,13 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
  #mainApp #nav{pointer-events:auto!important}
 }
 </style>
-<script id="alnum-module-navigation-recovery">
-(function(){
- if(window.__alnumModuleNavigationRecovery206)return;
- window.__alnumModuleNavigationRecovery206=true;
- var lastPage='',lastAt=0;
- function routeModule(event){
-  var target=event.target;
-  var button=target&&target.closest?target.closest('#mainApp #nav button[data-page]'):null;
-  if(!button)return;
-  var page=button.getAttribute('data-page');
-  if(['kids','service','shop','nutrition'].indexOf(page)<0)return;
-  if(event.cancelable)event.preventDefault();
-  event.stopPropagation();
-  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
-  var now=Date.now();
-  if(lastPage===page&&now-lastAt<650)return;
-  lastPage=page;lastAt=now;
-  var targetPage=document.getElementById(page);
-  if(!targetPage){console.error('ALNUM: halaman modul tidak ditemukan:',page);return;}
-  try{
-   if(typeof window.showPage==='function')window.showPage(page);
-   else throw new Error('Pengatur halaman belum tersedia');
-  }catch(error){
-   console.warn('ALNUM navigasi modul, memakai tampilan langsung:',error);
-   document.querySelectorAll('#mainApp .page').forEach(function(p){
-    var active=p.id===page;
-    p.classList.toggle('active',active);
-    p.style.setProperty('display',active?'block':'none','important');
-    p.style.setProperty('visibility',active?'visible':'hidden','important');
-    p.style.setProperty('opacity',active?'1':'0','important');
-   });
-   document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b.getAttribute('data-page')===page);});
-   try{if(typeof window.renderAll==='function')window.renderAll();}catch(renderError){console.warn('ALNUM render modul:',renderError);}
-  }
-  document.body.classList.remove('side-menu-open');
-  var sidebar=document.querySelector('#mainApp .app-sidebar');
-  if(sidebar){sidebar.style.transform='';sidebar.style.visibility='';}
- }
- window.addEventListener('pointerup',routeModule,true);
- window.addEventListener('click',routeModule,true);
-})();
-</script>
+<script id="alnum-module-navigation-recovery">/* V214: pengarah ganda dinonaktifkan; navigasi melalui satu pengendali. */</script>
 
 <!-- ALNUM KIDS NAVIGATION RECOVERY -->
 <style id="alnum-kids-navigation-recovery-style">
 #mainApp #nav button[data-page="kids"]{position:relative!important;z-index:5!important;pointer-events:auto!important;touch-action:manipulation!important;cursor:pointer!important}
 </style>
-<script id="alnum-kids-navigation-recovery">
-(function(){
- if(window.__alnumKidsNavigationRecovery)return;
- window.__alnumKidsNavigationRecovery=true;
- function openKids(ev){
-  var button=ev.target&&ev.target.closest?ev.target.closest('#mainApp #nav button[data-page="kids"]'):null;
-  if(!button)return;
-  ev.preventDefault();
-  ev.stopPropagation();
-  if(ev.stopImmediatePropagation)ev.stopImmediatePropagation();
-  var pages=document.querySelectorAll('#mainApp .page');
-  var target=document.getElementById('kids');
-  if(!target){console.error('ALNUM KIDS: halaman tidak ditemukan');return;}
-  try{
-   if(typeof window.showPage==='function')window.showPage('kids');
-   else{
-    pages.forEach(function(p){
-     var active=p.id==='kids';
-     p.classList.toggle('active',active);
-     p.style.setProperty('display',active?'block':'none','important');
-     p.style.setProperty('visibility',active?'visible':'hidden','important');
-     p.style.setProperty('opacity',active?'1':'0','important');
-    });
-    document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b===button);});
-   }
-  }catch(err){
-   console.error('ALNUM KIDS navigation:',err);
-   pages.forEach(function(p){
-    var active=p.id==='kids';
-    p.classList.toggle('active',active);
-    p.style.setProperty('display',active?'block':'none','important');
-    p.style.setProperty('visibility',active?'visible':'hidden','important');
-    p.style.setProperty('opacity',active?'1':'0','important');
-   });
-   document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(b){b.classList.toggle('active',b===button);});
-  }
-  document.body.classList.remove('side-menu-open');
-  var sidebar=document.querySelector('#mainApp .app-sidebar');
-  if(sidebar){sidebar.style.transform='';sidebar.style.visibility='';}
- }
- window.addEventListener('pointerup',openKids,true);
- window.addEventListener('click',openKids,true);
- window.alnumOpenKidsPage=function(){var b=document.querySelector('#mainApp #nav button[data-page="kids"]');if(b)openKids({target:b,preventDefault:function(){},stopPropagation:function(){},stopImmediatePropagation:function(){}});};
-})();
-</script>
+<script id="alnum-kids-navigation-recovery">/* V214: pengarah ganda dinonaktifkan; ALNUM KIDS memakai navigasi utama. */</script>
 
 <script id="alnum-v213-single-action-recovery">
 (function(){
@@ -9944,3 +9853,17 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 #mainApp #alnumRightbar .right-card-promotions{position:relative;z-index:20}
 #mainApp #alnumCurriculumLibrary[hidden]{display:none!important}
 </style>
+<style id="alnum-v214-shop-nutrition-layout">
+#mainApp #shop.page,#mainApp #nutrition.page{width:100%;max-width:100%;min-width:0;box-sizing:border-box}
+#mainApp #shop.page>h2,#mainApp #nutrition.page>h2{margin:0 0 7px;font-size:clamp(22px,3vw,30px);line-height:1.2}
+#mainApp #shop.page>.sub,#mainApp #nutrition.page>.sub{max-width:850px;line-height:1.6;margin:0 0 16px}
+#mainApp #shop.page .module-hero,#mainApp #nutrition.page .module-hero{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;align-items:center;margin:12px 0 18px;padding:clamp(16px,2.5vw,24px);border-radius:16px;min-width:0}
+#mainApp #shop.page .module-hero-copy,#mainApp #nutrition.page .module-hero-copy{min-width:0}
+#mainApp #shop.page .module-hero-actions{display:flex;flex-wrap:wrap;gap:9px}
+#mainApp #shop.page .tile,#mainApp #nutrition.page .tile,#mainApp #shop.page .module-wa-inbox,#mainApp #nutrition.page .module-wa-inbox,#mainApp #shop.page .module-wa-history,#mainApp #nutrition.page .module-wa-history{box-sizing:border-box;max-width:100%;min-width:0;margin:14px 0;padding:clamp(12px,2vw,18px);border-radius:14px}
+#mainApp #shop.page .actions,#mainApp #nutrition.page .actions{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin:14px 0}
+#mainApp #shop.page .actions .btn,#mainApp #nutrition.page .actions .btn,#mainApp #shop.page .module-hero-actions .btn{max-width:100%;white-space:normal}
+#mainApp #shop.page .tablewrap,#mainApp #nutrition.page .tablewrap{width:100%;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+#mainApp #shop.page h3,#mainApp #nutrition.page h3{line-height:1.35;margin-top:20px}
+@media(max-width:700px){#mainApp #shop.page,#mainApp #nutrition.page{padding:14px 12px!important}#mainApp #shop.page .module-hero,#mainApp #nutrition.page .module-hero{padding:15px!important}#mainApp #shop.page .actions .btn,#mainApp #nutrition.page .actions .btn{flex:1 1 145px;min-height:42px}#mainApp #shop.page .module-hero-actions .btn{flex:1 1 130px;text-align:center}#mainApp #shop.page .tile,#mainApp #nutrition.page .tile{padding:13px!important}}
+</style><script id="alnum-v214-single-navigation">(function(){if(window.__alnumV214Navigation)return;window.__alnumV214Navigation=true;document.addEventListener('click',function(e){var b=e.target&&e.target.closest?e.target.closest('#mainApp #nav button[data-page]'):null;if(!b)return;e.preventDefault();e.stopPropagation();if(e.stopImmediatePropagation)e.stopImmediatePropagation();if(typeof window.showPage==='function')window.showPage(b.getAttribute('data-page'));document.querySelectorAll('#mainApp #nav button[data-page]').forEach(function(x){x.classList.toggle('active',x===b);});document.body.classList.remove('side-menu-open');},true);})();</script>
