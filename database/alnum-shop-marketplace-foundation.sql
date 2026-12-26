@@ -316,6 +316,12 @@ create policy "Participants send messages as themselves"
         and (c.customer_user_id = auth.uid() or c.merchant_user_id = auth.uid()))
   );
 
+-- Public catalog read privileges.
+-- RLS policies above still restrict anonymous reads to approved stores/products only.
+-- No public write privileges are granted for stores, products, orders, or commissions.
+grant select on public.alnum_shop_stores to anon, authenticated;
+grant select on public.alnum_shop_products to anon, authenticated;
+
 -- IMPORTANT SECURITY / NEXT IMPLEMENTATION STEPS:
 -- 1. Add the ALNUM manager's real Supabase Auth UUID to alnum_shop_admins.
 --    Example (replace the placeholder, then run separately):
