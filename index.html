@@ -2665,15 +2665,15 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
    <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar • Berkembang • Bersama</p></div>
-   <button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button>
+   <a class="public-header-link" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik ALNUM CENTER" title="Halaman Publik">🌐</a>
   </div>
   <nav class="home-shortcut-row" aria-label="Navigasi utama">
    <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
    <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
    <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
    <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
-   <a class="public-nav-item" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik ALNUM CENTER"><span>🌐</span><b>Halaman Publik</b></a>
   </nav>
+  <div class="manager-panel-row"><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button></div>
  </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar, Berkembang Bersama</small></div><nav id="nav">
 <div class="nav-group-label">MENU UTAMA</div>
@@ -11906,5 +11906,43 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 }
 </style>
 
+
+<style id="alnum-manager-header-layout-correction-20261226">
+/* Header pengelola: identitas + tautan publik, empat navigasi, lalu tombol panel. */
+#mainApp>header.brand-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;height:auto!important;min-height:0!important;overflow:visible!important;padding:10px 14px!important}
+#mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:40px 54px minmax(0,1fr) 34px!important;grid-template-rows:58px!important;align-items:center!important;gap:9px!important;width:100%!important;min-width:0!important;margin:0!important;padding:0!important;position:static!important}
+#mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important;position:static!important;width:38px!important;min-width:38px!important;height:40px!important;margin:0!important;justify-self:center!important;display:grid!important;place-items:center!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important;position:static!important;width:52px!important;height:52px!important;min-width:52px!important;margin:0!important;background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important;position:static!important;display:flex!important;flex-direction:column!important;justify-content:center!important;align-items:flex-start!important;min-width:0!important;width:100%!important;margin:0!important;padding:0!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:clamp(14px,2.5vw,23px)!important;line-height:1.15!important;white-space:nowrap!important;margin:0!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy p{font-size:clamp(8px,1.5vw,12px)!important;line-height:1.25!important;white-space:normal!important;margin:4px 0 0!important}
+#mainApp>header.brand-header>.brand-top-row>.public-header-link{grid-column:4!important;grid-row:1!important;display:flex!important;align-items:center!important;justify-content:center!important;position:static!important;width:34px!important;height:38px!important;margin:0!important;border:1px solid #ffffff66!important;border-radius:9px!important;background:#ffffff1c!important;color:#fff!important;text-decoration:none!important;font-size:21px!important}
+#mainApp>header.brand-header>nav.home-shortcut-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important;width:100%!important;height:auto!important;min-height:0!important;margin:0!important;padding:0!important;position:static!important;overflow:visible!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:5px!important;min-width:0!important;width:100%!important;height:42px!important;min-height:42px!important;margin:0!important;padding:4px 3px!important;border:1px solid #ffffff55!important;border-radius:9px!important;background:#ffffff20!important;color:#fff!important;white-space:nowrap!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button span{font-size:17px!important;line-height:20px!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:clamp(8px,1.2vw,11px)!important;line-height:1.1!important;color:#fff!important;white-space:nowrap!important}
+#mainApp>header.brand-header>.manager-panel-row{display:flex!important;justify-content:flex-end!important;align-items:center!important;width:100%!important;margin:0!important;padding:0!important}
+#mainApp>header.brand-header>.manager-panel-row>.right-panel-toggle{display:inline-flex!important;position:static!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:6px 10px!important;min-height:30px!important;border:1px solid #ffffff70!important;border-radius:8px!important;background:#ffffff20!important;color:#fff!important;font-size:10px!important;white-space:nowrap!important}
+@media(max-width:520px){
+ #mainApp>header.brand-header{gap:6px!important;padding:8px 7px!important}
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:28px 40px minmax(0,1fr) 30px!important;grid-template-rows:44px!important;gap:5px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{width:27px!important;min-width:27px!important;height:32px!important;font-size:18px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:39px!important;height:39px!important;min-width:39px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:clamp(12px,3.8vw,17px)!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy p{font-size:clamp(7px,2.1vw,9px)!important;margin-top:3px!important}
+ #mainApp>header.brand-header>.brand-top-row>.public-header-link{width:29px!important;height:32px!important;font-size:18px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button{height:39px!important;min-height:39px!important;flex-direction:column!important;gap:0!important;padding:2px 1px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button span{font-size:15px!important;line-height:17px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:clamp(7px,1.9vw,9px)!important}
+ #mainApp>header.brand-header>.manager-panel-row>.right-panel-toggle{min-height:27px!important;padding:4px 8px!important;font-size:9px!important}
+}
+@media(max-width:360px){
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:25px 35px minmax(0,1fr) 27px!important;gap:4px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:34px!important;height:34px!important;min-width:34px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:11px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:7px!important}
+}
+</style>
 </body>
 </html>
