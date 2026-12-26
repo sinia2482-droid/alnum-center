@@ -63,11 +63,7 @@ h1,h2,h3{letter-spacing:normal}
 <header><img class="logo" src="icon.svg" alt="Logo ALNUM CENTER"><div class="brand">BELAJAR • BERKEMBANG • BERSAMA</div><h1>ALNUM NUTRITION</h1>
 <p><strong>Kenali pilihan produk nutrisi dari mitra ALNUM CENTER.</strong> Temukan informasi produk, tanyakan ketersediaan, dan hubungi mitra penjual sebelum melakukan pemesanan. Mitra dari seluruh Indonesia dapat mengajukan kerja sama. Produk dan legalitas tetap diperiksa sebelum ditampilkan.</p>
 <div class="actions"><a class="primary" href="https://wa.me/6285242684224?text=Halo%20ALNUM%20NUTRITION%2C%20saya%20ingin%20menanyakan%20produk%20yang%20tersedia.">TANYAKAN PRODUK</a><a class="secondary" href="#mitra">GABUNG JADI MITRA ↓</a></div></header>
-<main><section class="panel"><h2>Etalase nutrisi dari mitra</h2><p class="lead">ALNUM NUTRITION menjadi ruang pengenalan produk nutrisi dan kebugaran dari mitra. Setiap produk perlu dilengkapi informasi yang benar agar pelanggan dapat mempertimbangkan pilihannya.</p><div class="grid">
-<article class="item"><div class="symbol">🥤</div><h3>Produk Nutrisi</h3><p>Informasi produk, komposisi, ukuran, harga, dan ketersediaan dari mitra.</p></article>
-<article class="item"><div class="symbol">🌱</div><h3>Pilihan Gaya Hidup</h3><p>Produk pendukung pilihan gaya hidup sehat dengan keterangan yang jelas.</p></article>
-<article class="item"><div class="symbol">🤝</div><h3>Produk Mitra</h3><p>Etalase untuk memperkenalkan produk mitra dan menghubungkan pelanggan dengan penjual.</p></article>
-</div></section>
+<main><section class="panel"><h2>Etalase nutrisi dari mitra</h2><p class="lead">ALNUM NUTRITION menjadi ruang pengenalan produk nutrisi dan kebugaran dari mitra. Setiap produk perlu dilengkapi informasi yang benar agar pelanggan dapat mempertimbangkan pilihannya.</p><div id="nutritionPartnerCatalog" class="grid" aria-live="polite"><div class="item" style="grid-column:1/-1"><div class="symbol">🌿</div><h3>Memuat katalog produk mitra…</h3><p>Produk hanya ditampilkan setelah mitra dan produk disetujui oleh pengelola ALNUM CENTER.</p></div></div></section>
 <section class="panel"><h2>Belanja dengan informasi yang jelas</h2><p class="lead">Sebelum memesan, pelanggan dapat meminta keterangan mengenai komposisi, cara penggunaan sesuai label, harga, stok, masa kedaluwarsa, dan identitas penjual.</p><div class="callout">ALNUM CENTER tidak menjanjikan produk dapat menyembuhkan, mencegah, atau mengobati penyakit. Informasi produk mengikuti label dan keterangan resmi produsen. Jika memiliki kondisi kesehatan, alergi, sedang hamil/menyusui, atau menggunakan obat, tanyakan kepada tenaga kesehatan sebelum menggunakan produk.</div></section>
 <section class="panel" id="mitra"><h2>Anda ingin menjadi mitra ALNUM NUTRITION?</h2><p class="lead">Kami membuka kesempatan bagi mitra produk nutrisi dari seluruh Indonesia untuk memperkenalkan produknya melalui ekosistem ALNUM CENTER.</p><div class="steps"><div class="step"><b>01 · Perkenalkan produk</b>Kirim identitas usaha, daftar produk, dan informasi resmi produk.</div><div class="step"><b>02 · Pemeriksaan</b>Tim ALNUM meninjau kelengkapan, legalitas, label, dan ketentuan kerja sama.</div><div class="step"><b>03 · Persetujuan</b>Produk ditampilkan setelah verifikasi dan kesepakatan dengan mitra.</div></div>
 <form id="nutritionPartnerForm" style="margin-top:18px;padding:16px;border:1px solid #d8e4f4;border-radius:14px;background:#f8fbff">
@@ -104,4 +100,36 @@ document.getElementById('nutritionPartnerForm').addEventListener('submit',async 
 @media(max-width:480px){#alnum-nutrition-whatsapp-cta{right:12px;bottom:12px;padding:12px 15px;font-size:12px}}
 </style>
 <a id="alnum-nutrition-whatsapp-cta" href="https://wa.me/6285242684224?text=Halo%20ALNUM%20CENTER%2C%20saya%20ingin%20bertanya%20tentang%20produk%20mitra%20ALNUM%20NUTRITION." target="_blank" rel="noopener noreferrer" aria-label="Tanya Produk Nutrisi"><span aria-hidden="true">●</span>Tanya Produk Nutrisi</a>
+
+<script id="alnum-nutrition-public-catalog">
+(async function(){
+ const root=document.getElementById('nutritionPartnerCatalog');
+ if(!root||!window.supabase||typeof window.supabase.createClient!=='function')return;
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=v=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(v)||0);
+ try{
+  const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
+  const {data,error}=await client.from('alnum_nutrition_public_products')
+   .select('id,name,category,registration,registration_proof,price,description,image_url,application:alnum_partner_applications(business_name,whatsapp,region)')
+   .eq('status','approved').order('updated_at',{ascending:false}).limit(60);
+  if(error)throw error;
+  if(!Array.isArray(data)||!data.length){
+   root.innerHTML='<div class="item" style="grid-column:1/-1"><div class="symbol">🤝</div><h3>Belum ada produk mitra yang ditampilkan</h3><p>Produk akan muncul di sini setelah mitra dan produknya lolos verifikasi ALNUM CENTER.</p></div>';
+   return;
+  }
+  root.innerHTML=data.map(p=>{
+   const partner=p.application||{};
+   let phone=String(partner.whatsapp||'').replace(/\D/g,'');
+   if(phone.startsWith('0'))phone='62'+phone.slice(1);
+   const wa=phone||'6285242684224';
+   const message='Halo, saya ingin bertanya tentang '+p.name+' dari mitra '+(partner.business_name||'ALNUM NUTRITION')+'. Mohon informasi stok dan pemesanan.';
+   const image=p.image_url&&/^https?:\/\//i.test(p.image_url)?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" loading="lazy" style="width:100%;height:145px;object-fit:cover;border-radius:11px;margin-bottom:9px">':'<div class="symbol">🌿</div>';
+   return '<article class="item">'+image+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.description||p.category||'Produk mitra')+'</p><p style="margin-top:8px"><b>Mitra:</b> '+esc(partner.business_name||'Mitra ALNUM')+'<br><b>Wilayah:</b> '+esc(partner.region||'-')+'</p><p style="margin-top:7px"><b>Harga:</b> '+money(p.price)+'</p><a style="display:inline-block;margin-top:10px;padding:10px 12px;border-radius:9px;background:#496A54;color:#fff;text-decoration:none;font-weight:800" href="https://wa.me/'+wa+'?text='+encodeURIComponent(message)+'" target="_blank" rel="noopener noreferrer">Tanya / Pesan via WhatsApp</a></article>';
+  }).join('');
+ }catch(err){
+  root.innerHTML='<div class="item" style="grid-column:1/-1"><div class="symbol">ℹ️</div><h3>Katalog online belum aktif</h3><p>Etalase akan tersedia setelah pengelola mengaktifkan tabel katalog ALNUM NUTRITION di database. Pendaftaran mitra tetap dapat dilakukan melalui formulir atau WhatsApp.</p></div>';
+  console.warn('Katalog publik ALNUM NUTRITION belum dapat dimuat:',err);
+ }
+})();
+</script>
 </body></html>
