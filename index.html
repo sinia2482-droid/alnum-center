@@ -5248,17 +5248,21 @@ async function logoutAlnum(){
   document.documentElement.classList.remove('alnum-auth-booting','alnum-auth-checking');
   document.body.classList.remove('alnum-auth-booting','alnum-authenticated','alnum-auth-transitioning');
  };
- try{
-  if(supabaseClient&&supabaseClient.auth){
-   const result=await Promise.race([
-    supabaseClient.auth.signOut({scope:'local'}),
-    new Promise(resolve=>setTimeout(()=>resolve({error:new Error('Waktu keluar server habis.')}),8000))
-   ]);
-   if(result&&result.error)console.warn('Logout ALNUM:',result.error);
-  }
- }catch(error){console.warn('Logout ALNUM:',error);}
+ /* Pindahkan layar segera agar tombol langsung terasa bekerja; jaringan tidak boleh menahan proses keluar. */
  showLogin();
- alnumManualLogoutInProgress=false;
+ const finishLogout=async()=>{
+  try{
+   if(supabaseClient&&supabaseClient.auth){
+    const result=await Promise.race([
+     supabaseClient.auth.signOut({scope:'local'}),
+     new Promise(resolve=>setTimeout(()=>resolve({error:new Error('Waktu keluar server habis.')}),8000))
+    ]);
+    if(result&&result.error)console.warn('Logout ALNUM:',result.error);
+   }
+  }catch(error){console.warn('Logout ALNUM:',error);}
+  finally{alnumManualLogoutInProgress=false;}
+ };
+ finishLogout();
 }
 window.logoutAlnum=logoutAlnum;
 async function requestAlnumPasswordReset(){
