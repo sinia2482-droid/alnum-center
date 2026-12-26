@@ -3780,20 +3780,20 @@ function renderAlnumTrendChart(){
  add(DB.serviceOrders,['paidAmount','amount'],'digital');
  add(DB.nutritionOrders,['commissionAmount'],'nutrition');
  add(DB.expenses,['amount','jumlah'],'expense');
- const units=[{key:'kids',label:'ALNUM Kids',color:'#1677e8'},{key:'digital',label:'ALNUM Digital',color:'#159447'},{key:'shop',label:'ALNUM Shop',color:'#f08a18'},{key:'nutrition',label:'ALNUM Nutrition',color:'#8744cf'}];
+ const units=[{key:'kids',label:'ALNUM Kids',color:'#1677e8'},{key:'digital',label:'ALNUM Digital',color:'#159447'},{key:'shop',label:'ALNUM Shop',color:'#f08a18'},{key:'nutrition',label:'ALNUM Nutrition',color:'#8744cf'}];\n  const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#bd583b'}];
  const totals=Object.fromEntries(units.map(u=>[u.key,months.reduce((a,m)=>a+m[u.key],0)]));
  const totalIn=Object.values(totals).reduce((a,n)=>a+n,0),totalOut=months.reduce((a,m)=>a+m.expense,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
  const compact=n=>{if(n>=1000000000)return 'Rp'+(n/1000000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' M';if(n>=1000000)return 'Rp'+(n/1000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';if(n>=1000)return 'Rp'+(n/1000).toLocaleString('id-ID',{maximumFractionDigits:0})+' rb';return 'Rp'+Math.round(n).toLocaleString('id-ID');};
  summary.innerHTML=units.map(u=>'<div class="alnum-trend-stat" style="border-top:4px solid '+u.color+'"><b>'+u.label+'</b><strong>'+fmt(totals[u.key])+'</strong><small>'+(u.key==='shop'||u.key==='nutrition'?'Komisi ALNUM · 6 bulan':'Pemasukan tercatat · 6 bulan')+'</small></div>').join('')+'<div class="alnum-trend-stat expense"><b>Total pengeluaran</b><strong>'+fmt(totalOut)+'</strong><small>Seluruh unit · 6 bulan</small></div>';
- const max=Math.max(1,...months.flatMap(m=>units.map(u=>m[u.key])));
+ const max=Math.max(1,...months.flatMap(m=>chartSeries.map(u=>m[u.key])));
  const x=i=>166+i*145,y=v=>455-(v/max)*360;
  const ticks=[0,.25,.5,.75,1];
  const grid=ticks.map(v=>{const yy=y(max*v);return '<line x1="150" y1="'+yy+'" x2="920" y2="'+yy+'" stroke="#dce7f4" stroke-width="1.5"/><text x="138" y="'+(yy+5)+'" text-anchor="end" font-size="15" font-weight="700" fill="#52677f">'+compact(max*v)+'</text>';}).join('');
- const lines=units.map(u=>{const pts=months.map((m,i)=>x(i)+','+y(m[u.key])).join(' ');const dots=months.map((m,i)=>'<circle cx="'+x(i)+'" cy="'+y(m[u.key])+'" r="7" fill="'+u.color+'" stroke="#fff" stroke-width="2.5"><title>'+m.label+' · '+u.label+': '+fmt(m[u.key])+'</title></circle>').join('');return '<polyline points="'+pts+'" fill="none" stroke="'+u.color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+dots;}).join('');
+ const lines=chartSeries.map(u=>{const pts=months.map((m,i)=>x(i)+','+y(m[u.key])).join(' ');const dots=months.map((m,i)=>'<circle cx="'+x(i)+'" cy="'+y(m[u.key])+'" r="7" fill="'+u.color+'" stroke="#fff" stroke-width="2.5"><title>'+m.label+' · '+u.label+': '+fmt(m[u.key])+'</title></circle>').join('');return '<polyline points="'+pts+'" fill="none" stroke="'+u.color+'" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'+dots;}).join('');
  const hasData=totalIn>0||totalOut>0;
  root.innerHTML='<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik pemasukan empat unit ALNUM CENTER dan pengeluaran selama enam bulan terakhir">'+grid+lines+months.map((m,i)=>'<text x="'+x(i)+'" y="500" text-anchor="middle" font-size="15" font-weight="750" fill="#304b69">'+m.label+'</text>').join('')+'</svg>'+(hasData?'':'<p class="alnum-trend-note" style="text-align:center;margin:0 8px 8px">Belum ada transaksi bertanggal dalam enam bulan terakhir. Catat tanggal pembayaran atau pengeluaran agar grafik terisi.</p>');
- const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=units.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('')+'<span><i class="alnum-trend-dot" style="background:#e17a55"></i>Pengeluaran</span>';
+ const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=chartSeries.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('');
  if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'<span style="color:#bd583b">Pengeluaran: '+fmt(m.expense)+'</span></div>').join('');
 }
 /* V72 — pastikan grafik dashboard dirender setelah elemen halaman siap dan saat Beranda dibuka. */
@@ -4528,6 +4528,16 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  #mainApp>header.brand-header>.home-shortcut-row{gap:2px!important}
  #mainApp>header.brand-header>.home-shortcut-row>button b,#mainApp>header.brand-header>.home-shortcut-row>.public-nav-item b{font-size:7px!important}
 }
+</style>
+
+
+<style id="alnum-center-v260-chart-readability">
+#mainApp #dashboard .alnum-trend-plot svg{display:block!important;width:100%!important;height:auto!important;min-height:190px!important;overflow:visible!important}
+#mainApp #dashboard .alnum-trend-summary{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#mainApp #dashboard .alnum-trend-stat{min-width:0!important;overflow-wrap:anywhere!important}
+#mainApp #dashboard .alnum-trend-details{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#mainApp #dashboard .alnum-trend-month{min-width:0!important;overflow-wrap:anywhere!important}
+@media(max-width:700px){#mainApp #dashboard .alnum-trend-plot svg{min-height:160px!important}#mainApp #dashboard .alnum-trend-details{grid-template-columns:1fr!important}}
 </style>
 
 </body></html>');
