@@ -3781,9 +3781,10 @@ function renderAlnumBusinessCycle(counts){
   const shop=list(DB.shopOrders),service=list(DB.serviceOrders),nutrition=list(DB.nutritionOrders);
   const payments=list(DB.payments),expenses=list(DB.expenses),legacy=list(DB.legacyTransactions);
   const activeStudents=students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
-  const orderCount=shop.length+service.length+nutrition.length,attendanceCount=attendance.length;
+  const successfulDigitalPartnerTransactions=list(DB.digitalPartnerTransactions).filter(x=>x.status==='Berhasil');
+  const orderCount=shop.length+service.length+nutrition.length+successfulDigitalPartnerTransactions.length,attendanceCount=attendance.length;
   const shopIncome=alnumNetOrderIncome('shopOrders',shop),nutritionIncome=alnumNetOrderIncome('nutritionOrders',nutrition);
-  const digitalPartnerIncome=list(DB.digitalPartnerTransactions).filter(x=>x.status==='Berhasil').reduce((a,x)=>a+(+x.alnumCommission||0),0);
+  const digitalPartnerIncome=successfulDigitalPartnerTransactions.reduce((a,x)=>a+(+x.alnumCommission||0),0);
   const serviceIncome=service.reduce((a,x)=>a+(+x.paidAmount||0),0)+digitalPartnerIncome;
   const income=payments.reduce((a,x)=>a+(+x.amount||0),0)+serviceIncome+shopIncome+nutritionIncome+legacy.reduce((a,x)=>a+(+x.paidAmount||0),0);
   const expense=expenses.reduce((a,x)=>a+(+x.amount||0),0),balance=income-expense;
