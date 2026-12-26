@@ -4045,7 +4045,7 @@ async function reviewAlnumPartnerApplication(applicationId,nextStatus){
      if(!DB.digitalPartners.some(x=>x.sourceApplicationId===application.id))DB.digitalPartners.push({id:id(),sourceApplicationId:application.id,name:application.business_name,contact:application.whatsapp,serviceTypes:d.services||'',note:application.region||'',status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
     }else if(application.unit==='nutrition'){
      DB.nutritionPartners=Array.isArray(DB.nutritionPartners)?DB.nutritionPartners:[];
-     if(!DB.nutritionPartners.some(x=>x.sourceApplicationId===application.id))DB.nutritionPartners.push({id:id(),sourceApplicationId:application.id,name:application.business_name,owner:application.owner_name,wa:application.whatsapp,type:d.partner_type||'Mitra nutrisi',license:d.license||'',licenseProof:d.proof_url||'',commissionRate:20,status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
+     if(!DB.nutritionPartners.some(x=>x.sourceApplicationId===application.id))DB.nutritionPartners.push({id:id(),sourceApplicationId:application.id,name:application.business_name,owner:application.owner_name,wa:application.whatsapp,region:application.region||'',type:d.partner_type||'Mitra nutrisi',license:d.license||'',licenseProof:d.proof_url||'',commissionRate:20,status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
     }
     persist();
    }
