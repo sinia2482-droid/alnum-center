@@ -11391,11 +11391,15 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
  function byId(id){return document.getElementById(id);}
  window.toggleAlnumLearningCenter=function(){
   var panel=byId('alnumCurriculumLibrary'),button=byId('alnumOpenLearningCenter');
-  if(!panel)return;
+  if(!panel){console.warn('Panel Materi ALNUM KIDS tidak ditemukan.');return;}
+  if(typeof window.showPage==='function')window.showPage('kids');
   var opening=panel.hidden||getComputedStyle(panel).display==='none';
   panel.hidden=!opening;
-  if(button)button.textContent=opening?'✖ Tutup Pusat Belajar':'📚 Buka Pusat Belajar';
-  if(opening){if(typeof window.renderAlnumCurriculumLibrary==='function')window.renderAlnumCurriculumLibrary();setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'start'});},80);}
+  if(button){button.textContent=opening?'✖ Tutup Pusat Belajar':'📚 Buka Pusat Belajar';button.setAttribute('aria-expanded',String(opening));}
+  if(opening){
+   if(typeof window.renderAlnumCurriculumLibrary==='function')window.renderAlnumCurriculumLibrary();
+   window.setTimeout(function(){panel.scrollIntoView({behavior:'smooth',block:'start'});},180);
+  }
  };
  document.addEventListener('click',function(e){
   var button=e.target&&e.target.closest?e.target.closest('[data-alnum-promo-action]'):null;
