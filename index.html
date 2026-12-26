@@ -4817,7 +4817,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=252',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=253',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -10607,5 +10607,62 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 <!-- V242: posisi panel kanan dan lima ikon navigasi ditegaskan. -->
 
 
+
+<style id="alnum-five-nav-final-override-v253">
+/* V253: aturan final diletakkan di akhir dokumen agar mengalahkan CSS lama. */
+#mainApp>header.brand-header{
+ display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;
+ align-items:center!important;justify-content:flex-start!important;
+ gap:8px 0!important;height:auto!important;min-height:0!important;
+}
+#mainApp>header.brand-header>.brand-top-row{
+ display:flex!important;flex:0 0 100%!important;width:100%!important;
+ max-width:100%!important;min-width:0!important;box-sizing:border-box!important;
+ align-items:center!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row{
+ display:grid!important;flex:0 0 100%!important;
+ grid-template-columns:repeat(5,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;grid-auto-columns:unset!important;
+ align-items:stretch!important;justify-content:stretch!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ height:auto!important;min-height:0!important;margin:0!important;
+ padding:0!important;gap:5px!important;box-sizing:border-box!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button,
+#mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item{
+ display:flex!important;position:static!important;float:none!important;
+ flex-direction:column!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;max-width:none!important;min-width:0!important;
+ height:48px!important;min-height:48px!important;max-height:48px!important;
+ margin:0!important;padding:3px 1px!important;gap:2px!important;
+ box-sizing:border-box!important;transform:none!important;
+ border:1px solid rgba(255,255,255,.3)!important;border-radius:8px!important;
+ background:rgba(255,255,255,.14)!important;color:#fff!important;
+ box-shadow:none!important;text-decoration:none!important;overflow:hidden!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button span{display:block!important;font-size:18px!important;line-height:20px!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item span{display:none!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button b,
+#mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item b{
+ display:block!important;width:100%!important;max-width:100%!important;
+ margin:0!important;padding:0!important;color:#fff!important;
+ text-align:center!important;white-space:nowrap!important;
+ font-size:clamp(7px,2.2vw,11px)!important;line-height:12px!important;
+}
+@media(max-width:520px){
+ #mainApp>header.brand-header{gap:7px 0!important;padding-left:8px!important;padding-right:8px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button,
+ #mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item{
+  height:46px!important;min-height:46px!important;max-height:46px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>button span{font-size:17px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b,
+ #mainApp>header.brand-header>nav.home-shortcut-row>a.public-nav-item b{
+  font-size:clamp(7px,2vw,9px)!important;letter-spacing:-.25px!important;
+ }
+}
+</style>
 </body>
 </html>
