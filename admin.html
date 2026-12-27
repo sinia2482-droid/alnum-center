@@ -14128,12 +14128,12 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 </style>
 
 
-<style id="alnum-header-align-panels-v345">
-/* Header kembali ke garis tengah dan lebar luar yang sama dengan wadah tiga panel. */
+<style id="alnum-header-align-panels-v346">
+/* V346: sejajarkan tepi header dengan area isi layout tiga panel (padding layout 16px per sisi). */
 #mainApp>header.brand-header{
  box-sizing:border-box!important;
- width:min(100%,1800px)!important;
- max-width:1800px!important;
+ width:calc(min(100%,1800px) - 32px)!important;
+ max-width:none!important;
  margin-left:auto!important;
  margin-right:auto!important;
 }
