@@ -2829,7 +2829,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   <div class="alnum-trend-legend"><span><i class="alnum-trend-dot income"></i>Pemasukan tercatat</span><span><i class="alnum-trend-dot expense"></i>Pengeluaran tercatat</span></div>
   <p class="alnum-trend-note">Grafik memakai tanggal pada catatan pembayaran dan pengeluaran. Bulan tanpa catatan ditampilkan nol; grafik bukan proyeksi atau laba bersih.</p>
 </section>
-<section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah tiga bagian untuk empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-combined"><b>🖨️ ALNUM DIGITAL &amp; 🍎 NUTRITION</b><div class="alnum-recap-pair"><div><small>DIGITAL</small><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></div><div><small>NUTRITION</small><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></div></div></article></div></section>
+<section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah tiga bagian untuk empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-digital"><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-nutrition"><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></article></div></section>
 <section class="home-info-card" id="alnumPublicShowcase" style="border:1px solid #cfe0fb;background:linear-gradient(135deg,#f4f8ff,#fff);padding:18px;border-radius:16px;margin:16px 0">
  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><span style="font-size:11px;font-weight:800;letter-spacing:1px;color:#075bd6">PUBLIKASI &amp; PELANGGAN</span><h3 style="margin:5px 0">🌐 Kenalkan Unit Usaha ALNUM kepada Publik</h3><p class="sub" style="margin:0">Buka halaman publik, bagikan ke media sosial, dan arahkan calon pelanggan atau mitra ke unit yang tepat.</p></div><a href="https://sinia2482-droid.github.io/alnum-center/" target="_blank" rel="noopener" style="background:#123b83;color:#fff;text-decoration:none;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:700">Aplikasi Utama ↗</a></div>
  <div class="grid" style="margin-top:14px">
@@ -12170,6 +12170,14 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
 #mainApp .alnum-recap-pair strong{font-size:15px;color:#173f78;overflow-wrap:anywhere}
 #mainApp .alnum-recap-pair span{font-size:10px;line-height:1.4;color:#64748b}
 @media(max-width:650px){#mainApp .alnum-three-recap-grid{grid-template-columns:minmax(0,1fr)!important}#mainApp .alnum-recap-card{padding:11px}#mainApp .alnum-recap-pair{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+
+<style id="alnum-four-business-recap-cards-v353">
+#mainApp .alnum-three-recap-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;align-items:stretch!important}
+#mainApp .alnum-recap-digital{border-top:3px solid #0ea5e9!important}
+#mainApp .alnum-recap-nutrition{border-top:3px solid #65a30d!important}
+@media(max-width:900px){#mainApp .alnum-three-recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:520px){#mainApp .alnum-three-recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}#mainApp .alnum-recap-card{padding:10px!important}#mainApp .alnum-recap-card>strong{font-size:18px!important}}
 </style>
 
 <style id="alnum-header-five-icons-v272">
