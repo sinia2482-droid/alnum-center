@@ -5869,7 +5869,9 @@ async function loginAlnum(){
  if(button){button.disabled=true;button.textContent='⏳ Memeriksa akun...';}
  let timeoutId=null;
  try{
-  if(!initSupabaseAuth()) throw new Error('Layanan login belum siap. Periksa koneksi internet lalu muat ulang halaman.');
+  /* Tombol login juga menunggu pustaka autentikasi, tidak bergantung pada
+     apakah proses boot awal selesai lebih dahulu. */
+  if(!await ensureAlnumSupabaseLibrary()||!initSupabaseAuth()) throw new Error('Layanan login belum siap dimuat dari CDN. Periksa koneksi internet lalu coba lagi.');
   const authRequest=supabaseClient.auth.signInWithPassword({email,password});
   const timeoutRequest=new Promise((_,reject)=>{timeoutId=setTimeout(()=>reject(new Error('Pemeriksaan akun melewati batas 15 detik. Periksa koneksi internet atau layanan Supabase, lalu coba lagi.')),15000);});
   const result=await Promise.race([authRequest,timeoutRequest]);
@@ -6046,25 +6048,37 @@ function showAlnumLoginScreen(){
  if(login){login.style.setProperty('display','flex','important');login.style.setProperty('visibility','visible','important');login.style.setProperty('opacity','1','important');login.removeAttribute('aria-hidden');}
  document.body.classList.add('alnum-login-active');
 }
+let alnumSupabaseLibraryPromise=null;
 async function ensureAlnumSupabaseLibrary(){
- /* Tunggu CDN utama, lalu coba CDN cadangan jika pustaka belum tersedia. */
- for(let attempt=0;attempt<30&&(!window.supabase||typeof window.supabase.createClient!=='function');attempt++){
-  await new Promise(resolve=>setTimeout(resolve,200));
- }
- if(!window.supabase||typeof window.supabase.createClient!=='function'){
-  await new Promise(resolve=>{
-   let settled=false;
-   const timer=setTimeout(finish,12000);
-   function finish(){if(settled)return;settled=true;clearTimeout(timer);resolve();}
-   const script=document.createElement('script');
-   script.src='https://unpkg.com/@supabase/supabase-js@2';
-   script.async=true;
-   script.onload=finish;
-   script.onerror=finish;
-   document.head.appendChild(script);
-  });
- }
- return !!(window.supabase&&typeof window.supabase.createClient==='function');
+ const ready=()=>!!(window.supabase&&typeof window.supabase.createClient==='function');
+ if(ready())return true;
+ if(alnumSupabaseLibraryPromise)return alnumSupabaseLibraryPromise;
+ alnumSupabaseLibraryPromise=(async()=>{
+  /* Beri kesempatan skrip utama yang memakai defer untuk selesai dimuat. */
+  for(let attempt=0;attempt<40&&!ready();attempt++)await new Promise(resolve=>setTimeout(resolve,200));
+  if(ready())return true;
+  /* CDN cadangan dimuat satu per satu; jangan menganggap event load sebagai
+     keberhasilan sebelum global createClient benar-benar tersedia. */
+  const sources=[
+   'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js',
+   'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js'
+  ];
+  for(const src of sources){
+   if(ready())break;
+   await new Promise(resolve=>{
+    let settled=false;
+    const finish=()=>{if(settled)return;settled=true;clearTimeout(timer);resolve();};
+    const timer=setTimeout(finish,12000);
+    const script=document.createElement('script');
+    script.src=src;script.async=true;
+    script.onload=finish;script.onerror=finish;
+    document.head.appendChild(script);
+   });
+   if(ready())return true;
+  }
+  return ready();
+ })().finally(()=>{if(!ready())alnumSupabaseLibraryPromise=null;});
+ return alnumSupabaseLibraryPromise;
 }
 async function bootAlnumAuth(){
  try{
