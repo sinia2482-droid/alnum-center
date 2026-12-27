@@ -3379,6 +3379,7 @@ function addTutor(){modal('Tambah Tutor',[{name:'name',label:'Nama Tutor',requir
 function addPayment(){modal('Catat Pembayaran Siswa',[{name:'student',label:'Nama Siswa',type:'select',options:DB.students.map(s=>({value:s.name,label:s.name}))},{name:'kind',label:'Jenis Pembayaran',type:'select',options:['Pendaftaran','Bulanan','Lainnya']},{name:'month',label:'Bulan / Periode',value:new Date().toISOString().slice(0,7)},{name:'amount',label:'Jumlah (Rp)',type:'number',min:0,required:true},{name:'date',label:'Tanggal',type:'date',value:today()}],d=>DB.payments.push({id:id(),...d,amount:+d.amount}))}
 function pname(k){return PROGRAMS.find(p=>p[0]===k)?.[1]||''}
 function renderKids(){
+ ensureAlnumDashboardDataSources();
  renderPrivateLearning();
  if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();
  if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();let q=(document.getElementById('kidSearch')?.value||'').toLowerCase(),mode=document.getElementById('kidMode')?.value||'';let arr=DB.students.filter(s=>(s.name||'').toLowerCase().includes(q)&&(!mode||s.mode===mode));document.getElementById('kidRows').innerHTML=arr.map(s=>`<tr><td><b>${safe(s.name)}</b></td><td>${safe(pname(s.program))}</td><td>${safe(s.mode||'Offline')}</td><td>${safe(s.parent||'-')}</td><td>${safe(s.wa||'-')}</td><td>${statusTag(s.status)}</td><td><button class="btn small" onclick="editStudent(${s.id})">Edit</button> <button class="btn small" onclick="contactStudent(${s.id})">WhatsApp</button> <button class="btn small" onclick="viewStudentCard(${s.id})">Kartu Siswa</button> <button class="btn small" onclick="viewPaymentCard(${s.id})">Kartu Bayar</button> <button class="btn small danger" onclick="deleteStudent(${s.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="7" class="empty">Belum ada data siswa.</td></tr>`;document.getElementById('kidsStats').innerHTML=[['Jumlah Siswa',DB.students.length],['Siswa Online',DB.students.filter(s=>s.mode==='Online').length],['Siswa Offline',DB.students.filter(s=>s.mode==='Offline'||!s.mode).length],['Siswa Hybrid',DB.students.filter(s=>s.mode==='Hybrid').length],['Pembayaran Tercatat',DB.payments.length]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');document.getElementById('programTiles').innerHTML=PROGRAMS.map(p=>`<div class="tile"><h3>${p[1]}</h3><p>${p[2]} · ${DB.students.filter(s=>s.program===p[0]).length} siswa</p></div>`).join('');document.getElementById('tutorRows').innerHTML=DB.tutors.map(t=>`<tr><td>${safe(t.name)}</td><td>${safe(t.program||'-')}</td><td>${safe(t.wa||'-')}</td><td>${safe(t.schedule||'-')}</td><td><button class="btn small danger" onclick="deleteItem('tutors',${t.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="5" class="empty">Belum ada data tutor.</td></tr>`;renderStudentCards()}
@@ -4518,7 +4519,27 @@ function renderAlnumPartnerPipeline(){
   if(table)table.innerHTML=rows.length?rows.map(x=>'<tr><td><b>'+safe(x.unit)+'</b></td><td>'+safe(x.name)+'</td><td>'+safe(x.info)+'</td><td>'+statusTag(x.status)+'</td><td><button class="btn small primary" onclick="showPage(\''+x.go+'\')">Periksa →</button></td></tr>').join(''):'<tr><td colspan="5" class="empty">Tidak ada pengajuan yang menunggu pemeriksaan.</td></tr>';
   loadAlnumPartnerApplications();
 }
+/* PEMULIHAN BACA DASHBOARD AMAN: jika array aktif kosong, baca ulang salinan lokal/legacy tanpa menghapus atau menulis data. */
+function ensureAlnumDashboardDataSources(){
+ if(typeof DB==='undefined'||!DB)return;
+ const fallback=(current,keys)=>{
+  if(Array.isArray(current)&&current.length)return current;
+  for(const key of keys){try{const raw=localStorage.getItem(key);if(raw===null)continue;const value=JSON.parse(raw);if(Array.isArray(value)&&value.length)return value;}catch(e){}}
+  return Array.isArray(current)?current:[];
+ };
+ if(!Array.isArray(DB.students)||!DB.students.length){
+  try{const recovered=typeof mergeStudentSources==='function'?mergeStudentSources():[];if(recovered.length)DB.students=recovered;}catch(e){}
+  if(!DB.students.length)DB.students=fallback(DB.students,['alnum_students','acS','students','alnum_kids_students']);
+ }
+ DB.payments=fallback(DB.payments,['alnum_payments','acPayments','payments']);
+ DB.shopOrders=fallback(DB.shopOrders,['alnum_shop_orders','acShopOrders']);
+ DB.serviceOrders=fallback(DB.serviceOrders,['alnum_service_orders','acServiceOrders']);
+ DB.nutritionOrders=fallback(DB.nutritionOrders,['alnum_nutrition_orders','acNutritionOrders']);
+ DB.expenses=fallback(DB.expenses,['alnum_expenses','acExpense']);
+ DB.digitalPartnerTransactions=fallback(DB.digitalPartnerTransactions,['alnum_digital_partner_transactions']);
+}
 function renderDashboard(){
+  ensureAlnumDashboardDataSources();
   renderAlnumRightPanelInfo();
   if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();
   renderAlnumPartnerPipeline();
