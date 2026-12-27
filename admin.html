@@ -2995,7 +2995,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
    <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
    <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
    <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
-  </nav><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang Bersama</p><div id="homeDateInline" class="home-date-inline"><span class="home-date-icon" aria-hidden="true">▦</span><span class="home-date-copy"><strong class="home-date-day">Hari ini</strong><span class="home-date-text">Tanggal hari ini</span><span class="home-date-clock"><span>Waktu WITA</span><strong id="homeClockWita">--:--:--</strong></span></span></div></div>
+  </nav><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang Bersama</p><div id="homeDateInline" class="home-date-inline"><span class="home-date-icon" aria-hidden="true">▦</span><span class="home-date-copy"><strong class="home-date-day">Hari ini</strong><span class="home-date-text">Tanggal hari ini</span><span class="home-date-clock"><span>Waktu WITA</span><strong id="homeClockWita">--:--:--</strong></span></span></div></div></div>
 <section class="home-info-card alnum-business-cycle" aria-label="Siklus Peningkatan Usaha">
 <div class="alnum-cycle-heading"><div><span class="home-card-kicker">PEMANTAUAN OTOMATIS</span><h3>🔄 Siklus Peningkatan Usaha</h3><p class="sub">Ringkasan dihitung otomatis dari data yang tercatat di seluruh unit ALNUM CENTER.</p></div><span id="alnumCycleUpdated" class="alnum-cycle-updated">Memperbarui data…</span></div>
 <div class="alnum-cycle-steps" id="alnumCycleSteps" aria-live="polite">
@@ -3009,7 +3009,6 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 </div>
 <div class="alnum-cycle-loop" id="alnumCycleAdvice">↻ Hasil pemantauan akan menjadi dasar evaluasi dan perbaikan berikutnya.</div>
 </section>
-</div>
 <section class="home-info-card alnum-trend-card" id="alnumTrendChart">
   <div class="alnum-trend-head"><div><span class="alnum-trend-kicker">ANALISIS PERKEMBANGAN</span><h3>📈 Grafik Peningkatan & Penurunan</h3><p class="sub">Perbandingan pemasukan dan pengeluaran berdasarkan transaksi yang memiliki tanggal.</p></div><span class="alnum-trend-period">6 bulan terakhir</span></div>
   <div id="alnumTrendSummary" class="alnum-trend-summary"></div>
@@ -6477,7 +6476,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=288',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=289',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
