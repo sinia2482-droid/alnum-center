@@ -637,6 +637,51 @@ nav button:hover,nav button.active{background:#dceaff;color:#073b8c;font-weight:
  #mainApp #dashboard .cards{grid-template-columns:minmax(0,1fr)!important}
 }
 </style>
+
+<style id="alnum-growth-pair-final-v299">
+/* Grafik pertumbuhan siswa dan tiga unit usaha selalu sejajar pada layar lebar. */
+#mainApp main#main #dashboard.page.active>.alnum-growth-cycle-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+ grid-auto-flow:row!important;
+ align-items:stretch!important;
+ justify-content:stretch!important;
+ gap:16px!important;
+ width:100%!important;
+ max-width:none!important;
+ margin:0 0 16px!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+}
+#mainApp main#main #dashboard.page.active>.alnum-growth-cycle-layout>article.alnum-extra-card{
+ display:flex!important;
+ flex-direction:column!important;
+ float:none!important;
+ clear:none!important;
+ position:relative!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ margin:0!important;
+ box-sizing:border-box!important;
+}
+#mainApp main#main #dashboard.page.active>.alnum-growth-cycle-layout .alnum-student-growth,
+#mainApp main#main #dashboard.page.active>.alnum-growth-cycle-layout .alnum-four-unit-growth{
+ width:100%!important;
+ min-width:0!important;
+ max-width:100%!important;
+}
+#mainApp main#main #dashboard.page.active>.alnum-growth-cycle-layout .alnum-student-growth svg,
+#mainApp main#main #dashboard.page.active>.alnum-growth-cycle-layout .alnum-four-unit-growth svg{
+ display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+}
+@media(max-width:560px){
+ #mainApp main#main #dashboard.page.active>.alnum-growth-cycle-layout{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:12px!important;
+ }
+}
+</style>
 <meta name="theme-color" content="#075bd6">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
