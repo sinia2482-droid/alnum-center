@@ -15370,3 +15370,33 @@ html body #loginScreen .login-card{transform:translateY(-24px)!important}
  }
 }
 </style>
+
+
+<style id="alnum-sidebar-menu-visible-mobile-v2">
+/* HP: seluruh daftar menu sidebar, termasuk tombol Keluar, dapat dijangkau dengan gulir. */
+@media screen and (max-width:1000px){
+ #mainApp .layout>.app-sidebar{
+  display:flex!important;flex-direction:column!important;
+  height:100dvh!important;max-height:100dvh!important;
+  overflow-x:hidden!important;overflow-y:auto!important;
+  overscroll-behavior:contain!important;
+  -webkit-overflow-scrolling:touch!important;
+  padding:14px 12px calc(22px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+ }
+ #mainApp .layout>.app-sidebar .sidebar-profile,
+ #mainApp .layout>.app-sidebar .sidebar-brand,
+ #mainApp .layout>.app-sidebar nav,
+ #mainApp .layout>.app-sidebar .footer{
+  flex:0 0 auto!important;min-height:max-content!important;
+ }
+ #mainApp .layout>.app-sidebar nav{padding-bottom:10px!important}
+ #mainApp .layout>.app-sidebar nav button{
+  flex:0 0 auto!important;min-height:46px!important;
+ }
+ #mainApp .layout>.app-sidebar nav .nav-logout{
+  display:flex!important;visibility:visible!important;opacity:1!important;
+  margin-top:4px!important;margin-bottom:8px!important;
+ }
+}
+</style>
