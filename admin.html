@@ -5906,6 +5906,57 @@ try {
  }
 } catch (syncButtonError) { console.error('ALNUM V70 sync button:', syncButtonError); }
 
+/* V351 — tombol pemeriksaan siswa dan sinkronisasi memakai handler langsung.
+   Handler ini menghindari benturan dengan delegasi klik menu lain; tidak menulis
+   atau menghapus data saat pemeriksaan berlangsung. */
+(function bindAlnumDataToolsV351(){
+ function makeButtonUsable(id){
+  const el=document.getElementById(id);
+  if(!el)return null;
+  el.disabled=false;
+  el.style.setProperty('display','inline-flex','important');
+  el.style.setProperty('visibility','visible','important');
+  el.style.setProperty('opacity','1','important');
+  el.style.setProperty('pointer-events','auto','important');
+  el.style.setProperty('position','relative','important');
+  el.style.setProperty('z-index','100000','important');
+  el.style.setProperty('touch-action','manipulation','important');
+  el.style.setProperty('cursor','pointer','important');
+  el.style.setProperty('min-height','48px','important');
+  return el;
+ }
+ const diagnostic=makeButtonUsable('studentDataDiagnosticButton');
+ if(diagnostic){
+  diagnostic.onclick=async function(event){
+   event.preventDefault();event.stopPropagation();
+   const output=document.getElementById('studentDataDiagnostic');
+   diagnostic.disabled=true;diagnostic.textContent='⏳ Memeriksa data...';
+   if(output)output.textContent='Memeriksa data perangkat dan Supabase. Data tidak diubah.';
+   try{
+    if(typeof window.diagnoseStudentData!=='function')throw new Error('Fungsi pemeriksaan belum siap. Muat ulang halaman.');
+    const result=await window.diagnoseStudentData();
+    if(output&&result)output.textContent=result;
+   }catch(error){if(output)output.textContent='Pemeriksaan gagal: '+(error&&error.message?error.message:'Periksa koneksi dan login pengelola.');}
+   finally{diagnostic.disabled=false;diagnostic.textContent='🔎 Periksa Data Siswa';}
+  };
+ }
+ const sync=makeButtonUsable('alnumSyncNowButton');
+ if(sync){
+  sync.onclick=async function(event){
+   event.preventDefault();event.stopPropagation();
+   const status=document.getElementById('cloudSyncStatus');
+   sync.disabled=true;sync.textContent='⏳ Memeriksa koneksi...';
+   if(status)status.textContent='Memeriksa sesi pengelola dan koneksi Supabase...';
+   try{
+    if(typeof window.syncAlnumNow!=='function')throw new Error('Fungsi sinkronisasi belum siap. Muat ulang halaman.');
+    await window.syncAlnumNow();
+    if(status&&!status.textContent)status.textContent='Permintaan sinkronisasi selesai diperiksa.';
+   }catch(error){if(status)status.textContent='Sinkronisasi gagal: '+(error&&error.message?error.message:'Periksa koneksi dan login pengelola.');}
+   finally{sync.disabled=false;sync.textContent='🔄 Sinkronkan Sekarang';}
+  };
+ }
+})();
+ 
 </script><style id="alnum-layout-clean-v89">
 /* Satu aturan tata letak utama ALNUM CENTER */
 #mainApp .layout{
