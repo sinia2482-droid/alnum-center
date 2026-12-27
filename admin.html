@@ -557,6 +557,21 @@ nav button{transition:background .16s,color .16s,transform .16s}nav button:hover
 .notice{border:1px solid #dce9fa;background:#f1f7ff;color:#244c7d;border-radius:12px;line-height:1.55}
 @media(max-width:800px){header{padding:12px}.brand-header{padding:8px 4px}.layout{background:#f4f7fc}aside{position:relative;z-index:2;box-shadow:0 4px 14px #173b7008}nav{gap:4px;padding:2px}nav button{border-radius:10px;font-size:12px;padding:10px 11px}.main{padding:14px 12px}.cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.card{padding:13px}.value{font-size:21px}.grid{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}}
 @media(max-width:380px){.cards{grid-template-columns:1fr 1fr}.value{font-size:19px}.main{padding:12px 9px}}
+
+/* Penyegaran visual header ALNUM CENTER */
+:root{--brand:#075bd6;--brand2:#073b8c;--bg:#f3f7ff;--ink:#172b4d;--muted:#536783;--line:#d7e2f1;--green:#11834a;--orange:#f4b400}
+header{background:linear-gradient(115deg,#062b68 0%,#075bd6 58%,#1688ed 100%);color:#fff;padding:15px 24px;border-bottom:4px solid #f4c542;box-shadow:0 5px 18px rgba(5,35,86,.2)}
+.brand-header{display:flex;align-items:center;gap:18px;min-height:112px}
+.brand-logo-wrap{width:104px;height:104px;flex:0 0 104px;background:#fff;border:3px solid rgba(255,255,255,.9);border-radius:16px;overflow:hidden;display:flex;align-items:center;justify-content:center;box-shadow:0 7px 20px rgba(0,0,0,.22)}
+.brand-logo{width:100%;height:100%;object-fit:contain;display:block;padding:4px}
+.brand-copy h1{margin:0;font-size:29px;font-weight:800;letter-spacing:1px;line-height:1.15;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.2)}
+.brand-copy p{margin:8px 0 0;color:#f4f8ff;opacity:1;font-size:14px;font-weight:600;letter-spacing:.35px}
+nav button:hover,nav button.active{background:#dceaff;color:#073b8c;font-weight:700;box-shadow:inset 3px 0 0 #f4b400}
+.btn.primary{background:linear-gradient(135deg,#075bd6,#087fe5);box-shadow:0 3px 8px rgba(7,91,214,.2)}
+.tag{background:#dceaff;color:#0649a8;font-weight:700}
+@media(max-width:800px){header{padding:12px 14px}.brand-header{min-height:94px;gap:13px}}
+@media(max-width:520px){.brand-header{min-height:88px;gap:11px;padding:8px 4px}.brand-logo-wrap{width:72px;height:72px;flex-basis:72px;border-radius:12px}.brand-copy h1{font-size:21px;letter-spacing:.5px}.brand-copy p{font-size:11px;line-height:1.35;margin-top:5px}}
+
 </style>
 <meta name="theme-color" content="#075bd6">
 <meta name="mobile-web-app-capable" content="yes">
