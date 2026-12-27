@@ -3006,6 +3006,30 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
  #loginScreen .login-card>p{font-size:13px!important}
 }
 </style>
+<style id="alnum-unit-growth-cards-v310">
+/* Tiga unit usaha ditampilkan berurutan dan rata; HP memakai satu kolom agar nama tidak terpotong. */
+#mainApp #dashboard .alnum-unit-growth-cards{
+ display:grid!important;
+ grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:10px!important;
+ margin-top:8px!important;
+ width:100%!important;
+ box-sizing:border-box!important;
+}
+#mainApp #dashboard .alnum-unit-growth-cards>div{
+ min-width:0!important;
+ box-sizing:border-box!important;
+ overflow-wrap:anywhere!important;
+}
+#mainApp #dashboard .alnum-unit-growth-cards>div>b{
+ display:block!important;
+ white-space:normal!important;
+ overflow-wrap:anywhere!important;
+}
+@media(max-width:560px){
+ #mainApp #dashboard .alnum-unit-growth-cards{grid-template-columns:minmax(0,1fr)!important;}
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
@@ -4421,7 +4445,7 @@ function renderAlnumExtraCharts(){
   const barW=15,gap=4,groupW=3*(barW+gap)+10;
   const bars=months.map((m,mi)=>{const x0=24+mi*68;return values.map((v,ui)=>{const n=v.counts[mi],h=n?Math.max(3,n/max*90):2,x=x0+ui*(barW+gap),y=106-h;return '<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+h+'" rx="3" fill="'+v.color+'"><title>'+v.name+' · '+m.label+': '+n+'</title></rect>';}).join('')+'<text x="'+(x0+28)+'" y="124" text-anchor="middle" font-size="10" fill="#64748b">'+m.label+'</text>';}).join('');
   const legend=values.map(v=>'<span style="display:inline-flex;align-items:center;gap:5px;margin:4px 12px 4px 0;font-size:12px"><i style="width:9px;height:9px;border-radius:3px;background:'+v.color+'"></i>'+v.name+'</span>').join('');
-  growthRoot.innerHTML='<div style="display:flex;flex-wrap:wrap;margin-bottom:8px">'+legend+'</div><svg viewBox="0 0 450 136" role="img" aria-label="Grafik pertumbuhan tiga unit usaha ALNUM CENTER selama enam bulan terakhir" style="width:100%;height:auto"><line x1="16" y1="106" x2="438" y2="106" stroke="#dce7f4"/>'+bars+'</svg><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px">'+values.map(v=>'<div style="padding:8px 10px;border:1px solid #e4ebf4;border-radius:9px;font-size:12px"><b>'+v.name+'</b><div style="font-size:18px;font-weight:800;color:#24466f">'+v.data.length+'</div><span style="color:#64748b">total data tersimpan</span><small style="display:block;color:#64748b;margin-top:3px">'+v.counts.reduce((a,b)=>a+b,0)+' data bertanggal · 6 bulan</small></div>').join('')+'</div><p class="alnum-chart-empty" style="margin-top:9px">Grafik menghitung data yang memiliki tanggal. Data tanpa tanggal tidak dimasukkan; tidak ada angka yang dibuat-buat.</p>';
+  growthRoot.innerHTML='<div style="display:flex;flex-wrap:wrap;margin-bottom:8px">'+legend+'</div><svg viewBox="0 0 450 136" role="img" aria-label="Grafik pertumbuhan tiga unit usaha ALNUM CENTER selama enam bulan terakhir" style="width:100%;height:auto"><line x1="16" y1="106" x2="438" y2="106" stroke="#dce7f4"/>'+bars+'</svg><div class="alnum-unit-growth-cards">'+values.map(v=>'<div style="padding:8px 10px;border:1px solid #e4ebf4;border-radius:9px;font-size:12px"><b>'+v.name+'</b><div style="font-size:18px;font-weight:800;color:#24466f">'+v.data.length+'</div><span style="color:#64748b">total data tersimpan</span><small style="display:block;color:#64748b;margin-top:3px">'+v.counts.reduce((a,b)=>a+b,0)+' data bertanggal · 6 bulan</small></div>').join('')+'</div><p class="alnum-chart-empty" style="margin-top:9px">Grafik menghitung data yang memiliki tanggal. Data tanpa tanggal tidak dimasukkan; tidak ada angka yang dibuat-buat.</p>';
  }
  const mix=document.getElementById('alnumUnitMix'),ordersRoot=document.getElementById('alnumOrderStatus');
  if(!mix)return;
