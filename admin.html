@@ -4215,24 +4215,28 @@ function renderAlnumHomeCurriculum(){
 function renderHomeOverview(counts){
   const activity=document.getElementById('homeActivities'), notices=document.getElementById('homeNotifications'), date=document.getElementById('homeDate'), now=new Date();
   const dateText=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline){const dayEl=dateInline.querySelector('.home-date-day'),dateTextEl=dateInline.querySelector('.home-date-text');if(dayEl)dayEl.textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',timeZone:'Asia/Makassar'}).format(now);if(dateTextEl)dateTextEl.textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);}
-  const studentCount=Array.isArray(DB.students)?DB.students.length:0, total=Object.values(counts||{}).reduce((a,n)=>a+n,0);
-  /* Tampilkan angka inti lebih dahulu. Panel siklus/kurikulum bersifat tambahan
-     dan tidak boleh menghentikan pembaruan jumlah siswa maupun pesanan. */
+  const students=Array.isArray(DB.students)?DB.students:[], payments=Array.isArray(DB.payments)?DB.payments:[], shopOrders=Array.isArray(DB.shopOrders)?DB.shopOrders:[], serviceOrders=Array.isArray(DB.serviceOrders)?DB.serviceOrders:[], nutritionOrders=Array.isArray(DB.nutritionOrders)?DB.nutritionOrders:[];
+  const studentCount=students.length, total=Object.values(counts||{}).reduce((a,n)=>a+(Number(n)||0),0);
+  /* Perbarui empat angka jumlah lebih dahulu; jangan biarkan hitung pemasukan,
+     grafik, siklus, atau kurikulum menahan angka pokok pada nilai awal nol. */
+  const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
   const studentEl=document.getElementById('homeStudentCount'), orderEl=document.getElementById('homeOrderCount');
   if(studentEl)studentEl.textContent=studentCount;
   if(orderEl)orderEl.textContent=total;
+  setText('sumKidsCount',studentCount+' siswa');
+  setText('sumShopCount',shopOrders.length+' pesanan');
+  setText('sumDigitalCount',serviceOrders.length+' pesanan');
+  setText('sumNutritionCount',nutritionOrders.length+' pesanan');
+  try{
+    const kidsIncome=payments.reduce((a,x)=>a+(Number(x.amount)||0),0);
+    setText('sumKidsIncome','Pemasukan '+money(kidsIncome));
+  }catch(e){console.warn('Rekap pemasukan KIDS tertunda:',e);}
+  try{setText('sumShopIncome','Pemasukan '+money(alnumNetOrderIncome('shopOrders',shopOrders)));}catch(e){console.warn('Rekap pemasukan SHOP tertunda:',e);}
+  try{setText('sumDigitalIncome','Pemasukan '+money(serviceOrders.reduce((a,x)=>a+(Number(x.paidAmount)||0),0)));}catch(e){console.warn('Rekap pemasukan DIGITAL tertunda:',e);}
+  try{setText('sumNutritionIncome','Pemasukan '+money(alnumNetOrderIncome('nutritionOrders',nutritionOrders)));}catch(e){console.warn('Rekap pemasukan NUTRITION tertunda:',e);}
+  const activeStudents=students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
   try{if(typeof renderAlnumBusinessCycle==='function')renderAlnumBusinessCycle(counts);}catch(e){console.warn('Panel siklus ALNUM tertunda:',e);}
   try{if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();}catch(e){console.warn('Panel kurikulum ALNUM tertunda:',e);}
-  const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
-  const activeStudents=DB.students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
-  const kidsIncome=DB.payments.reduce((a,x)=>a+(+x.amount||0),0);
-  const digitalIncome=DB.serviceOrders.reduce((a,x)=>a+(+x.paidAmount||0),0);
-  const shopIncome=alnumNetOrderIncome('shopOrders',DB.shopOrders);
-  const nutritionIncome=alnumNetOrderIncome('nutritionOrders',DB.nutritionOrders);
-  setText('sumKidsCount',DB.students.length+' siswa terdaftar');setText('sumKidsIncome','Pemasukan tercatat '+money(kidsIncome));
-  setText('sumDigitalCount',DB.serviceOrders.length+' pesanan');setText('sumDigitalIncome','Pemasukan tercatat '+money(digitalIncome));
-  setText('sumShopCount',DB.shopOrders.length+' pesanan');setText('sumShopIncome','Pemasukan tercatat '+money(shopIncome));
-  setText('sumNutritionCount',DB.nutritionOrders.length+' pesanan');setText('sumNutritionIncome','Pemasukan tercatat '+money(nutritionIncome));
   if(activity){const posts=(DB.feedPosts||[]).slice(0,3);activity.innerHTML='<div class="home-card-row"><b>👧 Siswa terdaftar</b><small>'+studentCount+' siswa tercatat di ALNUM KIDS</small></div>'+(posts.length?posts.map(p=>'<div class="home-card-row"><b>'+safe(p.author||'ALNUM CENTER')+'</b><small>'+safe(p.message).slice(0,115)+'</small></div>').join(''):'<div class="home-card-row"><b>Belum ada aktivitas baru</b><small>Aktivitas dan informasi terbaru akan tampil di sini.</small></div>');}
   if(notices){notices.innerHTML='<div class="home-notice-link"><span>Pesanan / permintaan baru</span><strong>'+total+'</strong></div>'+[['kids','Pendaftaran Alnum Kids'],['shop','Pesanan Alnum Shop'],['service','Pesanan Alnum Digital'],['nutrition','Pesanan Alnum Nutrition']].map(function(x){return '<div class="home-notice-link"><span>'+x[1]+'</span><strong>'+(counts&&counts[x[0]]||0)+'</strong></div>';}).join('');}
 }
@@ -4542,6 +4546,9 @@ function ensureAlnumDashboardDataSources(){
 }
 function renderDashboard(){
   ensureAlnumDashboardDataSources();
+  /* Isi kartu rekap jumlah terlebih dahulu. Perhitungan lanjutan tidak boleh
+     membuat angka awal HTML tetap 0 jika ada modul tambahan yang bermasalah. */
+  try{renderHomeOverview({});}catch(summaryError){console.warn('Rekap jumlah ALNUM tertunda:',summaryError);}
   /* Panel samping/mitra bukan syarat untuk menampilkan ringkasan utama. */
   try{if(typeof renderAlnumRightPanelInfo==='function')renderAlnumRightPanelInfo();}catch(e){console.warn('Panel samping ALNUM tertunda:',e);}
   try{if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();}catch(e){console.warn('Aktivitas ALNUM tertunda:',e);}
