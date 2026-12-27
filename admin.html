@@ -4213,6 +4213,8 @@ function renderAlnumHomeCurriculum(){
  if(next)next.textContent='Materi berikutnya berganti otomatis pada Senin, '+dateFmt(nextStart)+'. Urutan materi disiapkan untuk delapan pekan; setelah pekan kedelapan, siklus dimulai kembali. Pengelola tidak perlu menghitung atau memilih pekan.';
 }
 function renderHomeOverview(counts){
+   /* Pemulihan langsung dan aman: kartu Beranda membaca salinan lokal bila pembaca lintas-modul belum tersedia. */
+   try{if(!Array.isArray(DB.students)||!DB.students.length){const recovered=typeof mergeStudentSources==='function'?mergeStudentSources():[];if(recovered.length)DB.students=recovered;else{for(const key of ['alnum_students','acS','students','alnum_kids_students']){const raw=localStorage.getItem(key);if(raw===null)continue;const value=JSON.parse(raw);if(Array.isArray(value)&&value.length){DB.students=value;break;}}}}}catch(recoveryError){console.warn('Pemulihan data siswa Beranda tertunda:',recoveryError);}
   const activity=document.getElementById('homeActivities'), notices=document.getElementById('homeNotifications'), date=document.getElementById('homeDate'), now=new Date();
   const dateText=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline){const dayEl=dateInline.querySelector('.home-date-day'),dateTextEl=dateInline.querySelector('.home-date-text');if(dayEl)dayEl.textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',timeZone:'Asia/Makassar'}).format(now);if(dateTextEl)dateTextEl.textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);}
   const students=Array.isArray(DB.students)?DB.students:[], payments=Array.isArray(DB.payments)?DB.payments:[], shopOrders=Array.isArray(DB.shopOrders)?DB.shopOrders:[], serviceOrders=Array.isArray(DB.serviceOrders)?DB.serviceOrders:[], nutritionOrders=Array.isArray(DB.nutritionOrders)?DB.nutritionOrders:[];
@@ -4547,7 +4549,7 @@ function ensureAlnumDashboardDataSources(){
 /* Ekspor eksplisit agar sinkronisasi dan pengaturan lintas-script memakai pembaca data yang sama. */
 window.ensureAlnumDashboardDataSources=ensureAlnumDashboardDataSources;
 function renderDashboard(){
-  window.ensureAlnumDashboardDataSources();
+  try{if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();}catch(dataSourceError){console.warn('Pembaca data ALNUM belum tersedia; Beranda memakai pemulihan langsung.',dataSourceError);}
   /* Isi kartu rekap jumlah terlebih dahulu. Perhitungan lanjutan tidak boleh
      membuat angka awal HTML tetap 0 jika ada modul tambahan yang bermasalah. */
   try{renderHomeOverview({});}catch(summaryError){console.warn('Rekap jumlah ALNUM tertunda:',summaryError);}
