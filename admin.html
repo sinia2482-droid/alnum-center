@@ -5956,7 +5956,41 @@ try {
   };
  }
 })();
- 
+
+/* V352 — tangkap klik tombol data dari lapisan teratas sebelum listener menu lain. */
+(function(){
+ if(window.__alnumDataButtonCaptureV352)return;
+ window.__alnumDataButtonCaptureV352=true;
+ window.addEventListener('click',function(event){
+  var target=event.target;
+  var button=target&&target.closest?target.closest('#studentDataDiagnosticButton,#alnumSyncNowButton'):null;
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+  if(button.dataset.alnumBusy==='1')return;
+  button.dataset.alnumBusy='1';
+  var isDiagnostic=button.id==='studentDataDiagnosticButton';
+  var output=document.getElementById(isDiagnostic?'studentDataDiagnostic':'cloudSyncStatus');
+  var original=isDiagnostic?'🔎 Periksa Data Siswa':'🔄 Sinkronkan Sekarang';
+  button.disabled=true;
+  button.textContent=isDiagnostic?'⏳ Memeriksa data...':'⏳ Menyinkronkan...';
+  if(output)output.textContent=isDiagnostic?'Memeriksa data perangkat dan database. Data tidak diubah.':'Memeriksa sesi dan memulai sinkronisasi database...';
+  Promise.resolve().then(function(){
+   var fn=isDiagnostic?window.diagnoseStudentData:window.syncAlnumNow;
+   if(typeof fn!=='function')throw new Error('Fungsi belum siap. Muat ulang halaman.');
+   return fn();
+  }).then(function(result){
+   if(isDiagnostic&&output&&result)output.textContent=result;
+   if(!isDiagnostic&&output&&!output.textContent)output.textContent='Permintaan sinkronisasi telah dijalankan.';
+  }).catch(function(error){
+   if(output)output.textContent=(isDiagnostic?'Pemeriksaan':'Sinkronisasi')+' gagal: '+(error&&error.message?error.message:'Periksa login dan koneksi.');
+  }).finally(function(){
+   button.disabled=false;button.textContent=original;button.dataset.alnumBusy='0';
+  });
+ },true);
+})();
+
 </script><style id="alnum-layout-clean-v89">
 /* Satu aturan tata letak utama ALNUM CENTER */
 #mainApp .layout{
