@@ -6454,11 +6454,17 @@ function mergeAlnumLocalAndCloud(cloudData,localData){
   }
   merged[table]=rows;
  }
+ /* Pengaturan pembayaran bukan tabel/array. Pertahankan nilai lokal yang terisi bila data cloud masih kosong. */
+ merged.paymentSettings=mergeAlnumPaymentSettings(
+  (localData&&localData.paymentSettings)||readAlnumPaymentSettings(),
+  cloudData&&cloudData.paymentSettings
+ );
  return merged;
 }
 function buildAlnumLocalDBSnapshot(){
  const arrayKeys=['students','tutors','attendance','payments','products','shopOrders','serviceCatalog','digitalPartners','digitalPartnerServices','digitalPartnerTransactions','serviceStockHistory','serviceOrders','nutritionProducts','nutritionOrders','nutritionCustomers','nutritionPartners','nutritionPartnerProducts','merchantStores','receipts','expenses','debts','debtPayments','stockIn','legacyTransactions','kidsWhatsAppOrders','shopWhatsAppOrders','serviceWhatsAppOrders','nutritionWhatsAppOrders','kidsWhatsAppHistory','shopWhatsAppHistory','serviceWhatsAppHistory','nutritionWhatsAppHistory','processedWhatsAppMessageIds','employees','employeeActivity','taskAssignments','employeeAttendance','feedPosts','promoDrafts','privateLessonRequests','tutorApplications','onlineClassSessions'];
  const snapshot={};
+ snapshot.paymentSettings=readAlnumPaymentSettings();
  for(const key of arrayKeys){
   let raw=null;
   try{raw=localStorage.getItem('alnum_'+key);}catch(e){}
