@@ -14876,5 +14876,40 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
  cursor:pointer!important;
 }
 </style>
+
+<!-- ALNUM: pemulihan render grafik Beranda secara terpisah dan aman -->
+<script id="alnum-dashboard-chart-recovery-20261227">
+(function(){
+ if(window.__alnumDashboardChartRecovery)return;
+ window.__alnumDashboardChartRecovery=true;
+ function drawCharts(){
+  var dash=document.getElementById('dashboard');
+  if(!dash)return;
+  var jobs=[
+   ['alnumTrendPlot',function(){if(typeof window.renderAlnumTrendChart==='function')window.renderAlnumTrendChart();}],
+   ['alnumStudentGrowthChart',function(){if(typeof window.renderAlnumStudentGrowthChart==='function')window.renderAlnumStudentGrowthChart();}],
+   ['alnumUnitMix',function(){if(typeof window.renderAlnumExtraCharts==='function')window.renderAlnumExtraCharts();}]
+  ];
+  jobs.forEach(function(job){
+   var root=document.getElementById(job[0]);
+   if(!root)return;
+   try{job[1]();}
+   catch(error){
+    console.error('ALNUM grafik '+job[0]+' gagal dirender:',error);
+    root.innerHTML='<p role="status" style="padding:12px;color:#8b3b30;background:#fff4f0;border-radius:9px">Grafik belum berhasil dimuat. Data tetap tersimpan dan tidak diubah.</p>';
+   }
+  });
+ }
+ function schedule(){window.setTimeout(drawCharts,250);window.setTimeout(drawCharts,900);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
+ window.addEventListener('pageshow',schedule);
+ var original=window.showPage;
+ if(typeof original==='function'&&!original.__alnumChartRecovery){
+  var wrapped=function(){var result=original.apply(this,arguments);if(arguments[0]==='dashboard')schedule();return result;};
+  wrapped.__alnumChartRecovery=true;
+  window.showPage=wrapped;
+ }
+})();
+</script>
 </body>
 </html>
