@@ -195,9 +195,9 @@ footer{line-height:1.6}
 <style id="alnum-launchbar-width-fix">
 /* Banner pengumuman mengikuti lebar konten, bukan seluruh layar */
 .launchbar{
-  display:table;
-  width:fit-content;
-  max-width:calc(100% - 32px);
+  display:block;
+  width:min(calc(100% - 40px),1180px);
+  max-width:1180px;
   margin:12px auto 0;
   padding:11px 18px;
   border-radius:12px;
@@ -207,8 +207,11 @@ footer{line-height:1.6}
   line-height:1.5;
   text-align:center;
 }
+@media(min-width:1200px){
+  .launchbar{width:min(calc(100% - 64px),1240px);max-width:1240px}
+}
 @media(max-width:600px){
-  .launchbar{width:fit-content;max-width:calc(100% - 24px);margin:10px auto 0;padding:9px 12px;font-size:10px}
+  .launchbar{width:calc(100% - 24px);max-width:none;margin:10px auto 0;padding:9px 12px;font-size:10px}
 }
 </style>
 </head>
