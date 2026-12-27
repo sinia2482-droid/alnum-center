@@ -2996,15 +2996,14 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
    <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
    <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
   </nav><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang Bersama</p><div id="homeDateInline" class="home-date-inline"><span class="home-date-icon" aria-hidden="true">▦</span><span class="home-date-copy"><strong class="home-date-day">Hari ini</strong><span class="home-date-text">Tanggal hari ini</span><span class="home-date-clock"><span>Waktu WITA</span><strong id="homeClockWita">--:--:--</strong></span></span></div></div></div>
-<section class="home-info-card alnum-business-cycle" aria-label="Siklus Peningkatan Usaha">
-<div class="alnum-cycle-heading"><div><span class="home-card-kicker">PEMANTAUAN OTOMATIS</span><h3>🔄 Siklus Peningkatan Usaha</h3><p class="sub">Ringkasan dihitung otomatis dari data yang tercatat di seluruh unit ALNUM CENTER.</p></div><span id="alnumCycleUpdated" class="alnum-cycle-updated">Memperbarui data…</span></div>
+<section class="home-info-card alnum-business-cycle" aria-label="Siklus Usaha ALNUM CENTER">
+<div class="alnum-cycle-heading"><div><span class="home-card-kicker">PEMANTAUAN OTOMATIS</span><h3>🔄 Siklus Usaha ALNUM CENTER</h3><p class="sub">Ringkasan dihitung otomatis dari data yang tercatat di seluruh unit ALNUM CENTER.</p></div><span id="alnumCycleUpdated" class="alnum-cycle-updated">Memperbarui data…</span></div>
 <div class="alnum-cycle-steps" id="alnumCycleSteps" aria-live="polite">
-<div class="alnum-cycle-details" aria-label="Lima tahap siklus peningkatan usaha">
-<article class="alnum-cycle-detail" style="--cycle-color:#2563eb"><b><span>1</span>Perencanaan</b><p>Menetapkan target, kebutuhan siswa, program belajar, produk, layanan, dan rencana kerja ALNUM CENTER.</p><small>Data dasar usaha</small></article>
-<article class="alnum-cycle-detail" style="--cycle-color:#0ea5e9"><b><span>2</span>Pelaksanaan</b><p>Menjalankan kegiatan belajar, layanan digital, serta pesanan SHOP dan NUTRITION.</p><small>Aktivitas seluruh unit</small></article>
-<article class="alnum-cycle-detail" style="--cycle-color:#f59e0b"><b><span>3</span>Pemantauan</b><p>Memantau perkembangan siswa, kehadiran, pesanan, pemasukan, dan pengeluaran.</p><small>Data dipantau berkala</small></article>
-<article class="alnum-cycle-detail" style="--cycle-color:#a855f7"><b><span>4</span>Evaluasi</b><p>Menilai hasil kegiatan dan membandingkan pemasukan dengan pengeluaran.</p><small>Hasil dan kendala ditinjau</small></article>
-<article class="alnum-cycle-detail" style="--cycle-color:#22c55e"><b><span>5</span>Perbaikan dan Pengembangan</b><p>Menentukan tindak lanjut, memperbaiki layanan, dan menetapkan target berikutnya.</p><small>Menjadi dasar siklus selanjutnya</small></article>
+<div class="alnum-cycle-details" aria-label="Empat tahap siklus usaha ALNUM CENTER">
+<article class="alnum-cycle-detail" style="--cycle-color:#2563eb"><b><span>1</span>Perencanaan</b><p>Menetapkan target, kebutuhan siswa, program belajar, produk, layanan, dan rencana kerja ALNUM CENTER.</p><small>Data dasar dan target usaha</small></article>
+<article class="alnum-cycle-detail" style="--cycle-color:#0ea5e9"><b><span>2</span>Pelaksanaan</b><p>Menjalankan kegiatan belajar, layanan digital, serta pelayanan dan pesanan seluruh unit.</p><small>Aktivitas empat unit</small></article>
+<article class="alnum-cycle-detail" style="--cycle-color:#f59e0b"><b><span>3</span>Evaluasi</b><p>Menilai hasil kegiatan dan membandingkan pemasukan dengan pengeluaran seluruh unit.</p><small>Hasil dan kendala ditinjau</small></article>
+<article class="alnum-cycle-detail" style="--cycle-color:#22c55e"><b><span>4</span>Perbaikan dan Pengembangan</b><p>Menentukan tindak lanjut, memperbaiki layanan, dan menetapkan target usaha berikutnya.</p><small>Menjadi dasar perencanaan selanjutnya</small></article>
 </div>
 </div>
 <div class="alnum-cycle-loop" id="alnumCycleAdvice">↻ Hasil pemantauan akan menjadi dasar evaluasi dan perbaikan berikutnya.</div>
@@ -4110,25 +4109,17 @@ function renderAlnumBusinessCycle(counts){
   const newRequests=Object.values(counts||{}).reduce((a,n)=>a+(+n||0),0),fmt=n=>money(n);
   const steps=[
     {title:'Perencanaan',detail:'Menetapkan target, kebutuhan siswa, program belajar, produk, layanan, dan rencana kerja empat unit ALNUM CENTER.',metric:students.length+' siswa dan '+products.length+' produk tercatat sebagai data dasar'},
-    {title:'Pelaksanaan',detail:'Menjalankan kegiatan belajar ALNUM KIDS, layanan ALNUM DIGITAL, serta pesanan ALNUM SHOP dan ALNUM NUTRITION.',metric:attendanceCount+' catatan kehadiran · '+orderCount+' pesanan/transaksi unit'},
-    {title:'Pemantauan',detail:'Memantau perkembangan siswa, kehadiran, pesanan, status transaksi, pemasukan, dan pengeluaran.',metric:activeStudents+' siswa aktif · '+newRequests+' permintaan baru menunggu tindak lanjut'},
+    {title:'Pelaksanaan',detail:'Menjalankan kegiatan belajar ALNUM KIDS, layanan ALNUM DIGITAL, serta pelayanan dan pesanan ALNUM SHOP dan ALNUM NUTRITION.',metric:attendanceCount+' catatan kehadiran · '+orderCount+' pesanan/transaksi unit'},
     {title:'Evaluasi',detail:'Membandingkan hasil pemasukan dan pengeluaran serta meninjau aktivitas seluruh unit.',metric:'Pemasukan '+fmt(income)+' · Pengeluaran '+fmt(expense)+' · Selisih '+fmt(balance)},
-    {title:'Perbaikan dan Pengembangan',detail:newRequests>0?'Tindak lanjuti '+newRequests+' permintaan baru, evaluasi pelayanan, dan susun langkah pengembangan berikutnya.':'Gunakan hasil pemantauan untuk memperbaiki layanan, memperkuat promosi, dan menetapkan target siklus berikutnya.',metric:'Hasil evaluasi menjadi dasar perencanaan selanjutnya'}
+    {title:'Perbaikan dan Pengembangan',detail:newRequests>0?'Menindaklanjuti '+newRequests+' permintaan baru, memperbaiki pelayanan, dan menyusun langkah pengembangan berikutnya.':'Menggunakan hasil evaluasi untuk memperbaiki layanan, memperkuat promosi, dan menetapkan target siklus berikutnya.',metric:'Hasil evaluasi menjadi dasar perencanaan selanjutnya'}
   ];
-  const cycleColors=['#2563eb','#0ea5e9','#f59e0b','#a855f7','#22c55e'];
+  const cycleColors=['#2563eb','#0ea5e9','#f59e0b','#22c55e'];
   const kidsIncome=payments.reduce((a,x)=>a+(+x.amount||0),0);
   const serviceIncome=service.reduce((a,x)=>a+(+(x.paidAmount??x.amount)||0),0)+digitalCommission;
   const shopIncome=shopCommission;
   const nutritionIncome=nutritionCommission;
-  const units=[
-    {name:'ALNUM KIDS',icon:'👧',count:activeStudents+' siswa aktif',income:kidsIncome,color:'#1d4ed8',detail:'Pembelajaran, siswa, kehadiran, dan pembayaran.'},
-    {name:'ALNUM DIGITAL',icon:'🖨️',count:(service.length+digitalTransactions.length)+' transaksi/pesanan',income:serviceIncome,color:'#15803d',detail:'Layanan digital dan komisi transaksi mitra digital.'},
-    {name:'ALNUM SHOP',icon:'🛍️',count:shop.length+' pesanan',income:shopIncome,color:'#b45309',detail:'Komisi ALNUM dari transaksi mitra yang tercatat.'},
-    {name:'ALNUM NUTRITION',icon:'🍎',count:nutrition.length+' pesanan',income:nutritionIncome,color:'#6d28d9',detail:'Komisi ALNUM dari mitra Nutrition yang tercatat.'}
-  ];
-  const unitCards='<div class="alnum-four-unit-cycle"><div class="alnum-four-unit-heading"><b>EMPAT UNIT PENGGERAK ALNUM CENTER</b><span>Semua unit berkontribusi pada satu pusat usaha</span></div><div class="alnum-four-unit-grid">'+units.map(u=>'<article class="alnum-four-unit-card" style="--unit-color:'+u.color+'"><div class="alnum-four-unit-title"><span>'+u.icon+'</span><b>'+u.name+'</b></div><strong>'+safe(u.count)+'</strong><small>'+(u.name==='ALNUM SHOP'||u.name==='ALNUM NUTRITION'?'Komisi ALNUM tercatat: ':'Pemasukan tercatat: ')+fmt(u.income)+'</small><p>'+safe(u.detail)+'</p></article>').join('')+'</div><div class="alnum-four-unit-flow"><span>📚 Layanan</span><i>→</i><span>🧾 Transaksi</span><i>→</i><span>📊 Pemantauan</span><i>→</i><span>🌱 Pengembangan bersama</span><i>↻</i></div></div>';
-  const details='<div class="alnum-cycle-details" aria-label="Lima tahap siklus peningkatan usaha">'+steps.map((x,i)=>'<article class="alnum-cycle-detail" style="--cycle-color:'+cycleColors[i]+'"><b><span>'+(i+1)+'</span>'+safe(x.title)+'</b><p>'+safe(x.detail)+'</p><small>'+safe(x.metric)+'</small></article>').join('')+'</div>';
-  root.innerHTML=unitCards+details;
+  const details='<div class="alnum-cycle-details" aria-label="Empat tahap siklus usaha ALNUM CENTER">'+steps.map((x,i)=>'<article class="alnum-cycle-detail" style="--cycle-color:'+cycleColors[i]+'"><b><span>'+(i+1)+'</span>'+safe(x.title)+'</b><p>'+safe(x.detail)+'</p><small>'+safe(x.metric)+'</small></article>').join('')+'</div>';
+  root.innerHTML=details;
   const updated=document.getElementById('alnumCycleUpdated');if(updated)updated.textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
   const advice=document.getElementById('alnumCycleAdvice');if(advice)advice.textContent='↻ Sistem menghitung ulang saat ringkasan Beranda diperbarui. Saran mengikuti data yang tersedia, bukan angka perkiraan.';
 }
@@ -15841,6 +15832,17 @@ html body #loginScreen:before,html body #loginScreen:after{display:none!importan
 #mainApp #dashboard>section.alnum-three-recap>.alnum-three-recap-grid{display:grid!important;visibility:visible!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
 #mainApp #dashboard>section.alnum-three-recap>.alnum-three-recap-grid>.alnum-recap-card{display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important}
 @media(max-width:700px){#mainApp #dashboard>section.alnum-three-recap>.alnum-three-recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}}
+</style>
+
+<style id="alnum-dashboard-v292-four-stage-cycle-and-unit-recap">
+/* V292: siklus usaha empat tahap dan rekap empat unit tampil terpisah serta jelas. */
+#mainApp #dashboard>.home-info-card.alnum-business-cycle{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;clear:both!important;float:none!important;width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:14px 0 16px!important;padding:16px!important}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details{display:grid!important;visibility:visible!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:10px!important}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-detail{display:block!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+#mainApp #dashboard>section.alnum-three-recap{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;clear:both!important;float:none!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:16px 0!important;padding:16px!important}
+#mainApp #dashboard>section.alnum-three-recap>.alnum-three-recap-grid{display:grid!important;visibility:visible!important;opacity:1!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
+#mainApp #dashboard>section.alnum-three-recap>.alnum-three-recap-grid>.alnum-recap-card{display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+@media(max-width:700px){#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details{grid-template-columns:repeat(2,minmax(0,1fr))!important}#mainApp #dashboard>section.alnum-three-recap>.alnum-three-recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}}
 </style>
 </body>
 </html>
