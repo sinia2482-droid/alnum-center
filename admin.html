@@ -15419,3 +15419,52 @@ html body #loginScreen .login-card{transform:translateY(-24px)!important}
 </style>
 
 
+
+
+<style id="alnum-beranda-mobile-wider-v2">
+/* Perbesar bidang Beranda pada HP: konten lebih lebar, rapat ke tepi, dan mudah dibaca. */
+@media screen and (max-width:600px){
+ html,body{width:100vw!important;max-width:100vw!important;margin:0!important;padding:0!important;overflow-x:hidden!important}
+ #mainApp{width:100vw!important;max-width:100vw!important;margin:0!important;padding:0!important}
+ #mainApp>.layout{
+  display:block!important;width:100vw!important;max-width:100vw!important;
+  margin:0!important;padding:0!important;gap:0!important;
+ }
+ #mainApp>.layout>main#main,
+ #mainApp>.layout>.main{
+  display:block!important;width:100vw!important;max-width:100vw!important;
+  min-width:0!important;margin:0!important;
+  padding:0 3px calc(82px + env(safe-area-inset-bottom))!important;
+  box-sizing:border-box!important;
+ }
+ #mainApp #dashboard.page.active{
+  display:block!important;width:100%!important;max-width:none!important;
+  min-width:0!important;margin:0!important;padding:12px 4px 24px!important;
+  box-sizing:border-box!important;
+ }
+ #mainApp #dashboard>*,
+ #mainApp #dashboard .card,
+ #mainApp #dashboard .tile,
+ #mainApp #dashboard .home-info-card,
+ #mainApp #dashboard .alnum-trend-card,
+ #mainApp #dashboard .alnum-extra-card,
+ #mainApp #dashboard section,
+ #mainApp #dashboard .grid,
+ #mainApp #dashboard .stats-grid{
+  max-width:none!important;min-width:0!important;box-sizing:border-box!important;
+ }
+ #mainApp #dashboard .card,
+ #mainApp #dashboard .tile,
+ #mainApp #dashboard .home-info-card,
+ #mainApp #dashboard .alnum-trend-card,
+ #mainApp #dashboard .alnum-extra-card{
+  width:100%!important;margin-left:0!important;margin-right:0!important;
+ }
+ #mainApp #dashboard h1{font-size:clamp(21px,6vw,27px)!important}
+ #mainApp #dashboard h2{font-size:clamp(17px,4.8vw,21px)!important}
+ #mainApp #dashboard p,
+ #mainApp #dashboard .stat-label,
+ #mainApp #dashboard .card p{font-size:14px!important;line-height:1.45!important}
+ #mainApp>header.brand-header{width:100vw!important;max-width:100vw!important;margin:0!important}
+}
+</style>
