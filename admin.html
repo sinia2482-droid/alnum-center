@@ -13425,5 +13425,35 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<style id="alnum-panel-toggle-right-clear-v321">
+/* Tombol Panel lebih ke kanan; tautan Publik (ikon globe) dan tab Pengumuman tetap tampak di atasnya. */
+#mainApp>header.brand-header>.manager-panel-row{
+ display:flex!important;
+ justify-content:flex-end!important;
+ align-items:center!important;
+ width:100%!important;
+ position:relative!important;
+ z-index:5!important;
+ margin-right:-8px!important;
+}
+#mainApp>header.brand-header>.manager-panel-row>.right-panel-toggle{
+ position:relative!important;
+ inset:auto!important;
+ right:auto!important;
+ transform:translateX(8px)!important;
+ flex:none!important;
+ z-index:6!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.public-header-link{
+ position:relative!important;
+ z-index:7!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row{
+ position:relative!important;
+ z-index:2!important;
+}
+</style>
+
 </body>
 </html>
