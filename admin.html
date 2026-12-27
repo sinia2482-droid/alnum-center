@@ -13258,38 +13258,85 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
  #mainApp>header.brand-header>nav.home-shortcut-row>button>b{font-size:7px!important}
 }
 </style>
-<style id="alnum-facebook-icon-tabs-v317">
-/* Navigasi ala Facebook: ikon di atas, label di bawah, tab aktif bergaris bawah. */
+<style id="alnum-facebook-icon-tabs-v318">
+/* Penyelarasan akhir navigasi utama: empat tab sama lebar, ikon dan label satu garis tengah. */
 #mainApp>header.brand-header>nav.home-shortcut-row{
- display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
- align-items:stretch!important;gap:0!important;width:100%!important;
- margin:12px 0 0!important;padding:0 8px!important;
- border-top:1px solid rgba(255,255,255,.22)!important;
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:0!important;
+ width:100%!important;
+ min-width:0!important;
+ margin:10px 0 0!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+ border-top:1px solid rgba(255,255,255,.20)!important;
 }
 #mainApp>header.brand-header>nav.home-shortcut-row>button{
- position:relative!important;display:flex!important;flex-direction:column!important;
- align-items:center!important;justify-content:center!important;gap:4px!important;
- height:62px!important;min-height:62px!important;width:100%!important;
- padding:7px 3px 9px!important;margin:0!important;
- border:0!important;border-radius:0!important;box-shadow:none!important;
- background:transparent!important;color:#fff!important;
+ position:relative!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ gap:4px!important;
+ width:100%!important;
+ min-width:0!important;
+ height:60px!important;
+ min-height:60px!important;
+ margin:0!important;
+ padding:6px 2px 8px!important;
+ box-sizing:border-box!important;
+ border:0!important;
+ border-radius:0!important;
+ box-shadow:none!important;
+ background:transparent!important;
+ color:#fff!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button:not(:last-child)::before{
+ content:"";
+ position:absolute;
+ right:0;
+ top:17px;
+ bottom:17px;
+ width:1px;
+ background:rgba(255,255,255,.13);
 }
 #mainApp>header.brand-header>nav.home-shortcut-row>button>span{
- display:flex!important;align-items:center!important;justify-content:center!important;
- width:100%!important;flex:none!important;font-size:22px!important;line-height:1!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ height:24px!important;
+ flex:none!important;
+ font-size:21px!important;
+ line-height:1!important;
 }
 #mainApp>header.brand-header>nav.home-shortcut-row>button>b{
- display:block!important;max-width:100%!important;margin:0!important;
- color:#fff!important;font-size:11px!important;font-weight:700!important;
- line-height:1.15!important;text-align:center!important;white-space:nowrap!important;
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ margin:0!important;
+ color:#fff!important;
+ font-size:10.5px!important;
+ font-weight:700!important;
+ line-height:1.15!important;
+ text-align:center!important;
+ white-space:nowrap!important;
 }
 #mainApp>header.brand-header>nav.home-shortcut-row>button::after{
- content:"";position:absolute;left:18%;right:18%;bottom:0;height:3px;
- border-radius:4px 4px 0 0;background:transparent;
+ content:"";
+ position:absolute;
+ left:22%;
+ right:22%;
+ bottom:0;
+ height:3px;
+ border-radius:4px 4px 0 0;
+ background:transparent;
 }
 #mainApp>header.brand-header>nav.home-shortcut-row>button.active,
 #mainApp>header.brand-header>nav.home-shortcut-row>button[aria-current="page"]{
- background:rgba(255,255,255,.10)!important;
+ background:rgba(255,255,255,.09)!important;
 }
 #mainApp>header.brand-header>nav.home-shortcut-row>button.active::after,
 #mainApp>header.brand-header>nav.home-shortcut-row>button[aria-current="page"]::after{
@@ -13300,14 +13347,21 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 @media(max-width:800px){
  #mainApp>header.brand-header>nav.home-shortcut-row{
-  grid-template-columns:repeat(4,minmax(0,1fr))!important;
-  margin-top:8px!important;padding:0 2px!important;gap:0!important;
+  margin-top:8px!important;
  }
  #mainApp>header.brand-header>nav.home-shortcut-row>button{
-  height:54px!important;min-height:54px!important;gap:3px!important;padding:5px 1px 7px!important;
+  height:54px!important;
+  min-height:54px!important;
+  gap:3px!important;
+  padding:5px 1px 7px!important;
  }
- #mainApp>header.brand-header>nav.home-shortcut-row>button>span{font-size:19px!important}
- #mainApp>header.brand-header>nav.home-shortcut-row>button>b{font-size:clamp(8px,2.35vw,10px)!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button>span{
+  height:21px!important;
+  font-size:19px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>button>b{
+  font-size:clamp(8px,2.35vw,10px)!important;
+ }
 }
 </style>
 
