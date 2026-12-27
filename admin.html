@@ -2996,6 +2996,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
    <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
    <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
   </nav><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang Bersama</p><div id="homeDateInline" class="home-date-inline"><span class="home-date-icon" aria-hidden="true">▦</span><span class="home-date-copy"><strong class="home-date-day">Hari ini</strong><span class="home-date-text">Tanggal hari ini</span><span class="home-date-clock"><span>Waktu WITA</span><strong id="homeClockWita">--:--:--</strong></span></span></div></div></div>
+<div class="alnum-growth-cycle-layout" aria-label="Grafik pertumbuhan siswa dan siklus usaha ALNUM CENTER">
 <section class="home-info-card alnum-business-cycle" aria-label="Siklus Usaha ALNUM CENTER">
 <div class="alnum-cycle-heading"><div><span class="home-card-kicker">PEMANTAUAN OTOMATIS</span><h3>🔄 Siklus Usaha ALNUM CENTER</h3><p class="sub">Ringkasan dihitung otomatis dari data yang tercatat di seluruh unit ALNUM CENTER.</p></div><span id="alnumCycleUpdated" class="alnum-cycle-updated">Memperbarui data…</span></div>
 <div class="alnum-cycle-steps" id="alnumCycleSteps" aria-live="polite">
@@ -3008,6 +3009,11 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 </div>
 <div class="alnum-cycle-loop" id="alnumCycleAdvice">↻ Hasil pemantauan akan menjadi dasar evaluasi dan perbaikan berikutnya.</div>
 </section>
+<article class="home-info-card alnum-extra-card">
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN SISWA</span><h3>🎓 Pertumbuhan Siswa Baru ALNUM KIDS</h3><p>Jumlah siswa baru per bulan berdasarkan tanggal bergabung yang tercatat, enam bulan terakhir.</p></div></div>
+  <div id="alnumStudentGrowthChart" class="alnum-student-growth"><p class="alnum-chart-empty">Grafik siswa akan mengikuti tanggal pendaftaran yang tercatat.</p></div>
+ </article>
+</div>
 <section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-digital"><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-nutrition"><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></article></div></section>
 <section class="home-info-card alnum-trend-card" id="alnumTrendChart">
   <div class="alnum-trend-head"><div><span class="alnum-trend-kicker">ANALISIS PERKEMBANGAN</span><h3>📈 Grafik Peningkatan & Penurunan</h3><p class="sub">Perbandingan pemasukan dan pengeluaran berdasarkan transaksi yang memiliki tanggal.</p></div><span class="alnum-trend-period">6 bulan terakhir</span></div>
@@ -3018,10 +3024,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   <p class="alnum-trend-note">Grafik memakai tanggal pada catatan pembayaran dan pengeluaran. Bulan tanpa catatan ditampilkan nol; grafik bukan proyeksi atau laba bersih.</p>
 </section>
 <section class="alnum-extra-charts" id="alnumExtraCharts" aria-label="Grafik analisis ALNUM CENTER">
- <article class="home-info-card alnum-extra-card">
-  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN SISWA</span><h3>🎓 Pertumbuhan Siswa Baru ALNUM KIDS</h3><p>Jumlah siswa baru per bulan berdasarkan tanggal bergabung yang tercatat, enam bulan terakhir.</p></div></div>
-  <div id="alnumStudentGrowthChart" class="alnum-student-growth"><p class="alnum-chart-empty">Grafik siswa akan mengikuti tanggal pendaftaran yang tercatat.</p></div>
- </article>
+ 
  <article class="home-info-card alnum-extra-card" style="grid-column:1/-1">
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN USAHA</span><h3>📈 Pertumbuhan 3 Unit Usaha ALNUM</h3><p>Perkembangan jumlah pesanan dan transaksi ALNUM SHOP, ALNUM DIGITAL, dan ALNUM NUTRITION per bulan, enam bulan terakhir. Pertumbuhan siswa ALNUM KIDS ditampilkan pada grafik khusus di atas.</p></div></div>
   <div id="alnumFourUnitGrowth" class="alnum-four-unit-growth" aria-live="polite"><p class="alnum-chart-empty">Grafik tiga unit usaha akan mengikuti tanggal transaksi yang tercatat.</p></div>
@@ -15883,6 +15886,32 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
 @media(max-width:700px){
  html body #mainApp main#main section#dashboard.page.active>section.alnum-business-cycle{padding:12px!important}
  html body #mainApp main#main section#dashboard.page.active>section.alnum-business-cycle .alnum-cycle-details{grid-template-columns:1fr!important}
+}
+</style>
+
+<style id="alnum-growth-cycle-side-by-side-v294">
+/* Grafik pertumbuhan siswa dan siklus usaha berdampingan; rekap 4 unit tetap tepat di bawahnya. */
+html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout{
+ display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:14px!important;align-items:stretch!important;
+ width:100%!important;margin:16px 0 0!important;padding:0!important;box-sizing:border-box!important;
+}
+html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout>section.alnum-business-cycle,
+html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout>article.alnum-extra-card{
+ display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;float:none!important;clear:none!important;
+ width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;overflow:visible!important;
+ margin:0!important;padding:15px!important;box-sizing:border-box!important;align-self:stretch!important;
+}
+html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout .alnum-cycle-details{
+ display:grid!important;grid-template-columns:1fr!important;gap:9px!important;
+}
+html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout .alnum-cycle-detail{min-width:0!important;}
+html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout .alnum-student-growth svg{width:100%!important;height:auto!important;max-height:220px!important;}
+html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout+section.alnum-three-recap{margin-top:14px!important;}
+@media(max-width:700px){
+ html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout{grid-template-columns:minmax(0,1fr)!important;gap:12px!important;margin-top:12px!important;}
+ html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout>section.alnum-business-cycle,
+ html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout>article.alnum-extra-card{padding:12px!important;}
+ html body #mainApp main#main section#dashboard.page.active>.alnum-growth-cycle-layout .alnum-cycle-details{grid-template-columns:1fr!important;}
 }
 </style>
 </body>
