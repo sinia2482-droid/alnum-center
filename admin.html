@@ -6019,6 +6019,10 @@ function showAlnumAuthenticatedApp(session){
   .finally(()=>{
    try{if(typeof renderDashboard==='function')renderDashboard();}
    catch(renderError){console.warn('Render akhir Beranda ALNUM tertunda:',renderError);}
+   /* Render grafik mandiri setelah data perangkat/cloud siap. */
+   try{if(typeof renderAlnumTrendChart==='function')renderAlnumTrendChart();}catch(e){console.error('Grafik pemasukan ALNUM:',e);}
+   try{if(typeof renderAlnumStudentGrowthChart==='function')renderAlnumStudentGrowthChart();}catch(e){console.error('Grafik siswa ALNUM:',e);}
+   try{if(typeof renderAlnumExtraCharts==='function')renderAlnumExtraCharts();}catch(e){console.error('Grafik unit ALNUM:',e);}
    document.body.classList.add('alnum-authenticated');
    if(login)login.style.display='none';
    document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');
