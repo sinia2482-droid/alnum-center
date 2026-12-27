@@ -2842,6 +2842,10 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PENCAPAIAN USAHA</span><h3>🎯 Target Pemasukan Bulanan</h3><p>Grafik target akan aktif setelah pengelola menetapkan nominal target.</p></div></div>
   <div id="alnumTargetChart" class="alnum-target-empty"><label for="alnumMonthlyTargetInput">Tetapkan target pemasukan bulan ini (Rp)</label><div class="alnum-target-form"><input id="alnumMonthlyTargetInput" type="number" min="1" step="1000" inputmode="numeric" placeholder="Contoh: 3000000" aria-label="Target pemasukan bulanan dalam rupiah"><button type="button" class="btn primary small" onclick="saveAlnumMonthlyTarget()">Simpan Target</button></div><p class="alnum-target-help">Target disimpan pada data ALNUM CENTER dan dapat diubah kapan saja.</p><div id="alnumTargetProgress" aria-live="polite"></div></div>
  </article>
+ <article class="home-info-card alnum-extra-card">
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN SISWA</span><h3>🎓 Pertumbuhan Siswa ALNUM KIDS</h3><p>Jumlah siswa baru per bulan berdasarkan tanggal bergabung yang tercatat, enam bulan terakhir.</p></div></div>
+  <div id="alnumStudentGrowthChart" class="alnum-student-growth"></div>
+ </article>
 </section>
 <section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah tiga bagian untuk empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-digital"><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-nutrition"><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></article></div></section>
 <section class="home-info-card" id="alnumPublicShowcase" style="border:1px solid #cfe0fb;background:linear-gradient(135deg,#f4f8ff,#fff);padding:18px;border-radius:16px;margin:16px 0">
@@ -3141,7 +3145,7 @@ function studentFields(s={}){const religions=['Islam','Kristen','Katolik','Hindu
 {name:'birthplace',label:'Tempat Lahir',value:s.birthplace||''},{name:'birthdate',label:'Tanggal Lahir',type:'date',value:s.birthdate||''},
 {name:'address',label:'Alamat Lengkap',type:'textarea',value:s.address||''},{name:'school',label:'Asal Sekolah / Kelas',value:s.school||''},
 {name:'photoFile',label:'Unggah Foto Siswa (opsional)',type:'file'},
-{name:'schedule',label:'Jadwal Belajar',value:s.schedule||''},{name:'registrationFee',label:'Biaya Pendaftaran (Rp)',type:'number',min:0,value:s.registrationFee??''},
+{name:'joinDate',label:'Tanggal Bergabung',type:'date',value:s.joinDate||s.createdAt?.slice(0,10)||(!s.id?today():'')},{name:'schedule',label:'Jadwal Belajar',value:s.schedule||''},{name:'registrationFee',label:'Biaya Pendaftaran (Rp)',type:'number',min:0,value:s.registrationFee??''},
 {name:'monthlyFee',label:'Iuran Bulanan (Rp)',type:'number',min:0,value:s.monthlyFee??''},
 {name:'status',label:'Status Siswa',type:'select',value:s.status||'Aktif',options:['Aktif','Menunggu Konfirmasi','Nonaktif']}];}
 function addStudent(){modal('Pendaftaran / Tambah Siswa',studentFields(),d=>DB.students.push({id:id(),...d,registrationFee:+d.registrationFee||0,monthlyFee:+d.monthlyFee||0}));}
@@ -4017,7 +4021,33 @@ function renderAlnumTrendChart(){
  root.innerHTML='<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik pemasukan empat unit ALNUM CENTER dan pengeluaran selama enam bulan terakhir">'+grid+lines+months.map((m,i)=>'<text x="'+x(i)+'" y="500" text-anchor="middle" font-size="15" font-weight="750" fill="#304b69">'+m.label+'</text>').join('')+'</svg>'+(hasData?'':'<p class="alnum-trend-note" style="text-align:center;margin:0 8px 8px">Belum ada transaksi bertanggal dalam enam bulan terakhir. Catat tanggal pembayaran atau pengeluaran agar grafik terisi.</p>');
  const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=chartSeries.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('');
  if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'<span style="color:#bd583b">Pengeluaran: '+fmt(m.expense)+'</span></div>').join('');
+ renderAlnumStudentGrowthChart();
  renderAlnumExtraCharts();
+}
+function renderAlnumStudentGrowthChart(){
+ const root=document.getElementById('alnumStudentGrowthChart');
+ if(!root||typeof DB==='undefined')return;
+ const students=Array.isArray(DB.students)?DB.students:[];
+ const now=new Date(),months=[];
+ for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short'}).format(d),count:0});}
+ const byKey=new Map(months.map(m=>[m.key,m]));
+ let dated=0,undated=0;
+ students.forEach(student=>{
+  const raw=student&&(student.joinDate||student.registrationDate||student.registeredAt||student.createdAt||student.created_at||student.startDate||student.tanggalMasuk);
+  if(!raw){undated++;return;}
+  const date=new Date(raw);
+  if(Number.isNaN(date.getTime())){undated++;return;}
+  dated++;
+  const key=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');
+  const month=byKey.get(key);if(month)month.count++;
+ });
+ const max=Math.max(1,...months.map(m=>m.count));
+ const bars=months.map((m,i)=>{
+  const h=Math.max(m.count?8:2,m.count/max*112),x=34+i*68,y=132-h;
+  return '<rect x="'+x+'" y="'+y+'" width="38" height="'+h+'" rx="6" fill="#2676d2"><title>'+m.label+': '+m.count+' siswa baru</title></rect><text x="'+(x+19)+'" y="'+(y-7)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#24466f">'+m.count+'</text><text x="'+(x+19)+'" y="153" text-anchor="middle" font-size="10" fill="#64748b">'+m.label+'</text>';
+ }).join('');
+ const total=months.reduce((n,m)=>n+m.count,0);
+ root.innerHTML='<div class="alnum-student-growth-summary"><b>'+total+'</b><span>siswa baru · 6 bulan terakhir</span></div><svg viewBox="0 0 450 166" role="img" aria-label="Grafik jumlah siswa baru per bulan selama enam bulan terakhir" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="132" x2="435" y2="132" stroke="#dce7f4" stroke-width="1.5"/>'+bars+'</svg><p class="alnum-student-growth-note">'+(undated?undated+' data siswa belum memiliki tanggal bergabung sehingga belum masuk grafik. ':'')+'Data dihitung dari tanggal bergabung pada biodata siswa. Total siswa saat ini: '+students.length+'.</p>';
 }
 function renderAlnumExtraCharts(){
  const mix=document.getElementById('alnumUnitMix'),ordersRoot=document.getElementById('alnumOrderStatus');
@@ -14547,6 +14577,7 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-loop{display:block!important;visibility:visible!important;margin-top:10px!important}
 @media(max-width:700px){#mainApp #dashboard>.home-info-card.alnum-business-cycle{padding:12px!important}#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-heading h3{font-size:16px!important}#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details{grid-template-columns:1fr!important}}
 </style>
+<style id="alnum-student-growth-chart-20261227">#mainApp #dashboard .alnum-student-growth{padding:8px 2px 2px}#mainApp #dashboard .alnum-student-growth-summary{display:flex;align-items:baseline;gap:8px;margin:3px 0 2px;color:#52677f;font-size:11px}#mainApp #dashboard .alnum-student-growth-summary b{font-size:23px;color:#17458f}#mainApp #dashboard .alnum-student-growth svg{display:block;width:100%;height:170px;max-height:170px}#mainApp #dashboard .alnum-student-growth-note{margin:5px 0 0;color:#64748b;font-size:10px;line-height:1.5}@media(max-width:700px){#mainApp #dashboard .alnum-student-growth svg{height:155px;max-height:155px}}</style>
 <style id="alnum-professional-extra-charts-20261227">
 #mainApp #dashboard .alnum-extra-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 18px}
 #mainApp #dashboard .alnum-extra-card{min-width:0;margin:0;padding:16px!important;border:1px solid #dce6f2!important;border-radius:15px!important;background:linear-gradient(155deg,#fff,#f8fbff)!important;box-shadow:0 3px 13px rgba(25,55,95,.06)!important}
