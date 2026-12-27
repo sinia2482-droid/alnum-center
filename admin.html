@@ -14319,5 +14319,19 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<!-- ALNUM_FORCE_DISTINCT_UNIT_CARDS_V354 -->
+<style id="alnum-force-distinct-unit-cards-v354">
+/* Paksa empat unit tampil sebagai empat kartu terpisah, bukan satu panel gabungan. */
+#mainApp section.alnum-three-recap{display:block!important;}
+#mainApp section.alnum-three-recap>.alnum-three-recap-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;width:100%!important;align-items:stretch!important;background:transparent!important;}
+#mainApp section.alnum-three-recap>.alnum-three-recap-grid>.alnum-recap-card{display:flex!important;flex-direction:column!important;justify-content:flex-start!important;min-width:0!important;width:auto!important;margin:0!important;padding:14px!important;box-sizing:border-box!important;background:#fff!important;border:1px solid #d7e2f0!important;border-radius:14px!important;box-shadow:0 3px 12px rgba(25,55,95,.09)!important;}
+#mainApp section.alnum-three-recap>.alnum-three-recap-grid>.alnum-recap-kids{border-top:4px solid #2563eb!important;}
+#mainApp section.alnum-three-recap>.alnum-three-recap-grid>.alnum-recap-shop{border-top:4px solid #8b5cf6!important;}
+#mainApp section.alnum-three-recap>.alnum-three-recap-grid>.alnum-recap-digital{border-top:4px solid #0ea5e9!important;}
+#mainApp section.alnum-three-recap>.alnum-three-recap-grid>.alnum-recap-nutrition{border-top:4px solid #65a30d!important;}
+@media(max-width:900px){#mainApp section.alnum-three-recap>.alnum-three-recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;}}
+@media(max-width:520px){#mainApp section.alnum-three-recap>.alnum-three-recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;}#mainApp section.alnum-three-recap>.alnum-three-recap-grid>.alnum-recap-card{padding:10px!important;}}
+</style>
 </body>
 </html>
