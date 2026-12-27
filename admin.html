@@ -4454,9 +4454,9 @@ function renderAlnumExtraCharts(){
   for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short'}).format(d)});}
   const dateOf=x=>{const raw=x&&(x.joinDate||x.registrationDate||x.registeredAt||x.enrollmentDate||x.registration_date||x.tanggalPendaftaran||x.tanggal_daftar||x.createdAt||x.created_at||x.startDate||x.date||x.tanggal||x.orderDate||x.transactionDate||x.tanggalMasuk);if(!raw)return '';if(typeof raw==='string'&&/^\d{2}\/\d{2}\/\d{4}$/.test(raw)){const p=raw.split('/');return p[2]+'-'+p[1].padStart(2,'0');}const d=new Date(raw);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
   const rows=[
-   {name:'SHOP · pesanan',color:'#f59e0b',data:safeRows(DB.shopOrders)},
-   {name:'DIGITAL · transaksi',color:'#0ea5e9',data:safeRows(DB.digitalPartnerTransactions).length?safeRows(DB.digitalPartnerTransactions):safeRows(DB.serviceOrders)},
-   {name:'NUTRITION · pesanan',color:'#22c55e',data:safeRows(DB.nutritionOrders)}
+   {name:'2. ALNUM SHOP · pesanan',color:'#f59e0b',data:safeRows(DB.shopOrders)},
+   {name:'3. ALNUM DIGITAL · transaksi',color:'#0ea5e9',data:safeRows(DB.digitalPartnerTransactions).length?safeRows(DB.digitalPartnerTransactions):safeRows(DB.serviceOrders)},
+   {name:'4. ALNUM NUTRITION · pesanan',color:'#22c55e',data:safeRows(DB.nutritionOrders)}
   ];
   const values=rows.map(unit=>({...unit,counts:months.map(m=>unit.data.filter(x=>dateOf(x)===m.key).length)}));
   const max=Math.max(1,...values.flatMap(v=>v.counts));
