@@ -4148,6 +4148,27 @@ function renderSocialFeed(){
  const dateInline=document.getElementById('homeDateInline');if(dateInline)dateInline.querySelector('.home-date-text')&&(dateInline.querySelector('.home-date-text').textContent=dateText);
 }
 window.renderSocialFeed=renderSocialFeed;
+function alnumHomeReceivedAmount(table,row){
+ const x=row||{};
+ if(table==='shopOrders'||table==='nutritionOrders'){
+  const partner=table==='shopOrders'?!!x.partnerStoreId:!!x.partnerId;
+  return Math.max(0,partner?(x.status==='Selesai'&&x.paymentStatus==='Lunas'?(Number(x.commissionAmount)||0):0):(Number(x.paidAmount)||0));
+ }
+ if(table==='serviceOrders')return Math.max(0,Number(x.paidAmount??x.amount)||0);
+ if(table==='digitalPartnerTransactions')return String(x.status||'').trim().toLowerCase()==='berhasil'?Math.max(0,Number(x.alnumCommission)||0):0;
+ return Math.max(0,Number(x.amount)||0);
+}
+function alnumHomeIncomeTotals(){
+ const rows=k=>Array.isArray(DB[k])?DB[k]:[];
+ const sum=(arr,table)=>arr.reduce((n,x)=>n+alnumHomeReceivedAmount(table,x),0);
+ return {
+  kids:sum(rows('payments'),'payments'),
+  shop:sum(rows('shopOrders'),'shopOrders'),
+  digital:sum(rows('serviceOrders'),'serviceOrders')+sum(rows('digitalPartnerTransactions'),'digitalPartnerTransactions'),
+  nutrition:sum(rows('nutritionOrders'),'nutritionOrders'),
+  expense:rows('expenses').reduce((n,x)=>n+Math.max(0,Number(x&&x.amount)||0),0)
+ };
+}
 function renderAlnumBusinessCycle(counts){
   const root=document.getElementById('alnumCycleSteps');if(!root)return;
   const list=v=>Array.isArray(v)?v:[];
@@ -4159,8 +4180,8 @@ function renderAlnumBusinessCycle(counts){
   const shopCommission=shop.reduce((a,x)=>a+(+x.commissionAmount||0),0),nutritionCommission=nutrition.reduce((a,x)=>a+(+x.commissionAmount||0),0);
   const digitalCommission=digitalTransactions.filter(x=>String(x.status||'').trim().toLowerCase()==='berhasil').reduce((a,x)=>a+(+x.alnumCommission||0),0);
   // Siklus menampilkan total empat unit yang sama dengan komposisi kontribusi; transaksi lama tetap dilaporkan di menu Keuangan.
-  const income=payments.reduce((a,x)=>a+(+x.amount||0),0)+alnumNetOrderIncome('shopOrders',shop)+service.reduce((a,x)=>a+Math.max(0,Number(x&&(x.paidAmount??x.amount))||0),0)+digitalCommission+alnumNetOrderIncome('nutritionOrders',nutrition);
-  const expense=expenses.reduce((a,x)=>a+(+x.amount||0),0),balance=income-expense;
+  const incomeTotals=alnumHomeIncomeTotals(),income=incomeTotals.kids+incomeTotals.shop+incomeTotals.digital+incomeTotals.nutrition;
+  const expense=incomeTotals.expense,balance=income-expense;
   const newRequests=Object.values(counts||{}).reduce((a,n)=>a+(+n||0),0),fmt=n=>money(n);
   const steps=[
     {title:'Perencanaan',detail:'Menetapkan target, kebutuhan siswa, program belajar, produk, layanan, dan rencana kerja empat unit ALNUM CENTER.',metric:students.length+' siswa dan '+products.length+' produk tercatat sebagai data dasar'},
@@ -4271,13 +4292,10 @@ function renderHomeOverview(counts){
   setText('sumShopCount',shopOrders.length+' pesanan');
   setText('sumDigitalCount',serviceOrders.length+' pesanan');
   setText('sumNutritionCount',nutritionOrders.length+' pesanan');
-  try{
-    const kidsIncome=payments.reduce((a,x)=>a+(Number(x.amount)||0),0);
-    setText('sumKidsIncome','Pemasukan '+money(kidsIncome));
-  }catch(e){console.warn('Rekap pemasukan KIDS tertunda:',e);}
-  try{setText('sumShopIncome','Pemasukan '+money(alnumNetOrderIncome('shopOrders',shopOrders)));}catch(e){console.warn('Rekap pemasukan SHOP tertunda:',e);}
-  try{setText('sumDigitalIncome','Pemasukan '+money(serviceOrders.reduce((a,x)=>a+(Number(x.paidAmount)||0),0)));}catch(e){console.warn('Rekap pemasukan DIGITAL tertunda:',e);}
-  try{setText('sumNutritionIncome','Pemasukan '+money(alnumNetOrderIncome('nutritionOrders',nutritionOrders)));}catch(e){console.warn('Rekap pemasukan NUTRITION tertunda:',e);}
+  try{const totals=alnumHomeIncomeTotals();setText('sumKidsIncome','Pemasukan '+money(totals.kids));}catch(e){console.warn('Rekap pemasukan KIDS tertunda:',e);}
+  try{const totals=alnumHomeIncomeTotals();setText('sumShopIncome','Pemasukan '+money(totals.shop));}catch(e){console.warn('Rekap pemasukan SHOP tertunda:',e);}
+  try{const totals=alnumHomeIncomeTotals();setText('sumDigitalIncome','Pemasukan '+money(totals.digital));}catch(e){console.warn('Rekap pemasukan DIGITAL tertunda:',e);}
+  try{const totals=alnumHomeIncomeTotals();setText('sumNutritionIncome','Pemasukan '+money(totals.nutrition));}catch(e){throw e;}
   const activeStudents=students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
   try{if(typeof renderAlnumBusinessCycle==='function')renderAlnumBusinessCycle(counts);}catch(e){console.warn('Panel siklus ALNUM tertunda:',e);}
   try{if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();}catch(e){console.warn('Panel kurikulum ALNUM tertunda:',e);}
@@ -4321,25 +4339,24 @@ function renderAlnumTrendChart(){
   return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
  };
  const rows=(arr)=>Array.isArray(arr)?arr:[];
- const add=(arr,fields,target)=>{rows(arr).forEach(x=>{
-  const rawDate=x.date||x.tanggal||x.paymentDate||x.paidAt||x.createdAt||x.created_at||x.updatedAt;
+ const add=(arr,target,table)=>{rows(arr).forEach(x=>{
+  const rawDate=x.date||x.tanggal||x.paymentDate||x.paidAt||x.transactionDate||x.orderDate||x.createdAt||x.created_at||x.updatedAt;
   const m=byKey.get(keyOf(rawDate));if(!m)return;
-  let value=0;for(const field of fields){if(x[field]!==undefined&&x[field]!==null&&x[field]!==''){value=Number(x[field])||0;break;}}
-  m[target]+=Math.max(0,value);
+  m[target]+=alnumHomeReceivedAmount(table,x);
  });};
- add(DB.payments,['amount','jumlah'],'kids');
- add(DB.shopOrders,['commissionAmount'],'shop');
- add(DB.serviceOrders,['paidAmount','amount'],'digital');
- rows(DB.digitalPartnerTransactions).filter(x=>String(x.status||'').trim().toLowerCase()==='berhasil').forEach(x=>{const rawDate=x.date||x.tanggal||x.transactionDate||x.createdAt||x.created_at||x.updatedAt;const m=byKey.get(keyOf(rawDate));if(m)m.digital+=Math.max(0,Number(x.alnumCommission)||0);});
- add(DB.nutritionOrders,['commissionAmount'],'nutrition');
- add(DB.expenses,['amount','jumlah'],'expense');
+ add(DB.payments,'kids','payments');
+ add(DB.shopOrders,'shop','shopOrders');
+ add(DB.serviceOrders,'digital','serviceOrders');
+ add(DB.digitalPartnerTransactions,'digital','digitalPartnerTransactions');
+ add(DB.nutritionOrders,'nutrition','nutritionOrders');
+ add(DB.expenses,'expense','expenses');
  const units=[{key:'kids',label:'ALNUM Kids',color:'#659bd0'},{key:'digital',label:'ALNUM Digital',color:'#70b58e'},{key:'shop',label:'ALNUM Shop',color:'#d9ad62'},{key:'nutrition',label:'ALNUM Nutrition',color:'#9b88c8'}];
   const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#d28b7a'}];
  const totals=Object.fromEntries(units.map(u=>[u.key,months.reduce((a,m)=>a+m[u.key],0)]));
  const totalIn=Object.values(totals).reduce((a,n)=>a+n,0),totalOut=months.reduce((a,m)=>a+m.expense,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
  const compact=n=>{if(n>=1000000000)return 'Rp'+(n/1000000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' M';if(n>=1000000)return 'Rp'+(n/1000000).toLocaleString('id-ID',{maximumFractionDigits:1})+' jt';if(n>=1000)return 'Rp'+(n/1000).toLocaleString('id-ID',{maximumFractionDigits:0})+' rb';return 'Rp'+Math.round(n).toLocaleString('id-ID');};
- summary.innerHTML=units.map(u=>'<div class="alnum-trend-stat" style="border-top:4px solid '+u.color+'"><b>'+u.label+'</b><strong>'+fmt(totals[u.key])+'</strong><small>'+(u.key==='shop'||u.key==='nutrition'?'Komisi ALNUM · 6 bulan':'Pemasukan tercatat · 6 bulan')+'</small></div>').join('')+'<div class="alnum-trend-stat expense"><b>Total pengeluaran</b><strong>'+fmt(totalOut)+'</strong><small>Seluruh unit · 6 bulan</small></div>';
+ summary.innerHTML=units.map(u=>'<div class="alnum-trend-stat" style="border-top:4px solid '+u.color+'"><b>'+u.label+'</b><strong>'+fmt(totals[u.key])+'</strong><small>'+'Pemasukan tercatat · 6 bulan'+'</small></div>').join('')+'<div class="alnum-trend-stat expense"><b>Total pengeluaran</b><strong>'+fmt(totalOut)+'</strong><small>Seluruh unit · 6 bulan</small></div>';
  const max=Math.max(1,...months.flatMap(m=>chartSeries.map(u=>m[u.key])));
  const x=i=>166+i*145,y=v=>455-(v/max)*360;
  const ticks=[0,.25,.5,.75,1];
@@ -4408,13 +4425,12 @@ function renderAlnumExtraCharts(){
  }
  const mix=document.getElementById('alnumUnitMix'),ordersRoot=document.getElementById('alnumOrderStatus');
  if(!mix)return;
- const sum=(a,field)=>safeRows(a).reduce((n,x)=>n+Math.max(0,Number(x&&x[field])||0),0);
- const netOrderIncome=(table,arr)=>safeRows(arr).reduce((n,x)=>{const partner=table==='shopOrders'?!!x.partnerStoreId:table==='nutritionOrders'?!!x.partnerId:false;const amount=partner?(x.status==='Selesai'&&x.paymentStatus==='Lunas'?(Number(x.commissionAmount)||0):0):(Number(x.paidAmount)||0);return n+Math.max(0,amount);},0);
+ const totals=alnumHomeIncomeTotals();
  const values=[
-  {name:'ALNUM KIDS',value:sum(DB.payments,'amount'),color:'#78a8d8'},
-  {name:'ALNUM SHOP',value:netOrderIncome('shopOrders',DB.shopOrders),color:'#d9b36e'}, 
-  {name:'ALNUM DIGITAL',value:safeRows(DB.serviceOrders).reduce((n,x)=>n+Math.max(0,Number(x&&(x.paidAmount??x.amount))||0),0),color:'#78b6a0'},
-  {name:'ALNUM NUTRITION',value:netOrderIncome('nutritionOrders',DB.nutritionOrders),color:'#a394ca'}
+  {name:'ALNUM KIDS',value:totals.kids,color:'#78a8d8'},
+  {name:'ALNUM SHOP',value:totals.shop,color:'#d9b36e'},
+  {name:'ALNUM DIGITAL',value:totals.digital,color:'#78b6a0'},
+  {name:'ALNUM NUTRITION',value:totals.nutrition,color:'#a394ca'}
  ];
  const total=values.reduce((n,x)=>n+x.value,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
