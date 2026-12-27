@@ -12183,5 +12183,107 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
  #mainApp>.layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;max-width:220px!important}
 }
 </style>
+
+<style id="alnum-right-panel-polish-v253">
+/* V253: panel kanan dirapikan; isi, data, dan aksi tetap dipertahankan. */
+#mainApp>.layout>#alnumRightbar{
+ box-sizing:border-box!important;min-width:0!important;width:100%!important;
+ display:flex!important;flex-direction:column!important;gap:14px!important;
+ padding:0!important;background:transparent!important;
+}
+#mainApp #alnumRightbar .right-card{
+ box-sizing:border-box!important;width:100%!important;min-width:0!important;
+ margin:0!important;padding:17px!important;border:1px solid #d9e5f3!important;
+ border-radius:16px!important;background:linear-gradient(180deg,#fff 0%,#f8fbff 100%)!important;
+ box-shadow:0 5px 16px rgba(19,55,99,.08)!important;overflow:hidden!important;
+}
+#mainApp #alnumRightbar .right-card h3{
+ display:flex!important;align-items:center!important;gap:8px!important;
+ margin:0 0 10px!important;padding:0 0 10px!important;
+ border-bottom:2px solid #e4edf8!important;color:#123d73!important;
+ font-size:15px!important;font-weight:800!important;line-height:1.35!important;
+}
+#mainApp #alnumRightbar .right-lead{
+ margin:0 0 11px!important;color:#526781!important;
+ font-size:12px!important;line-height:1.55!important;
+}
+#mainApp #alnumRightbar .right-schedule,
+#mainApp #alnumRightbar .right-action{
+ box-sizing:border-box!important;margin:8px 0 0!important;padding:10px 11px!important;
+ border:1px solid #e1eaf5!important;border-left:4px solid #1671d9!important;
+ border-radius:10px!important;background:#f2f7ff!important;
+ color:#203b5d!important;font-size:12px!important;line-height:1.5!important;
+}
+#mainApp #alnumRightbar .right-schedule span,
+#mainApp #alnumRightbar .right-action span{
+ display:block!important;margin-bottom:3px!important;color:#0756b5!important;
+ font-size:11px!important;font-weight:800!important;letter-spacing:.2px!important;
+}
+#mainApp #alnumRightbar .right-schedule b,
+#mainApp #alnumRightbar .right-action b{display:block!important;font-weight:700!important}
+#mainApp #alnumRightbar .right-card-promotions select,
+#mainApp #alnumRightbar .right-card-promotions textarea{
+ box-sizing:border-box!important;width:100%!important;max-width:100%!important;
+ margin:5px 0 9px!important;padding:10px 11px!important;
+ border:1px solid #cbd9eb!important;border-radius:10px!important;
+ background:#fff!important;color:#20344f!important;font:inherit!important;
+ font-size:12px!important;line-height:1.5!important;
+}
+#mainApp #alnumRightbar .right-card-promotions textarea{min-height:112px!important;resize:vertical!important}
+#mainApp #alnumRightbar .right-card-promotions button,
+#mainApp #alnumRightbar .right-card-promotions .alnum-media-picker{
+ box-sizing:border-box!important;max-width:100%!important;min-height:39px!important;
+ margin:5px 0!important;padding:9px 10px!important;border-radius:10px!important;
+ font-size:12px!important;line-height:1.35!important;white-space:normal!important;
+}
+#mainApp #alnumRightbar .right-card-promotions>.btn{display:block!important;width:100%!important}
+#mainApp #alnumRightbar .right-card-promotions .alnum-media-picker{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:100%!important;border:1px dashed #8eafd7!important;
+ background:#edf5ff!important;color:#174c87!important;text-align:center!important;
+ font-weight:700!important;cursor:pointer!important;
+}
+#mainApp #alnumRightbar .right-card-promotions .alnum-promo-actions{
+ display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;
+ gap:6px!important;margin:9px 0!important;
+}
+#mainApp #alnumRightbar .right-card-promotions .alnum-promo-actions button{
+ min-width:0!important;width:100%!important;margin:0!important;padding:8px 3px!important;
+ font-size:10px!important;
+}
+#mainApp #alnumRightbar .right-card-promotions>small{
+ display:block!important;margin:8px 0!important;color:#60738c!important;
+ font-size:10px!important;line-height:1.5!important;
+}
+#mainApp #alnumRightbar .alnum-promo-media-preview,
+#mainApp #alnumRightbar .alnum-activity-gallery-picker,
+#mainApp #alnumRightbar .alnum-promo-draft-list{
+ box-sizing:border-box!important;max-width:100%!important;margin:8px 0!important;
+ padding:9px!important;border:1px solid #e1eaf5!important;
+ border-radius:10px!important;background:#f7faff!important;overflow:hidden!important;
+}
+#mainApp #alnumRightbar .alnum-promo-media-preview img,
+#mainApp #alnumRightbar .alnum-promo-media-preview video{
+ display:block!important;width:100%!important;max-width:100%!important;
+ height:auto!important;max-height:220px!important;object-fit:contain!important;
+ border-radius:8px!important;
+}
+#mainApp #alnumRightbar .alnum-gallery-choice{
+ display:flex!important;align-items:center!important;gap:9px!important;
+ width:100%!important;text-align:left!important;
+}
+#mainApp #alnumRightbar .alnum-gallery-choice img{
+ width:58px!important;height:58px!important;flex:0 0 58px!important;
+ object-fit:cover!important;border-radius:8px!important;
+}
+@media(min-width:801px){
+ #mainApp>.layout>#alnumRightbar{position:sticky!important;top:105px!important;align-self:start!important;max-height:calc(100vh - 120px)!important;overflow-y:auto!important;overscroll-behavior:contain!important;padding:0 3px 8px 0!important}
+}
+@media(max-width:800px){
+ #mainApp #alnumRightbar{gap:11px!important;padding:12px!important}
+ #mainApp #alnumRightbar .right-card{padding:14px!important}
+ #mainApp #alnumRightbar .right-card h3{font-size:14px!important}
+}
+</style>
 </body>
 </html>
