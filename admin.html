@@ -1,5 +1,28 @@
 <!doctype html>
-<html lang="id" class="alnum-auth-booting"><head>
+<html lang="id" class="alnum-auth-booting"><head><script id="alnum-activity-early-priority-20261227">
+/* Pengendali Aktivitas dipasang paling awal agar tidak kalah oleh listener lama. */
+(function(){
+ if(window.__alnumActivityEarlyPriority)return;
+ window.__alnumActivityEarlyPriority=true;
+ window.addEventListener('click',function(event){
+  var target=event.target;
+  var button=target&&target.closest?target.closest('#mainApp .home-shortcut-row button[data-alnum-action="activities"]'):null;
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+  var kids=document.getElementById('kids');
+  if(typeof window.showPage==='function')window.showPage('kids');
+  else if(kids){document.querySelectorAll('#mainApp .page').forEach(function(p){p.classList.toggle('active',p.id==='kids');});}
+  window.setTimeout(function(){
+   var feed=document.getElementById('socialFeed');
+   if(typeof window.renderSocialFeed==='function'){try{window.renderSocialFeed();}catch(error){console.error('ALNUM Aktivitas:',error);}}
+   if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});
+  },300);
+ },true);
+})();
+</script>
+
 <meta name="robots" content="noindex,nofollow">
 <meta name="google-site-verification" content="CwJhyiu7gjyCtfAhMEeK-oDF88tdjxAF1B8-nAQlKP4" /><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ALNUM CENTER V72 · BELAJAR • BERKEMBANG • BERSAMA</title>
 <style>
