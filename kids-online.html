@@ -202,13 +202,33 @@ body>main>.panel,body>main>.hero{width:100%;box-sizing:border-box}
 <section class="panel"><h2>Informasi Layanan</h2><p class="muted">Jadwal, ketersediaan tutor, biaya, metode belajar, dan cakupan layanan akan dikonfirmasi oleh admin. Kelas tatap muka ALNUM CENTER tetap mengikuti jadwal yang berlaku.</p><p><b>WhatsApp Admin:</b> 085242684224</p></section>
 </main>
 <footer>© 2025 ALNUM CENTER · Belajar • Berkembang • Bersama</footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 const ADMIN='6285242684224';
 function switchForm(which){const student=which==='student';document.getElementById('studentForm').classList.toggle('hidden',!student);document.getElementById('tutorForm').classList.toggle('hidden',student);document.getElementById('studentTab').classList.toggle('active',student);document.getElementById('tutorTab').classList.toggle('active',!student);}
 if(new URLSearchParams(location.search).get('type')==='tutor'){switchForm('tutor');}
 function sendForm(form,title){if(!form.reportValidity())return;const data=new FormData(form);const lines=[title,'ALNUM KIDS'];for(const [k,v] of data.entries()){if(String(v).trim())lines.push(k+': '+String(v).trim());}const url='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(lines.join('\n'));window.open(url,'_blank','noopener');}
 document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();sendForm(e.currentTarget,'MINAT PENDAFTARAN SISWA');});
-document.getElementById('tutorForm').addEventListener('submit',e=>{e.preventDefault();sendForm(e.currentTarget,'MINAT PENDAFTARAN CALON TUTOR');});
+document.getElementById('tutorForm').addEventListener('submit',async function(e){
+ e.preventDefault();
+ const form=this,fd=new FormData(form),v=k=>String(fd.get(k)||'').trim();
+ const btn=form.querySelector('button[type="submit"]');
+ const details={subject:v('subject'),mode:v('mode'),experience:v('experience'),schedule:v('schedule'),province:v('province'),city:v('city')};
+ const row={unit:'kids',business_name:'Calon Tutor ALNUM KIDS - '+v('name'),owner_name:v('name'),whatsapp:v('phone'),region:[v('province'),v('city')].filter(Boolean).join(', '),category:'Tutor ALNUM KIDS',details};
+ btn.disabled=true;btn.textContent='Mengirim pendaftaran…';
+ try{
+  const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
+  const {error}=await client.from('alnum_partner_applications').insert(row);
+  if(error)throw error;
+  alert('Minat calon tutor berhasil dikirim dan menunggu verifikasi ALNUM CENTER.');
+  form.reset();btn.textContent='PENDAFTARAN TERKIRIM';
+ }catch(err){
+  const lines=['MINAT PENDAFTARAN CALON TUTOR','ALNUM KIDS',...Object.entries({...row.details,nama:row.owner_name,whatsapp:row.whatsapp,wilayah:row.region}).map(([k,val])=>k+': '+val)];
+  btn.disabled=false;btn.textContent='LANJUTKAN VIA WHATSAPP';
+  btn.onclick=ev=>{ev.preventDefault();window.location.href='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(lines.join('\\n'));};
+  alert('Pencatatan online belum tersedia. Tekan kembali tombol untuk meneruskan pendaftaran melalui WhatsApp admin.');
+ }
+});
 </script>
 
 <style id="alnum-kids-whatsapp-cta-style">
