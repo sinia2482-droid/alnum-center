@@ -12906,5 +12906,50 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<style id="alnum-header-nav-inside-v311">
+/* Susun header bertingkat: identitas di atas, empat navigasi benar-benar di dalam bidang header. */
+#mainApp>header.brand-header{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:0!important;position:relative!important;
+ min-height:0!important;height:auto!important;padding:14px 22px 16px!important;
+ overflow:visible!important;
+}
+#mainApp>header.brand-header>.brand-top-row{
+ display:flex!important;align-items:center!important;gap:14px!important;
+ width:100%!important;min-width:0!important;padding-right:112px!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row{
+ position:relative!important;inset:auto!important;display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:9px!important;
+ width:min(760px,100%)!important;margin:13px 0 0!important;padding:0!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ min-width:0!important;min-height:42px!important;height:auto!important;
+ border:1px solid #ffffff45!important;border-radius:10px!important;
+ background:#ffffff16!important;color:#fff!important;
+ box-shadow:none!important;padding:8px 10px!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button:hover,
+#mainApp>header.brand-header>.home-shortcut-row>button:focus-visible{
+ background:#ffffff2b!important;border-color:#ffffff90!important;
+}
+#mainApp>header.brand-header>.manager-panel-row{
+ position:absolute!important;top:16px!important;right:22px!important;
+ display:flex!important;align-items:center!important;justify-content:flex-end!important;
+ margin:0!important;z-index:2!important;
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header{padding:10px 12px 12px!important;gap:0!important}
+ #mainApp>header.brand-header>.brand-top-row{gap:8px!important;padding-right:0!important}
+ #mainApp>header.brand-header>.manager-panel-row{top:10px!important;right:12px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{
+  width:100%!important;gap:5px!important;margin-top:10px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{
+  min-height:39px!important;padding:5px 3px!important;
+ }
+}
+</style>
 </body>
 </html>
