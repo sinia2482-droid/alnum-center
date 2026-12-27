@@ -6476,7 +6476,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=289',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=290',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -15810,7 +15810,11 @@ html body #loginScreen:before,html body #loginScreen:after{display:none!importan
  font-size:11px!important;line-height:1.45!important;font-weight:750!important;
 }
 /* Rekap empat unit di bagian bawah mengulang kartu yang sudah tampil di siklus; sembunyikan hanya panel duplikat. */
-#mainApp #dashboard>.alnum-three-recap{display:none!important}
+/* V290: tampilkan kembali rekap jumlah empat unit di bawah analisis. */
+#mainApp #dashboard>.alnum-three-recap{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important;margin:16px 0!important}
+#mainApp #dashboard>.alnum-three-recap-grid{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important}
+@media(max-width:700px){#mainApp #dashboard>.alnum-three-recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}}
+
 #mainApp #dashboard>.alnum-trend-card,
 #mainApp #dashboard>.alnum-extra-charts>.alnum-extra-card,
 #mainApp #dashboard>.alnum-target-panel{
