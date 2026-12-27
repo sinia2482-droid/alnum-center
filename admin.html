@@ -4077,8 +4077,8 @@ function renderHomeOverview(counts){
   const activeStudents=DB.students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
   const kidsIncome=DB.payments.reduce((a,x)=>a+(+x.amount||0),0);
   const digitalIncome=DB.serviceOrders.reduce((a,x)=>a+(+x.paidAmount||0),0);
-  const shopIncome=DB.shopOrders.reduce((a,x)=>a+(+x.paidAmount||0),0);
-  const nutritionIncome=DB.nutritionOrders.reduce((a,x)=>a+(+x.paidAmount||0),0);
+  const shopIncome=alnumNetOrderIncome('shopOrders',DB.shopOrders);
+  const nutritionIncome=alnumNetOrderIncome('nutritionOrders',DB.nutritionOrders);
   setText('sumKidsCount',activeStudents+' siswa');setText('sumKidsIncome','Pemasukan tercatat '+money(kidsIncome));
   setText('sumDigitalCount',DB.serviceOrders.length+' pesanan');setText('sumDigitalIncome','Pemasukan tercatat '+money(digitalIncome));
   setText('sumShopCount',DB.shopOrders.length+' pesanan');setText('sumShopIncome','Pemasukan tercatat '+money(shopIncome));
@@ -4211,11 +4211,12 @@ function renderAlnumExtraCharts(){
  const mix=document.getElementById('alnumUnitMix'),ordersRoot=document.getElementById('alnumOrderStatus');
  if(!mix)return;
  const sum=(a,field)=>safeRows(a).reduce((n,x)=>n+Math.max(0,Number(x&&x[field])||0),0);
+ const netOrderIncome=(table,arr)=>safeRows(arr).reduce((n,x)=>{const partner=table==='shopOrders'?!!x.partnerStoreId:table==='nutritionOrders'?!!x.partnerId:false;const amount=partner?(x.status==='Selesai'&&x.paymentStatus==='Lunas'?(Number(x.commissionAmount)||0):0):(Number(x.paidAmount)||0);return n+Math.max(0,amount);},0);
  const values=[
   {name:'ALNUM KIDS',value:sum(DB.payments,'amount'),color:'#78a8d8'},
-  {name:'ALNUM SHOP',value:safeRows(DB.shopOrders).reduce((n,x)=>n+Math.max(0,Number(x&&x.commissionAmount)||0),0),color:'#d9b36e'},
+  {name:'ALNUM SHOP',value:netOrderIncome('shopOrders',DB.shopOrders),color:'#d9b36e'}, 
   {name:'ALNUM DIGITAL',value:safeRows(DB.serviceOrders).reduce((n,x)=>n+Math.max(0,Number(x&&(x.paidAmount??x.amount))||0),0),color:'#78b6a0'},
-  {name:'ALNUM NUTRITION',value:safeRows(DB.nutritionOrders).reduce((n,x)=>n+Math.max(0,Number(x&&x.commissionAmount)||0),0),color:'#a394ca'}
+  {name:'ALNUM NUTRITION',value:netOrderIncome('nutritionOrders',DB.nutritionOrders),color:'#a394ca'}
  ];
  const total=values.reduce((n,x)=>n+x.value,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
@@ -4247,7 +4248,7 @@ function renderAlnumExtraCharts(){
    const d=new Date(raw);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   };
   const monthSum=(arr,getAmount)=>safeRows(arr).reduce((n,x)=>n+(dateKey(x)===monthKey?Math.max(0,Number(getAmount(x))||0):0),0);
-  const actual=monthSum(DB.payments,x=>x.amount)+monthSum(DB.shopOrders,x=>x.paidAmount??x.commissionAmount??0)+monthSum(DB.serviceOrders,x=>x.paidAmount??x.amount??0)+monthSum(DB.nutritionOrders,x=>x.paidAmount??x.commissionAmount??0);
+  const actual=monthSum(DB.payments,x=>x.amount)+monthSum(DB.shopOrders,x=>{const partner=!!x.partnerStoreId;return partner?(x.status==='Selesai'&&x.paymentStatus==='Lunas'?(+x.commissionAmount||0):0):(+x.paidAmount||0);})+monthSum(DB.serviceOrders,x=>x.paidAmount??x.amount??0)+monthSum(DB.nutritionOrders,x=>{const partner=!!x.partnerId;return partner?(x.status==='Selesai'&&x.paymentStatus==='Lunas'?(+x.commissionAmount||0):0):(+x.paidAmount||0);})+monthSum(DB.digitalPartnerTransactions,x=>x.status==='Berhasil'?(+x.alnumCommission||0):0);
   const monthLabel=new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(now);
   const input=document.getElementById('alnumMonthlyTargetInput');if(input&&document.activeElement!==input)input.value=target||'';
   const fmtTarget=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
