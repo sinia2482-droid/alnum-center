@@ -11922,7 +11922,16 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
   btn.disabled=true;btn.textContent='⏳ Menghubungkan...';if(err)err.style.display='none';
   try{
    var n=0;while((!window.supabase||typeof window.supabase.createClient!=='function')&&n++<40)await new Promise(function(r){setTimeout(r,250);});
-   if(!window.supabase||typeof window.supabase.createClient!=='function')throw new Error('Layanan login belum termuat. Periksa internet, lalu muat ulang halaman.');
+   /* Cadangan CDN: jika jsDelivr gagal dimuat, coba sumber resmi alternatif Unpkg. */
+   if(!window.supabase||typeof window.supabase.createClient!=='function'){
+    await new Promise(function(resolve){
+     var done=false,timer=setTimeout(finish,12000);
+     function finish(){if(done)return;done=true;clearTimeout(timer);resolve();}
+     var fallback=document.createElement('script');fallback.src='https://unpkg.com/@supabase/supabase-js@2';fallback.async=true;
+     fallback.onload=finish;fallback.onerror=finish;document.head.appendChild(fallback);
+    });
+   }
+   if(!window.supabase||typeof window.supabase.createClient!=='function')throw new Error('Layanan login belum termuat dari kedua CDN. Periksa koneksi internet atau pemblokir skrip, lalu muat ulang halaman.');
    var client=window.__alnumLoginButtonClient;
    if(!client){client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv',{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});window.__alnumLoginButtonClient=client;}
    btn.textContent='⏳ Memeriksa akun...';
