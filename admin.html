@@ -2829,6 +2829,20 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   <div class="alnum-trend-legend"><span><i class="alnum-trend-dot income"></i>Pemasukan tercatat</span><span><i class="alnum-trend-dot expense"></i>Pengeluaran tercatat</span></div>
   <p class="alnum-trend-note">Grafik memakai tanggal pada catatan pembayaran dan pengeluaran. Bulan tanpa catatan ditampilkan nol; grafik bukan proyeksi atau laba bersih.</p>
 </section>
+<section class="alnum-extra-charts" id="alnumExtraCharts" aria-label="Analisis tambahan ALNUM CENTER">
+ <article class="home-info-card alnum-extra-card">
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">KOMPOSISI PENDAPATAN</span><h3>💠 Kontribusi 4 Bidang Usaha</h3><p>Perbandingan pemasukan yang tercatat pada periode berjalan.</p></div></div>
+  <div id="alnumUnitMix" class="alnum-unit-mix"></div>
+ </article>
+ <article class="home-info-card alnum-extra-card">
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">OPERASIONAL</span><h3>📦 Status Pesanan</h3><p>Ringkasan status pesanan dari SHOP, DIGITAL, dan NUTRITION.</p></div></div>
+  <div id="alnumOrderStatus" class="alnum-order-status"></div>
+ </article>
+ <article class="home-info-card alnum-extra-card">
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PENCAPAIAN USAHA</span><h3>🎯 Target Pemasukan Bulanan</h3><p>Grafik target akan aktif setelah pengelola menetapkan nominal target.</p></div></div>
+  <div id="alnumTargetChart" class="alnum-target-empty"><b>Target belum ditetapkan</b><span>Belum ada nominal target bulanan tersimpan. Grafik tidak akan menampilkan persentase perkiraan atau angka buatan.</span></div>
+ </article>
+</section>
 <section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah tiga bagian untuk empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-digital"><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-nutrition"><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></article></div></section>
 <section class="home-info-card" id="alnumPublicShowcase" style="border:1px solid #cfe0fb;background:linear-gradient(135deg,#f4f8ff,#fff);padding:18px;border-radius:16px;margin:16px 0">
  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><span style="font-size:11px;font-weight:800;letter-spacing:1px;color:#075bd6">PUBLIKASI &amp; PELANGGAN</span><h3 style="margin:5px 0">🌐 Kenalkan Unit Usaha ALNUM kepada Publik</h3><p class="sub" style="margin:0">Buka halaman publik, bagikan ke media sosial, dan arahkan calon pelanggan atau mitra ke unit yang tepat.</p></div><a href="https://sinia2482-droid.github.io/alnum-center/" target="_blank" rel="noopener" style="background:#123b83;color:#fff;text-decoration:none;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:700">Aplikasi Utama ↗</a></div>
@@ -4003,6 +4017,37 @@ function renderAlnumTrendChart(){
  root.innerHTML='<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik pemasukan empat unit ALNUM CENTER dan pengeluaran selama enam bulan terakhir">'+grid+lines+months.map((m,i)=>'<text x="'+x(i)+'" y="500" text-anchor="middle" font-size="15" font-weight="750" fill="#304b69">'+m.label+'</text>').join('')+'</svg>'+(hasData?'':'<p class="alnum-trend-note" style="text-align:center;margin:0 8px 8px">Belum ada transaksi bertanggal dalam enam bulan terakhir. Catat tanggal pembayaran atau pengeluaran agar grafik terisi.</p>');
  const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=chartSeries.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('');
  if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'<span style="color:#bd583b">Pengeluaran: '+fmt(m.expense)+'</span></div>').join('');
+ renderAlnumExtraCharts();
+}
+function renderAlnumExtraCharts(){
+ const mix=document.getElementById('alnumUnitMix'),ordersRoot=document.getElementById('alnumOrderStatus');
+ if(!mix||!ordersRoot||typeof DB==='undefined')return;
+ const safeRows=a=>Array.isArray(a)?a:[];
+ const sum=(a,field)=>safeRows(a).reduce((n,x)=>n+Math.max(0,Number(x&&x[field])||0),0);
+ const values=[
+  {name:'ALNUM KIDS',value:sum(DB.payments,'amount'),color:'#2676d2'},
+  {name:'ALNUM SHOP',value:safeRows(DB.shopOrders).reduce((n,x)=>n+Math.max(0,Number(x&&x.commissionAmount)||0),0),color:'#d59a27'},
+  {name:'ALNUM DIGITAL',value:safeRows(DB.serviceOrders).reduce((n,x)=>n+Math.max(0,Number(x&&(x.paidAmount??x.amount))||0),0),color:'#159879'},
+  {name:'ALNUM NUTRITION',value:safeRows(DB.nutritionOrders).reduce((n,x)=>n+Math.max(0,Number(x&&x.commissionAmount)||0),0),color:'#8765c5'}
+ ];
+ const total=values.reduce((n,x)=>n+x.value,0);
+ const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
+ if(total>0){
+  let offset=0;
+  const stops=values.map(v=>{const start=offset;offset+=v.value/total*100;return v.color+' '+start+'% '+offset+'%';}).join(',');
+  mix.innerHTML='<div class="alnum-donut" style="background:conic-gradient('+stops+')"><div class="alnum-donut-hole"><b>'+fmt(total)+'</b><small>Total tercatat</small></div></div><div class="alnum-mix-legend">'+values.map(v=>'<div><i style="background:'+v.color+'"></i><span>'+v.name+'</span><b>'+fmt(v.value)+'</b></div>').join('')+'</div>';
+ }else{
+  mix.innerHTML='<p class="alnum-chart-empty">Belum ada pemasukan tercatat untuk ditampilkan.</p>';
+ }
+ const all=[...safeRows(DB.shopOrders),...safeRows(DB.serviceOrders),...safeRows(DB.nutritionOrders)];
+ const labels=['Pesanan Baru','Menunggu Konfirmasi','Diproses','Siap Diambil','Menunggu Pembayaran','Selesai'];
+ const normalized=x=>String(x&&x.status||'').trim().toLowerCase();
+ const counts=labels.map(label=>({label,count:all.filter(x=>normalized(x)===label.toLowerCase()).length}));
+ const known=counts.reduce((n,x)=>n+x.count,0);
+ const other=all.length-known;
+ if(other>0)counts.push({label:'Status lainnya',count:other});
+ const max=Math.max(1,...counts.map(x=>x.count));
+ ordersRoot.innerHTML=all.length?counts.map(x=>'<div class="alnum-status-row"><div><span>'+x.label+'</span><b>'+x.count+'</b></div><div class="alnum-status-track"><i style="width:'+(x.count/max*100)+'%"></i></div></div>').join(''):'<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';
 }
 /* V72 — pastikan grafik dashboard dirender setelah elemen halaman siap dan saat Beranda dibuka. */
 (function(){
@@ -4300,7 +4345,35 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
  w.document.open();
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'</body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'
+<style id="alnum-professional-extra-charts-20261227">
+#mainApp #dashboard .alnum-extra-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 18px}
+#mainApp #dashboard .alnum-extra-card{min-width:0;margin:0;padding:16px!important;border:1px solid #dce6f2!important;border-radius:15px!important;background:linear-gradient(155deg,#fff,#f8fbff)!important;box-shadow:0 3px 13px rgba(25,55,95,.06)!important}
+#mainApp #dashboard .alnum-extra-card:last-child{grid-column:1/-1}
+#mainApp #dashboard .alnum-extra-head h3{margin:4px 0 5px;color:#17458f;font-size:16px;font-weight:850}
+#mainApp #dashboard .alnum-extra-head p{margin:0 0 12px;color:#64748b;font-size:11px;line-height:1.5}
+#mainApp #dashboard .alnum-extra-kicker{font-size:9px;letter-spacing:1px;font-weight:850;color:#6480a1}
+#mainApp #dashboard .alnum-unit-mix{display:flex;align-items:center;gap:18px;min-height:180px}
+#mainApp #dashboard .alnum-donut{width:158px;height:158px;flex:0 0 158px;border-radius:50%;display:grid;place-items:center}
+#mainApp #dashboard .alnum-donut-hole{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:0 1px 5px #102a4d12}
+#mainApp #dashboard .alnum-donut-hole b{font-size:12px;color:#183f70;overflow-wrap:anywhere}
+#mainApp #dashboard .alnum-donut-hole small{font-size:9px;color:#718096;margin-top:4px}
+#mainApp #dashboard .alnum-mix-legend{flex:1;min-width:0;display:grid;gap:9px}
+#mainApp #dashboard .alnum-mix-legend>div{display:grid;grid-template-columns:10px minmax(0,1fr);gap:2px 7px;align-items:center;font-size:10px;color:#53657b}
+#mainApp #dashboard .alnum-mix-legend i{width:9px;height:9px;border-radius:50%;grid-row:span 2}
+#mainApp #dashboard .alnum-mix-legend b{grid-column:2;color:#1e3a5f;font-size:11px;overflow-wrap:anywhere}
+#mainApp #dashboard .alnum-order-status{display:grid;gap:10px}
+#mainApp #dashboard .alnum-status-row>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:11px;color:#475569}
+#mainApp #dashboard .alnum-status-row b{color:#173f78}
+#mainApp #dashboard .alnum-status-track{height:9px;border-radius:20px;background:#edf2f8;overflow:hidden}
+#mainApp #dashboard .alnum-status-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#3184d8,#63b0e8)}
+#mainApp #dashboard .alnum-chart-empty{margin:8px 0;padding:18px 12px;border:1px dashed #cbd8e8;border-radius:11px;text-align:center;color:#718096;font-size:11px;line-height:1.5}
+#mainApp #dashboard .alnum-target-empty{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;background:#f5f8fd;border:1px dashed #cbd8e8;color:#52677f;font-size:11px;line-height:1.55}
+#mainApp #dashboard .alnum-target-empty b{color:#234c7e;font-size:13px}
+@media(max-width:700px){#mainApp #dashboard .alnum-extra-charts{grid-template-columns:1fr;gap:10px}#mainApp #dashboard .alnum-extra-card:last-child{grid-column:auto}#mainApp #dashboard .alnum-extra-card{padding:12px!important}#mainApp #dashboard .alnum-unit-mix{gap:12px;min-height:150px}#mainApp #dashboard .alnum-donut{width:126px;height:126px;flex-basis:126px}#mainApp #dashboard .alnum-donut-hole{width:84px;height:84px}#mainApp #dashboard .alnum-donut-hole b{font-size:10px}#mainApp #dashboard .alnum-mix-legend{gap:7px}}
+</style>
+
+</body></html>');
  w.document.close();w.focus();w.print();
 }
 </script>
