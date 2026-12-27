@@ -85,6 +85,25 @@ h1,h2,h3{letter-spacing:normal}
 main.wrap{width:min(calc(100% - 40px),780px)!important;margin-left:auto!important;margin-right:auto!important}
 @media(max-width:600px){main.wrap{width:calc(100% - 24px)!important}}
 </style>
+
+<style id="alnum-kids-top-box-alignment">
+/* Kotak ajakan dan header ALNUM KIDS sejajar, dengan jarak yang jelas. */
+body>.alnum-invite,body>header{
+  width:min(calc(100% - 40px),780px)!important;
+  max-width:780px!important;
+  margin-left:auto!important;margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+body>.alnum-invite{margin-top:14px!important;margin-bottom:18px!important}
+body>header{margin-top:0!important;border-radius:22px!important;overflow:hidden!important}
+body>main{margin-top:16px!important}
+@media(max-width:600px){
+ body>.alnum-invite,body>header{width:calc(100% - 24px)!important;max-width:520px!important}
+ body>.alnum-invite{margin-top:10px!important;margin-bottom:14px!important}
+ body>header{border-radius:18px!important}
+ body>main{margin-top:14px!important}
+}
+</style>
 </head>
 <body>
 <nav class="alnum-ecosystem" data-active-unit="kids" aria-label="Jelajahi ALNUM CENTER"><a class="alnum-home" href="public.html">ALNUM CENTER</a><a href="kids-online.html">🎓 KIDS</a><a href="shop.html">🛍️ SHOP</a><a href="digital.html">💻 DIGITAL</a><a href="nutrition.html">🌿 NUTRITION</a></nav>
