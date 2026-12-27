@@ -3380,7 +3380,7 @@ function addPayment(){modal('Catat Pembayaran Siswa',[{name:'student',label:'Nam
 function pname(k){return PROGRAMS.find(p=>p[0]===k)?.[1]||''}
 function renderKids(){
  renderPrivateLearning();
- renderAlnumHomeCurriculum();
+ if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();
  renderSocialFeed();let q=(document.getElementById('kidSearch')?.value||'').toLowerCase(),mode=document.getElementById('kidMode')?.value||'';let arr=DB.students.filter(s=>(s.name||'').toLowerCase().includes(q)&&(!mode||s.mode===mode));document.getElementById('kidRows').innerHTML=arr.map(s=>`<tr><td><b>${safe(s.name)}</b></td><td>${safe(pname(s.program))}</td><td>${safe(s.mode||'Offline')}</td><td>${safe(s.parent||'-')}</td><td>${safe(s.wa||'-')}</td><td>${statusTag(s.status)}</td><td><button class="btn small" onclick="editStudent(${s.id})">Edit</button> <button class="btn small" onclick="contactStudent(${s.id})">WhatsApp</button> <button class="btn small" onclick="viewStudentCard(${s.id})">Kartu Siswa</button> <button class="btn small" onclick="viewPaymentCard(${s.id})">Kartu Bayar</button> <button class="btn small danger" onclick="deleteStudent(${s.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="7" class="empty">Belum ada data siswa.</td></tr>`;document.getElementById('kidsStats').innerHTML=[['Jumlah Siswa',DB.students.length],['Siswa Online',DB.students.filter(s=>s.mode==='Online').length],['Siswa Offline',DB.students.filter(s=>s.mode==='Offline'||!s.mode).length],['Siswa Hybrid',DB.students.filter(s=>s.mode==='Hybrid').length],['Pembayaran Tercatat',DB.payments.length]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');document.getElementById('programTiles').innerHTML=PROGRAMS.map(p=>`<div class="tile"><h3>${p[1]}</h3><p>${p[2]} · ${DB.students.filter(s=>s.program===p[0]).length} siswa</p></div>`).join('');document.getElementById('tutorRows').innerHTML=DB.tutors.map(t=>`<tr><td>${safe(t.name)}</td><td>${safe(t.program||'-')}</td><td>${safe(t.wa||'-')}</td><td>${safe(t.schedule||'-')}</td><td><button class="btn small danger" onclick="deleteItem('tutors',${t.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="5" class="empty">Belum ada data tutor.</td></tr>`;renderStudentCards()}
 function privateLearningFields(){return [
 {name:'student',label:'Nama Siswa',required:true},{name:'parent',label:'Nama Orang Tua / Wali',required:true},{name:'wa',label:'WhatsApp Orang Tua / Wali',required:true},
@@ -4135,6 +4135,7 @@ function renderAlnumBusinessCycle(counts){
   const advice=document.getElementById('alnumCycleAdvice');if(advice)advice.textContent='↻ Sistem menghitung ulang saat ringkasan Beranda diperbarui. Saran mengikuti data yang tersedia, bukan angka perkiraan.';
 }
 function renderAlnumHomeCurriculum(){
+ window.renderAlnumHomeCurriculum=renderAlnumHomeCurriculum;
  const root=document.getElementById('alnumCurriculumGrid');if(!root)return;
  const curriculum=[
   {name:'ALNUM KIDS SMART',focus:'Belajar awal · belum TK',weeks:[
@@ -4214,7 +4215,7 @@ function renderHomeOverview(counts){
   const dateText=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline){const dayEl=dateInline.querySelector('.home-date-day'),dateTextEl=dateInline.querySelector('.home-date-text');if(dayEl)dayEl.textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',timeZone:'Asia/Makassar'}).format(now);if(dateTextEl)dateTextEl.textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);}
   const studentCount=DB.students.length, total=Object.values(counts||{}).reduce((a,n)=>a+n,0);
   renderAlnumBusinessCycle(counts);
-  renderAlnumHomeCurriculum();
+  if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();
   const studentEl=document.getElementById('homeStudentCount'), orderEl=document.getElementById('homeOrderCount');
   if(studentEl)studentEl.textContent=studentCount;
   if(orderEl)orderEl.textContent=total;
