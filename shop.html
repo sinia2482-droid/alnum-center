@@ -281,6 +281,30 @@ header .hero-actions{
 }
 </style>
 
+
+<style id="alnum-shop-content-narrowing-2026">
+/* Isi halaman dibuat lebih proporsional; area tombol utama/header tidak disentuh. */
+main{
+  width:min(calc(100% - 40px),780px)!important;
+  max-width:780px!important;
+}
+main>.panel{
+  width:100%!important;
+  box-sizing:border-box!important;
+}
+body>section.panel{
+  width:min(calc(100% - 40px),780px)!important;
+  max-width:780px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+@media(max-width:600px){
+  main{width:calc(100% - 24px)!important;max-width:520px!important}
+  body>section.panel{width:calc(100% - 24px)!important;max-width:520px!important}
+}
+</style>
+
 </head>
 <body>
 <nav class="alnum-ecosystem" data-active-unit="shop" aria-label="Jelajahi ALNUM CENTER"><a class="alnum-home" href="public.html">ALNUM CENTER</a><a href="kids-online.html">🎓 KIDS</a><a href="shop.html">🛍️ SHOP</a><a href="digital.html">💻 DIGITAL</a><a href="nutrition.html">🌿 NUTRITION</a></nav>
