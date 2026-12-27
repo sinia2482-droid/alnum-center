@@ -2892,7 +2892,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 <section class="home-info-card alnum-trend-card" id="alnumTrendChart">
   <div class="alnum-trend-head"><div><span class="alnum-trend-kicker">ANALISIS PERKEMBANGAN</span><h3>📈 Grafik Peningkatan & Penurunan</h3><p class="sub">Perbandingan pemasukan dan pengeluaran berdasarkan transaksi yang memiliki tanggal.</p></div><span class="alnum-trend-period">6 bulan terakhir</span></div>
   <div id="alnumTrendSummary" class="alnum-trend-summary"></div>
-  <div id="alnumTrendPlot" class="alnum-trend-plot" role="img" aria-label="Grafik pemasukan dan pengeluaran enam bulan terakhir"></div>
+  <div id="alnumTrendPlot" class="alnum-trend-plot" role="img" aria-label="Grafik pemasukan dan pengeluaran enam bulan terakhir"><svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Area grafik menunggu data transaksi"><g stroke="#dce7f4" stroke-width="2"><line x1="150" y1="95" x2="920" y2="95"/><line x1="150" y1="185" x2="920" y2="185"/><line x1="150" y1="275" x2="920" y2="275"/><line x1="150" y1="365" x2="920" y2="365"/><line x1="150" y1="455" x2="920" y2="455"/></g><g fill="#52677f" font-size="22" text-anchor="middle"><text x="166" y="505">6 bln lalu</text><text x="311" y="505">5 bln</text><text x="456" y="505">4 bln</text><text x="601" y="505">3 bln</text><text x="746" y="505">2 bln</text><text x="891" y="505">Bulan ini</text></g><text x="535" y="265" fill="#52677f" font-size="25" text-anchor="middle" font-weight="700">Menunggu data transaksi bertanggal</text><text x="535" y="305" fill="#64748b" font-size="19" text-anchor="middle">Grafik akan diperbarui dari catatan ALNUM CENTER</text></svg></div>
   <div id="alnumTrendDetails" class="alnum-trend-details" aria-label="Rincian pemasukan dan pengeluaran per bulan"></div>
   <div class="alnum-trend-legend"><span><i class="alnum-trend-dot income"></i>Pemasukan tercatat</span><span><i class="alnum-trend-dot expense"></i>Pengeluaran tercatat</span></div>
   <p class="alnum-trend-note">Grafik memakai tanggal pada catatan pembayaran dan pengeluaran. Bulan tanpa catatan ditampilkan nol; grafik bukan proyeksi atau laba bersih.</p>
@@ -2900,19 +2900,19 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 <section class="alnum-extra-charts" id="alnumExtraCharts" aria-label="Grafik analisis ALNUM CENTER">
  <article class="home-info-card alnum-extra-card">
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN SISWA</span><h3>🎓 Pertumbuhan Siswa Baru ALNUM KIDS</h3><p>Jumlah siswa baru per bulan berdasarkan tanggal bergabung yang tercatat, enam bulan terakhir.</p></div></div>
-  <div id="alnumStudentGrowthChart" class="alnum-student-growth"></div>
+  <div id="alnumStudentGrowthChart" class="alnum-student-growth"><p class="alnum-chart-empty">Grafik siswa akan mengikuti tanggal pendaftaran yang tercatat.</p></div>
  </article>
  <article class="home-info-card alnum-extra-card" style="grid-column:1/-1">
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN USAHA</span><h3>📈 Pertumbuhan 4 Unit ALNUM CENTER</h3><p>Perkembangan jumlah siswa baru dan transaksi setiap unit per bulan, enam bulan terakhir.</p></div></div>
-  <div id="alnumFourUnitGrowth" class="alnum-four-unit-growth" aria-live="polite"></div>
+  <div id="alnumFourUnitGrowth" class="alnum-four-unit-growth" aria-live="polite"><p class="alnum-chart-empty">Grafik empat unit akan mengikuti tanggal transaksi dan pendaftaran yang tercatat.</p></div>
  </article>
  <article class="home-info-card alnum-extra-card">
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">KOMPOSISI PENDAPATAN</span><h3>💠 Kontribusi 4 Bidang Usaha</h3><p>Akumulasi pemasukan yang tercatat pada masing-masing bidang usaha.</p></div></div>
-  <div id="alnumUnitMix" class="alnum-unit-mix"></div>
+  <div id="alnumUnitMix" class="alnum-unit-mix"><p class="alnum-chart-empty">Komposisi pendapatan akan tampil setelah data pemasukan tersedia.</p></div>
  </article>
  <article class="home-info-card alnum-extra-card">
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PEMANTAUAN TRANSAKSI</span><h3>📦 Status Pesanan SHOP, DIGITAL &amp; NUTRITION</h3><p>Jumlah pesanan SHOP, DIGITAL, dan NUTRITION menurut status terakhir yang tersimpan.</p></div></div>
-  <div id="alnumOrderStatus" class="alnum-order-status" aria-live="polite"></div>
+  <div id="alnumOrderStatus" class="alnum-order-status" aria-live="polite"><p class="alnum-chart-empty">Status pesanan akan tampil setelah transaksi tercatat.</p></div>
  </article>
 </section>
 <section class="home-info-card alnum-business-cycle" aria-label="Siklus Peningkatan Usaha">
