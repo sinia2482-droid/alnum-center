@@ -15491,3 +15491,28 @@ html body #loginScreen .login-card{transform:translateY(-24px)!important}
  #mainApp>header.brand-header{width:100vw!important;max-width:100vw!important;margin:0!important}
 }
 </style>
+
+
+<style id="alnum-beranda-mobile-extra-large-v3">
+/* Beranda HP: gunakan bidang selebar layar dan kartu besar satu kolom agar tidak tampak kecil. */
+@media(max-width:800px){
+ #mainApp,#mainApp>.layout,#mainApp>.layout>main#main,#mainApp>.layout>.main,
+ #mainApp #dashboard.page.active{width:100%!important;max-width:none!important;min-width:0!important;margin-left:0!important;margin-right:0!important;box-sizing:border-box!important}
+ #mainApp>.layout{padding:0!important}
+ #mainApp>.layout>main#main,#mainApp>.layout>.main{padding:8px 2px 96px!important}
+ #mainApp #dashboard.page.active{padding:12px 2px 26px!important}
+ #mainApp #dashboard .cards,#mainApp #dashboard .grid,#mainApp #dashboard .stats-grid{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;width:100%!important;max-width:none!important;gap:12px!important
+ }
+ #mainApp #dashboard .card,#mainApp #dashboard .tile,#mainApp #dashboard .home-info-card,
+ #mainApp #dashboard .alnum-trend-card,#mainApp #dashboard .alnum-extra-card{
+  display:block!important;width:100%!important;max-width:none!important;min-width:0!important;
+  margin:0!important;padding:19px!important;border-radius:14px!important;box-sizing:border-box!important
+ }
+ #mainApp #dashboard .metric{font-size:14px!important}
+ #mainApp #dashboard .value{font-size:30px!important}
+ #mainApp #dashboard h2{font-size:23px!important;line-height:1.3!important}
+ #mainApp #dashboard h3{font-size:18px!important}
+ #mainApp #dashboard p{font-size:15px!important;line-height:1.55!important}
+}
+</style>
