@@ -15310,3 +15310,16 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 
 </body>
 </html>
+<style id="alnum-login-card-position-comfort-v1">
+/* Geser kartu login sedikit ke atas agar ruang biru di atas lebih kecil dan kolom email/kata sandi lebih nyaman dijangkau. */
+html body #loginScreen{align-items:center!important}
+html body #loginScreen .login-card{transform:translateY(-24px)!important}
+@media(max-width:600px){
+ html body #loginScreen{padding:12px 14px!important}
+ html body #loginScreen .login-card{transform:translateY(-22px)!important;width:min(460px,100%)!important}
+}
+@media(max-height:650px){
+ html body #loginScreen{align-items:flex-start!important}
+ html body #loginScreen .login-card{transform:none!important;margin:12px auto!important}
+}
+</style>
