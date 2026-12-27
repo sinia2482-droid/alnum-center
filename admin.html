@@ -14048,5 +14048,21 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<style id="alnum-announcement-left-v340">
+/* V340: koreksi posisi Pengumuman lebih tegas ke kiri, hanya tombol keempat. */
+#mainApp #dashboard.page.active>.home-shortcut-row>button[data-alnum-action="announcements"]{
+ position:relative!important;
+ left:-32px!important;
+ transform:translateX(-16px)!important;
+}
+@media(max-width:800px){
+ #mainApp #dashboard.page.active>.home-shortcut-row>button[data-alnum-action="announcements"]{
+  left:-14px!important;
+  transform:translateX(-8px)!important;
+ }
+}
+</style>
+
 </body>
 </html>
