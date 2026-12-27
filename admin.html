@@ -2831,11 +2831,11 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 </section>
 <section class="alnum-extra-charts" id="alnumExtraCharts" aria-label="Analisis tambahan ALNUM CENTER">
  <article class="home-info-card alnum-extra-card">
-  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">KOMPOSISI PENDAPATAN</span><h3>💠 Kontribusi 4 Bidang Usaha</h3><p>Perbandingan pemasukan yang tercatat pada periode berjalan.</p></div></div>
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">KOMPOSISI PENDAPATAN</span><h3>💠 Kontribusi 4 Bidang Usaha</h3><p>Akumulasi pemasukan yang tercatat pada masing-masing bidang usaha.</p></div></div>
   <div id="alnumUnitMix" class="alnum-unit-mix"></div>
  </article>
  <article class="home-info-card alnum-extra-card">
-  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">OPERASIONAL</span><h3>📦 Status Pesanan</h3><p>Ringkasan status pesanan dari SHOP, DIGITAL, dan NUTRITION.</p></div></div>
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">OPERASIONAL</span><h3>📦 Status Pesanan</h3><p>Jumlah pesanan berdasarkan tahap proses di SHOP, DIGITAL, dan NUTRITION.</p></div></div>
   <div id="alnumOrderStatus" class="alnum-order-status"></div>
  </article>
  <article class="home-info-card alnum-extra-card">
@@ -4042,7 +4042,8 @@ function renderAlnumExtraCharts(){
  const all=[...safeRows(DB.shopOrders),...safeRows(DB.serviceOrders),...safeRows(DB.nutritionOrders)];
  const labels=['Pesanan Baru','Menunggu Konfirmasi','Diproses','Siap Diambil','Menunggu Pembayaran','Selesai'];
  const normalized=x=>String(x&&x.status||'').trim().toLowerCase();
- const counts=labels.map(label=>({label,count:all.filter(x=>normalized(x)===label.toLowerCase()).length}));
+ const statusGroup={'Pesanan Baru':['pesanan baru','baru'],'Menunggu Konfirmasi':['menunggu konfirmasi'],'Diproses':['diproses','sedang diproses'],'Siap Diambil':['siap diambil'],'Menunggu Pembayaran':['menunggu pembayaran'],'Selesai':['selesai']};
+ const counts=labels.map(label=>({label,count:all.filter(x=>(statusGroup[label]||[label.toLowerCase()]).includes(normalized(x))).length}));
  const known=counts.reduce((n,x)=>n+x.count,0);
  const other=all.length-known;
  if(other>0)counts.push({label:'Status lainnya',count:other});
