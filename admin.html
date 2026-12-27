@@ -2939,6 +2939,36 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 }
 </style>
 
+
+<style id="alnum-login-card-larger-v3">
+/* Panel putih login diperlebar dan diperbesar; latar biru tetap tipis. */
+html body.alnum-login-active #loginScreen .login-card{
+ width:min(640px,calc(100vw - 32px))!important;
+ max-width:640px!important;
+ min-height:500px!important;
+ padding:50px 58px 44px!important;
+ border-radius:26px!important;
+}
+html body.alnum-login-active #loginScreen .login-logo{
+ width:112px!important;height:112px!important;margin-bottom:20px!important;
+}
+html body.alnum-login-active #loginScreen .login-card h1{font-size:32px!important}
+html body.alnum-login-active #loginScreen .login-card>p{font-size:15px!important;margin-bottom:28px!important}
+html body.alnum-login-active #loginScreen .login-card input{min-height:60px!important;font-size:16px!important}
+html body.alnum-login-active #loginScreen #loginSubmit{min-height:60px!important;font-size:17px!important}
+@media(max-width:600px){
+ html body.alnum-login-active #loginScreen .login-card{
+  width:calc(100vw - 20px)!important;max-width:560px!important;
+  min-height:470px!important;padding:36px 28px 32px!important;
+  border-radius:23px!important;
+ }
+ html body.alnum-login-active #loginScreen .login-logo{width:96px!important;height:96px!important}
+ html body.alnum-login-active #loginScreen .login-card h1{font-size:27px!important}
+ html body.alnum-login-active #loginScreen .login-card>p{font-size:14px!important;margin-bottom:24px!important}
+ html body.alnum-login-active #loginScreen .login-card input{min-height:58px!important}
+ html body.alnum-login-active #loginScreen #loginSubmit{min-height:58px!important}
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
