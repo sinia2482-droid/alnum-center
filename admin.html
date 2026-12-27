@@ -613,6 +613,29 @@ nav button:hover,nav button.active{background:#dceaff;color:#073b8c;font-weight:
 @media(max-width:800px){header{padding:12px 14px}.brand-header{min-height:94px;gap:13px}}
 @media(max-width:520px){.brand-header{min-height:88px;gap:11px;padding:8px 4px}.brand-logo-wrap{width:72px;height:72px;flex-basis:72px;border-radius:12px}.brand-copy h1{font-size:21px;letter-spacing:.5px}.brand-copy p{font-size:11px;line-height:1.35;margin-top:5px}}
 
+
+/* Tampilan HP: Beranda dibuat lebih lebar dan elemen utama lebih besar. */
+@media screen and (max-width:800px){
+ html,body{width:100%!important;max-width:100%!important;margin:0!important;padding:0!important;overflow-x:hidden!important}
+ #mainApp{width:100%!important;max-width:none!important;margin:0!important;padding:0!important}
+ #mainApp .layout{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:0!important;min-height:0!important}
+ #mainApp .layout>main#main,#mainApp .layout>.main{
+  display:block!important;float:none!important;width:100%!important;max-width:none!important;
+  min-width:0!important;margin:0!important;padding:8px 5px 90px!important;
+ }
+ #mainApp #dashboard.page.active{display:block!important;width:100%!important;max-width:none!important;margin:0!important;padding:12px 4px 24px!important}
+ #mainApp #dashboard .cards{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #mainApp #dashboard .card,#mainApp #dashboard .tile,
+ #mainApp #dashboard .home-info-card,#mainApp #dashboard .alnum-trend-card,
+ #mainApp #dashboard .alnum-extra-card{width:100%!important;max-width:none!important;min-width:0!important;margin-left:0!important;margin-right:0!important;padding:16px!important}
+ #mainApp #dashboard .metric{font-size:13px!important}
+ #mainApp #dashboard .value{font-size:26px!important}
+ #mainApp #dashboard h2{font-size:21px!important}
+ #mainApp #dashboard p{font-size:14px!important;line-height:1.5!important}
+}
+@media screen and (max-width:380px){
+ #mainApp #dashboard .cards{grid-template-columns:minmax(0,1fr)!important}
+}
 </style>
 <meta name="theme-color" content="#075bd6">
 <meta name="mobile-web-app-capable" content="yes">
