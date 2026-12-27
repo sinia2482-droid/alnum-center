@@ -16653,3 +16653,83 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
 
 </body>
 </html>
+
+
+<style id="alnum-mobile-dashboard-final-v309">
+/* V309: final HP layout correction. Desktop styling and all application data remain unchanged. */
+@media screen and (max-width:800px){
+  html,body{max-width:100%!important;overflow-x:hidden!important}
+  #mainApp{width:100%!important;max-width:100%!important;min-width:0!important}
+  #mainApp>.layout{display:block!important;width:100%!important;max-width:100%!important;min-width:0!important}
+  #mainApp>.layout>main#main,#mainApp>.layout>.main{
+    display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;padding:8px 8px calc(96px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;left:auto!important
+  }
+  #mainApp #dashboard.page.active{
+    display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;padding:12px 8px 26px!important;box-sizing:border-box!important
+  }
+  #mainApp #dashboard>.alnum-growth-cycle-layout,
+  #mainApp #dashboard>.alnum-extra-charts,
+  #mainApp #dashboard>.alnum-trend-card,
+  #mainApp #dashboard>.home-info-card,
+  #mainApp #dashboard>.home-hero{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin-left:0!important;margin-right:0!important;box-sizing:border-box!important
+  }
+  #mainApp #dashboard>.alnum-growth-cycle-layout,
+  #mainApp #dashboard>.alnum-extra-charts{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important
+  }
+  #mainApp #dashboard>.alnum-growth-cycle-layout>article,
+  #mainApp #dashboard .alnum-extra-card,
+  #mainApp #dashboard .alnum-trend-card{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    grid-column:1/-1!important;box-sizing:border-box!important
+  }
+  #mainApp #dashboard .alnum-cycle-details{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:10px!important
+  }
+  #mainApp #dashboard .alnum-cycle-detail,
+  #mainApp #dashboard .alnum-cycle-details>.alnum-cycle-detail:nth-child(4){
+    grid-column:1!important;width:100%!important;min-width:0!important
+  }
+  #mainApp #dashboard .alnum-three-recap-grid,
+  #mainApp #dashboard section.alnum-three-recap>.alnum-three-recap-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;max-width:100%!important;gap:9px!important
+  }
+  #mainApp #dashboard .alnum-recap-card{
+    display:flex!important;flex-direction:column!important;min-width:0!important;
+    width:100%!important;max-width:100%!important;box-sizing:border-box!important;
+    padding:12px!important;overflow-wrap:anywhere!important
+  }
+  #mainApp #dashboard .alnum-student-growth,
+  #mainApp #dashboard .alnum-four-unit-growth,
+  #mainApp #dashboard #alnumTrendPlot,
+  #mainApp #dashboard #alnumUnitMix,
+  #mainApp #dashboard #alnumOrderStatus{
+    display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important
+  }
+  #mainApp #dashboard .alnum-student-growth svg,
+  #mainApp #dashboard .alnum-four-unit-growth svg,
+  #mainApp #dashboard #alnumTrendPlot svg{
+    display:block!important;width:100%!important;max-width:100%!important;height:auto!important
+  }
+  #mainApp #dashboard .home-shortcut-row{
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:6px!important
+  }
+  #mainApp #dashboard .home-shortcut-row button{
+    min-width:0!important;width:100%!important;min-height:48px!important;
+    padding:5px 2px!important;white-space:normal!important
+  }
+  #mainApp #dashboard img,#mainApp #dashboard canvas,#mainApp #dashboard svg{max-width:100%!important}
+}
+@media screen and (max-width:420px){
+  #mainApp>.layout>main#main,#mainApp>.layout>.main{padding-left:6px!important;padding-right:6px!important}
+  #mainApp #dashboard.page.active{padding-left:5px!important;padding-right:5px!important}
+  #mainApp #dashboard .alnum-recap-card{padding:10px!important}
+}
+</style>
