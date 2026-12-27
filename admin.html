@@ -2873,6 +2873,10 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN SISWA</span><h3>🎓 Pertumbuhan Siswa Baru ALNUM KIDS</h3><p>Jumlah siswa baru per bulan berdasarkan tanggal bergabung yang tercatat, enam bulan terakhir.</p></div></div>
   <div id="alnumStudentGrowthChart" class="alnum-student-growth"></div>
  </article>
+ <article class="home-info-card alnum-extra-card" style="grid-column:1/-1">
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN USAHA</span><h3>📈 Pertumbuhan 4 Unit ALNUM CENTER</h3><p>Perkembangan jumlah siswa baru dan transaksi setiap unit per bulan, enam bulan terakhir.</p></div></div>
+  <div id="alnumFourUnitGrowth" class="alnum-four-unit-growth" aria-live="polite"></div>
+ </article>
  <article class="home-info-card alnum-extra-card">
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">KOMPOSISI PENDAPATAN</span><h3>💠 Kontribusi 4 Bidang Usaha</h3><p>Akumulasi pemasukan yang tercatat pada masing-masing bidang usaha.</p></div></div>
   <div id="alnumUnitMix" class="alnum-unit-mix"></div>
@@ -4088,6 +4092,24 @@ function renderAlnumStudentGrowthChart(){
  root.innerHTML='<div class="alnum-student-growth-summary"><b>'+total+'</b><span>siswa baru · 6 bulan terakhir</span></div><svg viewBox="0 0 450 166" role="img" aria-label="Grafik jumlah siswa baru per bulan selama enam bulan terakhir" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="132" x2="435" y2="132" stroke="#dce7f4" stroke-width="1.5"/>'+bars+'</svg><p class="alnum-student-growth-note">'+(undated?undated+' data siswa belum memiliki tanggal bergabung sehingga belum masuk grafik. ':'')+'Data dihitung dari tanggal bergabung pada biodata siswa. Total siswa saat ini: '+students.length+'.</p>';
 }
 function renderAlnumExtraCharts(){
+ const growthRoot=document.getElementById('alnumFourUnitGrowth');
+ if(growthRoot){
+  const now=new Date(),months=[];
+  for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short'}).format(d)});}
+  const dateOf=x=>{const raw=x&&(x.joinDate||x.registrationDate||x.registeredAt||x.createdAt||x.created_at||x.date||x.tanggal||x.orderDate||x.transactionDate||x.tanggalMasuk);if(!raw)return '';if(typeof raw==='string'&&/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(raw)){const p=raw.split('/');return p[2]+'-'+p[1].padStart(2,'0');}const d=new Date(raw);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
+  const rows=[
+   {name:'KIDS · siswa baru',color:'#78a8d8',data:safeRows(DB.students)},
+   {name:'SHOP · pesanan',color:'#d9b36e',data:safeRows(DB.shopOrders)},
+   {name:'DIGITAL · transaksi',color:'#78b6a0',data:safeRows(DB.digitalPartnerTransactions).length?safeRows(DB.digitalPartnerTransactions):safeRows(DB.serviceOrders)},
+   {name:'NUTRITION · pesanan',color:'#a394ca',data:safeRows(DB.nutritionOrders)}
+  ];
+  const values=rows.map(unit=>({...unit,counts:months.map(m=>unit.data.filter(x=>dateOf(x)===m.key).length)}));
+  const max=Math.max(1,...values.flatMap(v=>v.counts));
+  const barW=11,gap=3,groupW=4*(barW+gap)+10;
+  const bars=months.map((m,mi)=>{const x0=24+mi*68;return values.map((v,ui)=>{const n=v.counts[mi],h=n?Math.max(3,n/max*90):2,x=x0+ui*(barW+gap),y=106-h;return '<rect x="'+x+'" y="'+y+'" width="'+barW+'" height="'+h+'" rx="3" fill="'+v.color+'"><title>'+v.name+' · '+m.label+': '+n+'</title></rect>';}).join('')+'<text x="'+(x0+28)+'" y="124" text-anchor="middle" font-size="10" fill="#64748b">'+m.label+'</text>';}).join('');
+  const legend=values.map(v=>'<span style="display:inline-flex;align-items:center;gap:5px;margin:4px 12px 4px 0;font-size:12px"><i style="width:9px;height:9px;border-radius:3px;background:'+v.color+'"></i>'+v.name+'</span>').join('');
+  growthRoot.innerHTML='<div style="display:flex;flex-wrap:wrap;margin-bottom:8px">'+legend+'</div><svg viewBox="0 0 450 136" role="img" aria-label="Grafik pertumbuhan empat unit ALNUM CENTER selama enam bulan terakhir" style="width:100%;height:auto"><line x1="16" y1="106" x2="438" y2="106" stroke="#dce7f4"/>'+bars+'</svg><div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:8px">'+values.map(v=>'<div style="padding:8px 10px;border:1px solid #e4ebf4;border-radius:9px;font-size:12px"><b>'+v.name+'</b><div style="font-size:18px;font-weight:800;color:#24466f">'+v.counts.reduce((a,b)=>a+b,0)+'</div><span style="color:#64748b">tercatat · 6 bulan</span></div>').join('')+'</div><p class="alnum-chart-empty" style="margin-top:9px">Grafik menghitung data yang memiliki tanggal. Data tanpa tanggal tidak dimasukkan; tidak ada angka yang dibuat-buat.</p>';
+ }
  const mix=document.getElementById('alnumUnitMix'),ordersRoot=document.getElementById('alnumOrderStatus');
  if(!mix||typeof DB==='undefined')return;
  const safeRows=a=>Array.isArray(a)?a:[];
