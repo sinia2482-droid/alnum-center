@@ -3325,6 +3325,17 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
   wrapped.__alnumChartFinalRenderV219=true;
   window.showPage=wrapped;
  }
+ /* Render ulang grafik setiap Beranda selesai diperbarui, termasuk setelah sinkronisasi cloud. */
+ var dashboardRender=window.renderDashboard;
+ if(typeof dashboardRender==='function'&&!dashboardRender.__alnumAuthChartRefresh){
+  var dashboardWrapped=function(){
+   var result=dashboardRender.apply(this,arguments);
+   if(document.body.classList.contains('alnum-authenticated'))schedule();
+   return result;
+  };
+  dashboardWrapped.__alnumAuthChartRefresh=true;
+  window.renderDashboard=dashboardWrapped;
+ }
 })();
 </script>
 </body></html>`);w.document.close();}
@@ -15078,7 +15089,8 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
  window.__alnumDashboardChartRecovery=true;
  function drawCharts(){
   var dash=document.getElementById('dashboard');
-  if(!dash)return;
+  /* Grafik hanya dirender setelah sesi Pengelola sah dan Beranda aktif. */
+  if(!document.body.classList.contains('alnum-authenticated')||!dash||!dash.classList.contains('active'))return;
   var jobs=[
    ['alnumTrendPlot',function(){if(typeof window.renderAlnumTrendChart==='function')window.renderAlnumTrendChart();}],
    ['alnumStudentGrowthChart',function(){if(typeof window.renderAlnumStudentGrowthChart==='function')window.renderAlnumStudentGrowthChart();}],
