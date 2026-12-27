@@ -3471,6 +3471,31 @@ html body.alnum-login-active #loginScreen .login-card{
  }
 }
 </style>
+
+<style id="alnum-login-phone-near-fullscreen">
+@media(max-width:600px){
+ html body.alnum-login-active #loginScreen{
+  width:100vw!important;height:100dvh!important;min-height:100dvh!important;
+  padding:6px!important;box-sizing:border-box!important;
+  align-items:center!important;justify-content:center!important;
+ }
+ html body.alnum-login-active #loginScreen .login-card{
+  width:calc(100vw - 12px)!important;max-width:none!important;
+  min-height:calc(100dvh - 24px)!important;height:auto!important;
+  margin:auto!important;padding:30px 22px 26px!important;
+  display:flex!important;flex-direction:column!important;
+  justify-content:center!important;box-sizing:border-box!important;
+ }
+ html body.alnum-login-active #loginScreen .login-logo{
+  width:124px!important;height:124px!important;max-width:38vw!important;
+  object-fit:contain!important;margin:0 auto 18px!important;
+ }
+ html body.alnum-login-active #loginScreen .login-card h1{font-size:27px!important}
+ html body.alnum-login-active #loginScreen .login-card .form{width:100%!important}
+ html body.alnum-login-active #loginScreen .login-card input,
+ html body.alnum-login-active #loginScreen .login-card button{width:100%!important;box-sizing:border-box!important}
+}
+</style>
 </body></html>`);w.document.close();}
 </script>
 
