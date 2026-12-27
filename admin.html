@@ -3291,6 +3291,42 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
 #mainApp #dashboard .alnum-status-row{min-width:0}
 @media(max-width:700px){#mainApp #dashboard #alnumExtraCharts>.alnum-extra-card:last-child{grid-column:auto!important}#mainApp #dashboard #alnumOrderStatus{grid-template-columns:1fr;gap:10px}}
 </style>
+
+<script id="alnum-dashboard-chart-final-render-v219">
+/* Render ulang grafik setelah data dan dashboard siap; tidak mengubah/menulis data. */
+(function(){
+ if(window.__alnumChartFinalRenderV219)return;
+ window.__alnumChartFinalRenderV219=true;
+ function draw(){
+  var dash=document.getElementById('dashboard');
+  if(!dash)return;
+  try{
+   if(typeof renderAlnumTrendChart==='function')renderAlnumTrendChart();
+   if(typeof renderAlnumStudentGrowthChart==='function')renderAlnumStudentGrowthChart();
+   if(typeof renderAlnumExtraCharts==='function')renderAlnumExtraCharts();
+  }catch(error){
+   console.error('ALNUM grafik belum berhasil ditampilkan:',error);
+   ['alnumTrendPlot','alnumStudentGrowthChart','alnumFourUnitGrowth','alnumUnitMix','alnumOrderStatus'].forEach(function(id){
+    var el=document.getElementById(id);
+    if(el&&!el.innerHTML.trim())el.innerHTML='<p role="status" style="padding:12px;border:1px solid #f2c6b9;border-radius:10px;background:#fff7f4;color:#8b3b30;font-size:14px">Grafik belum dapat dimuat. Silakan muat ulang halaman. Data tetap aman.</p>';
+   });
+  }
+ }
+ function schedule(){[250,900,1800,3200].forEach(function(ms){setTimeout(draw,ms)});}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
+ window.addEventListener('pageshow',schedule);
+ var original=window.showPage;
+ if(typeof original==='function'&&!original.__alnumChartFinalRenderV219){
+  var wrapped=function(){
+   var result;
+   try{result=original.apply(this,arguments)}finally{if(arguments[0]==='dashboard')schedule();}
+   return result;
+  };
+  wrapped.__alnumChartFinalRenderV219=true;
+  window.showPage=wrapped;
+ }
+})();
+</script>
 </body></html>`);w.document.close();}
 
 <!-- ALNUM RIGHT PANEL: OVERRIDE TERAKHIR, POSISI TEGAS -->
