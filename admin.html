@@ -14203,5 +14203,28 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<style id="alnum-dashboard-nav-position-v351">
+/* V351: empat ikon dikunci di dalam bidang konten Beranda, terpisah dari header dan panel samping. */
+#mainApp main#main>section#dashboard.page.active>nav.home-shortcut-row{
+  position:relative!important;inset:auto!important;left:auto!important;right:auto!important;
+  transform:none!important;float:none!important;display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;grid-auto-flow:row!important;
+  width:100%!important;max-width:100%!important;min-width:0!important;
+  margin:0 0 16px 0!important;padding:0!important;gap:0!important;
+  justify-self:stretch!important;align-self:stretch!important;box-sizing:border-box!important;
+}
+#mainApp main#main>section#dashboard.page.active>nav.home-shortcut-row>button{
+  position:static!important;inset:auto!important;transform:none!important;float:none!important;
+  display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;margin:0!important;
+  box-sizing:border-box!important;text-align:center!important;
+}
+#mainApp main#main>section#dashboard.page.active>nav.home-shortcut-row>button>span,
+#mainApp main#main>section#dashboard.page.active>nav.home-shortcut-row>button>b{
+  display:block!important;width:100%!important;max-width:100%!important;margin:0!important;text-align:center!important;
+}
+</style>
+
 </body>
 </html>
