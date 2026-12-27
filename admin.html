@@ -4164,8 +4164,17 @@ function renderAlnumStudentGrowthChart(){
  students.forEach(student=>{
   const raw=student&&(student.joinDate||student.registrationDate||student.registeredAt||student.createdAt||student.created_at||student.startDate||student.tanggalMasuk);
   if(!raw){undated++;return;}
-  const date=new Date(raw);
-  if(Number.isNaN(date.getTime())){undated++;return;}
+  let date;
+  if(typeof raw==='string'&&/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(raw)){
+   const parts=raw.split('/');
+   date=new Date(Number(parts[2]),Number(parts[1])-1,Number(parts[0]));
+  }else if(typeof raw==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)){
+   const parts=raw.split('-');
+   date=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
+  }else{
+   date=new Date(raw);
+  }
+  if(!date||Number.isNaN(date.getTime())){undated++;return;}
   dated++;
   const key=date.getFullYear()+'-'+String(date.getMonth()+1).padStart(2,'0');
   const month=byKey.get(key);if(month)month.count++;
