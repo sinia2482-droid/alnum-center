@@ -4042,7 +4042,7 @@ function renderAlnumStudentGrowthChart(){
 }
 function renderAlnumExtraCharts(){
  const mix=document.getElementById('alnumUnitMix'),ordersRoot=document.getElementById('alnumOrderStatus');
- if(!mix||!ordersRoot||typeof DB==='undefined')return;
+ if(!mix||typeof DB==='undefined')return;
  const safeRows=a=>Array.isArray(a)?a:[];
  const sum=(a,field)=>safeRows(a).reduce((n,x)=>n+Math.max(0,Number(x&&x[field])||0),0);
  const values=[
@@ -4069,7 +4069,7 @@ function renderAlnumExtraCharts(){
  const other=all.length-known;
  if(other>0)counts.push({label:'Status lainnya',count:other});
  const max=Math.max(1,...counts.map(x=>x.count));
- ordersRoot.innerHTML=all.length?counts.map(x=>'<div class="alnum-status-row"><div><span>'+x.label+'</span><b>'+x.count+'</b></div><div class="alnum-status-track"><i style="width:'+(x.count/max*100)+'%"></i></div></div>').join(''):'<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';
+ if(ordersRoot)ordersRoot.innerHTML=all.length?counts.map(x=>'<div class="alnum-status-row"><div><span>'+x.label+'</span><b>'+x.count+'</b></div><div class="alnum-status-track"><i style="width:'+(x.count/max*100)+'%"></i></div></div>').join(''):'<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';
  const targetRoot=document.getElementById('alnumTargetChart');
  if(targetRoot){
   const target=Math.max(0,Number(DB.monthlyIncomeTarget)||0);
