@@ -2829,8 +2829,12 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   <div class="alnum-trend-legend"><span><i class="alnum-trend-dot income"></i>Pemasukan tercatat</span><span><i class="alnum-trend-dot expense"></i>Pengeluaran tercatat</span></div>
   <p class="alnum-trend-note">Grafik memakai tanggal pada catatan pembayaran dan pengeluaran. Bulan tanpa catatan ditampilkan nol; grafik bukan proyeksi atau laba bersih.</p>
 </section>
-<section class="alnum-extra-charts" id="alnumExtraCharts" aria-label="Analisis tambahan ALNUM CENTER">
+<section class="alnum-extra-charts" id="alnumExtraCharts" aria-label="Grafik analisis ALNUM CENTER">
  <article class="home-info-card alnum-extra-card">
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN SISWA</span><h3>🎓 Pertumbuhan Siswa Baru ALNUM KIDS</h3><p>Jumlah siswa baru per bulan berdasarkan tanggal bergabung yang tercatat, enam bulan terakhir.</p></div></div>
+  <div id="alnumStudentGrowthChart" class="alnum-student-growth"></div>
+ </article>
+<article class="home-info-card alnum-extra-card">
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">KOMPOSISI PENDAPATAN</span><h3>💠 Kontribusi 4 Bidang Usaha</h3><p>Akumulasi pemasukan yang tercatat pada masing-masing bidang usaha.</p></div></div>
   <div id="alnumUnitMix" class="alnum-unit-mix"></div>
  </article>
@@ -2843,9 +2847,17 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   <div id="alnumTargetChart" class="alnum-target-empty"><label for="alnumMonthlyTargetInput">Tetapkan target pemasukan bulan ini (Rp)</label><div class="alnum-target-form"><input id="alnumMonthlyTargetInput" type="number" min="1" step="1000" inputmode="numeric" placeholder="Contoh: 3000000" aria-label="Target pemasukan bulanan dalam rupiah"><button type="button" class="btn primary small" onclick="saveAlnumMonthlyTarget()">Simpan Target</button></div><p class="alnum-target-help">Target disimpan pada data ALNUM CENTER dan dapat diubah kapan saja.</p><div id="alnumTargetProgress" aria-live="polite"></div></div>
  </article>
  <article class="home-info-card alnum-extra-card">
-  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN SISWA</span><h3>🎓 Pertumbuhan Siswa ALNUM KIDS</h3><p>Jumlah siswa baru per bulan berdasarkan tanggal bergabung yang tercatat, enam bulan terakhir.</p></div></div>
-  <div id="alnumStudentGrowthChart" class="alnum-student-growth"></div>
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">OPERASIONAL</span><h3>📦 Status Pesanan</h3><p>Jumlah pesanan berdasarkan tahap proses di SHOP, DIGITAL, dan NUTRITION.</p></div></div>
+  <div id="alnumOrderStatus" class="alnum-order-status"></div>
  </article>
+ <article class="home-info-card alnum-extra-card">
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PENCAPAIAN USAHA</span><h3>🎯 Target Pemasukan Bulanan</h3><p>Grafik target akan aktif setelah pengelola menetapkan nominal target.</p></div></div>
+  <div id="alnumTargetChart" class="alnum-target-empty"><label for="alnumMonthlyTargetInput">Tetapkan target pemasukan bulan ini (Rp)</label><div class="alnum-target-form"><input id="alnumMonthlyTargetInput" type="number" min="1" step="1000" inputmode="numeric" placeholder="Contoh: 3000000" aria-label="Target pemasukan bulanan dalam rupiah"><button type="button" class="btn primary small" onclick="saveAlnumMonthlyTarget()">Simpan Target</button></div><p class="alnum-target-help">Target disimpan pada data ALNUM CENTER dan dapat diubah kapan saja.</p><div id="alnumTargetProgress" aria-live="polite"></div></div>
+ </article>
+</section>
+<section class="home-info-card alnum-target-panel">
+  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PENCAPAIAN USAHA</span><h3>🎯 Target Pemasukan Bulanan</h3><p>Grafik target akan aktif setelah pengelola menetapkan nominal target.</p></div></div>
+  <div id="alnumTargetChart" class="alnum-target-empty"><label for="alnumMonthlyTargetInput">Tetapkan target pemasukan bulan ini (Rp)</label><div class="alnum-target-form"><input id="alnumMonthlyTargetInput" type="number" min="1" step="1000" inputmode="numeric" placeholder="Contoh: 3000000" aria-label="Target pemasukan bulanan dalam rupiah"><button type="button" class="btn primary small" onclick="saveAlnumMonthlyTarget()">Simpan Target</button></div><p class="alnum-target-help">Target disimpan pada data ALNUM CENTER dan dapat diubah kapan saja.</p><div id="alnumTargetProgress" aria-live="polite"></div></div>
 </section>
 <section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah tiga bagian untuk empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-digital"><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-nutrition"><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></article></div></section>
 <section class="home-info-card" id="alnumPublicShowcase" style="border:1px solid #cfe0fb;background:linear-gradient(135deg,#f4f8ff,#fff);padding:18px;border-radius:16px;margin:16px 0">
