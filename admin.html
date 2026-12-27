@@ -6015,13 +6015,29 @@ function showAlnumLoginScreen(){
  if(login){login.style.setProperty('display','flex','important');login.style.setProperty('visibility','visible','important');login.style.setProperty('opacity','1','important');login.removeAttribute('aria-hidden');}
  document.body.classList.add('alnum-login-active');
 }
+async function ensureAlnumSupabaseLibrary(){
+ /* Tunggu CDN utama, lalu coba CDN cadangan jika pustaka belum tersedia. */
+ for(let attempt=0;attempt<30&&(!window.supabase||typeof window.supabase.createClient!=='function');attempt++){
+  await new Promise(resolve=>setTimeout(resolve,200));
+ }
+ if(!window.supabase||typeof window.supabase.createClient!=='function'){
+  await new Promise(resolve=>{
+   let settled=false;
+   const timer=setTimeout(finish,12000);
+   function finish(){if(settled)return;settled=true;clearTimeout(timer);resolve();}
+   const script=document.createElement('script');
+   script.src='https://unpkg.com/@supabase/supabase-js@2';
+   script.async=true;
+   script.onload=finish;
+   script.onerror=finish;
+   document.head.appendChild(script);
+  });
+ }
+ return !!(window.supabase&&typeof window.supabase.createClient==='function');
+}
 async function bootAlnumAuth(){
  try{
-  /* Tunggu skrip Supabase yang memakai defer selesai dimuat sebelum memulihkan sesi. */
-  for(let attempt=0;attempt<30&&!window.supabase;attempt++){
-   await new Promise(resolve=>setTimeout(resolve,200));
-  }
-  if(!initSupabaseAuth()){
+  if(!await ensureAlnumSupabaseLibrary()){
    showAlnumLoginScreen();
    showLoginError('Layanan login belum siap. Periksa koneksi internet lalu muat ulang halaman.');
    return;
