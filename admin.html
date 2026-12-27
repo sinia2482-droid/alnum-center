@@ -15115,6 +15115,25 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
   wrapped.__alnumChartRecovery=true;
   window.showPage=wrapped;
  }
+ /* Login Pengelola membuka Beranda langsung, bukan melalui showPage.
+    Karena itu, jadwalkan grafik saat renderDashboard dipanggil setelah autentikasi. */
+ var originalDashboard=window.renderDashboard;
+ if(typeof originalDashboard==='function'&&!originalDashboard.__alnumChartRecovery){
+  var dashboardWrapped=function(){
+   var result=originalDashboard.apply(this,arguments);
+   if(document.body.classList.contains('alnum-authenticated'))schedule();
+   return result;
+  };
+  dashboardWrapped.__alnumChartRecovery=true;
+  window.renderDashboard=dashboardWrapped;
+ }
+ /* Menangkap perubahan status autentikasi dan sinkronisasi tampilan tanpa menyentuh data. */
+ if(window.MutationObserver){
+  var authObserver=new MutationObserver(function(){
+   if(document.body.classList.contains('alnum-authenticated'))schedule();
+  });
+  authObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
+ }
 })();
 </script>
 </body>
