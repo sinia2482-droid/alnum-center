@@ -2770,12 +2770,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar • Berkembang • Bersama</p></div>
    <a class="public-header-link" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik" title="Halaman Publik">🌐<b>Publik</b></a>
   </div>
-  <nav class="home-shortcut-row" aria-label="Navigasi utama">
-   <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
-   <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
-   <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
-   <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
-  </nav>
+ 
   <div class="manager-panel-row"><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button></div>
  </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar, Berkembang Bersama</small></div><nav id="nav">
@@ -2796,7 +2791,13 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 <button type="button" data-page="help" onclick="showPage('help')"><span class="nav-icon">❓</span><span class="nav-label">Pusat Bantuan</span></button>
 <div class="nav-group-label">AKUN</div><button type="button" class="nav-logout" onclick="event.preventDefault();logoutAlnum()" style="cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>
 </nav><div class="footer">Pusat Usaha dan Layanan Terpadu</div></aside><main class="main" id="main">
-<section id="dashboard" class="page active"><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang Bersama</p><div id="homeDateInline" class="home-date-inline"><span class="home-date-icon" aria-hidden="true">▦</span><span class="home-date-copy"><strong class="home-date-day">Hari ini</strong><span class="home-date-text">Tanggal hari ini</span><span class="home-date-clock"><span>Waktu WITA</span><strong id="homeClockWita">--:--:--</strong></span></span></div></div></div>
+<section id="dashboard" class="page active">
+ <nav class="home-shortcut-row" aria-label="Navigasi utama">
+   <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
+   <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
+   <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
+   <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
+  </nav><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang Bersama</p><div id="homeDateInline" class="home-date-inline"><span class="home-date-icon" aria-hidden="true">▦</span><span class="home-date-copy"><strong class="home-date-day">Hari ini</strong><span class="home-date-text">Tanggal hari ini</span><span class="home-date-clock"><span>Waktu WITA</span><strong id="homeClockWita">--:--:--</strong></span></span></div></div></div>
 <section class="home-info-card alnum-business-cycle" aria-label="Siklus Peningkatan Usaha">
 <div class="alnum-cycle-heading"><div><span class="home-card-kicker">PEMANTAUAN OTOMATIS</span><h3>🔄 Siklus Peningkatan Usaha</h3><p class="sub">Ringkasan dihitung otomatis dari data yang tercatat di seluruh unit ALNUM CENTER.</p></div><span id="alnumCycleUpdated" class="alnum-cycle-updated">Memperbarui data…</span></div>
 <div class="alnum-cycle-steps" id="alnumCycleSteps" aria-live="polite">
@@ -13971,6 +13972,46 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
  #mainApp>header.brand-header>nav.home-shortcut-row>button{
   padding-left:1px!important;padding-right:1px!important;
  }
+}
+</style>
+
+
+<style id="alnum-nav-inside-dashboard-v337">
+/* V337: empat pintasan dipindahkan satu tingkat masuk ke area konten Beranda. */
+#mainApp #dashboard.page.active>.home-shortcut-row{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+ margin:0 0 16px!important;
+ padding:0 6px!important;
+ gap:8px!important;
+}
+#mainApp #dashboard.page.active>.home-shortcut-row>button{
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:64px!important;
+ margin:0!important;
+ padding:7px 2px!important;
+ box-sizing:border-box!important;
+ text-align:center!important;
+}
+#mainApp #dashboard.page.active>.home-shortcut-row>button>span,
+#mainApp #dashboard.page.active>.home-shortcut-row>button>b{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ text-align:center!important;
+}
+@media(max-width:800px){
+ #mainApp #dashboard.page.active>.home-shortcut-row{gap:5px!important;padding:0 2px!important;margin-bottom:12px!important}
+ #mainApp #dashboard.page.active>.home-shortcut-row>button{min-height:60px!important}
 }
 </style>
 
