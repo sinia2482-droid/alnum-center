@@ -3311,17 +3311,18 @@ function renderAlnumPaymentSettings(){
  if(status)status.textContent=(p.phone?'Nomor DANA tersimpan pada akun pengelola. ':'Nomor DANA belum dimasukkan. ')+(p.nmid?'NMID tersimpan. ':'NMID belum dimasukkan. ')+'Status QRIS: '+(p.qrisStatus||'Belum diverifikasi')+'.';
 }
 function saveAlnumPaymentSettings(){
- const phone=(document.getElementById('alnumPaymentPhone')?.value||'').replace(/[^0-9]/g,'');
+ const rawPhone=(document.getElementById('alnumPaymentPhone')?.value||'').trim().replace(/[^0-9]/g,'');
+ const phone=rawPhone.startsWith('62')?'0'+rawPhone.slice(2):(rawPhone.startsWith('8')?'0'+rawPhone:rawPhone);
  const nmid=(document.getElementById('alnumPaymentNmid')?.value||'').trim();
  const accountName=(document.getElementById('alnumPaymentAccountName')?.value||'ALNUM CENTER').trim();
  const qrisStatus=document.getElementById('alnumPaymentQrisStatus')?.value||'Belum diverifikasi';
  const instructions=(document.getElementById('alnumPaymentInstructions')?.value||'').trim();
- if(phone&&!/^08[0-9]{8,13}$/.test(phone)){alert('Periksa format nomor DANA. Gunakan nomor Indonesia yang diawali 08.');return;}
+ if(phone&&!/^08[0-9]{8,13}$/.test(phone)){alert('Periksa format nomor DANA. Masukkan nomor Indonesia yang benar (08…, 8…, 62…, atau +62…).');return;}
  DB.paymentSettings={provider:'DANA Bisnis',phone,nmid,accountName,qrisStatus,instructions,updatedAt:new Date().toISOString()};
  persist();
  renderAlnumPaymentSettings();
  const status=document.getElementById('alnumPaymentSettingsStatus');
- if(status)status.textContent='Pengaturan pembayaran tersimpan pada data akun pengelola. Jika koneksi database aktif, perubahan akan disinkronkan otomatis.';
+ if(status)status.textContent='Pengaturan pembayaran tersimpan. Nomor DANA dinormalisasi ke format 08. Periksa sumber data untuk memastikan penyimpanan browser dan database online.';
 }
 
 window.saveAlnumPaymentSettings=saveAlnumPaymentSettings;
