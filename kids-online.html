@@ -224,8 +224,8 @@ document.getElementById('tutorForm').addEventListener('submit',async function(e)
   form.reset();btn.textContent='PENDAFTARAN TERKIRIM';
  }catch(err){
   const lines=['MINAT PENDAFTARAN CALON TUTOR','ALNUM KIDS',...Object.entries({...row.details,nama:row.owner_name,whatsapp:row.whatsapp,wilayah:row.region}).map(([k,val])=>k+': '+val)];
-  btn.disabled=false;btn.textContent='LANJUTKAN VIA WHATSAPP';
-  btn.onclick=ev=>{ev.preventDefault();window.location.href='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(lines.join('\\n'));};
+  btn.disabled=false;btn.type='button';btn.textContent='LANJUTKAN VIA WHATSAPP';
+  btn.onclick=()=>{window.location.href='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(lines.join('\n'));};
   alert('Pencatatan online belum tersedia. Tekan kembali tombol untuk meneruskan pendaftaran melalui WhatsApp admin.');
  }
 });
