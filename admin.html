@@ -14034,5 +14034,19 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<style id="alnum-announcement-left-v339">
+/* V339: geser khusus tombol Pengumuman ke kiri tanpa mengubah posisi tiga ikon lain. */
+#mainApp #dashboard.page.active>.home-shortcut-row>button[data-alnum-action="announcements"]{
+ position:relative!important;
+ left:-14px!important;
+}
+@media(max-width:800px){
+ #mainApp #dashboard.page.active>.home-shortcut-row>button[data-alnum-action="announcements"]{
+  left:-7px!important;
+ }
+}
+</style>
+
 </body>
 </html>
