@@ -16912,5 +16912,35 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
  }
 }
 </style>
+
+<style id="alnum-mobile-readable-dashboard-v309">
+/* V309 — keterbacaan HP: susun ulang kartu siklus, perbesar teks, desktop tetap. */
+@media screen and (max-width:520px){
+  #mainApp>.layout>.main,#mainApp>.layout>main#main{
+    padding:8px 7px calc(96px + env(safe-area-inset-bottom))!important;
+  }
+  #mainApp #dashboard.page.active{padding:12px 7px 28px!important}
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details{
+    grid-template-columns:minmax(0,1fr)!important;gap:10px!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4){
+    grid-column:1!important;
+  }
+  #mainApp #dashboard .alnum-cycle-detail>b{font-size:15px!important}
+  #mainApp #dashboard .alnum-cycle-detail>p{font-size:14px!important;line-height:1.65!important}
+  #mainApp #dashboard .alnum-cycle-detail>small{font-size:12px!important;line-height:1.55!important}
+  #mainApp #dashboard .home-info-card p,
+  #mainApp #dashboard .alnum-extra-head p,
+  #mainApp #dashboard .alnum-trend-head p{font-size:14px!important;line-height:1.6!important}
+  #mainApp #dashboard .alnum-recap-card{padding:12px!important;min-height:112px!important}
+  #mainApp #dashboard .alnum-recap-card>b{font-size:11px!important}
+  #mainApp #dashboard .alnum-recap-card>strong{font-size:19px!important}
+  #mainApp #dashboard .alnum-recap-card>span{font-size:12px!important}
+  #mainApp #dashboard .home-shortcut-row button{min-height:58px!important}
+  #mainApp #dashboard .home-shortcut-row button span{font-size:19px!important}
+  #mainApp #dashboard .home-shortcut-row button b{font-size:11px!important}
+}
+</style>
+
 </body>
 </html>
