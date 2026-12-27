@@ -14680,5 +14680,29 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 #mainApp #alnumRightbar .right-card-schedule .right-schedule>b,#mainApp #alnumRightbar .right-card-programs .right-action>b,#mainApp #alnumRightbar .right-card-programs .right-action>span,#mainApp .home-session-list>div,#mainApp .home-session-list>div>span{color:#334b63!important}
 </style>
 
+
+<style id="alnum-restore-all-dashboard-charts-20261227">
+/* Pemulihan panel grafik Beranda: tampilkan kembali semua panel tanpa menyentuh data. */
+#mainApp #dashboard #alnumTrendChart,
+#mainApp #dashboard #alnumExtraCharts,
+#mainApp #dashboard #alnumExtraCharts>.alnum-extra-card,
+#mainApp #dashboard #alnumExtraCharts .alnum-extra-card,
+#mainApp #dashboard>.home-info-card.alnum-business-cycle{
+  display:block!important;visibility:visible!important;opacity:1!important;
+  height:auto!important;max-height:none!important;overflow:visible!important;
+}
+#mainApp #dashboard #alnumExtraCharts{
+  width:100%!important;min-width:0!important;margin:14px 0!important;
+  display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important;
+}
+#mainApp #dashboard #alnumExtraCharts>.alnum-extra-card{min-width:0!important;margin:0!important}
+#mainApp #dashboard #alnumTrendPlot,
+#mainApp #dashboard #alnumStudentGrowthChart,
+#mainApp #dashboard #alnumUnitMix,
+#mainApp #dashboard #alnumOrderStatus{display:block!important;visibility:visible!important;min-height:110px!important}
+@media(max-width:700px){
+ #mainApp #dashboard #alnumExtraCharts{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+}
+</style>
 </body>
 </html>
