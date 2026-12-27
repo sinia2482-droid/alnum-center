@@ -93,23 +93,24 @@ h1,h2,h3{letter-spacing:normal}
 
 
 
-<style id="alnum-shop-hero-width">
-/* Lebar header pembuka, termasuk tombol Daftarkan Toko Gratis, mengikuti panel konten. */
-header{
- width:min(calc(100% - 40px),1180px)!important;
- max-width:1180px!important;
- margin:12px auto 0!important;
- border-radius:20px!important;
+
+
+
+<style id="alnum-shop-hero-actions-width">
+/* Batasi hanya bidang tombol pendaftaran dan jelajah produk. */
+header .hero-actions{
+ width:min(100%,720px)!important;
+ max-width:720px!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
+ padding:12px!important;
+ border-radius:16px!important;
+ background:rgba(255,255,255,.13)!important;
+ border:1px solid rgba(255,255,255,.22)!important;
  box-sizing:border-box!important;
 }
-@media(min-width:1200px){
- header{width:min(calc(100% - 64px),1240px)!important;max-width:1240px!important}
-}
-@media(max-width:900px){
- header{width:calc(100% - 28px)!important;max-width:760px!important}
-}
 @media(max-width:600px){
- header{width:calc(100% - 18px)!important;max-width:none!important;margin:10px auto 0!important;border-radius:16px!important}
+ header .hero-actions{width:100%!important;max-width:360px!important;padding:9px!important}
 }
 </style>
 
