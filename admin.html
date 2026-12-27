@@ -17011,5 +17011,98 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
 }
 </style>
 
+
+<style id="alnum-mobile-dashboard-correction-v313">
+/* V313: koreksi akhir responsif HP; tidak mengubah data maupun JavaScript. */
+@media screen and (max-width: 760px) {
+  html, body, #mainApp, #mainApp > .layout, #mainApp > .layout > main#main {
+    width:100% !important; max-width:100% !important; min-width:0 !important;
+    overflow-x:hidden !important; box-sizing:border-box !important;
+  }
+  #mainApp > .layout > main#main {
+    padding:10px 9px calc(92px + env(safe-area-inset-bottom)) !important;
+  }
+  #mainApp #dashboard.page.active {
+    display:block !important; width:100% !important; max-width:100% !important;
+    min-width:0 !important; padding:9px 4px 26px !important;
+    overflow-x:hidden !important; box-sizing:border-box !important;
+  }
+  #mainApp #dashboard .home-hero,
+  #mainApp #dashboard .home-info-card,
+  #mainApp #dashboard .alnum-extra-card,
+  #mainApp #dashboard .alnum-trend-card,
+  #mainApp #dashboard .alnum-growth-cycle-layout,
+  #mainApp #dashboard .alnum-extra-charts,
+  #mainApp #dashboard #alnumExtraCharts,
+  #mainApp #dashboard .alnum-student-growth,
+  #mainApp #dashboard .alnum-four-unit-growth {
+    width:100% !important; max-width:100% !important; min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+  #mainApp #dashboard .alnum-cycle-details,
+  #mainApp #dashboard .alnum-growth-cycle-layout,
+  #mainApp #dashboard .alnum-extra-charts,
+  #mainApp #dashboard #alnumExtraCharts {
+    display:grid !important; grid-template-columns:minmax(0,1fr) !important;
+    gap:10px !important;
+  }
+  #mainApp #dashboard .alnum-cycle-detail,
+  #mainApp #dashboard .alnum-growth-cycle-layout > *,
+  #mainApp #dashboard .alnum-extra-charts > *,
+  #mainApp #dashboard #alnumExtraCharts > * {
+    grid-column:1 / -1 !important; width:100% !important;
+    max-width:100% !important; min-width:0 !important;
+    box-sizing:border-box !important;
+  }
+  #mainApp #dashboard .home-hero h2 {font-size:clamp(18px,5vw,22px) !important;line-height:1.3 !important}
+  #mainApp #dashboard .home-hero p,
+  #mainApp #dashboard .home-info-card p,
+  #mainApp #dashboard .home-info-card small,
+  #mainApp #dashboard .alnum-cycle-detail p,
+  #mainApp #dashboard .alnum-cycle-detail small,
+  #mainApp #dashboard .alnum-extra-card p,
+  #mainApp #dashboard .alnum-trend-card p {
+    font-size:13px !important; line-height:1.55 !important;
+  }
+  #mainApp #dashboard .home-info-card h3,
+  #mainApp #dashboard .alnum-extra-card h3,
+  #mainApp #dashboard .alnum-trend-card h3,
+  #mainApp #dashboard .alnum-cycle-detail > b {
+    font-size:15px !important; line-height:1.4 !important;
+  }
+  #mainApp #dashboard .home-summary-grid,
+  #mainApp #dashboard .alnum-three-recap-grid,
+  #mainApp #dashboard section.alnum-three-recap > .alnum-three-recap-grid {
+    display:grid !important; grid-template-columns:repeat(2,minmax(0,1fr)) !important;
+    width:100% !important; gap:8px !important;
+  }
+  #mainApp #dashboard .alnum-recap-card {
+    width:100% !important; min-width:0 !important; min-height:104px !important;
+    padding:11px !important; box-sizing:border-box !important; overflow-wrap:anywhere !important;
+  }
+  #mainApp #dashboard .alnum-recap-card > b {font-size:11px !important;line-height:1.35 !important}
+  #mainApp #dashboard .alnum-recap-card > strong {font-size:18px !important;line-height:1.3 !important}
+  #mainApp #dashboard .alnum-recap-card > span {font-size:12px !important;line-height:1.45 !important}
+  #mainApp #dashboard svg, #mainApp #dashboard canvas, #mainApp #dashboard img {
+    max-width:100% !important;
+  }
+  #mainApp #dashboard svg {height:auto !important}
+  #mainApp > header.brand-header > .home-shortcut-row {
+    display:grid !important; grid-template-columns:repeat(4,minmax(0,1fr)) !important;
+    width:100% !important; gap:4px !important;
+  }
+  #mainApp > header.brand-header > .home-shortcut-row > button {
+    min-width:0 !important; min-height:46px !important; padding:4px 1px !important;
+  }
+  #mainApp > header.brand-header > .home-shortcut-row > button b {
+    font-size:10px !important; white-space:normal !important; text-align:center !important;
+  }
+}
+@media screen and (max-width:390px) {
+  #mainApp #dashboard .alnum-recap-card {padding:9px !important}
+  #mainApp #dashboard .alnum-recap-card > strong {font-size:16px !important}
+}
+</style>
+
 </body>
 </html>
