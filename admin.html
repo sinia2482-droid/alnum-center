@@ -4345,38 +4345,9 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
  w.document.open();
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'
-<style id="alnum-professional-extra-charts-20261227">
-#mainApp #dashboard .alnum-extra-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 18px}
-#mainApp #dashboard .alnum-extra-card{min-width:0;margin:0;padding:16px!important;border:1px solid #dce6f2!important;border-radius:15px!important;background:linear-gradient(155deg,#fff,#f8fbff)!important;box-shadow:0 3px 13px rgba(25,55,95,.06)!important}
-#mainApp #dashboard .alnum-extra-card:last-child{grid-column:1/-1}
-#mainApp #dashboard .alnum-extra-head h3{margin:4px 0 5px;color:#17458f;font-size:16px;font-weight:850}
-#mainApp #dashboard .alnum-extra-head p{margin:0 0 12px;color:#64748b;font-size:11px;line-height:1.5}
-#mainApp #dashboard .alnum-extra-kicker{font-size:9px;letter-spacing:1px;font-weight:850;color:#6480a1}
-#mainApp #dashboard .alnum-unit-mix{display:flex;align-items:center;gap:18px;min-height:180px}
-#mainApp #dashboard .alnum-donut{width:158px;height:158px;flex:0 0 158px;border-radius:50%;display:grid;place-items:center}
-#mainApp #dashboard .alnum-donut-hole{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:0 1px 5px #102a4d12}
-#mainApp #dashboard .alnum-donut-hole b{font-size:12px;color:#183f70;overflow-wrap:anywhere}
-#mainApp #dashboard .alnum-donut-hole small{font-size:9px;color:#718096;margin-top:4px}
-#mainApp #dashboard .alnum-mix-legend{flex:1;min-width:0;display:grid;gap:9px}
-#mainApp #dashboard .alnum-mix-legend>div{display:grid;grid-template-columns:10px minmax(0,1fr);gap:2px 7px;align-items:center;font-size:10px;color:#53657b}
-#mainApp #dashboard .alnum-mix-legend i{width:9px;height:9px;border-radius:50%;grid-row:span 2}
-#mainApp #dashboard .alnum-mix-legend b{grid-column:2;color:#1e3a5f;font-size:11px;overflow-wrap:anywhere}
-#mainApp #dashboard .alnum-order-status{display:grid;gap:10px}
-#mainApp #dashboard .alnum-status-row>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:11px;color:#475569}
-#mainApp #dashboard .alnum-status-row b{color:#173f78}
-#mainApp #dashboard .alnum-status-track{height:9px;border-radius:20px;background:#edf2f8;overflow:hidden}
-#mainApp #dashboard .alnum-status-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#3184d8,#63b0e8)}
-#mainApp #dashboard .alnum-chart-empty{margin:8px 0;padding:18px 12px;border:1px dashed #cbd8e8;border-radius:11px;text-align:center;color:#718096;font-size:11px;line-height:1.5}
-#mainApp #dashboard .alnum-target-empty{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;background:#f5f8fd;border:1px dashed #cbd8e8;color:#52677f;font-size:11px;line-height:1.55}
-#mainApp #dashboard .alnum-target-empty b{color:#234c7e;font-size:13px}
-@media(max-width:700px){#mainApp #dashboard .alnum-extra-charts{grid-template-columns:1fr;gap:10px}#mainApp #dashboard .alnum-extra-card:last-child{grid-column:auto}#mainApp #dashboard .alnum-extra-card{padding:12px!important}#mainApp #dashboard .alnum-unit-mix{gap:12px;min-height:150px}#mainApp #dashboard .alnum-donut{width:126px;height:126px;flex-basis:126px}#mainApp #dashboard .alnum-donut-hole{width:84px;height:84px}#mainApp #dashboard .alnum-donut-hole b{font-size:10px}#mainApp #dashboard .alnum-mix-legend{gap:7px}}
-</style>
-
-</body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'</body></html>');
  w.document.close();w.focus();w.print();
-}
-</script>
+}</script>
 
 <style id="alnum-mobile-exact-four-nav-v231">
 /* HP: hanya empat navigasi utama; kontrol lain tidak ikut tampil sebagai tombol navigasi. */
@@ -14545,6 +14516,32 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-detail{display:block!important;visibility:visible!important;min-width:0!important}
 #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-loop{display:block!important;visibility:visible!important;margin-top:10px!important}
 @media(max-width:700px){#mainApp #dashboard>.home-info-card.alnum-business-cycle{padding:12px!important}#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-heading h3{font-size:16px!important}#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details{grid-template-columns:1fr!important}}
+</style>
+<style id="alnum-professional-extra-charts-20261227">
+#mainApp #dashboard .alnum-extra-charts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 18px}
+#mainApp #dashboard .alnum-extra-card{min-width:0;margin:0;padding:16px!important;border:1px solid #dce6f2!important;border-radius:15px!important;background:linear-gradient(155deg,#fff,#f8fbff)!important;box-shadow:0 3px 13px rgba(25,55,95,.06)!important}
+#mainApp #dashboard .alnum-extra-card:last-child{grid-column:1/-1}
+#mainApp #dashboard .alnum-extra-head h3{margin:4px 0 5px;color:#17458f;font-size:16px;font-weight:850}
+#mainApp #dashboard .alnum-extra-head p{margin:0 0 12px;color:#64748b;font-size:11px;line-height:1.5}
+#mainApp #dashboard .alnum-extra-kicker{font-size:9px;letter-spacing:1px;font-weight:850;color:#6480a1}
+#mainApp #dashboard .alnum-unit-mix{display:flex;align-items:center;gap:18px;min-height:180px}
+#mainApp #dashboard .alnum-donut{width:158px;height:158px;flex:0 0 158px;border-radius:50%;display:grid;place-items:center}
+#mainApp #dashboard .alnum-donut-hole{width:104px;height:104px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px;box-shadow:0 1px 5px #102a4d12}
+#mainApp #dashboard .alnum-donut-hole b{font-size:12px;color:#183f70;overflow-wrap:anywhere}
+#mainApp #dashboard .alnum-donut-hole small{font-size:9px;color:#718096;margin-top:4px}
+#mainApp #dashboard .alnum-mix-legend{flex:1;min-width:0;display:grid;gap:9px}
+#mainApp #dashboard .alnum-mix-legend>div{display:grid;grid-template-columns:10px minmax(0,1fr);gap:2px 7px;align-items:center;font-size:10px;color:#53657b}
+#mainApp #dashboard .alnum-mix-legend i{width:9px;height:9px;border-radius:50%;grid-row:span 2}
+#mainApp #dashboard .alnum-mix-legend b{grid-column:2;color:#1e3a5f;font-size:11px;overflow-wrap:anywhere}
+#mainApp #dashboard .alnum-order-status{display:grid;gap:10px}
+#mainApp #dashboard .alnum-status-row>div:first-child{display:flex;justify-content:space-between;gap:8px;margin-bottom:5px;font-size:11px;color:#475569}
+#mainApp #dashboard .alnum-status-row b{color:#173f78}
+#mainApp #dashboard .alnum-status-track{height:9px;border-radius:20px;background:#edf2f8;overflow:hidden}
+#mainApp #dashboard .alnum-status-track i{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#3184d8,#63b0e8)}
+#mainApp #dashboard .alnum-chart-empty{margin:8px 0;padding:18px 12px;border:1px dashed #cbd8e8;border-radius:11px;text-align:center;color:#718096;font-size:11px;line-height:1.5}
+#mainApp #dashboard .alnum-target-empty{display:flex;flex-direction:column;gap:6px;padding:16px;border-radius:12px;background:#f5f8fd;border:1px dashed #cbd8e8;color:#52677f;font-size:11px;line-height:1.55}
+#mainApp #dashboard .alnum-target-empty b{color:#234c7e;font-size:13px}
+@media(max-width:700px){#mainApp #dashboard .alnum-extra-charts{grid-template-columns:1fr;gap:10px}#mainApp #dashboard .alnum-extra-card:last-child{grid-column:auto}#mainApp #dashboard .alnum-extra-card{padding:12px!important}#mainApp #dashboard .alnum-unit-mix{gap:12px;min-height:150px}#mainApp #dashboard .alnum-donut{width:126px;height:126px;flex-basis:126px}#mainApp #dashboard .alnum-donut-hole{width:84px;height:84px}#mainApp #dashboard .alnum-donut-hole b{font-size:10px}#mainApp #dashboard .alnum-mix-legend{gap:7px}}
 </style>
 </body>
 </html>
