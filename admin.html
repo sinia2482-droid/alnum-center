@@ -3039,6 +3039,12 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   </div>
  
   <div class="manager-panel-row"><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button></div>
+  <nav class="home-shortcut-row" aria-label="Navigasi utama">
+   <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
+   <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
+   <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
+   <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
+  </nav>
  </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><div class="sidebar-brand"><b>ALNUM CENTER</b><small>Belajar, Berkembang, Bersama</small></div><nav id="nav">
 <div class="nav-group-label">MENU UTAMA</div>
@@ -3059,12 +3065,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 <div class="nav-group-label">AKUN</div><button type="button" class="nav-logout" onclick="event.preventDefault();logoutAlnum()" style="cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent"><span class="nav-icon">🚪</span><span class="nav-label">Keluar</span></button>
 </nav><div class="footer">Pusat Usaha dan Layanan Terpadu</div></aside><main class="main" id="main">
 <section id="dashboard" class="page active">
- <nav class="home-shortcut-row" aria-label="Navigasi utama">
-   <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
-   <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
-   <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
-   <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
-  </nav><div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang, Bersama</p><div id="homeDateInline" class="home-date-inline"><span class="home-date-icon" aria-hidden="true">▦</span><span class="home-date-copy"><strong class="home-date-day">Hari ini</strong><span class="home-date-text">Tanggal hari ini</span><span class="home-date-clock"><span>Waktu WITA</span><strong id="homeClockWita">--:--:--</strong></span></span></div></div></div>
+<div class="home-hero"><div class="home-hero-copy"><h2>Selamat Datang di ALNUM CENTER</h2><p>Belajar, Berkembang, Bersama</p><div id="homeDateInline" class="home-date-inline"><span class="home-date-icon" aria-hidden="true">▦</span><span class="home-date-copy"><strong class="home-date-day">Hari ini</strong><span class="home-date-text">Tanggal hari ini</span><span class="home-date-clock"><span>Waktu WITA</span><strong id="homeClockWita">--:--:--</strong></span></span></div></div></div>
 <section class="home-info-card alnum-business-cycle" aria-label="Siklus Usaha ALNUM CENTER">
 <div class="alnum-cycle-heading"><div><span class="home-card-kicker">PEMANTAUAN OTOMATIS</span><h3>🔄 Siklus Usaha ALNUM CENTER</h3><p class="sub">Ringkasan dihitung otomatis dari data yang tercatat di seluruh unit ALNUM CENTER.</p></div><span id="alnumCycleUpdated" class="alnum-cycle-updated">Memperbarui data…</span></div>
 <div class="alnum-cycle-steps" id="alnumCycleSteps" aria-live="polite">
@@ -16882,6 +16883,33 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
   #mainApp>header.brand-header>.home-shortcut-row>button{
     min-width:0!important;width:100%!important;white-space:normal!important;
   }
+}
+</style>
+
+<style id="alnum-mobile-dashboard-v312">
+/* V312 — empat navigasi ditempatkan secara nyata di header; responsif HP. */
+@media screen and (max-width:700px){
+ #mainApp>header.brand-header>.home-shortcut-row{
+   grid-column:1/-1!important;grid-row:2!important;
+   display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+   width:100%!important;max-width:100%!important;min-width:0!important;
+   margin:0!important;padding:0!important;gap:5px!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button{
+   display:flex!important;flex-direction:column!important;align-items:center!important;
+   justify-content:center!important;gap:3px!important;min-width:0!important;
+   width:100%!important;min-height:44px!important;height:auto!important;
+   padding:4px 2px!important;border:0!important;border-radius:8px!important;
+   background:transparent!important;color:#fff!important;box-shadow:none!important;
+ }
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:17px!important;line-height:20px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{
+   display:block!important;font-size:9px!important;line-height:1.2!important;
+   white-space:normal!important;text-align:center!important;color:#fff!important
+ }
+ #mainApp #dashboard .alnum-three-recap-grid{
+   grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ }
 }
 </style>
 </body>
