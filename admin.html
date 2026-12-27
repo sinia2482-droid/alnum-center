@@ -14128,18 +14128,16 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 </style>
 
 
-<style id="alnum-header-left-align-v344">
-/* Geser bidang header satu langkah ke kiri agar garis tepinya lebih sejajar dengan susunan panel. */
-@media screen and (min-width:1200px){
- #mainApp>header.brand-header{
-  box-sizing:border-box!important;
-  width:calc(min(100%,1800px) - 44px)!important;
-  max-width:none!important;
-  margin-left:calc((100% - min(100%,1800px))/2 - 10px)!important;
-  margin-right:0!important;
- }
+<style id="alnum-header-align-panels-v345">
+/* Header kembali ke garis tengah dan lebar luar yang sama dengan wadah tiga panel. */
+#mainApp>header.brand-header{
+ box-sizing:border-box!important;
+ width:min(100%,1800px)!important;
+ max-width:1800px!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
 }
-@media screen and (max-width:1199px){
+@media(max-width:1199px){
  #mainApp>header.brand-header{
   width:100%!important;
   max-width:100%!important;
