@@ -6385,6 +6385,17 @@ async function diagnoseStudentData(){
   }catch(e){lines.push(key+': tersimpan tetapi format tidak terbaca');}
  }
  const activeDB=(typeof DB!=='undefined'&&DB&&typeof DB==='object')?DB:null;const windowDB=(window.DB&&typeof window.DB==='object')?window.DB:null;const diagnosticDB=activeDB||windowDB||buildAlnumLocalDBSnapshot();lines.push('DB aktif (variabel aplikasi): '+(activeDB&&Array.isArray(activeDB.students)?activeDB.students.length+' data':'tidak tersedia'));lines.push('window.DB (database tampilan): '+(windowDB&&Array.isArray(windowDB.students)?windowDB.students.length+' data':'tidak tersedia'));lines.push('Data siswa siap dibaca aplikasi: '+(Array.isArray(diagnosticDB.students)?diagnosticDB.students.length+' data':'belum tersedia'));lines.push('Elemen rekap Beranda: '+(['sumKidsCount','sumShopCount','sumDigitalCount','sumNutritionCount'].map(id=>id+':'+(document.getElementById(id)?'ada':'tidak ada')).join(', ')));
+ const recapIds=['sumKidsCount','sumShopCount','sumDigitalCount','sumNutritionCount'];
+ const readRecap=()=>recapIds.map(id=>{const el=document.getElementById(id);return id+':'+(el?String(el.textContent||'').trim():'tidak ada');}).join(' | ');
+ lines.push('Nilai rekap Beranda sebelum uji: '+readRecap());
+ try{
+  if(typeof renderHomeOverview==='function'){
+   renderHomeOverview({});
+   lines.push('Uji fungsi renderHomeOverview: berhasil dipanggil');
+  }else lines.push('Uji fungsi renderHomeOverview: fungsi tidak tersedia');
+ }catch(renderTestError){lines.push('Uji fungsi renderHomeOverview: GAGAL — '+(renderTestError&&renderTestError.message?renderTestError.message:String(renderTestError)));}
+ lines.push('Nilai rekap Beranda setelah uji: '+readRecap());
+ lines.push('Fungsi renderDashboard: '+(typeof renderDashboard==='function'?'tersedia':'tidak tersedia'));
  const out=document.getElementById('studentDataDiagnostic');
  if(out)out.textContent=lines.join(String.fromCharCode(10));
  if(typeof initSupabaseAuth==='function'&&initSupabaseAuth()){
