@@ -4093,6 +4093,7 @@ function renderSocialFeed(){
  const date=document.getElementById('homeDate');if(date)date.textContent=dateText;
  const dateInline=document.getElementById('homeDateInline');if(dateInline)dateInline.querySelector('.home-date-text')&&(dateInline.querySelector('.home-date-text').textContent=dateText);
 }
+window.renderSocialFeed=renderSocialFeed;
 function renderAlnumBusinessCycle(counts){
   const root=document.getElementById('alnumCycleSteps');if(!root)return;
   const list=v=>Array.isArray(v)?v:[];
@@ -4519,7 +4520,7 @@ function renderAlnumPartnerPipeline(){
 }
 function renderDashboard(){
   renderAlnumRightPanelInfo();
-  renderSocialFeed();
+  if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();
   renderAlnumPartnerPipeline();
   const orders=DB.shopOrders.length+DB.serviceOrders.length+DB.nutritionOrders.length;
   const kidsPaid=DB.payments.reduce((a,p)=>a+(+p.amount||0),0);
