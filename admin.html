@@ -3020,14 +3020,6 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 <div class="alnum-cycle-loop" id="alnumCycleAdvice">↻ Hasil pemantauan akan menjadi dasar evaluasi dan perbaikan berikutnya.</div>
 </section>
 
-<section class="home-info-card alnum-trend-card" id="alnumTrendChart">
-  <div class="alnum-trend-head"><div><span class="alnum-trend-kicker">ANALISIS PERKEMBANGAN</span><h3>📈 Grafik Peningkatan & Penurunan</h3><p class="sub">Perbandingan pemasukan dan pengeluaran berdasarkan transaksi yang memiliki tanggal.</p></div><span class="alnum-trend-period">6 bulan terakhir</span></div>
-  <div id="alnumTrendSummary" class="alnum-trend-summary"></div>
-  <div id="alnumTrendPlot" class="alnum-trend-plot" role="img" aria-label="Grafik pemasukan dan pengeluaran enam bulan terakhir"><svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Area grafik menunggu data transaksi"><g stroke="#dce7f4" stroke-width="2"><line x1="150" y1="95" x2="920" y2="95"/><line x1="150" y1="185" x2="920" y2="185"/><line x1="150" y1="275" x2="920" y2="275"/><line x1="150" y1="365" x2="920" y2="365"/><line x1="150" y1="455" x2="920" y2="455"/></g><g fill="#52677f" font-size="22" text-anchor="middle"><text x="166" y="505">6 bln lalu</text><text x="311" y="505">5 bln</text><text x="456" y="505">4 bln</text><text x="601" y="505">3 bln</text><text x="746" y="505">2 bln</text><text x="891" y="505">Bulan ini</text></g><text x="535" y="265" fill="#52677f" font-size="25" text-anchor="middle" font-weight="700">Menunggu data transaksi bertanggal</text><text x="535" y="305" fill="#64748b" font-size="19" text-anchor="middle">Grafik akan diperbarui dari catatan ALNUM CENTER</text></svg></div>
-  <div id="alnumTrendDetails" class="alnum-trend-details" aria-label="Rincian pemasukan dan pengeluaran per bulan"></div>
-  <div class="alnum-trend-legend"><span><i class="alnum-trend-dot income"></i>Pemasukan tercatat</span><span><i class="alnum-trend-dot expense"></i>Pengeluaran tercatat</span></div>
-  <p class="alnum-trend-note">Grafik memakai tanggal pada catatan pembayaran dan pengeluaran. Bulan tanpa catatan ditampilkan nol; grafik bukan proyeksi atau laba bersih.</p>
-</section>
 <section class="alnum-extra-charts" id="alnumExtraCharts" aria-label="Grafik analisis ALNUM CENTER">
  
  
@@ -3040,6 +3032,16 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
   <div id="alnumOrderStatus" class="alnum-order-status" aria-live="polite"><p class="alnum-chart-empty">Status pesanan akan tampil setelah transaksi tercatat.</p></div>
  </article>
 </section>
+
+<section class="home-info-card alnum-trend-card" id="alnumTrendChart">
+  <div class="alnum-trend-head"><div><span class="alnum-trend-kicker">ANALISIS PERKEMBANGAN</span><h3>📈 Grafik Peningkatan & Penurunan</h3><p class="sub">Perbandingan pemasukan dan pengeluaran berdasarkan transaksi yang memiliki tanggal.</p></div><span class="alnum-trend-period">6 bulan terakhir</span></div>
+  <div id="alnumTrendSummary" class="alnum-trend-summary"></div>
+  <div id="alnumTrendPlot" class="alnum-trend-plot" role="img" aria-label="Grafik pemasukan dan pengeluaran enam bulan terakhir"><svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Area grafik menunggu data transaksi"><g stroke="#dce7f4" stroke-width="2"><line x1="150" y1="95" x2="920" y2="95"/><line x1="150" y1="185" x2="920" y2="185"/><line x1="150" y1="275" x2="920" y2="275"/><line x1="150" y1="365" x2="920" y2="365"/><line x1="150" y1="455" x2="920" y2="455"/></g><g fill="#52677f" font-size="22" text-anchor="middle"><text x="166" y="505">6 bln lalu</text><text x="311" y="505">5 bln</text><text x="456" y="505">4 bln</text><text x="601" y="505">3 bln</text><text x="746" y="505">2 bln</text><text x="891" y="505">Bulan ini</text></g><text x="535" y="265" fill="#52677f" font-size="25" text-anchor="middle" font-weight="700">Menunggu data transaksi bertanggal</text><text x="535" y="305" fill="#64748b" font-size="19" text-anchor="middle">Grafik akan diperbarui dari catatan ALNUM CENTER</text></svg></div>
+  <div id="alnumTrendDetails" class="alnum-trend-details" aria-label="Rincian pemasukan dan pengeluaran per bulan"></div>
+  <div class="alnum-trend-legend"><span><i class="alnum-trend-dot income"></i>Pemasukan tercatat</span><span><i class="alnum-trend-dot expense"></i>Pengeluaran tercatat</span></div>
+  <p class="alnum-trend-note">Grafik memakai tanggal pada catatan pembayaran dan pengeluaran. Bulan tanpa catatan ditampilkan nol; grafik bukan proyeksi atau laba bersih.</p>
+</section>
+
 
 
 
@@ -16048,6 +16050,50 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
   #mainApp #dashboard>.alnum-growth-cycle-layout+section.alnum-business-cycle{margin:12px 0 16px!important;padding:13px!important}
   #mainApp #dashboard>.alnum-growth-cycle-layout+section.alnum-business-cycle .alnum-cycle-details{gap:8px!important}
   #mainApp #dashboard>.alnum-growth-cycle-layout+section.alnum-business-cycle .alnum-cycle-detail{padding:12px!important}
+}
+</style>
+
+
+<style id="alnum-after-cycle-contribution-status-v298">
+/* Kontribusi dan status pesanan tampil tepat setelah Siklus Usaha. */
+#mainApp #dashboard>#alnumExtraCharts{
+ display:grid!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ align-items:stretch!important;
+ gap:14px!important;
+ width:100%!important;
+ margin:14px 0 18px!important;
+ padding:0!important;
+}
+#mainApp #dashboard>#alnumExtraCharts>article.alnum-extra-card{
+ display:flex!important;
+ flex-direction:column!important;
+ min-width:0!important;
+ width:100%!important;
+ min-height:100%!important;
+ margin:0!important;
+ padding:16px!important;
+ border:1px solid #dce6f2!important;
+ border-radius:16px!important;
+ background:linear-gradient(155deg,#fff,#f8fbff)!important;
+ box-shadow:0 3px 13px rgba(25,55,95,.06)!important;
+}
+#mainApp #dashboard>#alnumExtraCharts .alnum-extra-head{min-height:100px!important}
+#mainApp #dashboard>#alnumExtraCharts .alnum-extra-head h3{
+ margin:5px 0 7px!important;font-size:clamp(15px,1.35vw,17px)!important;line-height:1.35!important;
+}
+#mainApp #dashboard>#alnumExtraCharts .alnum-extra-head p{
+ margin:0 0 10px!important;font-size:12px!important;line-height:1.55!important;
+}
+#mainApp #dashboard>#alnumExtraCharts #alnumUnitMix,
+#mainApp #dashboard>#alnumExtraCharts #alnumOrderStatus{
+ min-width:0!important;width:100%!important;margin-top:auto!important;
+}
+@media(max-width:700px){
+ #mainApp #dashboard>#alnumExtraCharts{grid-template-columns:minmax(0,1fr)!important;gap:11px!important;margin:12px 0 16px!important}
+ #mainApp #dashboard>#alnumExtraCharts>article.alnum-extra-card{padding:13px!important}
+ #mainApp #dashboard>#alnumExtraCharts .alnum-extra-head{min-height:0!important}
+ #mainApp #dashboard>#alnumExtraCharts .alnum-extra-head p{font-size:11px!important}
 }
 </style>
 
