@@ -4750,6 +4750,47 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 }
 </style>
 
+<style id="alnum-login-card-larger-v2">
+/* Perbesar panel login agar lebih dominan daripada area latar biru. */
+html body.alnum-login-active #loginScreen{
+ background:linear-gradient(180deg,#123d73 0%,#1d5a9c 145px,#f2f5fa 145px,#f2f5fa 100%)!important;
+ padding:20px!important;
+}
+html body.alnum-login-active #loginScreen:before{
+ height:150px!important;
+ background:linear-gradient(110deg,#123d73,#2369ad)!important;
+ border-bottom:4px solid #f0c64d!important;
+}
+html body.alnum-login-active #loginScreen:after{top:18px!important;opacity:.55!important}
+html body.alnum-login-active #loginScreen .login-card{
+ width:min(540px,calc(100vw - 36px))!important;
+ max-width:540px!important;
+ padding:42px 46px 36px!important;
+ border-radius:24px!important;
+ box-shadow:0 16px 42px #18385a24!important;
+}
+html body.alnum-login-active #loginScreen .login-logo{
+ width:100px!important;height:100px!important;margin-bottom:16px!important;
+}
+html body.alnum-login-active #loginScreen .login-card h1{font-size:29px!important}
+html body.alnum-login-active #loginScreen .login-card>p{font-size:14px!important;margin-bottom:24px!important}
+html body.alnum-login-active #loginScreen .login-card input{min-height:54px!important;font-size:15px!important}
+html body.alnum-login-active #loginScreen #loginSubmit{min-height:55px!important;font-size:16px!important}
+html body.alnum-login-active #loginScreen .login-forgot{min-height:48px!important}
+@media(max-width:600px){
+ html body.alnum-login-active #loginScreen{
+  background:linear-gradient(180deg,#123d73 0%,#2369ad 112px,#f2f5fa 112px,#f2f5fa 100%)!important;
+  padding:14px!important;
+ }
+ html body.alnum-login-active #loginScreen:before{height:116px!important}
+ html body.alnum-login-active #loginScreen .login-card{
+  width:calc(100vw - 28px)!important;max-width:500px!important;
+  padding:30px 24px 26px!important;border-radius:21px!important;
+ }
+ html body.alnum-login-active #loginScreen .login-logo{width:86px!important;height:86px!important}
+ html body.alnum-login-active #loginScreen .login-card h1{font-size:25px!important}
+}
+</style>
 </head><body>'+el.innerHTML+'
 <style id="alnum-dashboard-soft-colors-20261227">
 /* Palet grafik dibuat lebih lembut, dengan teks tetap kontras dan terbaca. */
