@@ -12639,5 +12639,41 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<style id="alnum-restore-four-navigation-v303">
+/* Pulihkan empat navigasi utama agar selalu terlihat dan dapat diklik */
+#mainApp>header.brand-header>.home-shortcut-row{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;inset:auto!important;z-index:20!important;
+ width:100%!important;min-width:0!important;height:auto!important;min-height:48px!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;gap:8px!important;margin:0!important;padding:9px 0 2px!important;
+ overflow:visible!important;transform:none!important;clip:auto!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;inset:auto!important;z-index:21!important;
+ align-items:center!important;justify-content:center!important;flex-direction:row!important;
+ width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;
+ margin:0!important;padding:5px 7px!important;overflow:visible!important;
+ color:#fff!important;background:#174f9b!important;border:1px solid #8bbaff!important;
+ border-radius:10px!important;box-shadow:0 2px 7px #001c4930!important;
+ pointer-events:auto!important;cursor:pointer!important;white-space:normal!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span,
+#mainApp>header.brand-header>.home-shortcut-row>button b{
+ display:inline!important;visibility:visible!important;opacity:1!important;
+ color:inherit!important;line-height:1.15!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button span{font-size:16px!important;flex:0 0 auto!important}
+#mainApp>header.brand-header>.home-shortcut-row>button b{font-size:clamp(9px,1vw,12px)!important;font-weight:800!important;min-width:0!important}
+#mainApp>header.brand-header>.home-shortcut-row>button:active{transform:scale(.98)!important;background:#0c3977!important}
+@media(max-width:520px){
+ #mainApp>header.brand-header>.home-shortcut-row{gap:4px!important;padding-top:8px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button{height:49px!important;min-height:49px!important;flex-direction:column!important;gap:3px!important;padding:4px 2px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button span{font-size:16px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:clamp(8px,2.3vw,10px)!important;text-align:center!important;overflow-wrap:anywhere!important}
+}
+</style>
 </body>
 </html>
