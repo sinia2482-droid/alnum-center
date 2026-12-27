@@ -1,24 +1,42 @@
 <!doctype html>
 <html lang="id" class="alnum-auth-booting"><head><script id="alnum-activity-early-priority-20261227">
-/* Pengendali Aktivitas dipasang paling awal agar tidak kalah oleh listener lama. */
+/* Pengendali tunggal prioritas: tombol Aktivitas membuka Galeri Kegiatan. */
 (function(){
  if(window.__alnumActivityEarlyPriority)return;
  window.__alnumActivityEarlyPriority=true;
+ function openActivities(){
+  var app=document.getElementById('mainApp');
+  var kids=document.getElementById('kids');
+  if(!app||!kids){console.error('ALNUM Aktivitas: halaman ALNUM KIDS belum tersedia.');return;}
+  try{if(typeof window.showPage==='function')window.showPage('kids');}catch(error){console.error('ALNUM navigasi Aktivitas:',error);}
+  app.querySelectorAll('.page').forEach(function(page){
+   var active=page===kids;
+   page.classList.toggle('active',active);
+   page.style.setProperty('display',active?'block':'none','important');
+   page.style.setProperty('visibility',active?'visible':'hidden','important');
+   page.style.setProperty('opacity',active?'1':'0','important');
+  });
+  app.querySelectorAll('#nav button[data-page]').forEach(function(nav){
+   nav.classList.toggle('active',nav.getAttribute('data-page')==='kids');
+  });
+  window.setTimeout(function(){
+   var feed=document.getElementById('socialFeed');
+   if(typeof window.renderSocialFeed==='function'){
+    try{window.renderSocialFeed();}catch(error){console.error('ALNUM render Aktivitas:',error);}
+   }
+   if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});
+   else kids.scrollIntoView({behavior:'smooth',block:'start'});
+  },250);
+ }
+ window.alnumOpenActivities=openActivities;
  window.addEventListener('click',function(event){
   var target=event.target;
-  var button=target&&target.closest?target.closest('#mainApp .home-shortcut-row button[data-alnum-action="activities"]'):null;
+  var button=target&&target.closest?target.closest('.home-shortcut-row button[data-alnum-action="activities"]'):null;
   if(!button)return;
   event.preventDefault();
   event.stopPropagation();
   if(event.stopImmediatePropagation)event.stopImmediatePropagation();
-  var kids=document.getElementById('kids');
-  if(typeof window.showPage==='function')window.showPage('kids');
-  else if(kids){document.querySelectorAll('#mainApp .page').forEach(function(p){p.classList.toggle('active',p.id==='kids');});}
-  window.setTimeout(function(){
-   var feed=document.getElementById('socialFeed');
-   if(typeof window.renderSocialFeed==='function'){try{window.renderSocialFeed();}catch(error){console.error('ALNUM Aktivitas:',error);}}
-   if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});
-  },300);
+  openActivities();
  },true);
 })();
 </script>
