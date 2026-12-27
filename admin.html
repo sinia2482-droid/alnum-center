@@ -14015,5 +14015,24 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<style id="alnum-nav-inset-dashboard-v338">
+/* V338: beri ruang aman di sisi kanan-kiri agar ikon Pengumuman tidak menyentuh batas panel kanan. */
+#mainApp #dashboard.page.active>.home-shortcut-row{
+ width:calc(100% - 48px)!important;
+ max-width:calc(100% - 48px)!important;
+ margin-left:auto!important;
+ margin-right:auto!important;
+}
+@media(max-width:800px){
+ #mainApp #dashboard.page.active>.home-shortcut-row{
+  width:calc(100% - 20px)!important;
+  max-width:calc(100% - 20px)!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+ }
+}
+</style>
+
 </body>
 </html>
