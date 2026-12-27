@@ -14178,5 +14178,30 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<style id="alnum-header-remove-border-shadow-v350">
+/* V350: reset garis tepi header secara menyeluruh; pertahankan warna gradasi header. */
+#mainApp>header.brand-header,
+#mainApp header.brand-header{
+  border:0!important;
+  border-top:0!important;
+  border-right:0!important;
+  border-bottom:0!important;
+  border-left:0!important;
+  box-shadow:none!important;
+  outline:0!important;
+  filter:none!important;
+  -webkit-filter:none!important;
+}
+#mainApp>header.brand-header::before,
+#mainApp>header.brand-header::after{
+  content:none!important;
+  display:none!important;
+  border:0!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+</style>
+
 </body>
 </html>
