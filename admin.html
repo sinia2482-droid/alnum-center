@@ -6064,6 +6064,8 @@ async function bootAlnumAuth(){
    showLoginError('Layanan login belum siap. Periksa koneksi internet lalu muat ulang halaman.');
    return;
   }
+  /* Klien harus dibuat setelah pustaka CDN siap, sebelum pemeriksaan sesi. */
+  if(!initSupabaseAuth())throw new Error('Klien autentikasi Supabase belum dapat dibuat. Periksa koneksi lalu muat ulang halaman.');
   if(!alnumAuthSubscription){
    const result=supabaseClient.auth.onAuthStateChange((event,session)=>{
     if(event==='PASSWORD_RECOVERY'){
