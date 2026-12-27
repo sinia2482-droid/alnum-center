@@ -4451,6 +4451,40 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
 #mainApp #alnumRightbar .right-card-programs .right-action b,
 #mainApp .home-session-list>div b{color:#496783!important}
 </style>
+
+<!-- ALNUM CENTER: pemulihan tombol Aktivitas menuju Galeri Kegiatan ALNUM KIDS -->
+<script id="alnum-activity-button-final-recovery-20261227">
+(function(){
+ if(window.__alnumActivityFinalRecovery)return;
+ window.__alnumActivityFinalRecovery=true;
+ function openActivities(){
+  var feed=document.getElementById('socialFeed');
+  if(typeof window.showPage==='function')window.showPage('kids');
+  else document.querySelectorAll('#mainApp .page').forEach(function(page){page.classList.toggle('active',page.id==='kids');});
+  window.setTimeout(function(){
+   var target=document.getElementById('socialFeed');
+   if(typeof window.renderSocialFeed==='function'){
+    try{window.renderSocialFeed();}catch(error){console.error('ALNUM Aktivitas:',error);}
+   }
+   if(target)target.scrollIntoView({behavior:'smooth',block:'start'});
+   else{
+    var gallery=document.querySelector('#mainApp #kids h3');
+    if(gallery)gallery.scrollIntoView({behavior:'smooth',block:'start'});
+   }
+  },180);
+ }
+ window.alnumOpenActivities=openActivities;
+ document.addEventListener('click',function(event){
+  var button=event.target&&event.target.closest?event.target.closest('[data-alnum-action="activities"]'):null;
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+  openActivities();
+ },true);
+})();
+</script>
+
 </body></html>');
  w.document.close();w.focus();w.print();
 }</script>
