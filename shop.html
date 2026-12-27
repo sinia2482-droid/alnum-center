@@ -164,6 +164,34 @@ header>p{max-width:760px;font-size:15px}
 }
 </style>
 
+
+<style id="alnum-shop-visual-polish">
+/* Penyegaran tampilan etalase tanpa mengubah alur katalog dan pemesanan */
+header{isolation:isolate}
+header:after{content:"";position:absolute;z-index:-1;width:310px;height:310px;border:1px solid rgba(255,255,255,.15);border-radius:50%;right:-115px;bottom:-205px;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025)}
+.brand{display:inline-block;padding:7px 13px;border:1px solid rgba(255,255,255,.28);border-radius:999px;background:rgba(255,255,255,.10);letter-spacing:.7px}
+.hero-actions a{transition:transform .18s,filter .18s}
+.hero-actions a:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.panel{border-radius:20px}
+.intro-item{min-height:92px;display:flex;flex-direction:column;justify-content:center}
+.categories>.category{background:linear-gradient(180deg,#fff 0%,#f8fafc 100%);border:1px solid #e5eaf1;box-shadow:0 3px 12px rgba(31,45,61,.045)}
+#partnerProducts>.category{align-items:stretch;gap:10px;min-height:100%;padding:14px}
+#partnerProducts>.category img{height:190px!important;max-width:100%;border-radius:12px!important;background:#f2f5f9}
+#partnerProducts>.category h3{font-size:15px;line-height:1.4}
+#partnerProducts>.category p{line-height:1.55}
+#partnerProducts>.category strong{font-size:16px}
+#partnerProducts>.category a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:10px 12px;border-radius:10px;background:#16834a;color:#fff;text-align:center;text-decoration:none}
+#partnerProducts>.category a:hover{background:#116b3d}
+.searchbox{border-radius:17px}
+.seller-banner{box-shadow:0 8px 22px rgba(18,59,131,.10)}
+footer{line-height:1.6}
+@media(max-width:600px){
+ #partnerProducts>.category{padding:10px;gap:8px}
+ #partnerProducts>.category img{height:145px!important}
+ .intro-item{min-height:0}
+}
+</style>
+
 </head>
 <body>
 <nav class="alnum-ecosystem" data-active-unit="shop" aria-label="Jelajahi ALNUM CENTER"><a class="alnum-home" href="public.html">ALNUM CENTER</a><a href="kids-online.html">🎓 KIDS</a><a href="shop.html">🛍️ SHOP</a><a href="digital.html">💻 DIGITAL</a><a href="nutrition.html">🌿 NUTRITION</a></nav>
@@ -171,7 +199,7 @@ header>p{max-width:760px;font-size:15px}
 <div class="launchbar">🚀 ALNUM SHOP TELAH HADIR · PENDAFTARAN TOKO MITRA DARI SELURUH INDONESIA</div>
 <header>
   <img src="icon.svg" alt="Logo resmi ALNUM CENTER" class="shop-logo">
-  <div class="brand">Belajar • Berkembang • Bersama</div>
+  <div class="brand">Belajar, Berkembang Bersama</div>
   <h1>ALNUM SHOP</h1>
   <p><strong>Marketplace baru dari ALNUM CENTER.</strong> Saatnya toko dan UMKM memperkenalkan produk ke lebih banyak calon pelanggan. Temukan produk, kenali toko mitra, dan mulai berbelanja dengan menghubungi penjual.</p><div class="hero-actions"><a class="hero-primary" href="mitra.html">＋ DAFTARKAN TOKO GRATIS*</a><a class="hero-secondary" href="#partnerProducts">JELAJAHI PRODUK MITRA ↓</a></div><div class="trustrow"><span>✓ Pendaftaran tahap awal tanpa biaya</span><span>✓ Terbuka untuk toko dan UMKM</span><span>✓ Toko melalui proses verifikasi</span></div>
 </header>
@@ -193,11 +221,6 @@ header>p{max-width:760px;font-size:15px}
       <div id="partnerProducts" class="categories" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));text-align:left"><div class="step">Memuat produk toko mitra...</div></div>
       <p class="note" id="partnerCatalogNote">Produk mitra tampil setelah toko dan produknya diverifikasi serta disetujui.</p>
     </section>
-    <section class="searchbox" style="margin-top:16px;background:#fff;border:1px solid var(--line);text-align:left">
-      <h2>Produk Toko Mitra</h2><p>Produk dari toko mitra yang telah disetujui dan diaktifkan untuk tampil di etalase ALNUM SHOP.</p>
-      <div id="partnerProducts" class="categories" style="grid-template-columns:repeat(auto-fit,minmax(190px,1fr));text-align:left"><div class="step">Memuat produk toko mitra...</div></div>
-      <p class="note" id="partnerCatalogNote">Produk mitra tampil setelah diverifikasi dan disetujui.</p>
-    </section>
         <div style="margin-top:20px;padding:20px;border:1px solid #d5ebce;border-radius:16px;background:#f2faef;text-align:center">
       <h2 style="font-size:19px;margin:0 0 8px;color:#0755a5">Punya toko atau usaha di daerah mana pun di Indonesia?</h2>
       <p style="font-size:13px;color:#64748b;line-height:1.55;margin:0 auto 15px;max-width:560px">Gabung sebagai Toko Mitra ALNUM SHOP. Daftarkan toko Anda untuk diperiksa dan dipertimbangkan tampil di etalase ALNUM CENTER.</p>
@@ -216,7 +239,7 @@ header>p{max-width:760px;font-size:15px}
   </section>
 </main>
 <section class="panel" style="margin-top:18px"><h2>Kenali layanan ALNUM CENTER lainnya</h2><p class="lead">Selain berbelanja dan bergabung sebagai toko mitra, pelanggan dapat menggunakan layanan digital dan menjelajahi produk nutrisi dari mitra ALNUM CENTER.</p><div class="hero-actions" style="margin-top:10px"><a class="hero-secondary" style="color:#123b83;border-color:#cbdcf2;background:#eef4ff" href="digital.html">🖨️ ALNUM DIGITAL</a><a class="hero-secondary" style="color:#123b83;border-color:#cbdcf2;background:#eef4ff" href="nutrition.html">🌿 ALNUM NUTRITION</a></div></section>
-<footer>ALNUM SHOP · Marketplace ALNUM CENTER · Belajar • Berkembang • Bersama</footer>
+<footer>ALNUM SHOP · Marketplace ALNUM CENTER · Belajar, Berkembang Bersama</footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 (async function(){
