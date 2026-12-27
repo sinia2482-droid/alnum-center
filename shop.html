@@ -192,6 +192,25 @@ footer{line-height:1.6}
 }
 </style>
 
+<style id="alnum-launchbar-width-fix">
+/* Banner pengumuman mengikuti lebar konten, bukan seluruh layar */
+.launchbar{
+  display:block;
+  width:min(calc(100% - 32px),940px);
+  max-width:940px;
+  margin:12px auto 0;
+  padding:11px 16px;
+  border-radius:12px;
+  box-sizing:border-box;
+  white-space:normal;
+  overflow-wrap:anywhere;
+  line-height:1.5;
+  text-align:center;
+}
+@media(max-width:600px){
+  .launchbar{width:calc(100% - 24px);margin:10px auto 0;padding:9px 12px;font-size:10px}
+}
+</style>
 </head>
 <body>
 <nav class="alnum-ecosystem" data-active-unit="shop" aria-label="Jelajahi ALNUM CENTER"><a class="alnum-home" href="public.html">ALNUM CENTER</a><a href="kids-online.html">🎓 KIDS</a><a href="shop.html">🛍️ SHOP</a><a href="digital.html">💻 DIGITAL</a><a href="nutrition.html">🌿 NUTRITION</a></nav>
