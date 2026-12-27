@@ -14064,5 +14064,30 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 </style>
 
+
+<style id="alnum-announcement-position-fix-v341">
+/* V341: geser isi ikon dan label Pengumuman ke kiri pada sel keempat. */
+#dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]{
+ position:relative!important;
+ inset-inline-start:-52px!important;
+ margin-inline-end:52px!important;
+}
+#dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]>span,
+#dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]>b{
+ position:relative!important;
+ inset-inline-start:-8px!important;
+}
+@media(max-width:800px){
+ #dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]{
+  inset-inline-start:-24px!important;
+  margin-inline-end:24px!important;
+ }
+ #dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]>span,
+ #dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]>b{
+  inset-inline-start:-4px!important;
+ }
+}
+</style>
+
 </body>
 </html>
