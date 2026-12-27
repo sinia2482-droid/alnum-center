@@ -2938,63 +2938,6 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
  #loginScreen .login-card>p{font-size:13px!important}
 }
 </style>
-
-
-<style id="alnum-login-card-larger-v3">
-/* Panel putih login diperlebar dan diperbesar; latar biru tetap tipis. */
-html body.alnum-login-active #loginScreen .login-card{
- width:min(640px,calc(100vw - 32px))!important;
- max-width:640px!important;
- min-height:500px!important;
- padding:50px 58px 44px!important;
- border-radius:26px!important;
-}
-html body.alnum-login-active #loginScreen .login-logo{
- width:112px!important;height:112px!important;margin-bottom:20px!important;
-}
-html body.alnum-login-active #loginScreen .login-card h1{font-size:32px!important}
-html body.alnum-login-active #loginScreen .login-card>p{font-size:15px!important;margin-bottom:28px!important}
-html body.alnum-login-active #loginScreen .login-card input{min-height:60px!important;font-size:16px!important}
-html body.alnum-login-active #loginScreen #loginSubmit{min-height:60px!important;font-size:17px!important}
-@media(max-width:600px){
- html body.alnum-login-active #loginScreen .login-card{
-  width:calc(100vw - 20px)!important;max-width:560px!important;
-  min-height:470px!important;padding:36px 28px 32px!important;
-  border-radius:23px!important;
- }
- html body.alnum-login-active #loginScreen .login-logo{width:96px!important;height:96px!important}
- html body.alnum-login-active #loginScreen .login-card h1{font-size:27px!important}
- html body.alnum-login-active #loginScreen .login-card>p{font-size:14px!important;margin-bottom:24px!important}
- html body.alnum-login-active #loginScreen .login-card input{min-height:58px!important}
- html body.alnum-login-active #loginScreen #loginSubmit{min-height:58px!important}
-}
-</style>
-
-<style id="alnum-login-card-larger-v4">
-/* Kurangi bidang biru sekali lagi dan lebarkan area login. */
-html body.alnum-login-active #loginScreen{
- background:linear-gradient(180deg,#123d73 0%,#2369ad 82px,#f2f5fa 82px,#f2f5fa 100%)!important;
-}
-html body.alnum-login-active #loginScreen:before{height:84px!important}
-html body.alnum-login-active #loginScreen .login-card{
- width:min(700px,calc(100vw - 24px))!important;
- max-width:700px!important;
- min-height:510px!important;
- padding:52px 64px 46px!important;
-}
-@media(max-width:600px){
- html body.alnum-login-active #loginScreen{
-  background:linear-gradient(180deg,#123d73 0%,#2369ad 62px,#f2f5fa 62px,#f2f5fa 100%)!important;
- }
- html body.alnum-login-active #loginScreen:before{height:64px!important}
- html body.alnum-login-active #loginScreen .login-card{
-  width:calc(100vw - 12px)!important;
-  max-width:620px!important;
-  min-height:490px!important;
-  padding:38px 30px 34px!important;
- }
-}
-</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
@@ -3448,54 +3391,6 @@ function renderStudentCards(){const host=document.getElementById('studentCardLis
 function studentPayments(s){return DB.payments.filter(p=>p.student===s.name).slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')))}
 function cardShell(title,body){return `<div class="alnum-print-card"><div class="card-brand"><div class="brand-mark">✦</div><div><b>ALNUM CENTER</b><small>ALNUM KIDS · Belajar Cerdas Ceria Berprestasi</small></div></div><h2>${title}</h2>${body}<footer>Jln Daeng Hayo Pattunmuang Lr 8 Antang Makassar · WhatsApp 085242684224</footer></div>`}
 function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)return;const html=kind==='student'?studentCardHTML(s):paymentCardHTML(s);const w=window.open('','_blank');if(!w){alert('Izinkan pop-up untuk mencetak kartu.');return;}w.document.write(`<!doctype html><html><head><meta charset="utf-8"><title>${kind==='student'?'Kartu Siswa':'Kartu Pembayaran'} - ${safe(s.name)}</title><style>body{font-family:Arial,sans-serif;background:#f3f7ff;padding:24px;color:#142d55}.alnum-print-card{max-width:760px;margin:0 auto;background:white;border:2px solid #1556b5;border-radius:18px;padding:24px;box-shadow:0 8px 24px #173b7520}.card-brand{display:flex;gap:12px;align-items:center;border-bottom:4px solid #ffd43b;padding-bottom:12px}.brand-mark{font-size:34px;color:#1556b5}.card-brand b{font-size:25px;color:#104a9e}.card-brand small{display:block;color:#52647e;margin-top:4px}.alnum-print-card h2{text-align:center;color:#104a9e;margin:18px 0}.student-layout{display:flex;gap:20px;align-items:flex-start}.student-photo{width:125px;height:150px;object-fit:cover;border:3px solid #e1edff;border-radius:12px}.details{flex:1}.details p{margin:8px 0;padding:8px;background:#f3f7ff;border-radius:7px}.paytable{width:100%;border-collapse:collapse;margin:12px 0}.paytable th,.paytable td{border:1px solid #cbd8eb;padding:9px;text-align:left}.paytable th{background:#1556b5;color:white}.total{background:#fff2bf;font-weight:bold}footer{border-top:3px solid #ffd43b;margin-top:20px;padding-top:12px;text-align:center;font-size:12px;color:#465a78}@media print{body{background:white;padding:0}.alnum-print-card{box-shadow:none;max-width:none}}@media(max-width:520px){.student-layout{display:block}.student-photo{margin-bottom:12px}}</style></head><body>${html}<script>window.onload=()=>window.print()<\/script>
-<style id="alnum-login-card-final-wide">
-/* Aturan akhir: kartu login lebar dan besar, tepat di tengah layar. */
-html body.alnum-login-active #loginScreen{
- display:flex!important;align-items:center!important;justify-content:center!important;
- padding:16px!important;box-sizing:border-box!important;
-}
-html body.alnum-login-active #loginScreen .login-card{
- width:min(680px,calc(100vw - 32px))!important;
- max-width:680px!important;min-height:500px!important;
- margin:auto!important;padding:48px 58px 42px!important;
- box-sizing:border-box!important;
-}
-@media(max-width:600px){
- html body.alnum-login-active #loginScreen{
-  align-items:center!important;justify-content:center!important;padding:10px!important;
- }
- html body.alnum-login-active #loginScreen .login-card{
-  width:calc(100vw - 20px)!important;max-width:none!important;
-  min-height:480px!important;margin:auto!important;
-  padding:38px 28px 32px!important;
- }
-}
-</style>
-
-<style id="alnum-login-phone-near-fullscreen">
-@media(max-width:600px){
- html body.alnum-login-active #loginScreen{
-  width:100vw!important;height:100dvh!important;min-height:100dvh!important;
-  padding:6px!important;box-sizing:border-box!important;
-  align-items:center!important;justify-content:center!important;
- }
- html body.alnum-login-active #loginScreen .login-card{
-  width:calc(100vw - 12px)!important;max-width:none!important;
-  min-height:calc(100dvh - 24px)!important;height:auto!important;
-  margin:auto!important;padding:30px 22px 26px!important;
-  display:flex!important;flex-direction:column!important;
-  justify-content:center!important;box-sizing:border-box!important;
- }
- html body.alnum-login-active #loginScreen .login-logo{
-  width:124px!important;height:124px!important;max-width:38vw!important;
-  object-fit:contain!important;margin:0 auto 18px!important;
- }
- html body.alnum-login-active #loginScreen .login-card h1{font-size:27px!important}
- html body.alnum-login-active #loginScreen .login-card .form{width:100%!important}
- html body.alnum-login-active #loginScreen .login-card input,
- html body.alnum-login-active #loginScreen .login-card button{width:100%!important;box-sizing:border-box!important}
-}
-</style>
 </body></html>`);w.document.close();}
 </script>
 
@@ -4852,48 +4747,6 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  #mainApp #dashboard #alnumExtraCharts{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
  #mainApp #dashboard .alnum-four-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
  #mainApp #dashboard .alnum-unit-mix{justify-content:center!important}
-}
-</style>
-
-<style id="alnum-login-card-larger-v2">
-/* Perbesar panel login agar lebih dominan daripada area latar biru. */
-html body.alnum-login-active #loginScreen{
- background:linear-gradient(180deg,#123d73 0%,#1d5a9c 145px,#f2f5fa 145px,#f2f5fa 100%)!important;
- padding:20px!important;
-}
-html body.alnum-login-active #loginScreen:before{
- height:150px!important;
- background:linear-gradient(110deg,#123d73,#2369ad)!important;
- border-bottom:4px solid #f0c64d!important;
-}
-html body.alnum-login-active #loginScreen:after{top:18px!important;opacity:.55!important}
-html body.alnum-login-active #loginScreen .login-card{
- width:min(540px,calc(100vw - 36px))!important;
- max-width:540px!important;
- padding:42px 46px 36px!important;
- border-radius:24px!important;
- box-shadow:0 16px 42px #18385a24!important;
-}
-html body.alnum-login-active #loginScreen .login-logo{
- width:100px!important;height:100px!important;margin-bottom:16px!important;
-}
-html body.alnum-login-active #loginScreen .login-card h1{font-size:29px!important}
-html body.alnum-login-active #loginScreen .login-card>p{font-size:14px!important;margin-bottom:24px!important}
-html body.alnum-login-active #loginScreen .login-card input{min-height:54px!important;font-size:15px!important}
-html body.alnum-login-active #loginScreen #loginSubmit{min-height:55px!important;font-size:16px!important}
-html body.alnum-login-active #loginScreen .login-forgot{min-height:48px!important}
-@media(max-width:600px){
- html body.alnum-login-active #loginScreen{
-  background:linear-gradient(180deg,#123d73 0%,#2369ad 112px,#f2f5fa 112px,#f2f5fa 100%)!important;
-  padding:14px!important;
- }
- html body.alnum-login-active #loginScreen:before{height:116px!important}
- html body.alnum-login-active #loginScreen .login-card{
-  width:calc(100vw - 28px)!important;max-width:500px!important;
-  padding:30px 24px 26px!important;border-radius:21px!important;
- }
- html body.alnum-login-active #loginScreen .login-logo{width:86px!important;height:86px!important}
- html body.alnum-login-active #loginScreen .login-card h1{font-size:25px!important}
 }
 </style>
 </head><body>'+el.innerHTML+'
