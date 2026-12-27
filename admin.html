@@ -12287,5 +12287,63 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
  #mainApp #alnumRightbar .right-card h3{font-size:14px!important}
 }
 </style>
+
+<style id="alnum-premium-design-system-v300">
+:root{--alnum-navy:#092b66;--alnum-blue:#0759c7;--alnum-sky:#1688ef;--alnum-gold:#ffc928;--alnum-ink:#173456;--alnum-muted:#63758c;--alnum-line:#dce7f4;--alnum-surface:#fff;--alnum-bg:#f2f6fc}
+html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important;max-width:100%;overflow-x:hidden}
+#mainApp{background:linear-gradient(145deg,#f4f8ff 0%,#edf4fd 55%,#f8faff 100%)!important;min-height:100vh}
+#mainApp>header.brand-header{background:linear-gradient(112deg,#07377f 0%,#0758c8 62%,#0876db 100%)!important;color:#fff!important;border:0!important;box-shadow:0 5px 22px #092b6630!important}
+#mainApp>header.brand-header .brand-copy h1{letter-spacing:.25px!important;text-shadow:0 2px 8px #001d5030!important}
+#mainApp>header.brand-header button{border-radius:12px!important;font-weight:800!important;transition:transform .18s ease,filter .18s ease!important}
+#mainApp>header.brand-header button:hover{filter:brightness(1.08)!important;transform:translateY(-1px)!important}
+#mainApp>.layout{gap:16px!important;padding:16px!important;align-items:start!important}
+#mainApp>.layout>.app-sidebar,#mainApp>.layout>.main,#mainApp>.layout>#alnumRightbar .right-card{border:1px solid var(--alnum-line)!important;border-radius:18px!important;box-shadow:0 7px 24px rgba(19,54,96,.075)!important}
+#mainApp>.layout>.app-sidebar{background:#fff!important;padding:12px!important}
+#mainApp>.layout>.app-sidebar button,#mainApp>.layout>.app-sidebar a{border-radius:11px!important;transition:background .16s ease,transform .16s ease!important}
+#mainApp>.layout>.app-sidebar button:hover,#mainApp>.layout>.app-sidebar a:hover{background:#eaf3ff!important;transform:translateX(2px)!important}
+#mainApp>.layout>.main{min-width:0!important;background:transparent!important;border:0!important;box-shadow:none!important}
+#mainApp .main>section,#mainApp .main>.card,#mainApp .main .card,#mainApp .main .panel,#mainApp .main .dashboard-card{background:#fff!important;border:1px solid var(--alnum-line)!important;border-radius:17px!important;box-shadow:0 5px 20px rgba(19,54,96,.065)!important}
+#mainApp .main h1,#mainApp .main h2,#mainApp .main h3{color:#103c78!important;letter-spacing:.05px!important}
+#mainApp .main p{line-height:1.55}
+#mainApp .main button,#mainApp .main .btn,#mainApp #alnumRightbar button{border-radius:10px!important;font-weight:750!important}
+#mainApp input,#mainApp select,#mainApp textarea{border:1px solid #cbd9eb!important;border-radius:10px!important;background:#fff!important;color:#203b5d!important;max-width:100%}
+#mainApp input:focus,#mainApp select:focus,#mainApp textarea:focus{outline:3px solid #1688ef25!important;border-color:#1688ef!important}
+#mainApp #alnumRightbar .right-card{border-radius:17px!important}
+#mainApp #alnumRightbar .right-card h3{border-bottom-color:#e7eef8!important}
+#mainApp .table-wrap,#mainApp table{max-width:100%!important}
+#mainApp table{border-collapse:separate!important;border-spacing:0!important}
+#mainApp th{background:#edf4ff!important;color:#123f79!important;font-weight:800!important}
+#mainApp td,#mainApp th{padding:10px!important;border-bottom:1px solid #e8eef6!important}
+@media(min-width:1200px){
+ #mainApp>.layout{grid-template-columns:245px minmax(460px,1fr) 285px!important;max-width:1800px!important;margin:0 auto!important;padding:18px 22px!important;gap:17px!important}
+ #mainApp>.layout>#alnumRightbar{max-width:285px!important}
+}
+@media(min-width:801px) and (max-width:1199px){
+ #mainApp>.layout{grid-template-columns:205px minmax(0,1fr) 235px!important;gap:11px!important;padding:12px!important}
+ #mainApp>.layout>#alnumRightbar{max-width:235px!important}
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header{position:relative!important}
+ #mainApp>.layout{display:flex!important;flex-direction:column!important;padding:9px!important;gap:11px!important}
+ #mainApp>.layout>.app-sidebar{width:100%!important;max-width:none!important;max-height:300px!important;overflow:auto!important}
+ #mainApp>.layout>.main{width:100%!important;max-width:none!important;min-width:0!important}
+ #mainApp>.layout>#alnumRightbar{position:static!important;width:100%!important;max-width:none!important;max-height:none!important;overflow:visible!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #mainApp #alnumRightbar .right-card{min-width:0!important}
+ #mainApp .main table{display:block!important;overflow-x:auto!important;white-space:nowrap!important}
+}
+@media(max-width:520px){
+ #mainApp>.layout{padding:7px!important;gap:9px!important}
+ #mainApp>.layout>.app-sidebar{max-height:250px!important;padding:9px!important}
+ #mainApp>.layout>#alnumRightbar{grid-template-columns:minmax(0,1fr)!important}
+ #mainApp .main h1{font-size:22px!important}
+ #mainApp .main h2{font-size:18px!important}
+ #mainApp .main h3{font-size:15px!important}
+ #mainApp .main .card,#mainApp .main .panel{padding:13px!important;border-radius:14px!important}
+ #mainApp button,#mainApp .btn{min-height:39px!important}
+ #mainApp input,#mainApp select,#mainApp textarea{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){#mainApp *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
 </body>
 </html>
