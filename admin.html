@@ -11638,12 +11638,14 @@ html body #loginScreen .login-card,html body #loginScreen #loginSubmit{position:
  window.__alnumV213ActionRecovery=true;
  function byId(id){return document.getElementById(id);}
  function revealActivities(){
-  if(typeof window.showPage==='function')window.showPage('dashboard');
-  var feed=byId('socialFeed')||byId('feedComposer');
-  var wrap=feed&&feed.closest('.dashboard-extra-hidden');
-  if(wrap)wrap.style.setProperty('display','block','important');
-  if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();
-  window.setTimeout(function(){var current=byId('socialFeed')||byId('feedComposer');if(current)current.scrollIntoView({behavior:'smooth',block:'start'});},180);
+  var feed=byId('socialFeed');
+  if(typeof window.showPage==='function')window.showPage('kids');
+  else document.querySelectorAll('#mainApp .page').forEach(function(page){page.classList.toggle('active',page.id==='kids');});
+  window.setTimeout(function(){
+   var current=byId('socialFeed');
+   if(typeof window.renderSocialFeed==='function'){try{window.renderSocialFeed();}catch(error){console.error('ALNUM Aktivitas:',error);}}
+   if(current)current.scrollIntoView({behavior:'smooth',block:'start'});
+  },220);
  }
  window.alnumOpenActivities=revealActivities;
  window.alnumOpenDashboard=function(){if(typeof window.showPage==='function')window.showPage('dashboard');window.scrollTo({top:0,behavior:'smooth'});};
