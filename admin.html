@@ -5816,6 +5816,16 @@ if(!document.getElementById('alnum-auth-transition-stability')){
 }
 function showAlnumAuthenticatedApp(session){
  if(!session||!session.user)return;
+ /* Pembatas tampilan dashboard: hanya akun pengelola utama yang diizinkan masuk. */
+ const allowedManagerEmail='sinia2482@gmail.com';
+ const signedInEmail=String(session.user.email||'').trim().toLowerCase();
+ if(signedInEmail!==allowedManagerEmail){
+  alnumAuthSyncUserId='';
+  if(supabaseClient)Promise.resolve(supabaseClient.auth.signOut()).catch(error=>console.warn('Keluar dari akun non-pengelola:',error));
+  showAlnumLoginScreen();
+  showLoginError('Akun ini bukan akun Pengelola ALNUM CENTER. Gunakan akun pengelola utama.');
+  return;
+ }
  const login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
  const userId=session.user.id;
  /* Sesi yang sama boleh memanggil fungsi ini lebih dari sekali. Jangan pernah
