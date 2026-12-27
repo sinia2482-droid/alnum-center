@@ -4158,7 +4158,8 @@ function renderAlnumBusinessCycle(counts){
   const orderCount=shop.length+service.length+digitalTransactions.length+nutrition.length,attendanceCount=attendance.length;
   const shopCommission=shop.reduce((a,x)=>a+(+x.commissionAmount||0),0),nutritionCommission=nutrition.reduce((a,x)=>a+(+x.commissionAmount||0),0);
   const digitalCommission=digitalTransactions.filter(x=>String(x.status||'').trim().toLowerCase()==='berhasil').reduce((a,x)=>a+(+x.alnumCommission||0),0);
-  const income=payments.reduce((a,x)=>a+(+x.amount||0),0)+service.reduce((a,x)=>a+(+(x.paidAmount??x.amount)||0),0)+digitalCommission+shopCommission+nutritionCommission+legacy.reduce((a,x)=>a+(+x.paidAmount||0),0);
+  // Siklus menampilkan total empat unit yang sama dengan komposisi kontribusi; transaksi lama tetap dilaporkan di menu Keuangan.
+  const income=payments.reduce((a,x)=>a+(+x.amount||0),0)+alnumNetOrderIncome('shopOrders',shop)+service.reduce((a,x)=>a+Math.max(0,Number(x&&(x.paidAmount??x.amount))||0),0)+digitalCommission+alnumNetOrderIncome('nutritionOrders',nutrition);
   const expense=expenses.reduce((a,x)=>a+(+x.amount||0),0),balance=income-expense;
   const newRequests=Object.values(counts||{}).reduce((a,n)=>a+(+n||0),0),fmt=n=>money(n);
   const steps=[
