@@ -4719,8 +4719,7 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
  w.document.open();
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'
-');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'\n');
  w.document.close();
  w.focus();
  w.print();
