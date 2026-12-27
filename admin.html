@@ -4334,7 +4334,7 @@ async function loadAlnumPartnerApplications(){
   if(result.error)throw result.error;
   const rows=Array.isArray(result.data)?result.data:[];
   if(!rows.length)return;
-  const labels={shop:'ALNUM SHOP',digital:'ALNUM DIGITAL',nutrition:'ALNUM NUTRITION'};
+  const labels={kids:'ALNUM KIDS · CALON TUTOR',shop:'ALNUM SHOP',digital:'ALNUM DIGITAL',nutrition:'ALNUM NUTRITION'};
   const existing=new Set(Array.from(table.querySelectorAll('[data-alnum-application-id]')).map(el=>el.getAttribute('data-alnum-application-id')));
   const fresh=rows.filter(x=>!existing.has(String(x.id)));
   if(!fresh.length)return;
@@ -4359,7 +4359,10 @@ async function reviewAlnumPartnerApplication(applicationId,nextStatus){
    if(readError)throw readError;
    if(application){
     const d=application.details||{};
-    if(application.unit==='shop'){
+    if(application.unit==='kids'){
+     DB.tutors=Array.isArray(DB.tutors)?DB.tutors:[];
+     if(!DB.tutors.some(x=>x.sourceApplicationId===application.id))DB.tutors.push({id:id(),sourceApplicationId:application.id,name:application.owner_name,program:d.subject||'ALNUM KIDS',wa:application.whatsapp,schedule:d.schedule||'',mode:d.mode||'',experience:d.experience||'',region:application.region||'',status:'Menunggu Penjadwalan',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
+    }else if(application.unit==='shop'){
      DB.merchantStores=Array.isArray(DB.merchantStores)?DB.merchantStores:[];
      if(!DB.merchantStores.some(x=>x.sourceApplicationId===application.id))DB.merchantStores.push({id:id(),sourceApplicationId:application.id,name:application.business_name,owner:application.owner_name,wa:application.whatsapp,city:application.region,category:application.category||'Umum',catalog:d.catalog_url||'',commissionRate:20,status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
     }else if(application.unit==='digital'){
