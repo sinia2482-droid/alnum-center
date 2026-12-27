@@ -14756,5 +14756,37 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
  #mainApp #dashboard #alnumExtraCharts{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
 }
 </style>
+
+<!-- ALNUM: prioritas klik tombol Aktivitas di lapisan window -->
+<script id="alnum-activity-window-priority-v215">
+(function(){
+ if(window.__alnumActivityWindowPriorityV215)return;
+ window.__alnumActivityWindowPriorityV215=true;
+ window.addEventListener('click',function(event){
+  var target=event.target;
+  var button=target&&target.closest?target.closest('#mainApp .home-shortcut-row button[data-alnum-action="activities"]'):null;
+  if(!button)return;
+  event.preventDefault();
+  event.stopPropagation();
+  if(event.stopImmediatePropagation)event.stopImmediatePropagation();
+  try{
+   if(typeof window.showPage==='function')window.showPage('kids');
+   else document.querySelectorAll('#mainApp .page').forEach(function(page){page.classList.toggle('active',page.id==='kids');});
+   window.setTimeout(function(){
+    var feed=document.getElementById('socialFeed');
+    if(typeof window.renderSocialFeed==='function'){try{window.renderSocialFeed();}catch(error){console.error('ALNUM Aktivitas:',error);}}
+    if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});
+   },250);
+  }catch(error){console.error('ALNUM tombol Aktivitas:',error);}
+ },true);
+})();
+</script>
+<style id="alnum-activity-button-hitarea-v215">
+#mainApp .home-shortcut-row button[data-alnum-action="activities"]{
+ position:relative!important;z-index:10000!important;
+ pointer-events:auto!important;touch-action:manipulation!important;
+ cursor:pointer!important;
+}
+</style>
 </body>
 </html>
