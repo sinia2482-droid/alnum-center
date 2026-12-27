@@ -16651,10 +16651,6 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
 }
 </style>
 
-</body>
-</html>
-
-
 <style id="alnum-mobile-dashboard-final-v309">
 /* V309: final HP layout correction. Desktop styling and all application data remain unchanged. */
 @media screen and (max-width:800px){
@@ -16833,3 +16829,60 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
   #mainApp #dashboard .alnum-recap-card{padding:9px!important}
 }
 </style>
+
+<style id="alnum-mobile-dashboard-v311">
+/* V311 — rapikan susunan dashboard HP; desktop, data, dan fungsi tidak diubah. */
+@media screen and (max-width:700px){
+  #mainApp #dashboard.page.active{
+    display:block!important;width:100%!important;max-width:100%!important;
+    min-width:0!important;overflow-x:hidden!important;
+  }
+  #mainApp #dashboard>.alnum-growth-cycle-layout,
+  #mainApp #dashboard>.alnum-extra-charts,
+  #mainApp #dashboard>#alnumExtraCharts{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    grid-auto-flow:row!important;
+    gap:12px!important;width:100%!important;max-width:100%!important;
+  }
+  #mainApp #dashboard>.alnum-growth-cycle-layout>article,
+  #mainApp #dashboard>.alnum-extra-charts>article,
+  #mainApp #dashboard>#alnumExtraCharts>article{
+    display:block!important;grid-column:1!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;box-sizing:border-box!important;
+  }
+  #mainApp #dashboard .alnum-student-growth,
+  #mainApp #dashboard .alnum-four-unit-growth,
+  #mainApp #dashboard #alnumTrendPlot,
+  #mainApp #dashboard #alnumUnitMix,
+  #mainApp #dashboard #alnumOrderStatus{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;
+  }
+  #mainApp #dashboard .alnum-student-growth svg,
+  #mainApp #dashboard .alnum-four-unit-growth svg,
+  #mainApp #dashboard #alnumTrendPlot svg{
+    display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+  }
+  #mainApp #dashboard .home-info-card p,
+  #mainApp #dashboard .alnum-extra-card p,
+  #mainApp #dashboard .alnum-trend-card p{
+    font-size:13px!important;line-height:1.55!important;
+  }
+  #mainApp #dashboard .home-info-card h3,
+  #mainApp #dashboard .alnum-extra-card h3,
+  #mainApp #dashboard .alnum-trend-card h3{
+    font-size:16px!important;line-height:1.4!important;
+  }
+  #mainApp>header.brand-header>.home-shortcut-row{
+    display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+    width:100%!important;gap:5px!important;
+  }
+  #mainApp>header.brand-header>.home-shortcut-row>button{
+    min-width:0!important;width:100%!important;white-space:normal!important;
+  }
+}
+</style>
+</body>
+</html>
