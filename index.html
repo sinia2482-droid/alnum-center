@@ -39,7 +39,7 @@ a{color:#ffcf40}
     new Promise((_,reject)=>setTimeout(()=>reject(new Error("auth-timeout")),5000))
    ]);
    const session=result&&result.data&&result.data.session;
-   if(session&&session.user&&session.access_token) destination=adminUrl;
+   if(session&&session.user&&session.access_token&&String(session.user.email||"").toLowerCase()==="sinia2482@gmail.com") destination=adminUrl;
   }
  }catch(error){console.warn("ALNUM access routing:",error);}
  window.location.replace(destination);
