@@ -4200,9 +4200,12 @@ async function loadAlnumPartnerApplications(){
   const rows=Array.isArray(result.data)?result.data:[];
   if(!rows.length)return;
   const labels={shop:'ALNUM SHOP',digital:'ALNUM DIGITAL',nutrition:'ALNUM NUTRITION'};
-  const html=rows.map(function(x){
+  const existing=new Set(Array.from(table.querySelectorAll('[data-alnum-application-id]')).map(el=>el.getAttribute('data-alnum-application-id')));
+  const fresh=rows.filter(x=>!existing.has(String(x.id)));
+  if(!fresh.length)return;
+  const html=fresh.map(function(x){
    const detail=JSON.stringify(x.details||{});
-   return '<tr><td><b>'+safe(labels[x.unit]||x.unit)+'</b></td><td>'+safe(x.business_name)+'<br><small>'+safe(x.owner_name)+'</small></td><td>'+safe(x.whatsapp)+' · '+safe(x.region||'-')+'<br><small>'+safe(x.category||'-')+' · '+safe(detail)+'</small></td><td>'+statusTag('Menunggu Verifikasi')+'</td><td><button class="btn small primary" onclick="reviewAlnumPartnerApplication(\''+safe(x.id)+'\',\'approved\')">Setujui</button> <button class="btn small" onclick="reviewAlnumPartnerApplication(\''+safe(x.id)+'\',\'rejected\')">Tolak</button></td></tr>';
+   return '<tr data-alnum-application-id="'+safe(x.id)+'"><td><b>'+safe(labels[x.unit]||x.unit)+'</b></td><td>'+safe(x.business_name)+'<br><small>'+safe(x.owner_name)+'</small></td><td>'+safe(x.whatsapp)+' · '+safe(x.region||'-')+'<br><small>'+safe(x.category||'-')+' · '+safe(detail)+'</small></td><td>'+statusTag('Menunggu Verifikasi')+'</td><td><button class="btn small primary" onclick="reviewAlnumPartnerApplication(\\''+safe(x.id)+'\\',\\'approved\\')">Setujui</button> <button class="btn small" onclick="reviewAlnumPartnerApplication(\\''+safe(x.id)+'\\',\\'rejected\\')">Tolak</button></td></tr>';
   }).join('');
   table.innerHTML+=html;
  }catch(err){console.warn('Pengajuan mitra online belum dapat dimuat:',err);}
