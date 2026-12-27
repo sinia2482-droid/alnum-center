@@ -4556,7 +4556,66 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
  w.document.open();
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style>
+<style id="alnum-dashboard-layout-cleanup-20261227">
+/* Aturan final diletakkan di HEAD agar dibaca browser setelah stylesheet sebelumnya. */
+#mainApp #dashboard #alnumTrendChart{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+ box-sizing:border-box!important;
+}
+#mainApp #dashboard #alnumTrendPlot{width:100%!important;min-width:0!important;overflow:hidden!important}
+#mainApp #dashboard #alnumTrendPlot svg{display:block!important;width:100%!important;height:auto!important;max-width:100%!important}
+#mainApp #dashboard #alnumExtraCharts{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:12px!important;margin:14px 0!important;box-sizing:border-box!important;
+}
+#mainApp #dashboard #alnumExtraCharts>.alnum-extra-card{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:auto!important;min-width:0!important;max-width:100%!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ margin:0!important;overflow:hidden!important;box-sizing:border-box!important;
+}
+#mainApp #dashboard #alnumExtraCharts .alnum-unit-mix{
+ display:flex!important;flex-wrap:wrap!important;min-width:0!important;max-width:100%!important;
+}
+#mainApp #dashboard #alnumExtraCharts .alnum-donut{max-width:100%!important}
+#mainApp #dashboard #alnumExtraCharts svg{display:block!important;max-width:100%!important;height:auto!important}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+ box-sizing:border-box!important;
+}
+#mainApp #dashboard #alnumCycleSteps{
+ display:flex!important;flex-direction:column!important;gap:12px!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+}
+#mainApp #dashboard .alnum-business-cycle .alnum-cycle-orbit{display:none!important}
+#mainApp #dashboard .alnum-business-cycle .alnum-cycle-details{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+ gap:10px!important;width:100%!important;min-width:0!important;
+}
+#mainApp #dashboard .alnum-business-cycle .alnum-cycle-detail{
+ display:block!important;width:100%!important;min-width:0!important;
+ box-sizing:border-box!important;overflow-wrap:anywhere!important;
+}
+#mainApp #dashboard .alnum-four-unit-grid{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ gap:9px!important;width:100%!important;min-width:0!important;
+}
+#mainApp #dashboard .alnum-four-unit-card{min-width:0!important;overflow-wrap:anywhere!important}
+@media(max-width:700px){
+ #mainApp #dashboard #alnumExtraCharts{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #mainApp #dashboard .alnum-four-unit-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #mainApp #dashboard .alnum-unit-mix{justify-content:center!important}
+}
+</style>
+
+</head><body>'+el.innerHTML+'
 <style id="alnum-dashboard-soft-colors-20261227">
 /* Palet grafik dibuat lebih lembut, dengan teks tetap kontras dan terbaca. */
 #mainApp #dashboard .alnum-trend-head h3,#mainApp #dashboard .alnum-extra-head h3{color:#385a78!important}
@@ -15038,45 +15097,3 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 </script>
 </body>
 </html>
-<!-- ALNUM DASHBOARD RESTORE: grafik dan siklus usaha -->
-
-<style id="alnum-dashboard-restore-20261227">
-/* Memulihkan tampilan grafik dan siklus usaha di Beranda Pengelola.
-   Hanya mengatur visibilitas/tata letak; tidak mengubah database atau transaksi. */
-#mainApp #dashboard #alnumTrendChart{
- display:block!important;visibility:visible!important;opacity:1!important;
- height:auto!important;max-height:none!important;overflow:visible!important;
-}
-#mainApp #dashboard #alnumExtraCharts{
- display:grid!important;visibility:visible!important;opacity:1!important;
- grid-template-columns:repeat(2,minmax(0,1fr))!important;
- gap:14px!important;height:auto!important;max-height:none!important;overflow:visible!important;
-}
-#mainApp #dashboard #alnumExtraCharts>.alnum-extra-card{
- display:block!important;visibility:visible!important;opacity:1!important;
- height:auto!important;max-height:none!important;min-width:0!important;overflow:visible!important;
-}
-#mainApp #dashboard>.home-info-card.alnum-business-cycle{
- display:block!important;visibility:visible!important;opacity:1!important;
- height:auto!important;max-height:none!important;overflow:visible!important;
-}
-#mainApp #dashboard .alnum-business-cycle .alnum-cycle-orbit{
- display:block!important;visibility:visible!important;opacity:1!important;
-}
-#mainApp #dashboard .alnum-business-cycle .alnum-cycle-details{
- display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
- gap:10px!important;
-}
-#mainApp #dashboard #alnumTrendPlot,
-#mainApp #dashboard #alnumStudentGrowthChart,
-#mainApp #dashboard #alnumFourUnitGrowth,
-#mainApp #dashboard #alnumUnitMix,
-#mainApp #dashboard #alnumOrderStatus{
- display:block!important;visibility:visible!important;opacity:1!important;
- min-width:0!important;max-width:100%!important;
-}
-@media(max-width:700px){
- #mainApp #dashboard #alnumExtraCharts{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
- #mainApp #dashboard .alnum-business-cycle .alnum-cycle-details{grid-template-columns:minmax(0,1fr)!important}
-}
-</style>
