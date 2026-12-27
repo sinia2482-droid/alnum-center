@@ -4174,7 +4174,7 @@ function renderAlnumStudentGrowthChart(){
  const byKey=new Map(months.map(m=>[m.key,m]));
  let dated=0,undated=0;
  students.forEach(student=>{
-  const raw=student&&(student.joinDate||student.registrationDate||student.registeredAt||student.createdAt||student.created_at||student.startDate||student.tanggalMasuk);
+  const raw=student&&(student.joinDate||student.registrationDate||student.registeredAt||student.enrollmentDate||student.registration_date||student.tanggalPendaftaran||student.tanggal_daftar||student.createdAt||student.created_at||student.startDate||student.tanggalMasuk||student.date);
   if(!raw){undated++;return;}
   let date;
   if(typeof raw==='string'&&/^\d{2}\/\d{2}\/\d{4}$/.test(raw)){
