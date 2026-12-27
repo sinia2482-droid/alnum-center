@@ -239,6 +239,48 @@ footer{line-height:1.6}
   .launchbar{width:calc(100% - 24px);max-width:none;margin:10px auto 0;padding:9px 12px;font-size:10px}
 }
 </style>
+
+<style id="alnum-shop-width-and-center-fix">
+/* Perbaikan terarah: konten toko tidak melebar dan bidang dua tombol tetap terpusat. */
+main{
+  width:min(calc(100% - 40px),940px)!important;
+  max-width:940px!important;
+  margin:-27px auto 0!important;
+  padding:0 0 36px!important;
+}
+.alnum-invite{
+  width:min(calc(100% - 40px),940px)!important;
+  max-width:940px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+.launchbar{
+  width:min(calc(100% - 40px),940px)!important;
+  max-width:940px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+header .hero-actions{
+  display:flex!important;
+  width:min(calc(100% - 32px),680px)!important;
+  max-width:680px!important;
+  margin:20px auto 0!important;
+  padding:12px!important;
+  justify-content:center!important;
+  align-items:center!important;
+  box-sizing:border-box!important;
+  border-radius:15px!important;
+  background:rgba(255,255,255,.14)!important;
+  border:1px solid rgba(255,255,255,.28)!important;
+}
+@media(max-width:600px){
+  main{width:calc(100% - 18px)!important;max-width:520px!important;margin:-18px auto 0!important}
+  .alnum-invite,.launchbar{width:calc(100% - 24px)!important;max-width:520px!important}
+  header .hero-actions{width:calc(100% - 24px)!important;max-width:360px!important;padding:9px!important;margin:15px auto 0!important}
+  header .hero-actions a{width:100%;max-width:340px}
+}
+</style>
+
 </head>
 <body>
 <nav class="alnum-ecosystem" data-active-unit="shop" aria-label="Jelajahi ALNUM CENTER"><a class="alnum-home" href="public.html">ALNUM CENTER</a><a href="kids-online.html">🎓 KIDS</a><a href="shop.html">🛍️ SHOP</a><a href="digital.html">💻 DIGITAL</a><a href="nutrition.html">🌿 NUTRITION</a></nav>
