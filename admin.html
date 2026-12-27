@@ -12884,20 +12884,21 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 </style>
 
 
-<style id="alnum-header-align-right-panel-v310">
-/* Desktop: geser awal header sedikit ke kiri, pertahankan sisi kanan sejajar panel. */
+<style id="alnum-header-align-content-v312">
+/* Desktop: header sejajar dengan awal area konten setelah sidebar dan berakhir sejajar panel kanan. */
 @media screen and (min-width:1200px){
  #mainApp>header.brand-header{
   box-sizing:border-box!important;
-  width:calc(min(100%,1800px) - 253px)!important;
+  width:calc(min(100%,1800px) - 298px)!important;
   max-width:none!important;
-  margin-left:calc((100% - min(100%,1800px))/2 + 231px)!important;
+  margin-left:calc((100% - min(100%,1800px))/2 + 282px)!important;
   margin-right:0!important;
  }
 }
-/* Tablet dan HP: header kembali penuh agar tidak terpotong. */
+/* Tablet dan HP: header memenuhi lebar layar, tanpa offset desktop. */
 @media screen and (max-width:1199px){
  #mainApp>header.brand-header{
+  box-sizing:border-box!important;
   width:100%!important;
   max-width:100%!important;
   margin-left:0!important;
