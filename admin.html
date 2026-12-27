@@ -4179,7 +4179,7 @@ function renderAlnumStudentGrowthChart(){
   if(typeof raw==='string'&&/^\d{2}\/\d{2}\/\d{4}$/.test(raw)){
    const parts=raw.split('/');
    date=new Date(Number(parts[2]),Number(parts[1])-1,Number(parts[0]));
-  }else if(typeof raw==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)){
+  }else if(typeof raw==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw)){
    const parts=raw.split('-');
    date=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
   }else{
