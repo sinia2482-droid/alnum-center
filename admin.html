@@ -16439,5 +16439,86 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
 #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-detail>small{display:block!important;text-align:left!important;width:100%!important;margin:0!important}
 </style>
 
+
+<style id="alnum-mobile-layout-final-v307">
+/* Penyesuaian khusus layar sentuh: desktop tidak diubah dan data tidak disentuh. */
+@media screen and (max-width:800px){
+  html,body{max-width:100%;overflow-x:hidden!important}
+  #mainApp,.layout,.layout>.main,main#main,#mainApp #dashboard{
+    min-width:0!important;width:100%!important;max-width:100%!important;
+  }
+  .layout>.main{padding:12px 10px 24px!important}
+  #mainApp #dashboard.page.active>.alnum-growth-cycle-layout{
+    display:grid!important;
+    grid-template-columns:minmax(0,1fr)!important;
+    gap:12px!important;
+    width:100%!important;max-width:100%!important;
+    margin:12px 0!important;padding:0!important;
+  }
+  #mainApp #dashboard.page.active>.alnum-growth-cycle-layout>article,
+  #mainApp #dashboard .alnum-extra-charts,
+  #mainApp #dashboard .alnum-extra-card,
+  #mainApp #dashboard>.alnum-trend-card,
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle,
+  #mainApp #dashboard>.home-info-card.home-summary-card.alnum-three-recap{
+    min-width:0!important;width:100%!important;max-width:100%!important;
+    box-sizing:border-box!important;
+  }
+  #mainApp #dashboard .alnum-extra-charts{
+    display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+    gap:10px!important;
+  }
+  #mainApp #dashboard .alnum-extra-charts>.alnum-extra-card:last-child{
+    grid-column:auto!important;
+  }
+  #mainApp #dashboard .alnum-student-growth,
+  #mainApp #dashboard .alnum-four-unit-growth,
+  #mainApp #dashboard #alnumTrendPlot,
+  #mainApp #dashboard #alnumUnitMix,
+  #mainApp #dashboard #alnumOrderStatus{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+  }
+  #mainApp #dashboard .alnum-student-growth svg,
+  #mainApp #dashboard .alnum-four-unit-growth svg,
+  #mainApp #dashboard #alnumTrendPlot svg{
+    display:block!important;width:100%!important;max-width:100%!important;height:auto!important;
+  }
+  #mainApp #dashboard .alnum-four-unit-growth svg{max-height:260px!important}
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:9px!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4){
+    grid-column:1/-1!important;
+  }
+  #mainApp #dashboard section.alnum-three-recap>.alnum-three-recap-grid,
+  #mainApp #dashboard>.home-info-card.home-summary-card.alnum-three-recap>.alnum-three-recap-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:8px!important;width:100%!important;
+  }
+  #mainApp #dashboard .alnum-recap-card{min-width:0!important;padding:10px!important}
+  #mainApp #dashboard .alnum-recap-card>b{font-size:10px!important;line-height:1.35!important}
+  #mainApp #dashboard .alnum-recap-card>strong{font-size:17px!important;overflow-wrap:anywhere!important}
+  #mainApp #dashboard .alnum-recap-card>span{font-size:10px!important;overflow-wrap:anywhere!important}
+  #mainApp #dashboard .alnum-unit-mix{flex-wrap:wrap!important;justify-content:flex-start!important}
+  #mainApp #dashboard .alnum-donut{max-width:42vw!important;max-height:42vw!important}
+  #mainApp #dashboard .alnum-trend-plot{overflow:hidden!important}
+}
+@media screen and (max-width:420px){
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details{
+    grid-template-columns:minmax(0,1fr)!important;
+  }
+  #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4){
+    grid-column:1!important;
+  }
+  #mainApp #dashboard section.alnum-three-recap>.alnum-three-recap-grid,
+  #mainApp #dashboard>.home-info-card.home-summary-card.alnum-three-recap>.alnum-three-recap-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  }
+  #mainApp #dashboard .alnum-recap-card>strong{font-size:16px!important}
+  #mainApp #dashboard .alnum-unit-mix{gap:9px!important}
+}
+</style>
+
 </body>
 </html>
