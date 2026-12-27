@@ -15547,3 +15547,34 @@ html body #loginScreen .login-card{transform:translateY(-24px)!important}
  }
 }
 </style>
+
+<style id="alnum-beranda-ultra-wide-v5">
+/* Perlebar lagi isi Beranda: tanpa batas lebar internal dan hampir tanpa sisi kosong di HP. */
+@media screen and (max-width:800px){
+ #mainApp>.layout>main#main,#mainApp>.layout>.main{
+  left:0!important;margin-left:0!important;margin-right:0!important;
+  width:100vw!important;max-width:100vw!important;min-width:100vw!important;
+  padding-left:0!important;padding-right:0!important;
+ }
+ #mainApp #dashboard.page.active{
+  width:100vw!important;max-width:100vw!important;min-width:100vw!important;
+  padding-left:2px!important;padding-right:2px!important;
+ }
+ #mainApp #dashboard.page.active>nav,
+ #mainApp #dashboard.page.active>div,
+ #mainApp #dashboard.page.active>section,
+ #mainApp #dashboard.page.active>.home-hero,
+ #mainApp #dashboard.page.active>.home-info-card,
+ #mainApp #dashboard.page.active>.card{
+  width:100%!important;max-width:none!important;min-width:0!important;
+  margin-left:0!important;margin-right:0!important;
+ }
+ #mainApp #dashboard .home-hero,
+ #mainApp #dashboard .home-info-card,
+ #mainApp #dashboard .card,
+ #mainApp #dashboard .alnum-trend-card,
+ #mainApp #dashboard .alnum-extra-card{
+  padding-left:12px!important;padding-right:12px!important;
+ }
+}
+</style>
