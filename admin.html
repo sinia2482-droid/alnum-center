@@ -2969,6 +2969,32 @@ html body.alnum-login-active #loginScreen #loginSubmit{min-height:60px!important
  html body.alnum-login-active #loginScreen #loginSubmit{min-height:58px!important}
 }
 </style>
+
+<style id="alnum-login-card-larger-v4">
+/* Kurangi bidang biru sekali lagi dan lebarkan area login. */
+html body.alnum-login-active #loginScreen{
+ background:linear-gradient(180deg,#123d73 0%,#2369ad 82px,#f2f5fa 82px,#f2f5fa 100%)!important;
+}
+html body.alnum-login-active #loginScreen:before{height:84px!important}
+html body.alnum-login-active #loginScreen .login-card{
+ width:min(700px,calc(100vw - 24px))!important;
+ max-width:700px!important;
+ min-height:510px!important;
+ padding:52px 64px 46px!important;
+}
+@media(max-width:600px){
+ html body.alnum-login-active #loginScreen{
+  background:linear-gradient(180deg,#123d73 0%,#2369ad 62px,#f2f5fa 62px,#f2f5fa 100%)!important;
+ }
+ html body.alnum-login-active #loginScreen:before{height:64px!important}
+ html body.alnum-login-active #loginScreen .login-card{
+  width:calc(100vw - 12px)!important;
+  max-width:620px!important;
+  min-height:490px!important;
+  padding:38px 30px 34px!important;
+ }
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
