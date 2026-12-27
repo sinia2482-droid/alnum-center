@@ -3379,7 +3379,7 @@ function addTutor(){modal('Tambah Tutor',[{name:'name',label:'Nama Tutor',requir
 function addPayment(){modal('Catat Pembayaran Siswa',[{name:'student',label:'Nama Siswa',type:'select',options:DB.students.map(s=>({value:s.name,label:s.name}))},{name:'kind',label:'Jenis Pembayaran',type:'select',options:['Pendaftaran','Bulanan','Lainnya']},{name:'month',label:'Bulan / Periode',value:new Date().toISOString().slice(0,7)},{name:'amount',label:'Jumlah (Rp)',type:'number',min:0,required:true},{name:'date',label:'Tanggal',type:'date',value:today()}],d=>DB.payments.push({id:id(),...d,amount:+d.amount}))}
 function pname(k){return PROGRAMS.find(p=>p[0]===k)?.[1]||''}
 function renderKids(){
- ensureAlnumDashboardDataSources();
+ if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();
  renderPrivateLearning();
  if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();
  if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();let q=(document.getElementById('kidSearch')?.value||'').toLowerCase(),mode=document.getElementById('kidMode')?.value||'';let arr=DB.students.filter(s=>(s.name||'').toLowerCase().includes(q)&&(!mode||s.mode===mode));document.getElementById('kidRows').innerHTML=arr.map(s=>`<tr><td><b>${safe(s.name)}</b></td><td>${safe(pname(s.program))}</td><td>${safe(s.mode||'Offline')}</td><td>${safe(s.parent||'-')}</td><td>${safe(s.wa||'-')}</td><td>${statusTag(s.status)}</td><td><button class="btn small" onclick="editStudent(${s.id})">Edit</button> <button class="btn small" onclick="contactStudent(${s.id})">WhatsApp</button> <button class="btn small" onclick="viewStudentCard(${s.id})">Kartu Siswa</button> <button class="btn small" onclick="viewPaymentCard(${s.id})">Kartu Bayar</button> <button class="btn small danger" onclick="deleteStudent(${s.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="7" class="empty">Belum ada data siswa.</td></tr>`;document.getElementById('kidsStats').innerHTML=[['Jumlah Siswa',DB.students.length],['Siswa Online',DB.students.filter(s=>s.mode==='Online').length],['Siswa Offline',DB.students.filter(s=>s.mode==='Offline'||!s.mode).length],['Siswa Hybrid',DB.students.filter(s=>s.mode==='Hybrid').length],['Pembayaran Tercatat',DB.payments.length]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');document.getElementById('programTiles').innerHTML=PROGRAMS.map(p=>`<div class="tile"><h3>${p[1]}</h3><p>${p[2]} · ${DB.students.filter(s=>s.program===p[0]).length} siswa</p></div>`).join('');document.getElementById('tutorRows').innerHTML=DB.tutors.map(t=>`<tr><td>${safe(t.name)}</td><td>${safe(t.program||'-')}</td><td>${safe(t.wa||'-')}</td><td>${safe(t.schedule||'-')}</td><td><button class="btn small danger" onclick="deleteItem('tutors',${t.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="5" class="empty">Belum ada data tutor.</td></tr>`;renderStudentCards()}
@@ -4544,8 +4544,10 @@ function ensureAlnumDashboardDataSources(){
  DB.expenses=fallback(DB.expenses,['alnum_expenses','acExpense']);
  DB.digitalPartnerTransactions=fallback(DB.digitalPartnerTransactions,['alnum_digital_partner_transactions']);
 }
+/* Ekspor eksplisit agar sinkronisasi dan pengaturan lintas-script memakai pembaca data yang sama. */
+window.ensureAlnumDashboardDataSources=ensureAlnumDashboardDataSources;
 function renderDashboard(){
-  ensureAlnumDashboardDataSources();
+  window.ensureAlnumDashboardDataSources();
   /* Isi kartu rekap jumlah terlebih dahulu. Perhitungan lanjutan tidak boleh
      membuat angka awal HTML tetap 0 jika ada modul tambahan yang bermasalah. */
   try{renderHomeOverview({});}catch(summaryError){console.warn('Rekap jumlah ALNUM tertunda:',summaryError);}
