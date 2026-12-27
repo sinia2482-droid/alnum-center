@@ -4540,9 +4540,12 @@ function ensureAlnumDashboardDataSources(){
 }
 function renderDashboard(){
   ensureAlnumDashboardDataSources();
-  renderAlnumRightPanelInfo();
-  if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();
-  renderAlnumPartnerPipeline();
+  /* Panel samping/mitra bukan syarat untuk menampilkan ringkasan utama. */
+  try{if(typeof renderAlnumRightPanelInfo==='function')renderAlnumRightPanelInfo();}catch(e){console.warn('Panel samping ALNUM tertunda:',e);}
+  try{if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();}catch(e){console.warn('Aktivitas ALNUM tertunda:',e);}
+  try{if(typeof renderAlnumPartnerPipeline==='function')renderAlnumPartnerPipeline();}catch(e){console.warn('Panel mitra ALNUM tertunda:',e);}
+  /* Pastikan seluruh sumber utama berbentuk array agar satu modul kosong tidak menghentikan Beranda. */
+  ['students','payments','shopOrders','serviceOrders','nutritionOrders','expenses','legacyTransactions','products','digitalPartnerTransactions'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});
   const orders=DB.shopOrders.length+DB.serviceOrders.length+DB.nutritionOrders.length;
   const kidsPaid=DB.payments.reduce((a,p)=>a+(+p.amount||0),0);
   const shopValue=alnumNetOrderIncome('shopOrders',DB.shopOrders);
