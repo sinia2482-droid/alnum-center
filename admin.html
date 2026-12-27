@@ -4123,7 +4123,7 @@ function renderAlnumBusinessCycle(counts){
     {name:'ALNUM SHOP',icon:'🛍️',count:shop.length+' pesanan',income:shopIncome,color:'#b45309',detail:'Komisi ALNUM dari transaksi mitra yang tercatat.'},
     {name:'ALNUM NUTRITION',icon:'🍎',count:nutrition.length+' pesanan',income:nutritionIncome,color:'#6d28d9',detail:'Komisi ALNUM dari mitra Nutrition yang tercatat.'}
   ];
-  const unitCards='<div class="alnum-four-unit-cycle"><div class="alnum-four-unit-heading"><b>EMPAT UNIT PENGGERAK ALNUM CENTER</b><span>Semua unit berkontribusi pada satu pusat usaha</span></div><div class="alnum-four-unit-grid">'+units.map(u=>'<article class="alnum-four-unit-card" style="--unit-color:'+u.color+'"><div class="alnum-four-unit-title"><span>'+u.icon+'</span><b>'+u.name+'</b></div><strong>'+safe(u.count)+'</strong><small>Pemasukan tercatat: '+fmt(u.income)+'</small><p>'+safe(u.detail)+'</p></article>').join('')+'</div><div class="alnum-four-unit-flow"><span>📚 Layanan</span><i>→</i><span>🧾 Transaksi</span><i>→</i><span>📊 Pemantauan</span><i>→</i><span>🌱 Pengembangan bersama</span><i>↻</i></div></div>';
+  const unitCards='<div class="alnum-four-unit-cycle"><div class="alnum-four-unit-heading"><b>EMPAT UNIT PENGGERAK ALNUM CENTER</b><span>Semua unit berkontribusi pada satu pusat usaha</span></div><div class="alnum-four-unit-grid">'+units.map(u=>'<article class="alnum-four-unit-card" style="--unit-color:'+u.color+'"><div class="alnum-four-unit-title"><span>'+u.icon+'</span><b>'+u.name+'</b></div><strong>'+safe(u.count)+'</strong><small>'+(u.name==='ALNUM SHOP'||u.name==='ALNUM NUTRITION'?'Komisi ALNUM tercatat: ':'Pemasukan tercatat: ')+fmt(u.income)+'</small><p>'+safe(u.detail)+'</p></article>').join('')+'</div><div class="alnum-four-unit-flow"><span>📚 Layanan</span><i>→</i><span>🧾 Transaksi</span><i>→</i><span>📊 Pemantauan</span><i>→</i><span>🌱 Pengembangan bersama</span><i>↻</i></div></div>';
   const details='<div class="alnum-cycle-details" aria-label="Lima tahap siklus peningkatan usaha">'+steps.map((x,i)=>'<article class="alnum-cycle-detail" style="--cycle-color:'+cycleColors[i]+'"><b><span>'+(i+1)+'</span>'+safe(x.title)+'</b><p>'+safe(x.detail)+'</p><small>'+safe(x.metric)+'</small></article>').join('')+'</div>';
   root.innerHTML=unitCards+details;
   const updated=document.getElementById('alnumCycleUpdated');if(updated)updated.textContent='Diperbarui '+new Date().toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'});
@@ -6474,7 +6474,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=286',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=287',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -15744,5 +15744,86 @@ html body #loginScreen:before,html body #loginScreen:after{display:none!importan
  #mainApp #dashboard>.alnum-business-cycle .alnum-cycle-detail>small{margin-left:41px!important}
 }
 </style>
+
+<style id="alnum-dashboard-neat-v287">
+/* V287: susunan ringkasan lebih teratur; satu ringkasan empat unit, tanpa pengulangan. */
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-cycle{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ margin:2px 0 16px!important;padding:14px!important;
+ border:1px solid #dbe7f5!important;border-radius:14px!important;
+ background:#f8fbff!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-heading{
+ display:flex!important;flex-direction:column!important;align-items:flex-start!important;
+ gap:4px!important;margin:0 0 11px!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-heading b{
+ color:#17458f!important;font-size:12px!important;letter-spacing:.45px!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-heading span{
+ color:#64748b!important;font-size:11px!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-grid{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-card{
+ display:flex!important;flex-direction:column!important;min-height:142px!important;
+ box-sizing:border-box!important;padding:12px!important;border:1px solid #e1e9f4!important;
+ border-top:4px solid var(--unit-color)!important;border-radius:11px!important;background:#fff!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-card>strong{
+ margin:9px 0 3px!important;color:#183b67!important;font-size:15px!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-card>small{
+ color:#24558d!important;font-size:11px!important;line-height:1.45!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-card p{
+ margin:7px 0 0!important;color:#64748b!important;font-size:10px!important;line-height:1.4!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-flow{
+ display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;margin:11px 0 0!important;padding:10px!important;border-radius:10px!important;
+ background:#edf4fc!important;color:#234b79!important;font-size:11px!important;font-weight:750!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-details{
+ display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:9px!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-detail{
+ padding:12px 15px!important;border-radius:11px!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-detail>b{
+ display:flex!important;align-items:center!important;gap:9px!important;
+ color:#183b67!important;font-size:14px!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-detail>b>span{
+ display:inline-flex!important;flex:0 0 27px!important;width:27px!important;height:27px!important;
+ align-items:center!important;justify-content:center!important;border-radius:50%!important;
+ background:var(--cycle-color)!important;color:#fff!important;font-size:12px!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-detail>p{
+ margin:7px 0 4px 36px!important;color:#52677f!important;font-size:12px!important;line-height:1.5!important;
+}
+#mainApp #dashboard>.alnum-business-cycle .alnum-cycle-detail>small{
+ display:block!important;margin:0 0 0 36px!important;color:#24558d!important;
+ font-size:11px!important;line-height:1.45!important;font-weight:750!important;
+}
+/* Rekap empat unit di bagian bawah mengulang kartu yang sudah tampil di siklus; sembunyikan hanya panel duplikat. */
+#mainApp #dashboard>.alnum-three-recap{display:none!important}
+#mainApp #dashboard>.alnum-trend-card,
+#mainApp #dashboard>.alnum-extra-charts>.alnum-extra-card,
+#mainApp #dashboard>.alnum-target-panel{
+ margin-top:16px!important;margin-bottom:16px!important;
+ border-radius:15px!important;
+}
+@media(max-width:700px){
+ #mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-grid{
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important;
+ }
+ #mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-card{min-height:132px!important;padding:10px!important}
+ #mainApp #dashboard>.alnum-business-cycle .alnum-four-unit-flow{justify-content:flex-start!important;gap:6px!important}
+ #mainApp #dashboard>.alnum-business-cycle .alnum-cycle-detail{padding:11px!important}
+}
+</style>
+
 </body>
 </html>
