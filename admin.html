@@ -15038,3 +15038,45 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 </script>
 </body>
 </html>
+<!-- ALNUM DASHBOARD RESTORE: grafik dan siklus usaha -->
+
+<style id="alnum-dashboard-restore-20261227">
+/* Memulihkan tampilan grafik dan siklus usaha di Beranda Pengelola.
+   Hanya mengatur visibilitas/tata letak; tidak mengubah database atau transaksi. */
+#mainApp #dashboard #alnumTrendChart{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+}
+#mainApp #dashboard #alnumExtraCharts{
+ display:grid!important;visibility:visible!important;opacity:1!important;
+ grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:14px!important;height:auto!important;max-height:none!important;overflow:visible!important;
+}
+#mainApp #dashboard #alnumExtraCharts>.alnum-extra-card{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ height:auto!important;max-height:none!important;min-width:0!important;overflow:visible!important;
+}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+}
+#mainApp #dashboard .alnum-business-cycle .alnum-cycle-orbit{
+ display:block!important;visibility:visible!important;opacity:1!important;
+}
+#mainApp #dashboard .alnum-business-cycle .alnum-cycle-details{
+ display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+ gap:10px!important;
+}
+#mainApp #dashboard #alnumTrendPlot,
+#mainApp #dashboard #alnumStudentGrowthChart,
+#mainApp #dashboard #alnumFourUnitGrowth,
+#mainApp #dashboard #alnumUnitMix,
+#mainApp #dashboard #alnumOrderStatus{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ min-width:0!important;max-width:100%!important;
+}
+@media(max-width:700px){
+ #mainApp #dashboard #alnumExtraCharts{grid-template-columns:minmax(0,1fr)!important;gap:10px!important}
+ #mainApp #dashboard .alnum-business-cycle .alnum-cycle-details{grid-template-columns:minmax(0,1fr)!important}
+}
+</style>
