@@ -1997,6 +1997,13 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 <style id="alnum-four-nav-final-polish-v230">
 /* Empat navigasi utama: empat kolom seimbang, tanpa ruang kosong. */
 #mainApp>header.brand-header>.home-shortcut-row{
+ /* Paksa navigasi kembali ke alur header: jangan mengambang/menimpa judul. */
+ position:relative!important;
+ inset:auto!important;
+ left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;
+ transform:none!important;
+ justify-self:stretch!important;
+ align-self:stretch!important;
  display:grid!important;
  grid-template-columns:repeat(4,minmax(0,1fr))!important;
  grid-auto-flow:row!important;
