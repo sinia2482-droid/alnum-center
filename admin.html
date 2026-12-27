@@ -4226,7 +4226,7 @@ function renderHomeOverview(counts){
   const digitalIncome=DB.serviceOrders.reduce((a,x)=>a+(+x.paidAmount||0),0);
   const shopIncome=alnumNetOrderIncome('shopOrders',DB.shopOrders);
   const nutritionIncome=alnumNetOrderIncome('nutritionOrders',DB.nutritionOrders);
-  setText('sumKidsCount',activeStudents+' siswa');setText('sumKidsIncome','Pemasukan tercatat '+money(kidsIncome));
+  setText('sumKidsCount',DB.students.length+' siswa terdaftar');setText('sumKidsIncome','Pemasukan tercatat '+money(kidsIncome));
   setText('sumDigitalCount',DB.serviceOrders.length+' pesanan');setText('sumDigitalIncome','Pemasukan tercatat '+money(digitalIncome));
   setText('sumShopCount',DB.shopOrders.length+' pesanan');setText('sumShopIncome','Pemasukan tercatat '+money(shopIncome));
   setText('sumNutritionCount',DB.nutritionOrders.length+' pesanan');setText('sumNutritionIncome','Pemasukan tercatat '+money(nutritionIncome));
