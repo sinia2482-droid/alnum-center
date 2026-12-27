@@ -4582,7 +4582,8 @@ function renderDashboard(){
   const notice=document.querySelector('#dashboard .notice');if(notice)notice.textContent=totalNew?`Ada ${totalNew} notifikasi baru di seluruh modul. Periksa kartu modul yang memiliki angka merah. Angka akan berkurang setelah pesanan ditandai diproses atau statusnya diperbarui.`:'Belum ada pesanan baru. Notifikasi setiap modul akan muncul otomatis di kartu Dashboard saat pesanan baru tercatat.';
 }
 function renderAll(){renderDashboard();if(typeof renderAlnumStudentGrowthChart==='function')renderAlnumStudentGrowthChart();if(typeof renderAlnumExtraCharts==='function')renderAlnumExtraCharts();renderKids();renderAttendance();renderShop();renderServices();renderNutrition();renderFinance();renderReports();renderWhatsAppModuleOrders();renderEmployees()}
-/* Ekspor eksplisit agar skrip sinkronisasi dan pemulihan dapat memanggil fungsi render secara konsisten. */
+/* Ekspor eksplisit lintas-skrip agar diagnostik dan dashboard memakai fungsi render yang sama. */
+window.renderHomeOverview=renderHomeOverview;
 window.renderDashboard=renderDashboard;
 window.renderAll=renderAll;
 
@@ -6389,13 +6390,13 @@ async function diagnoseStudentData(){
  const readRecap=()=>recapIds.map(id=>{const el=document.getElementById(id);return id+':'+(el?String(el.textContent||'').trim():'tidak ada');}).join(' | ');
  lines.push('Nilai rekap Beranda sebelum uji: '+readRecap());
  try{
-  if(typeof renderHomeOverview==='function'){
-   renderHomeOverview({});
-   lines.push('Uji fungsi renderHomeOverview: berhasil dipanggil');
-  }else lines.push('Uji fungsi renderHomeOverview: fungsi tidak tersedia');
+  if(typeof window.renderHomeOverview==='function'){
+   window.renderHomeOverview({});
+   lines.push('Uji fungsi renderHomeOverview: berhasil dipanggil melalui window');
+  }else lines.push('Uji fungsi renderHomeOverview: belum tersedia melalui window');
  }catch(renderTestError){lines.push('Uji fungsi renderHomeOverview: GAGAL — '+(renderTestError&&renderTestError.message?renderTestError.message:String(renderTestError)));}
  lines.push('Nilai rekap Beranda setelah uji: '+readRecap());
- lines.push('Fungsi renderDashboard: '+(typeof renderDashboard==='function'?'tersedia':'tidak tersedia'));
+ lines.push('Fungsi renderDashboard: '+(typeof window.renderDashboard==='function'?'tersedia melalui window':'tidak tersedia melalui window'));
  const out=document.getElementById('studentDataDiagnostic');
  if(out)out.textContent=lines.join(String.fromCharCode(10));
  if(typeof initSupabaseAuth==='function'&&initSupabaseAuth()){
