@@ -14014,82 +14014,6 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
  #mainApp #dashboard.page.active>.home-shortcut-row>button{min-height:60px!important}
 }
 </style>
-
-
-<style id="alnum-nav-inset-dashboard-v338">
-/* V338: beri ruang aman di sisi kanan-kiri agar ikon Pengumuman tidak menyentuh batas panel kanan. */
-#mainApp #dashboard.page.active>.home-shortcut-row{
- width:calc(100% - 48px)!important;
- max-width:calc(100% - 48px)!important;
- margin-left:auto!important;
- margin-right:auto!important;
-}
-@media(max-width:800px){
- #mainApp #dashboard.page.active>.home-shortcut-row{
-  width:calc(100% - 20px)!important;
-  max-width:calc(100% - 20px)!important;
-  margin-left:auto!important;
-  margin-right:auto!important;
- }
-}
-</style>
-
-
-<style id="alnum-announcement-left-v339">
-/* V339: geser khusus tombol Pengumuman ke kiri tanpa mengubah posisi tiga ikon lain. */
-#mainApp #dashboard.page.active>.home-shortcut-row>button[data-alnum-action="announcements"]{
- position:relative!important;
- left:-14px!important;
-}
-@media(max-width:800px){
- #mainApp #dashboard.page.active>.home-shortcut-row>button[data-alnum-action="announcements"]{
-  left:-7px!important;
- }
-}
-</style>
-
-
-<style id="alnum-announcement-left-v340">
-/* V340: koreksi posisi Pengumuman lebih tegas ke kiri, hanya tombol keempat. */
-#mainApp #dashboard.page.active>.home-shortcut-row>button[data-alnum-action="announcements"]{
- position:relative!important;
- left:-32px!important;
- transform:translateX(-16px)!important;
-}
-@media(max-width:800px){
- #mainApp #dashboard.page.active>.home-shortcut-row>button[data-alnum-action="announcements"]{
-  left:-14px!important;
-  transform:translateX(-8px)!important;
- }
-}
-</style>
-
-
-<style id="alnum-announcement-position-fix-v341">
-/* V341: geser isi ikon dan label Pengumuman ke kiri pada sel keempat. */
-#dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]{
- position:relative!important;
- inset-inline-start:-52px!important;
- margin-inline-end:52px!important;
-}
-#dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]>span,
-#dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]>b{
- position:relative!important;
- inset-inline-start:-8px!important;
-}
-@media(max-width:800px){
- #dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]{
-  inset-inline-start:-24px!important;
-  margin-inline-end:24px!important;
- }
- #dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]>span,
- #dashboard.page.active nav.home-shortcut-row>button[data-alnum-action="announcements"]>b{
-  inset-inline-start:-4px!important;
- }
-}
-</style>
-
-
 <style id="alnum-four-equal-columns-v342">
 /* V342: pembagian area Beranda menjadi empat kolom sama lebar; hapus semua pergeseran khusus tombol keempat. */
 #mainApp #dashboard.page.active>nav.home-shortcut-row{
@@ -14142,6 +14066,64 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
   padding:0!important;
   gap:0!important;
  }
+}
+</style>
+
+
+<style id="alnum-dashboard-four-column-final-v343">
+/* Pembagian navigasi mengikuti lebar konten Beranda, bukan header atau panel kanan. */
+#mainApp #dashboard.page.active>nav.home-shortcut-row{
+ display:grid!important;
+ grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ grid-auto-flow:row!important;
+ width:100%!important;
+ max-width:100%!important;
+ min-width:0!important;
+ margin:0 0 16px!important;
+ padding:0!important;
+ gap:0!important;
+ box-sizing:border-box!important;
+}
+#mainApp #dashboard.page.active>nav.home-shortcut-row>button{
+ position:static!important;
+ inset:auto!important;
+ left:auto!important;
+ right:auto!important;
+ transform:none!important;
+ margin:0!important;
+ width:100%!important;
+ min-width:0!important;
+ max-width:none!important;
+ min-height:64px!important;
+ box-sizing:border-box!important;
+ display:flex!important;
+ flex-direction:column!important;
+ align-items:center!important;
+ justify-content:center!important;
+ text-align:center!important;
+ padding:7px 2px!important;
+}
+#mainApp #dashboard.page.active>nav.home-shortcut-row>button>span,
+#mainApp #dashboard.page.active>nav.home-shortcut-row>button>b{
+ position:static!important;
+ inset:auto!important;
+ left:auto!important;
+ transform:none!important;
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ margin:0!important;
+ text-align:center!important;
+}
+#mainApp>header.brand-header>.manager-panel-row>.right-panel-toggle{
+ top:-8px!important;
+}
+@media(max-width:800px){
+ #mainApp #dashboard.page.active>nav.home-shortcut-row{
+  width:100%!important;max-width:100%!important;padding:0!important;gap:0!important;
+ }
+ #mainApp #dashboard.page.active>nav.home-shortcut-row>button{min-height:60px!important;padding:6px 1px!important}
+ #mainApp>header.brand-header>.manager-panel-row>.right-panel-toggle{top:-8px!important}
 }
 </style>
 
