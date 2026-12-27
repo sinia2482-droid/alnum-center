@@ -4005,8 +4005,8 @@ function renderAlnumTrendChart(){
  add(DB.serviceOrders,['paidAmount','amount'],'digital');
  add(DB.nutritionOrders,['commissionAmount'],'nutrition');
  add(DB.expenses,['amount','jumlah'],'expense');
- const units=[{key:'kids',label:'ALNUM Kids',color:'#1677e8'},{key:'digital',label:'ALNUM Digital',color:'#159447'},{key:'shop',label:'ALNUM Shop',color:'#f08a18'},{key:'nutrition',label:'ALNUM Nutrition',color:'#8744cf'}];
-  const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#bd583b'}];
+ const units=[{key:'kids',label:'ALNUM Kids',color:'#659bd0'},{key:'digital',label:'ALNUM Digital',color:'#70b58e'},{key:'shop',label:'ALNUM Shop',color:'#d9ad62'},{key:'nutrition',label:'ALNUM Nutrition',color:'#9b88c8'}];
+  const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#d28b7a'}];
  const totals=Object.fromEntries(units.map(u=>[u.key,months.reduce((a,m)=>a+m[u.key],0)]));
  const totalIn=Object.values(totals).reduce((a,n)=>a+n,0),totalOut=months.reduce((a,m)=>a+m.expense,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
@@ -4044,7 +4044,7 @@ function renderAlnumStudentGrowthChart(){
  const max=Math.max(1,...months.map(m=>m.count));
  const bars=months.map((m,i)=>{
   const h=Math.max(m.count?8:2,m.count/max*112),x=34+i*68,y=132-h;
-  return '<rect x="'+x+'" y="'+y+'" width="38" height="'+h+'" rx="6" fill="#2676d2"><title>'+m.label+': '+m.count+' siswa baru</title></rect><text x="'+(x+19)+'" y="'+(y-7)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#24466f">'+m.count+'</text><text x="'+(x+19)+'" y="153" text-anchor="middle" font-size="10" fill="#64748b">'+m.label+'</text>';
+  return '<rect x="'+x+'" y="'+y+'" width="38" height="'+h+'" rx="6" fill="#78a8d8"><title>'+m.label+': '+m.count+' siswa baru</title></rect><text x="'+(x+19)+'" y="'+(y-7)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#24466f">'+m.count+'</text><text x="'+(x+19)+'" y="153" text-anchor="middle" font-size="10" fill="#64748b">'+m.label+'</text>';
  }).join('');
  const total=months.reduce((n,m)=>n+m.count,0);
  root.innerHTML='<div class="alnum-student-growth-summary"><b>'+total+'</b><span>siswa baru · 6 bulan terakhir</span></div><svg viewBox="0 0 450 166" role="img" aria-label="Grafik jumlah siswa baru per bulan selama enam bulan terakhir" xmlns="http://www.w3.org/2000/svg"><line x1="20" y1="132" x2="435" y2="132" stroke="#dce7f4" stroke-width="1.5"/>'+bars+'</svg><p class="alnum-student-growth-note">'+(undated?undated+' data siswa belum memiliki tanggal bergabung sehingga belum masuk grafik. ':'')+'Data dihitung dari tanggal bergabung pada biodata siswa. Total siswa saat ini: '+students.length+'.</p>';
@@ -4055,10 +4055,10 @@ function renderAlnumExtraCharts(){
  const safeRows=a=>Array.isArray(a)?a:[];
  const sum=(a,field)=>safeRows(a).reduce((n,x)=>n+Math.max(0,Number(x&&x[field])||0),0);
  const values=[
-  {name:'ALNUM KIDS',value:sum(DB.payments,'amount'),color:'#2676d2'},
-  {name:'ALNUM SHOP',value:safeRows(DB.shopOrders).reduce((n,x)=>n+Math.max(0,Number(x&&x.commissionAmount)||0),0),color:'#d59a27'},
-  {name:'ALNUM DIGITAL',value:safeRows(DB.serviceOrders).reduce((n,x)=>n+Math.max(0,Number(x&&(x.paidAmount??x.amount))||0),0),color:'#159879'},
-  {name:'ALNUM NUTRITION',value:safeRows(DB.nutritionOrders).reduce((n,x)=>n+Math.max(0,Number(x&&x.commissionAmount)||0),0),color:'#8765c5'}
+  {name:'ALNUM KIDS',value:sum(DB.payments,'amount'),color:'#78a8d8'},
+  {name:'ALNUM SHOP',value:safeRows(DB.shopOrders).reduce((n,x)=>n+Math.max(0,Number(x&&x.commissionAmount)||0),0),color:'#d9b36e'},
+  {name:'ALNUM DIGITAL',value:safeRows(DB.serviceOrders).reduce((n,x)=>n+Math.max(0,Number(x&&(x.paidAmount??x.amount))||0),0),color:'#78b6a0'},
+  {name:'ALNUM NUTRITION',value:safeRows(DB.nutritionOrders).reduce((n,x)=>n+Math.max(0,Number(x&&x.commissionAmount)||0),0),color:'#a394ca'}
  ];
  const total=values.reduce((n,x)=>n+x.value,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
@@ -4405,7 +4405,24 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
  w.document.open();
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'</body></html>');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'
+<style id="alnum-dashboard-soft-colors-20261227">
+/* Palet grafik dibuat lebih lembut, dengan teks tetap kontras dan terbaca. */
+#mainApp #dashboard .alnum-trend-head h3,#mainApp #dashboard .alnum-extra-head h3{color:#385a78!important}
+#mainApp #dashboard .alnum-trend-stat{background:#f7faff!important;border-color:#e3ebf4!important}
+#mainApp #dashboard .alnum-trend-stat b,#mainApp #dashboard .alnum-trend-stat small{color:#526b83!important}
+#mainApp #dashboard .alnum-trend-stat strong{color:#365b7d!important}
+#mainApp #dashboard .alnum-student-growth-summary b{color:#659bd0!important}
+#mainApp #dashboard .alnum-status-track i{background:linear-gradient(90deg,#83acd2,#a8c8e5)!important}
+#mainApp #dashboard .alnum-four-unit-card{border-top-color:var(--unit-color,#8ba8c4)!important;background:#fff!important}
+#mainApp #dashboard .alnum-cycle-bar-1{background:linear-gradient(180deg,#a9c9e8,#7faad4)!important}
+#mainApp #dashboard .alnum-cycle-bar-2{background:linear-gradient(180deg,#b5ddc5,#83bd9c)!important}
+#mainApp #dashboard .alnum-cycle-bar-3{background:linear-gradient(180deg,#f2dca7,#dfbd72)!important}
+#mainApp #dashboard .alnum-cycle-bar-4{background:linear-gradient(180deg,#d1c3eb,#a996d1)!important}
+#mainApp #dashboard .alnum-cycle-bar-5{background:linear-gradient(180deg,#f0c5ad,#d99b79)!important}
+#mainApp #alnumRightbar .right-card-schedule .right-schedule>span,#mainApp #alnumRightbar .right-card-programs .right-action>span,#mainApp .home-session-list>div>span{background:#f0f5fa!important;color:#496783!important}
+</style>
+</body></html>');
  w.document.close();w.focus();w.print();
 }</script>
 
