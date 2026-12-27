@@ -3965,12 +3965,13 @@ function renderAlnumBusinessCycle(counts){
   const root=document.getElementById('alnumCycleSteps');if(!root)return;
   const list=v=>Array.isArray(v)?v:[];
   const students=list(DB.students),products=list(DB.products),attendance=list(DB.attendance);
-  const shop=list(DB.shopOrders),service=list(DB.serviceOrders),nutrition=list(DB.nutritionOrders);
+  const shop=list(DB.shopOrders),service=list(DB.serviceOrders),digitalTransactions=list(DB.digitalPartnerTransactions),nutrition=list(DB.nutritionOrders);
   const payments=list(DB.payments),expenses=list(DB.expenses),legacy=list(DB.legacyTransactions);
   const activeStudents=students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
-  const orderCount=shop.length+service.length+nutrition.length,attendanceCount=attendance.length;
+  const orderCount=shop.length+service.length+digitalTransactions.length+nutrition.length,attendanceCount=attendance.length;
   const shopCommission=shop.reduce((a,x)=>a+(+x.commissionAmount||0),0),nutritionCommission=nutrition.reduce((a,x)=>a+(+x.commissionAmount||0),0);
-  const income=payments.reduce((a,x)=>a+(+x.amount||0),0)+service.reduce((a,x)=>a+(+x.paidAmount||0),0)+shopCommission+nutritionCommission+legacy.reduce((a,x)=>a+(+x.paidAmount||0),0);
+  const digitalCommission=digitalTransactions.filter(x=>String(x.status||'').trim().toLowerCase()==='berhasil').reduce((a,x)=>a+(+x.alnumCommission||0),0);
+  const income=payments.reduce((a,x)=>a+(+x.amount||0),0)+service.reduce((a,x)=>a+(+(x.paidAmount??x.amount)||0),0)+digitalCommission+shopCommission+nutritionCommission+legacy.reduce((a,x)=>a+(+x.paidAmount||0),0);
   const expense=expenses.reduce((a,x)=>a+(+x.amount||0),0),balance=income-expense;
   const newRequests=Object.values(counts||{}).reduce((a,n)=>a+(+n||0),0),fmt=n=>money(n);
   const steps=[
@@ -3986,12 +3987,12 @@ function renderAlnumBusinessCycle(counts){
     steps.map((x,i)=>'<div class="alnum-cycle-node" style="left:'+nodePositions[i][0]+';top:'+nodePositions[i][1]+';--cycle-color:'+cycleColors[i]+'"><span>'+(i+1)+'</span><b>'+safe(x.title)+'</b></div>').join('')+
     '</div>';
   const kidsIncome=payments.reduce((a,x)=>a+(+x.amount||0),0);
-  const serviceIncome=service.reduce((a,x)=>a+(+x.paidAmount||0),0);
+  const serviceIncome=service.reduce((a,x)=>a+(+(x.paidAmount??x.amount)||0),0)+digitalCommission;
   const shopIncome=shopCommission;
   const nutritionIncome=nutritionCommission;
   const units=[
     {name:'ALNUM KIDS',icon:'👧',count:activeStudents+' siswa aktif',income:kidsIncome,color:'#1d4ed8',detail:'Pembelajaran, siswa, kehadiran, dan pembayaran.'},
-    {name:'ALNUM DIGITAL',icon:'🖨️',count:service.length+' pesanan',income:serviceIncome,color:'#15803d',detail:'Layanan digital dan jasa.'},
+    {name:'ALNUM DIGITAL',icon:'🖨️',count:(service.length+digitalTransactions.length)+' transaksi/pesanan',income:serviceIncome,color:'#15803d',detail:'Layanan digital dan komisi transaksi mitra digital.'},
     {name:'ALNUM SHOP',icon:'🛍️',count:shop.length+' pesanan',income:shopIncome,color:'#b45309',detail:'Komisi ALNUM dari transaksi mitra yang tercatat.'},
     {name:'ALNUM NUTRITION',icon:'🍎',count:nutrition.length+' pesanan',income:nutritionIncome,color:'#6d28d9',detail:'Komisi ALNUM dari mitra Nutrition yang tercatat.'}
   ];
@@ -4144,6 +4145,7 @@ function renderAlnumTrendChart(){
  add(DB.payments,['amount','jumlah'],'kids');
  add(DB.shopOrders,['commissionAmount'],'shop');
  add(DB.serviceOrders,['paidAmount','amount'],'digital');
+ rows(DB.digitalPartnerTransactions).filter(x=>String(x.status||'').trim().toLowerCase()==='berhasil').forEach(x=>{const rawDate=x.date||x.tanggal||x.transactionDate||x.createdAt||x.created_at||x.updatedAt;const m=byKey.get(keyOf(rawDate));if(m)m.digital+=Math.max(0,Number(x.alnumCommission)||0);});
  add(DB.nutritionOrders,['commissionAmount'],'nutrition');
  add(DB.expenses,['amount','jumlah'],'expense');
  const units=[{key:'kids',label:'ALNUM Kids',color:'#659bd0'},{key:'digital',label:'ALNUM Digital',color:'#70b58e'},{key:'shop',label:'ALNUM Shop',color:'#d9ad62'},{key:'nutrition',label:'ALNUM Nutrition',color:'#9b88c8'}];
