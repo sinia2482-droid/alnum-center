@@ -16249,5 +16249,51 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
 }
 </style>
 
+
+<style id="alnum-cycle-step4-box-v303">
+/* Ruang khusus untuk tahap 4 agar kotaknya tidak sempit dan teksnya tidak bertumpuk. */
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4){
+ grid-column:1 / -1!important;
+ display:grid!important;
+ grid-template-columns:minmax(180px,0.8fr) minmax(0,2fr)!important;
+ grid-template-rows:auto auto!important;
+ align-items:start!important;
+ column-gap:16px!important;row-gap:7px!important;
+ min-height:0!important;width:100%!important;
+ padding:15px 17px!important;
+ border:1px solid #cfe3d8!important;
+ border-top:4px solid #22a06b!important;
+ border-radius:14px!important;
+ background:linear-gradient(110deg,#f2fbf6 0%,#ffffff 65%)!important;
+ box-shadow:0 3px 11px rgba(26,110,72,.07)!important;
+}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4)>b{
+ grid-column:1!important;grid-row:1!important;margin:0!important;
+ color:#176544!important;font-size:14px!important;line-height:1.45!important;
+}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4)>p{
+ grid-column:2!important;grid-row:1!important;margin:0!important;
+ color:#4c6659!important;font-size:12px!important;line-height:1.6!important;
+}
+#mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4)>small{
+ grid-column:1 / -1!important;grid-row:2!important;margin:2px 0 0!important;
+ padding-top:9px!important;border-top:1px solid #dcece2!important;
+ color:#547765!important;font-size:11px!important;
+}
+@media(max-width:900px){
+ #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4){
+  grid-template-columns:minmax(0,1fr)!important;row-gap:8px!important;
+ }
+ #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4)>b,
+ #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4)>p,
+ #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4)>small{
+  grid-column:1!important;
+ }
+ #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4)>b{grid-row:1!important}
+ #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4)>p{grid-row:2!important}
+ #mainApp #dashboard>.home-info-card.alnum-business-cycle .alnum-cycle-details>.alnum-cycle-detail:nth-child(4)>small{grid-row:3!important}
+}
+</style>
+
 </body>
 </html>
