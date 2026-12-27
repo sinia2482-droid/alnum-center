@@ -16566,5 +16566,90 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
 </style>
 
 
+
+<style id="alnum-mobile-readable-dashboard-v308">
+/* V308 — perbaikan nyata keterbacaan Beranda HP; hanya layar kecil, data dan fungsi aplikasi tidak disentuh. */
+@media screen and (max-width:600px){
+  html,body,#mainApp{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+  #mainApp>.layout{display:block!important;width:100%!important;max-width:100%!important;padding:0!important;margin:0!important}
+  #mainApp>.layout>.main,#mainApp>.layout>main#main{
+    display:block!important;width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;padding:8px 5px calc(92px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important
+  }
+  #mainApp #dashboard.page.active{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    margin:0!important;padding:12px 6px 26px!important;box-sizing:border-box!important
+  }
+  #mainApp #dashboard .home-hero,
+  #mainApp #dashboard>.home-info-card,
+  #mainApp #dashboard>.alnum-growth-cycle-layout,
+  #mainApp #dashboard>.alnum-extra-charts,
+  #mainApp #dashboard>.alnum-trend-card{
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    box-sizing:border-box!important;margin-left:0!important;margin-right:0!important
+  }
+  #mainApp #dashboard .home-hero{padding:18px!important;min-height:145px!important}
+  #mainApp #dashboard .home-hero h2{font-size:21px!important;line-height:1.35!important}
+  #mainApp #dashboard .home-hero p{font-size:14px!important;line-height:1.5!important}
+  #mainApp #dashboard .home-date-inline{font-size:13px!important}
+  #mainApp #dashboard .home-date-day{font-size:14px!important}
+  #mainApp #dashboard .home-date-text,
+  #mainApp #dashboard .home-date-clock{font-size:12px!important}
+  #mainApp #dashboard .home-info-card{padding:15px!important;margin-top:12px!important}
+  #mainApp #dashboard .home-info-card h3,
+  #mainApp #dashboard .alnum-extra-head h3,
+  #mainApp #dashboard .alnum-trend-head h3{font-size:18px!important;line-height:1.4!important}
+  #mainApp #dashboard .home-info-card p,
+  #mainApp #dashboard .alnum-extra-head p,
+  #mainApp #dashboard .alnum-trend-head p,
+  #mainApp #dashboard .alnum-cycle-detail p{font-size:14px!important;line-height:1.6!important}
+  #mainApp #dashboard .home-card-kicker,
+  #mainApp #dashboard .alnum-extra-kicker,
+  #mainApp #dashboard .alnum-trend-kicker{font-size:11px!important;letter-spacing:.45px!important}
+  #mainApp #dashboard .alnum-cycle-details{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important
+  }
+  #mainApp #dashboard .alnum-cycle-detail{padding:13px!important;min-width:0!important}
+  #mainApp #dashboard .alnum-cycle-detail>b{font-size:14px!important;line-height:1.45!important}
+  #mainApp #dashboard .alnum-cycle-detail>p{font-size:13px!important;line-height:1.55!important}
+  #mainApp #dashboard .alnum-cycle-detail>small{font-size:12px!important;line-height:1.45!important}
+  #mainApp #dashboard .alnum-cycle-detail:nth-child(4){grid-column:1/-1!important}
+  #mainApp #dashboard .home-summary-grid,
+  #mainApp #dashboard .alnum-three-recap-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    width:100%!important;gap:9px!important
+  }
+  #mainApp #dashboard .alnum-recap-card{
+    min-height:112px!important;padding:12px!important;min-width:0!important;
+    display:flex!important;flex-direction:column!important;justify-content:flex-start!important;gap:7px!important
+  }
+  #mainApp #dashboard .alnum-recap-card>b{font-size:11px!important;line-height:1.4!important}
+  #mainApp #dashboard .alnum-recap-card>strong{font-size:19px!important;line-height:1.3!important;overflow-wrap:anywhere!important}
+  #mainApp #dashboard .alnum-recap-card>span{font-size:12px!important;line-height:1.4!important}
+  #mainApp #dashboard .alnum-growth-cycle-layout,
+  #mainApp #dashboard .alnum-extra-charts{display:grid!important;grid-template-columns:minmax(0,1fr)!important;gap:12px!important}
+  #mainApp #dashboard .alnum-extra-card,
+  #mainApp #dashboard .alnum-trend-card{padding:15px!important}
+  #mainApp #dashboard .alnum-student-growth svg,
+  #mainApp #dashboard .alnum-four-unit-growth svg,
+  #mainApp #dashboard #alnumTrendPlot svg{width:100%!important;height:auto!important;max-width:100%!important}
+  #mainApp #dashboard .home-shortcut-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+  #mainApp #dashboard .home-shortcut-row button{
+    min-width:0!important;min-height:50px!important;padding:5px 2px!important;
+    display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important
+  }
+  #mainApp #dashboard .home-shortcut-row button span{font-size:17px!important}
+  #mainApp #dashboard .home-shortcut-row button b{font-size:11px!important;line-height:1.25!important}
+  #mainApp #dashboard .home-info-card,
+  #mainApp #dashboard .alnum-extra-card{overflow-wrap:anywhere!important}
+}
+@media screen and (max-width:390px){
+  #mainApp #dashboard .alnum-cycle-details{grid-template-columns:minmax(0,1fr)!important}
+  #mainApp #dashboard .alnum-cycle-detail:nth-child(4){grid-column:1!important}
+  #mainApp #dashboard .alnum-recap-card>strong{font-size:18px!important}
+}
+</style>
+
 </body>
 </html>
