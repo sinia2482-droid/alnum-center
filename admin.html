@@ -4096,7 +4096,7 @@ function renderAlnumExtraCharts(){
  if(growthRoot){
   const now=new Date(),months=[];
   for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short'}).format(d)});}
-  const dateOf=x=>{const raw=x&&(x.joinDate||x.registrationDate||x.registeredAt||x.createdAt||x.created_at||x.date||x.tanggal||x.orderDate||x.transactionDate||x.tanggalMasuk);if(!raw)return '';if(typeof raw==='string'&&/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(raw)){const p=raw.split('/');return p[2]+'-'+p[1].padStart(2,'0');}const d=new Date(raw);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
+  const dateOf=x=>{const raw=x&&(x.joinDate||x.registrationDate||x.registeredAt||x.createdAt||x.created_at||x.date||x.tanggal||x.orderDate||x.transactionDate||x.tanggalMasuk);if(!raw)return '';if(typeof raw==='string'&&raw.split('/').length===3){const p=raw.split('/');return p[2]+'-'+p[1].padStart(2,'0');}const d=new Date(raw);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
   const rows=[
    {name:'KIDS · siswa baru',color:'#78a8d8',data:safeRows(DB.students)},
    {name:'SHOP · pesanan',color:'#d9b36e',data:safeRows(DB.shopOrders)},
