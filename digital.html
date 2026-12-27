@@ -80,7 +80,7 @@ main>.panel{width:100%;box-sizing:border-box}
 
 
 <style id="alnum-digital-header-width-2026">
-/* Kotak berwarna mengikuti lebar konten utama agar tepi kiri-kanannya sejajar. */
+/* Dua kotak atas sejajar lebarnya, dengan jarak kecil agar tidak menempel. */
 body>.top,body>header{
   display:block!important;
   width:min(calc(100% - 40px),780px)!important;
@@ -91,12 +91,13 @@ body>.top,body>header{
 }
 body>.top{
   margin-top:14px!important;
-  border-radius:14px 14px 0 0!important;
+  margin-bottom:10px!important;
+  border-radius:14px!important;
   padding:12px 16px!important;
 }
 body>header{
   margin-top:0!important;
-  border-radius:0 0 22px 22px!important;
+  border-radius:22px!important;
   overflow:hidden;
 }
 @media(max-width:600px){
@@ -104,9 +105,9 @@ body>header{
     width:calc(100% - 24px)!important;
     max-width:520px!important;
   }
-  body>.top{margin-top:10px!important;font-size:11px!important}
+  body>.top{margin-top:10px!important;margin-bottom:8px!important;font-size:11px!important}
   body>header{
-    border-radius:0 0 18px 18px!important;
+    border-radius:18px!important;
     padding:24px 16px 58px!important;
   }
 }
