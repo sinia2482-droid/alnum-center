@@ -4215,12 +4215,14 @@ function renderAlnumHomeCurriculum(){
 function renderHomeOverview(counts){
   const activity=document.getElementById('homeActivities'), notices=document.getElementById('homeNotifications'), date=document.getElementById('homeDate'), now=new Date();
   const dateText=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline){const dayEl=dateInline.querySelector('.home-date-day'),dateTextEl=dateInline.querySelector('.home-date-text');if(dayEl)dayEl.textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',timeZone:'Asia/Makassar'}).format(now);if(dateTextEl)dateTextEl.textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);}
-  const studentCount=DB.students.length, total=Object.values(counts||{}).reduce((a,n)=>a+n,0);
-  renderAlnumBusinessCycle(counts);
-  if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();
+  const studentCount=Array.isArray(DB.students)?DB.students.length:0, total=Object.values(counts||{}).reduce((a,n)=>a+n,0);
+  /* Tampilkan angka inti lebih dahulu. Panel siklus/kurikulum bersifat tambahan
+     dan tidak boleh menghentikan pembaruan jumlah siswa maupun pesanan. */
   const studentEl=document.getElementById('homeStudentCount'), orderEl=document.getElementById('homeOrderCount');
   if(studentEl)studentEl.textContent=studentCount;
   if(orderEl)orderEl.textContent=total;
+  try{if(typeof renderAlnumBusinessCycle==='function')renderAlnumBusinessCycle(counts);}catch(e){console.warn('Panel siklus ALNUM tertunda:',e);}
+  try{if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();}catch(e){console.warn('Panel kurikulum ALNUM tertunda:',e);}
   const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
   const activeStudents=DB.students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
   const kidsIncome=DB.payments.reduce((a,x)=>a+(+x.amount||0),0);
