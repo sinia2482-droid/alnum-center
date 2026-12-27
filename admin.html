@@ -12675,5 +12675,33 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
  #mainApp>header.brand-header>.home-shortcut-row>button b{font-size:clamp(8px,2.3vw,10px)!important;text-align:center!important;overflow-wrap:anywhere!important}
 }
 </style>
+
+<style id="alnum-header-polish-v304">
+/* Penyelarasan akhir header dan navigasi */
+#mainApp>header.brand-header{box-sizing:border-box!important;row-gap:10px!important}
+#mainApp>header.brand-header>.brand-top-row{align-items:center!important;min-width:0!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{min-width:0!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy h1{letter-spacing:.35px!important;line-height:1.12!important}
+#mainApp>header.brand-header>.home-shortcut-row{align-items:stretch!important;justify-items:stretch!important;gap:8px!important;padding-top:10px!important}
+#mainApp>header.brand-header>.home-shortcut-row>button{
+ box-sizing:border-box!important;min-width:0!important;width:100%!important;
+ justify-content:center!important;gap:7px!important;
+ border-color:#a9caff!important;background:linear-gradient(180deg,#2866b5 0%,#174b8d 100%)!important;
+ box-shadow:0 2px 5px #071f4325!important;transition:background .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+#mainApp>header.brand-header>.home-shortcut-row>button:hover{
+ background:linear-gradient(180deg,#fff 0%,#eaf3ff 100%)!important;
+ border-color:#ffcf43!important;box-shadow:0 3px 9px #071f4330!important;
+}
+#mainApp>header.brand-header>.manager-panel-row>.right-panel-toggle{box-shadow:0 2px 6px #071f4328!important}
+@media(min-width:761px){
+ #mainApp>header.brand-header>.home-shortcut-row>button{flex:1 1 0!important;max-width:190px!important}
+}
+@media(max-width:520px){
+ #mainApp>header.brand-header{row-gap:8px!important}
+ #mainApp>header.brand-header>.home-shortcut-row{gap:5px!important;padding-top:7px!important}
+ #mainApp>header.brand-header>.home-shortcut-row>button{border-radius:9px!important}
+}
+</style>
 </body>
 </html>
