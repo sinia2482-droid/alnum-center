@@ -4176,7 +4176,7 @@ function renderAlnumStudentGrowthChart(){
   const raw=student&&(student.joinDate||student.registrationDate||student.registeredAt||student.createdAt||student.created_at||student.startDate||student.tanggalMasuk);
   if(!raw){undated++;return;}
   let date;
-  if(typeof raw==='string'&&/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(raw)){
+  if(typeof raw==='string'&&/^\d{2}\/\d{2}\/\d{4}$/.test(raw)){
    const parts=raw.split('/');
    date=new Date(Number(parts[2]),Number(parts[1])-1,Number(parts[0]));
   }else if(typeof raw==='string'&&/^\\d{4}-\\d{2}-\\d{2}$/.test(raw)){
@@ -4192,7 +4192,7 @@ function renderAlnumStudentGrowthChart(){
  });
  const max=Math.max(1,...months.map(m=>m.count));
  const bars=months.map((m,i)=>{
-  const h=Math.max(m.count?8:2,m.count/max*112),x=34+i*68,y=132-h;
+  const h=Math.max(m.count?8:6,m.count/max*112),x=34+i*68,y=132-h;
   return '<rect x="'+x+'" y="'+y+'" width="38" height="'+h+'" rx="6" fill="#78a8d8"><title>'+m.label+': '+m.count+' siswa baru</title></rect><text x="'+(x+19)+'" y="'+(y-7)+'" text-anchor="middle" font-size="10" font-weight="700" fill="#24466f">'+m.count+'</text><text x="'+(x+19)+'" y="153" text-anchor="middle" font-size="10" fill="#64748b">'+m.label+'</text>';
  }).join('');
  const total=months.reduce((n,m)=>n+m.count,0);
