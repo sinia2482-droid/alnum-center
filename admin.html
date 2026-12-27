@@ -3875,10 +3875,10 @@ function renderAlnumBusinessCycle(counts){
   const expense=expenses.reduce((a,x)=>a+(+x.amount||0),0),balance=income-expense;
   const newRequests=Object.values(counts||{}).reduce((a,n)=>a+(+n||0),0),fmt=n=>money(n);
   const steps=[
-    {title:'Perencanaan',detail:activeStudents+' siswa aktif · '+products.length+' produk tercatat sebagai dasar perencanaan program dan layanan.',metric:'Data dasar usaha'},
-    {title:'Pelaksanaan',detail:attendanceCount+' catatan kehadiran · '+orderCount+' pesanan unit tercatat.',metric:'Kegiatan dan layanan berjalan'},
-    {title:'Pemantauan',detail:'Pemasukan '+fmt(income)+' · Pengeluaran '+fmt(expense)+'.',metric:'Keuangan dan operasional dipantau'},
-    {title:'Evaluasi & Pengembangan',detail:'Selisih pemasukan dan pengeluaran: '+fmt(balance)+'. '+(newRequests>0?'Tindak lanjuti '+newRequests+' permintaan baru.':income===0?'Lengkapi pencatatan transaksi agar perkembangan dapat dinilai.':'Gunakan hasil pemantauan untuk memperbaiki program, layanan, dan usaha.'),metric:'Hasil dievaluasi, lalu siklus kembali ke perencanaan'}
+    {title:'Pendaftaran',detail:students.length+' siswa dan data mitra/layanan tercatat sebagai peserta ekosistem ALNUM CENTER.',metric:'Calon pengguna dan mitra masuk ke sistem'},
+    {title:'Aktivitas & Transaksi',detail:attendanceCount+' catatan kehadiran · '+orderCount+' pesanan unit tercatat.',metric:'Pembelajaran, layanan, dan transaksi berjalan'},
+    {title:'Pendapatan & Komisi',detail:'Pemasukan tercatat '+fmt(income)+' · Pengeluaran '+fmt(expense)+'.',metric:'Pendapatan unit dan bagian ALNUM dipantau'},
+    {title:'Laporan & Evaluasi',detail:'Selisih pemasukan dan pengeluaran: '+fmt(balance)+'. '+(newRequests>0?'Ada '+newRequests+' permintaan baru untuk ditindaklanjuti.':income===0?'Lengkapi pencatatan transaksi agar hasil usaha dapat dievaluasi.':'Gunakan laporan untuk menentukan perbaikan setiap unit.'),metric:'Evaluasi menjadi dasar siklus berikutnya'}
   ];
   const cycleColors=['#1d4ed8','#15803d','#b45309','#6d28d9'];
   const nodePositions=[['50%','4%'],['88%','50%'],['50%','96%'],['12%','50%']];
