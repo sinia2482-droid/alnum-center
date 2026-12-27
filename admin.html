@@ -3009,6 +3009,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 </div>
 <div class="alnum-cycle-loop" id="alnumCycleAdvice">↻ Hasil pemantauan akan menjadi dasar evaluasi dan perbaikan berikutnya.</div>
 </section>
+<section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah tiga bagian untuk empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-digital"><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-nutrition"><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></article></div></section>
 <section class="home-info-card alnum-trend-card" id="alnumTrendChart">
   <div class="alnum-trend-head"><div><span class="alnum-trend-kicker">ANALISIS PERKEMBANGAN</span><h3>📈 Grafik Peningkatan & Penurunan</h3><p class="sub">Perbandingan pemasukan dan pengeluaran berdasarkan transaksi yang memiliki tanggal.</p></div><span class="alnum-trend-period">6 bulan terakhir</span></div>
   <div id="alnumTrendSummary" class="alnum-trend-summary"></div>
@@ -3042,7 +3043,7 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
  <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PENCAPAIAN USAHA</span><h3>🎯 Target Pemasukan Bulanan</h3><p>Tetapkan target dan pantau pencapaiannya secara terpisah dari empat grafik utama.</p></div></div>
  <div id="alnumTargetChart" class="alnum-target-empty"><label for="alnumMonthlyTargetInput">Tetapkan target pemasukan bulan ini (Rp)</label><div class="alnum-target-form"><input id="alnumMonthlyTargetInput" type="number" min="1" step="1000" inputmode="numeric" placeholder="Contoh: 3000000" aria-label="Target pemasukan bulanan dalam rupiah"><button type="button" class="btn primary small" onclick="saveAlnumMonthlyTarget()">Simpan Target</button></div><p class="alnum-target-help">Target disimpan pada data ALNUM CENTER dan dapat diubah kapan saja.</p><div id="alnumTargetProgress" aria-live="polite"></div></div>
 </section>
-<section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah tiga bagian untuk empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-digital"><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-nutrition"><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></article></div></section>
+
 <section class="home-info-card" id="alnumPublicShowcase" style="border:1px solid #cfe0fb;background:linear-gradient(135deg,#f4f8ff,#fff);padding:18px;border-radius:16px;margin:16px 0">
  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><span style="font-size:11px;font-weight:800;letter-spacing:1px;color:#075bd6">PUBLIKASI &amp; PELANGGAN</span><h3 style="margin:5px 0">🌐 Kenalkan Unit Usaha ALNUM kepada Publik</h3><p class="sub" style="margin:0">Buka halaman publik, bagikan ke media sosial, dan arahkan calon pelanggan atau mitra ke unit yang tepat.</p></div><a href="https://sinia2482-droid.github.io/alnum-center/" target="_blank" rel="noopener" style="background:#123b83;color:#fff;text-decoration:none;padding:10px 13px;border-radius:9px;font-size:12px;font-weight:700">Aplikasi Utama ↗</a></div>
  <div class="grid" style="margin-top:14px">
@@ -6476,7 +6477,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=290',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=291',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -15831,5 +15832,15 @@ html body #loginScreen:before,html body #loginScreen:after{display:none!importan
 }
 </style>
 
+
+<style id="alnum-v291-dashboard-layout-fix">
+/* Pisahkan hero dan siklus; tampilkan rekap tepat setelah siklus agar mudah ditemukan. */
+#mainApp #dashboard>.home-hero{display:flex!important;position:relative!important;clear:both!important;float:none!important;margin:0 0 16px!important;min-height:150px!important;height:auto!important;overflow:hidden!important}
+#mainApp #dashboard>.alnum-business-cycle{display:block!important;position:relative!important;clear:both!important;float:none!important;width:100%!important;margin:16px 0!important;height:auto!important;min-height:0!important}
+#mainApp #dashboard>section.alnum-three-recap{display:block!important;position:relative!important;clear:both!important;float:none!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;min-height:0!important;max-height:none!important;overflow:visible!important;margin:16px 0!important;padding:16px!important}
+#mainApp #dashboard>section.alnum-three-recap>.alnum-three-recap-grid{display:grid!important;visibility:visible!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;width:100%!important}
+#mainApp #dashboard>section.alnum-three-recap>.alnum-three-recap-grid>.alnum-recap-card{display:flex!important;visibility:visible!important;opacity:1!important;min-width:0!important}
+@media(max-width:700px){#mainApp #dashboard>section.alnum-three-recap>.alnum-three-recap-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}}
+</style>
 </body>
 </html>
