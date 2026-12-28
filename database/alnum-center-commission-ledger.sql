@@ -16,13 +16,13 @@ create table if not exists public.alnum_commission_admins (
 create or replace function public.alnum_commission_is_admin()
 returns boolean
 language sql stable security definer
-set search_path = public, auth
-as $$
+set search_path = ''
+as $alnum_commission_admin$
   select exists (
     select 1 from public.alnum_commission_admins a
     where a.user_id = auth.uid()
   );
-$$;
+$alnum_commission_admin$;
 
 revoke all on function public.alnum_commission_is_admin() from public, anon;
 grant execute on function public.alnum_commission_is_admin() to authenticated;
@@ -180,8 +180,8 @@ create or replace function public.alnum_record_commission(
 returns uuid
 language plpgsql
 security definer
-set search_path = public, auth
-as $$
+set search_path = ''
+as $alnum_record_commission$
 declare
   v_id uuid;
   v_alnum numeric(14,2);
@@ -228,7 +228,7 @@ begin
   end if;
   return v_id;
 end;
-$$;
+$alnum_record_commission$;
 
 revoke all on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) from public, anon;
 grant execute on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) to authenticated;
