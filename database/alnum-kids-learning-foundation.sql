@@ -7,22 +7,19 @@
 
 create extension if not exists pgcrypto;
 
-create table if not exists public.alnum_kids_admins (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  created_at timestamptz not null default now()
-);
-
+-- PREREQUISITE: apply database/alnum-center-identity-access.sql first
+-- and register the manager in public.alnum_center_admins.
+-- ALNUM KIDS uses the same central administrator identity as every unit.
 create or replace function public.alnum_kids_is_admin()
 returns boolean
-language sql stable security definer
-set search_path = public, auth
-as $$
-  select exists (
-    select 1 from public.alnum_kids_admins a
-    where a.user_id = auth.uid()
-  );
-$$;
-revoke all on function public.alnum_kids_is_admin() from public;
+language sql
+stable
+security definer
+set search_path = ''
+as $alnum_kids_admin$
+  select public.alnum_center_is_admin();
+$alnum_kids_admin$;
+revoke all on function public.alnum_kids_is_admin() from public, anon;
 grant execute on function public.alnum_kids_is_admin() to authenticated;
 
 create table if not exists public.alnum_kids_guardians (
@@ -141,7 +138,6 @@ create index if not exists alnum_kids_online_sessions_tutor_idx
 create index if not exists alnum_kids_attendance_student_idx
   on public.alnum_kids_attendance(student_id, attended_at desc);
 
-alter table public.alnum_kids_admins enable row level security;
 alter table public.alnum_kids_guardians enable row level security;
 alter table public.alnum_kids_tutor_applications enable row level security;
 alter table public.alnum_kids_tutors enable row level security;
@@ -151,10 +147,6 @@ alter table public.alnum_kids_private_requests enable row level security;
 alter table public.alnum_kids_online_sessions enable row level security;
 alter table public.alnum_kids_attendance enable row level security;
 
-drop policy if exists "ALNUM KIDS admins read admin list" on public.alnum_kids_admins;
-create policy "ALNUM KIDS admins read admin list"
-  on public.alnum_kids_admins for select to authenticated
-  using (public.alnum_kids_is_admin());
 drop policy if exists "ALNUM KIDS admins manage guardians" on public.alnum_kids_guardians;
 create policy "ALNUM KIDS admins manage guardians"
   on public.alnum_kids_guardians for all to authenticated
@@ -284,9 +276,9 @@ create policy "ALNUM KIDS admins manage attendance"
   using (public.alnum_kids_is_admin()) with check (public.alnum_kids_is_admin());
 
 -- IMPORTANT MANUAL SETUP AFTER REVIEW:
--- 1. Create the manager account in Supabase Authentication.
--- 2. Add its verified auth.users UUID to public.alnum_kids_admins.
--- 3. Do not grant admin by editable user metadata or public signup.
--- 4. Configure email verification and password reset in Supabase Auth.
--- 5. Test every RLS policy with separate guardian, tutor, and manager accounts.
--- 6. Keep existing ALNUM CENTER localStorage records and cloud backup untouched.
+-- 1. Apply database/alnum-center-identity-access.sql first and register the
+--    manager UUID only in public.alnum_center_admins.
+-- 2. Do not grant admin by editable user metadata or public signup.
+-- 3. Configure email verification and password reset in Supabase Auth.
+-- 4. Test every RLS policy with separate guardian, tutor, and manager accounts.
+-- 5. Keep existing ALNUM CENTER localStorage records and cloud backup untouched.
