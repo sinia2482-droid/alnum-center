@@ -6631,9 +6631,8 @@ async function saveAlnumCloud(first=false){if(!alnumCloudReady||!alnumCloudUser|
 async function pullAlnumCloud(){if(!alnumCloudReady||!alnumCloudUser||alnumSyncBusy||alnumSyncTimer||alnumCloudConflict)return;try{const {data:row,error}=await supabaseClient.from('alnum_center_data').select('data,updated_at').eq('user_id',alnumCloudUser.id).maybeSingle();if(error)throw error;if(row&&row.data&&row.updated_at&&row.updated_at!==alnumLastCloudUpdatedAt){if(alnumLastCloudUpdatedAt){alnumCloudConflict=true;cloudStatus('PERLU PEMERIKSAAN: perangkat lain menyimpan perubahan. Penyimpanan dan penggantian data otomatis dijeda agar perubahan tidak hilang. Muat ulang untuk mengambil data terbaru setelah memastikan perubahan lokal sudah dicadangkan.',true);return;}const localPaymentSettings=window.DB.paymentSettings;const cloudPaymentSettings=row.data.paymentSettings;const mergedPaymentSettings=mergeAlnumPaymentSettings(localPaymentSettings,cloudPaymentSettings);const paymentNeedsCloudSave=JSON.stringify(mergedPaymentSettings)!==JSON.stringify(cloudPaymentSettings||{});window.DB={...window.DB,...row.data,paymentSettings:mergedPaymentSettings};persistLocalOnly();renderAll();alnumLastCloudUpdatedAt=row.updated_at;cloudStatus('Data terbaru diterima dari database bersama: '+new Date(row.updated_at).toLocaleString('id-ID'));if(paymentNeedsCloudSave)scheduleAlnumCloudSync();}}catch(err){cloudStatus('Pemeriksaan data perangkat lain gagal: '+(err.message||'periksa koneksi'),true)}}
 function startAlnumCloudPolling(){if(alnumPollTimer)clearInterval(alnumPollTimer);alnumPollTimer=setInterval(pullAlnumCloud,15000);}
 async function syncAlnumNow(){if(!alnumCloudUser){await startAlnumCloudSync();return}await saveAlnumCloud(false);await pullAlnumCloud();}
-function downloadAlnumSQL(){const sql=`-- ALNUM CENTER: jalankan di Supabase SQL Editor setelah mengganti UUID pemilik di bawah.
--- Ambil UUID dari Pengaturan aplikasi setelah login (tombol Salin ID Pengelola).
--- Ganti SEMUA kemunculan PASTE_AUTH_USER_UUID_HERE dengan UUID tersebut.
+function downloadAlnumSQL(){const sql=`-- ALNUM CENTER: jalankan di Supabase SQL Editor.
+-- UUID pemilik sudah diisi sesuai akun pengelola ALNUM CENTER.
 create table if not exists public.alnum_center_data (
   user_id uuid primary key references auth.users(id) on delete cascade,
   data jsonb not null default '{}'::jsonb,
@@ -6661,7 +6660,7 @@ alter table public.alnum_public_orders enable row level security;
 drop policy if exists "Alnum public customer can submit" on public.alnum_public_orders;
 drop policy if exists "Alnum owner can read orders" on public.alnum_public_orders;
 drop policy if exists "Alnum owner can mark imported" on public.alnum_public_orders;
-create policy "Alnum public customer can submit" on public.alnum_public_orders for insert to anon, authenticated with check (owner_id = 'PASTE_AUTH_USER_UUID_HERE'::uuid);
+create policy "Alnum public customer can submit" on public.alnum_public_orders for insert to anon, authenticated with check (owner_id = '9d119dad-3975-41ed-bae2-ea20e4d474e7'::uuid);
 create policy "Alnum owner can read orders" on public.alnum_public_orders for select to authenticated using (auth.uid() = owner_id);
 create policy "Alnum owner can mark imported" on public.alnum_public_orders for update to authenticated using (auth.uid() = owner_id) with check (auth.uid() = owner_id);
 grant insert on public.alnum_public_orders to anon, authenticated;
