@@ -22,8 +22,9 @@ Jalankan satu per satu di Supabase SQL Editor, bukan sekaligus. Hentikan jika ad
 | 4 | `alnum-shop-marketplace-foundation.sql` | Fondasi toko mitra, produk, pesanan, percakapan, dan komisi marketplace. |
 | 5 | `alnum-partner-applications.sql` | Formulir pengajuan mitra SHOP, DIGITAL, dan NUTRITION. |
 | 6 | `alnum-center-commission-ledger.sql` | Buku besar komisi dan pembayaran mitra ALNUM CENTER. |
-| 7 | `alnum-center-finance-views.sql` | Ringkasan keuangan per unit dan per bulan, hanya dari transaksi ledger berstatus confirmed. Membutuhkan PostgreSQL 15+ untuk view `security_invoker`. |
-| 8 | `alnum-whatsapp-inbox.sql` | Kotak masuk dan penyimpanan media WhatsApp. |
+| 7 | `alnum-center-payout-guardrails.sql` | Pengamanan alokasi, penerima, dan pencairan komisi; wajib diuji di staging. |
+| 8 | `alnum-center-finance-views.sql` | Ringkasan keuangan per unit dan per bulan, hanya dari transaksi ledger berstatus confirmed. Membutuhkan PostgreSQL 15+ untuk view `security_invoker`. |
+| 9 | `alnum-whatsapp-inbox.sql` | Kotak masuk dan penyimpanan media WhatsApp. |
 
 ## Bootstrap pengelola pusat
 
@@ -61,6 +62,10 @@ select to_regclass('public.alnum_center_user_roles') as tabel_peran,
 ```
 
 Lalu uji dengan akun terpisah: pengelola, wali, tutor, mitra, dan pengguna publik. Pastikan pengguna publik tidak dapat membaca data pribadi atau mengubah status pengajuan, pesanan, pembayaran, komisi, dan pencairan.
+
+## Pengujian pencairan komisi sebelum view keuangan
+
+Setelah tahap 7, jalankan seluruh skenario pada `UJI-PENGAMANAN-PENCAIRAN-KOMISI.md` di staging. Jangan lanjut ke tahap 8 atau produksi jika ada skenario gagal. Trigger payout mengunci payout berstatus paid dan itemnya; koreksi harus melalui prosedur reversal/koreksi terpisah yang tercatat, bukan mengedit riwayat transfer.
 
 ## Batas integrasi yang belum boleh dianggap aktif
 
