@@ -306,11 +306,8 @@ create policy "Participants send messages as themselves"
   );
 
 -- IMPORTANT SECURITY / NEXT IMPLEMENTATION STEPS:
--- 1. Add the ALNUM manager's real Supabase Auth UUID to alnum_shop_admins.
---    Example (replace the placeholder, then run separately):
---    insert into public.alnum_shop_admins(user_id)
---    values ('PASTE_REAL_MANAGER_AUTH_UUID_HERE')
---    on conflict do nothing;
+-- 1. The manager UUID belongs only in public.alnum_center_admins; see
+--    database/alnum-center-identity-access.sql. No separate Shop admin roster.
 -- 2. Do not allow browser clients to insert/update orders, order items, or commissions.
 --    Implement checkout, payment confirmation, stock deduction, and commission creation
 --    in trusted server-side Edge Functions/RPCs after selecting a payment provider.
