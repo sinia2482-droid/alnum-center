@@ -18,9 +18,23 @@ assert.deepEqual(P.allocateCumulativeCommission({
   cumulativeVerifiedGrossIdr:100000,rateAtSale:20,
   commissionCapIdr:20000,commissionAlreadyRecognizedIdr:10000
 }),{cumulativeTargetIdr:20000,commissionForThisEventIdr:10000});
-const event=P.createPaymentEvent({unit:'shop',paymentId:'p3',sourceType:'shop_order',sourceId:'o3',orderId:'o3',amountIdr:5000});
+
+// A zero-rate agreement is valid and must allocate zero commission.
+assert.deepEqual(P.allocateCumulativeCommission({
+  cumulativeVerifiedGrossIdr:50000,rateAtSale:0,
+  commissionCapIdr:0,commissionAlreadyRecognizedIdr:0
+}),{cumulativeTargetIdr:0,commissionForThisEventIdr:0});
+
+const event=P.createPaymentEvent({
+  unit:'shop',paymentId:'p3',sourceType:'shop_order',sourceId:'o3',
+  orderId:'o3',amountIdr:5000,providerPaymentId:'provider-p3',
+  providerEventId:'provider-e3'
+});
 assert.equal(P.classifyDuplicate(event,event),'duplicate_same_payload');
 assert.equal(P.classifyDuplicate(event,{...event,amountIdr:6000}),'duplicate_conflict');
+assert.equal(P.classifyDuplicate(event,{...event,orderId:'different-order'}),'duplicate_conflict');
+assert.equal(P.classifyDuplicate(event,{...event,providerPaymentId:'different-provider-payment'}),'duplicate_conflict');
+assert.equal(P.classifyDuplicate(event,{...event,providerEventId:'different-provider-event'}),'duplicate_conflict');
 assert.throws(() => P.createPaymentEvent({
   unit:'nutrition',paymentId:'p4',sourceType:'nutrition_order',sourceId:'o4',
   amountIdr:1000,verificationStatus:'verified'
