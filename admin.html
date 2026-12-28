@@ -4095,13 +4095,41 @@ function addDebt(){modal('Catat Utang',[{name:'note',label:'Keterangan / Kepada 
 function addDebtPayment(){let open=DB.debts.filter(d=>d.amount>d.paid);if(!open.length)return alert('Belum ada utang yang perlu dicicil.');modal('Pembayaran Cicilan',[{name:'debt',label:'Pilih Utang',type:'select',options:open.map(d=>({value:d.id,label:d.note+' · Sisa '+money(d.amount-d.paid)}))},{name:'amount',label:'Jumlah Cicilan (Rp)',type:'number',min:1,required:true},{name:'date',label:'Tanggal',type:'date',value:today()}],d=>{let x=DB.debts.find(v=>v.id==d.debt);x.paid=Math.min(x.amount,x.paid+(+d.amount));DB.debtPayments.push({id:id(),debt:x.id,amount:+d.amount,date:d.date})})}
 function financeBusinessLabel(value){const map={shopOrders:'ALNUM SHOP',serviceOrders:'ALNUM DIGITAL',nutritionOrders:'ALNUM NUTRITION',shop:'ALNUM SHOP',service:'ALNUM DIGITAL',nutrition:'ALNUM NUTRITION'};return map[value]||value||'Transaksi Lama'}
 function buildReceiptHistory(){
- const rows=[],receiptTotals=new Map(),orderLookup=new Map();
+ const rows=[],receiptTotals=new Map(),orderLookup=new Map(),partnerAllocation=new Map();
  [['shopOrders','ALNUM SHOP'],['serviceOrders','ALNUM DIGITAL'],['nutritionOrders','ALNUM NUTRITION']].forEach(([table])=>(DB[table]||[]).forEach(o=>{if(o.no)orderLookup.set(table+'|'+String(o.no),{table,order:o});}));
- const alnumReceiptPart=(table,order,gross)=>{const isPartner=table==='shopOrders'?!!order?.partnerStoreId:table==='nutritionOrders'?!!order?.partnerId:false;if(!isPartner)return Math.max(0,Number(gross)||0);const paid=Math.max(0,Number(order.paidAmount)||0),commission=Math.max(0,Number(order.commissionAmount)||0);if(!paid)return 0;return Math.min(Number(gross)||0,Math.round((Number(gross)||0)*commission/paid));};
- const receiptDetail=(base,table,order,gross)=>{const isPartner=table==='shopOrders'?!!order?.partnerStoreId:table==='nutritionOrders'?!!order?.partnerId:false;if(!isPartner)return base||'Pembayaran pesanan';const alnum=alnumReceiptPart(table,order,gross),partner=Math.max(0,(Number(gross)||0)-alnum);return (base||order.detail||order.service||order.product||'Pembayaran pesanan')+' · Pembayaran bruto '+money(gross)+' · Komisi ALNUM '+money(alnum)+' · Bagian mitra '+money(partner);};
+ const alnumReceiptPart=(key,table,order,gross)=>{
+  const isPartner=table==='shopOrders'?!!order?.partnerStoreId:table==='nutritionOrders'?!!order?.partnerId:false;
+  const value=Math.max(0,Number(gross)||0);
+  if(!isPartner)return value;
+  const paid=Math.max(0,Number(order.paidAmount)||0),commission=Math.max(0,Number(order.commissionAmount)||0);
+  if(!paid||!commission)return 0;
+  const previous=partnerAllocation.get(key)||0;
+  const cumulativeGross=Math.min(paid,previous+value);
+  const cumulativeAlnum=Math.min(commission,Math.round(cumulativeGross*commission/paid));
+  const allocated=Math.max(0,cumulativeAlnum-(partnerAllocation.get(key+'|alnum')||0));
+  partnerAllocation.set(key,cumulativeGross);
+  partnerAllocation.set(key+'|alnum',(partnerAllocation.get(key+'|alnum')||0)+allocated);
+  return allocated;
+ };
+ const receiptDetail=(base,table,order,gross,alnum)=>{
+  const isPartner=table==='shopOrders'?!!order?.partnerStoreId:table==='nutritionOrders'?!!order?.partnerId:false;
+  if(!isPartner)return base||'Pembayaran pesanan';
+  const partner=Math.max(0,(Number(gross)||0)-alnum);
+  return (base||order.detail||order.service||order.product||'Pembayaran pesanan')+' · Pembayaran bruto '+money(gross)+' · Komisi ALNUM '+money(alnum)+' · Bagian mitra '+money(partner);
+ };
  (DB.payments||[]).forEach(p=>rows.push({date:p.date||'-',business:'ALNUM KIDS',no:p.no||p.id||'-',customer:p.student||p.studentName||'-',detail:[p.kind||'Pembayaran Siswa',p.month||p.period||''].filter(Boolean).join(' · '),method:p.method||p.paymentMethod||'-',amount:+p.amount||0,source:'Pembayaran Siswa'}));
- (DB.receipts||[]).forEach(r=>{const business=financeBusinessLabel(r.business);const businessKey=business==='ALNUM SHOP'?'shopOrders':business==='ALNUM DIGITAL'?'serviceOrders':business==='ALNUM NUTRITION'?'nutritionOrders':'';const key=businessKey+'|'+String(r.orderNo||'');const gross=Math.max(0,Number(r.amount)||0);if(businessKey)receiptTotals.set(key,(receiptTotals.get(key)||0)+gross);const found=businessKey?orderLookup.get(key):null;const amount=found?alnumReceiptPart(found.table,found.order,gross):gross;rows.push({date:r.date||'-',business,no:r.orderNo||'-',customer:r.customer||'-',detail:receiptDetail(r.detail||r.note,found?.table,found?.order,gross),method:r.method||'-',amount,source:'Bukti Pembayaran'});});
- [['shopOrders','ALNUM SHOP'],['serviceOrders','ALNUM DIGITAL'],['nutritionOrders','ALNUM NUTRITION']].forEach(([table,business])=>(DB[table]||[]).forEach(o=>{const paid=Math.max(0,Number(o.paidAmount)||0);const recorded=receiptTotals.get(table+'|'+String(o.no||''))||0;const missing=Math.max(0,paid-recorded);if(missing>0.0001){const amount=alnumReceiptPart(table,o,missing);rows.push({date:o.date||'-',business,no:o.no||'-',customer:o.customer||'-',detail:receiptDetail(o.detail||o.service||o.product,table,o,missing),method:o.paymentMethod||o.payment||'-',amount,source:'Pembayaran pada pesanan'});}}));
+ (DB.receipts||[]).forEach(r=>{
+  const business=financeBusinessLabel(r.business),businessKey=business==='ALNUM SHOP'?'shopOrders':business==='ALNUM DIGITAL'?'serviceOrders':business==='ALNUM NUTRITION'?'nutritionOrders':'';
+  const key=businessKey+'|'+String(r.orderNo||''),gross=Math.max(0,Number(r.amount)||0);
+  if(businessKey)receiptTotals.set(key,(receiptTotals.get(key)||0)+gross);
+  const found=businessKey?orderLookup.get(key):null;
+  const amount=found?alnumReceiptPart(key,found.table,found.order,gross):gross;
+  rows.push({date:r.date||'-',business,no:r.orderNo||'-',customer:r.customer||'-',detail:receiptDetail(r.detail||r.note,found?.table,found?.order,gross,amount),method:r.method||'-',amount,source:'Bukti Pembayaran'});
+ });
+ [['shopOrders','ALNUM SHOP'],['serviceOrders','ALNUM DIGITAL'],['nutritionOrders','ALNUM NUTRITION']].forEach(([table,business])=>(DB[table]||[]).forEach(o=>{
+  const paid=Math.max(0,Number(o.paidAmount)||0),key=table+'|'+String(o.no||''),recorded=receiptTotals.get(key)||0,missing=Math.max(0,paid-recorded);
+  if(missing>0.0001){const amount=alnumReceiptPart(key,table,o,missing);rows.push({date:o.date||'-',business,no:o.no||'-',customer:o.customer||'-',detail:receiptDetail(o.detail||o.service||o.product,table,o,missing,amount),method:o.paymentMethod||o.payment||'-',amount,source:'Pembayaran pada pesanan'});}
+ }));
  (DB.legacyTransactions||[]).forEach(t=>{const amount=+t.paidAmount||0;if(amount)rows.push({date:t.date||'-',business:'Transaksi Lama',no:t.no||t.id||'-',customer:t.customer||t.name||'-',detail:t.detail||t.description||'Transaksi lama',method:t.paymentMethod||t.method||'-',amount,source:'Transaksi Lama'});});
  return rows.sort((a,b)=>String(b.date).localeCompare(String(a.date)));
 }
