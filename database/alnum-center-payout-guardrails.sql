@@ -161,6 +161,9 @@ begin
   end if;
 
   if NEW.status = 'paid' and OLD.status <> 'paid' then
+    if OLD.status <> 'approved' then
+      raise exception 'Only an approved payout can be marked paid';
+    end if;
     if v_allocated <> NEW.amount then
       raise exception 'A payout can be marked paid only when allocated items equal the payout amount';
     end if;
