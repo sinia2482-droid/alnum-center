@@ -46,7 +46,7 @@ Simpan raw event yang diperlukan untuk audit dengan pembatasan akses dan kebijak
 - Sumber order: `DB.shopOrders`; bukti cicilan/terima uang ada pada `DB.receipts`.
 - Produk milik ALNUM: catat penerimaan bersih sesuai aturan pembukuan yang disetujui.
 - Produk mitra: tarif awal 20% ALNUM / 80% mitra sesuai kesepakatan; gunakan komisi yang dibekukan saat order dibuat.
-- Jangan catat komisi penuh berulang untuk setiap receipt. Jika order dibayar bertahap, perlu aturan pembagian komisi per cicilan atau hanya mengakui komisi saat order lunas/selesai. Pilih satu kebijakan sebelum mengaktifkan webhook.
+- **Kebijakan disetujui: komisi ALNUM diakui proporsional setiap kali cicilan benar-benar diterima dan diverifikasi.** Untuk order dengan nilai komisi tetap yang dibekukan saat order dibuat, alokasikan bagian komisi cicilan dengan rumus: komisi snapshot order × (akumulasi pembayaran tervalidasi setelah cicilan ini ÷ total tagihan order) dikurangi komisi yang sudah pernah diakui. Dengan demikian, jumlah seluruh pengakuan tidak melampaui komisi snapshot order. Pembayaran berlebih, pembatalan, dan refund harus ditangani sebagai pengecualian/reversal, bukan komisi tambahan.
 
 ### ALNUM DIGITAL
 - Sumber order: `DB.serviceOrders`; transaksi mitra: `DB.digitalPartnerTransactions`.
@@ -58,6 +58,7 @@ Simpan raw event yang diperlukan untuk audit dengan pembatasan akses dan kebijak
 - Sumber order: `DB.nutritionOrders`.
 - Produk milik ALNUM dan produk mitra harus dibedakan dengan ID pemilik/mitra yang tepercaya.
 - Produk mitra memakai acuan awal 20% ALNUM / 80% mitra, kecuali kontrak produk menetapkan nilai lain.
+- **Kebijakan disetujui: komisi ALNUM diakui proporsional setiap kali cicilan benar-benar diterima dan diverifikasi**, dengan rumus alokasi kumulatif yang sama seperti ALNUM SHOP. Total komisi yang diakui tidak boleh melampaui komisi snapshot order.
 - Jangan mengirim komisi order yang sama lebih dari sekali ketika status berubah atau webhook diulang.
 
 ## 4. Kunci idempotensi dan jejak audit
@@ -76,17 +77,16 @@ Simpan raw event yang diperlukan untuk audit dengan pembatasan akses dan kebijak
 3. Catat event ID secara atomik agar event duplikat tidak diproses dua kali.
 4. Ambil order dan aturan komisi dari database server.
 5. Cocokkan unit, order, nominal, mata uang, penerima, dan status pembayaran.
-6. Hitung komisi pada server memakai tarif yang disepakati saat order dibuat.
+6. Hitung komisi pada server memakai tarif dan komisi snapshot yang disepakati saat order dibuat; untuk cicilan, gunakan alokasi kumulatif agar pembulatan tidak membuat total melampaui komisi order.
 7. Panggil `alnum_record_commission` menggunakan service role dari Edge Function.
 8. Simpan hasil pemrosesan dan relasi ke ledger; kirim respons sukses ke provider.
 9. Jalankan rekonsiliasi berkala antara provider, order, receipts, dan ledger.
 
 ## 6. Gerbang sebelum implementasi kode
 
-Belum boleh membuat adapter webhook final sebelum dipastikan:
+Kebijakan cicilan Shop/Nutrition telah diputuskan: **komisi diakui proporsional pada setiap cicilan yang berhasil diverifikasi**. Namun adapter webhook final belum boleh dibuat sebelum dipastikan:
 - Nama penyedia pembayaran yang akan digunakan.
 - Akun merchant/produk pembayaran yang aktif dan dokumentasi webhook resminya.
-- Apakah pembayaran cicilan Shop/Nutrition mengakui komisi proporsional setiap cicilan atau setelah lunas.
 - Aturan pencatatan biaya/pendapatan untuk produk milik ALNUM sendiri.
 - Aturan pembagian pembayaran KIDS dan honor tutor.
 - Skema database order yang menjadi sumber tepercaya untuk Edge Function.
@@ -99,7 +99,7 @@ Belum boleh membuat adapter webhook final sebelum dipastikan:
 - Nominal atau mata uang berbeda ditolak.
 - Order/unit tidak ditemukan ditolak.
 - Pembayaran pending/failed/cancelled tidak membuat komisi.
-- Pembayaran cicilan mengikuti kebijakan yang dipilih dan total akumulasi tidak melampaui nilai order.
+- Pembayaran cicilan Shop/Nutrition mengakui komisi proporsional hanya atas penerimaan yang tervalidasi; jumlah kumulatif tidak melampaui komisi snapshot order.
 - Refund menghasilkan reversal yang tertaut ke sumber.
 - Komisi Shop/Nutrition mengikuti tarif snapshot saat order dibuat.
 - Pengguna browser termasuk admin tidak dapat memanggil RPC service-role-only.
