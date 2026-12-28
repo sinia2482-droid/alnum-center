@@ -67,6 +67,10 @@ Lalu uji dengan akun terpisah: pengelola, wali, tutor, mitra, dan pengguna publi
 
 Sebelum tahap 7, jalankan `alnum-center-payout-preflight.sql` sebagai pemeriksaan baca-saja dan telaah semua baris yang dikembalikan. Jangan menghapus atau mengoreksi data otomatis. Setelah tahap 7, jalankan seluruh skenario pada `UJI-PENGAMANAN-PENCAIRAN-KOMISI.md` di staging. Jangan lanjut ke tahap 8 atau produksi jika ada skenario gagal. Trigger payout mengunci payout berstatus paid dan itemnya; koreksi harus melalui prosedur reversal/koreksi terpisah yang tercatat, bukan mengedit riwayat transfer.
 
+## Kontrak event pembayaran empat unit
+
+Sebelum membuat Edge Function/webhook, telaah `KONTRAK-EVENT-PEMBAYARAN-4-UNIT.md`. Adapter final harus mengikuti dokumentasi resmi penyedia pembayaran yang dipilih; jangan membuat webhook generik tanpa verifikasi signature dan aturan replay. Khusus pembayaran cicilan Shop/Nutrition, tentukan lebih dahulu apakah komisi dicatat proporsional per penerimaan atau setelah lunas. Honor tutor KIDS juga tidak boleh dianggap otomatis sebagai bagi hasil transaksi.
+
 ## Batas integrasi yang belum boleh dianggap aktif
 
 - Fondasi tabel tidak otomatis menghubungkan transaksi aplikasi yang sudah berjalan.
