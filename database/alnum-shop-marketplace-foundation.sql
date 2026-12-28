@@ -5,25 +5,20 @@
 
 create extension if not exists pgcrypto;
 
-create table if not exists public.alnum_shop_admins (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  created_at timestamptz not null default now()
-);
-
+-- PREREQUISITE: apply database/alnum-center-identity-access.sql first
+-- and register the manager in public.alnum_center_admins.
+-- All Shop admin policies delegate to the central ALNUM administrator.
 create or replace function public.alnum_shop_is_admin()
 returns boolean
 language sql
 stable
 security definer
-set search_path = public, auth
-as $$
-  select exists (
-    select 1 from public.alnum_shop_admins a
-    where a.user_id = auth.uid()
-  );
-$$;
+set search_path = ''
+as $alnum_shop_admin$
+  select public.alnum_center_is_admin();
+$alnum_shop_admin$;
 
-revoke all on function public.alnum_shop_is_admin() from public;
+revoke all on function public.alnum_shop_is_admin() from public, anon;
 grant execute on function public.alnum_shop_is_admin() to authenticated;
 
 create table if not exists public.alnum_shop_stores (
@@ -147,7 +142,6 @@ create index if not exists alnum_shop_orders_buyer_idx
 create index if not exists alnum_shop_messages_conversation_idx
   on public.alnum_shop_messages(conversation_id, created_at);
 
-alter table public.alnum_shop_admins enable row level security;
 alter table public.alnum_shop_catalog enable row level security;
 alter table public.alnum_shop_stores enable row level security;
 alter table public.alnum_shop_products enable row level security;
@@ -156,11 +150,6 @@ alter table public.alnum_shop_order_items enable row level security;
 alter table public.alnum_shop_commissions enable row level security;
 alter table public.alnum_shop_conversations enable row level security;
 alter table public.alnum_shop_messages enable row level security;
-
-drop policy if exists "ALNUM admins read admin list" on public.alnum_shop_admins;
-create policy "ALNUM admins read admin list"
-  on public.alnum_shop_admins for select to authenticated
-  using (public.alnum_shop_is_admin());
 
 drop policy if exists "Public reads active ALNUM catalog" on public.alnum_shop_catalog;
 create policy "Public reads active ALNUM catalog"
