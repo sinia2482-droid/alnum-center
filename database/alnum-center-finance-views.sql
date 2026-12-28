@@ -14,7 +14,7 @@ select
   coalesce(sum(alnum_amount), 0)::numeric(14,2) as alnum_confirmed_income,
   coalesce(sum(beneficiary_amount), 0)::numeric(14,2) as beneficiary_entitlement,
   coalesce(sum(case when payout_status = 'paid' then beneficiary_amount else 0 end), 0)::numeric(14,2) as beneficiary_paid_amount,
-  coalesce(sum(case when payout_status <> 'paid' then beneficiary_amount else 0 end), 0)::numeric(14,2) as beneficiary_not_fully_paid_amount
+  coalesce(sum(case when payout_status <> 'paid' then beneficiary_amount else 0 end), 0)::numeric(14,2) as beneficiary_entitlement_not_marked_paid
 from public.alnum_commission_transactions
 where transaction_status = 'confirmed'
 group by unit;
