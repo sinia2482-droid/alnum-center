@@ -69,7 +69,7 @@ Sebelum tahap 7, jalankan `alnum-center-payout-preflight.sql` sebagai pemeriksaa
 
 ## Kontrak event pembayaran empat unit
 
-Sebelum membuat Edge Function/webhook, telaah `KONTRAK-EVENT-PEMBAYARAN-4-UNIT.md`. Adapter final harus mengikuti dokumentasi resmi penyedia pembayaran yang dipilih; jangan membuat webhook generik tanpa verifikasi signature dan aturan replay. Khusus pembayaran cicilan Shop/Nutrition, tentukan lebih dahulu apakah komisi dicatat proporsional per penerimaan atau setelah lunas. Honor tutor KIDS juga tidak boleh dianggap otomatis sebagai bagi hasil transaksi.
+Sebelum membuat Edge Function/webhook, telaah `KONTRAK-EVENT-PEMBAYARAN-4-UNIT.md`. Adapter final harus mengikuti dokumentasi resmi penyedia pembayaran yang dipilih; jangan membuat webhook generik tanpa verifikasi signature dan aturan replay. Khusus pembayaran cicilan Shop/Nutrition, kebijakan telah diputuskan: komisi ALNUM dicatat proporsional pada setiap cicilan yang berhasil diterima dan diverifikasi (opsi A). Adapter harus memakai payment ID unik untuk setiap cicilan, menyimpan tarif komisi saat penjualan, dan mencegah event yang sama tercatat dua kali. Honor tutor KIDS juga tidak boleh dianggap otomatis sebagai bagi hasil transaksi.
 
 ## Batas integrasi yang belum boleh dianggap aktif
 
