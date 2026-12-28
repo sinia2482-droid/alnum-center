@@ -20,14 +20,14 @@ returns boolean
 language sql
 stable
 security definer
-set search_path = public, auth
-as $$
+set search_path = ''
+as $
   select exists (
     select 1
     from public.alnum_center_admins a
     where a.user_id = auth.uid()
   );
-$$;
+$;
 
 revoke all on function public.alnum_center_is_admin() from public, anon;
 grant execute on function public.alnum_center_is_admin() to authenticated;
