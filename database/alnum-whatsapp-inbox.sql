@@ -26,7 +26,7 @@ drop policy if exists "ALNUM signed-in manager reads WhatsApp inbox"
 create policy "ALNUM signed-in manager reads WhatsApp inbox"
   on public.alnum_whatsapp_messages
   for select to authenticated
-  using (true);
+  using (lower(coalesce(auth.jwt() ->> 'email', '')) = 'sinia2482@gmail.com');
 
 -- Webhook writes with Supabase service-role key; never expose that key in the app.
 insert into storage.buckets (id, name, public, file_size_limit)
@@ -38,4 +38,7 @@ drop policy if exists "ALNUM signed-in manager reads WhatsApp media"
 create policy "ALNUM signed-in manager reads WhatsApp media"
   on storage.objects
   for select to authenticated
-  using (bucket_id = 'alnum-media');
+  using (
+    bucket_id = 'alnum-media'
+    and lower(coalesce(auth.jwt() ->> 'email', '')) = 'sinia2482@gmail.com'
+  );
