@@ -22,7 +22,8 @@ Jalankan satu per satu di Supabase SQL Editor, bukan sekaligus. Hentikan jika ad
 | 4 | `alnum-shop-marketplace-foundation.sql` | Fondasi toko mitra, produk, pesanan, percakapan, dan komisi marketplace. |
 | 5 | `alnum-partner-applications.sql` | Formulir pengajuan mitra SHOP, DIGITAL, dan NUTRITION. |
 | 6 | `alnum-center-commission-ledger.sql` | Buku besar komisi dan pembayaran mitra ALNUM CENTER. |
-| 7 | `alnum-whatsapp-inbox.sql` | Kotak masuk dan penyimpanan media WhatsApp. |
+| 7 | `alnum-center-finance-views.sql` | Ringkasan keuangan per unit dan per bulan, hanya dari transaksi ledger berstatus confirmed. Membutuhkan PostgreSQL 15+ untuk view `security_invoker`. |
+| 8 | `alnum-whatsapp-inbox.sql` | Kotak masuk dan penyimpanan media WhatsApp. |
 
 ## Bootstrap pengelola pusat
 
@@ -54,7 +55,9 @@ select to_regclass('public.alnum_center_user_roles') as tabel_peran,
        to_regclass('public.alnum_shop_stores') as tabel_toko_mitra,
        to_regclass('public.alnum_partner_applications') as tabel_pengajuan_mitra,
        to_regclass('public.alnum_commission_transactions') as tabel_buku_komisi,
-       to_regclass('public.alnum_whatsapp_messages') as tabel_pesan_whatsapp;
+       to_regclass('public.alnum_whatsapp_messages') as tabel_pesan_whatsapp,
+       to_regclass('public.alnum_finance_unit_summary') as ringkasan_keuangan_unit,
+       to_regclass('public.alnum_finance_monthly_summary') as ringkasan_keuangan_bulanan;
 ```
 
 Lalu uji dengan akun terpisah: pengelola, wali, tutor, mitra, dan pengguna publik. Pastikan pengguna publik tidak dapat membaca data pribadi atau mengubah status pengajuan, pesanan, pembayaran, komisi, dan pencairan.
@@ -65,6 +68,7 @@ Lalu uji dengan akun terpisah: pengelola, wali, tutor, mitra, dan pengguna publi
 - Checkout, konfirmasi pembayaran, pengurangan stok, pencatatan komisi, refund, dan payout harus diproses oleh backend tepercaya dan diuji idempotensi.
 - RPC pencatatan komisi hanya dapat dipanggil oleh server tepercaya menggunakan service-role JWT. Jangan panggil dari browser, termasuk halaman admin; simpan service key hanya di secret Edge Function/server.
 - Buku besar komisi harus menerima transaksi yang sudah terkonfirmasi; transaksi pending/gagal/batal/refund tidak boleh dihitung sebagai pendapatan.
+- View ringkasan keuangan hanya membaca ledger pusat; view tidak mengimpor transaksi dari localStorage dan tidak mengubah catatan lama.
 - SHOP dan NUTRITION menggunakan acuan awal komisi ALNUM 20% dan mitra 80%, sesuai kesepakatan tiap produk/mitra. KIDS dan DIGITAL tetap mengikuti perjanjian yang disetujui.
 - WhatsApp memerlukan webhook/server tepercaya untuk menulis pesan; jangan letakkan service key di halaman publik.
 - Jangan menyatakan dashboard, login, atau transaksi online telah aktif sampai frontend/backend terhubung dan seluruh uji berhasil.
