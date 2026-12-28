@@ -1,26 +1,18 @@
 -- ALNUM CENTER · Penerimaan pendaftaran mitra publik
--- Jalankan setelah fondasi ALNUM SHOP (alnum_shop_admins + alnum_shop_is_admin) tersedia.
--- Tabel terpisah: tidak mengubah data siswa, pembayaran, pesanan, atau katalog lama.
-
--- Daftar pengelola berizin untuk membaca dan memeriksa pengajuan.
-create table if not exists public.alnum_shop_admins (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  created_at timestamptz not null default now()
-);
-revoke all on public.alnum_shop_admins from public, anon, authenticated;
+-- PREREQUISITE: apply database/alnum-center-identity-access.sql first
+-- and register the manager in public.alnum_center_admins.
+-- Uses the central administrator identity; no separate Shop admin roster.
+-- This table does not alter student, payment, order, or legacy catalog data.
 
 create or replace function public.alnum_shop_is_admin()
 returns boolean
 language sql
 stable
 security definer
-set search_path = public, auth
-as $function$
-  select exists (
-    select 1 from public.alnum_shop_admins a
-    where a.user_id = auth.uid()
-  );
-$function$;
+set search_path = ''
+as $alnum_shop_admin$
+  select public.alnum_center_is_admin();
+$alnum_shop_admin$;
 revoke all on function public.alnum_shop_is_admin() from public, anon;
 grant execute on function public.alnum_shop_is_admin() to authenticated;
 
@@ -77,11 +69,8 @@ revoke all on public.alnum_partner_applications from public;
 grant insert on public.alnum_partner_applications to anon, authenticated;
 grant select, update on public.alnum_partner_applications to authenticated;
 
--- PENTING: masukkan UUID akun login pengelola ALNUM CENTER satu kali ke daftar admin.
--- Ambil UUID dari Supabase > Authentication > Users, lalu jalankan:
--- insert into public.alnum_shop_admins(user_id)
--- values ('GANTI_DENGAN_AUTH_USER_UUID_PENGELOLA')
--- on conflict do nothing;
+-- PENTING: daftarkan UUID pengelola hanya pada public.alnum_center_admins
+-- melalui database/alnum-center-identity-access.sql. Tidak ada roster admin Shop terpisah.
 --
 -- Tidak ada akses publik untuk membaca atau mengubah pendaftaran.
 -- Kunci service_role tidak digunakan di browser.
