@@ -5,47 +5,15 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#092d63">
+<meta http-equiv="refresh" content="0;url=./public.html">
 <title>ALNUM CENTER</title>
-<style>
-html,body{margin:0;min-height:100%;font-family:system-ui,Arial,sans-serif;background:#092d63;color:#fff}
-body{min-height:100vh;display:grid;place-items:center;text-align:center}
-main{padding:28px}
-h1{font-size:clamp(24px,6vw,38px);margin:0 0 8px}
-p{color:#d8e7ff}
-a{color:#ffcf40}
-</style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+  // Alamat utama selalu menuju halaman publik, tanpa memeriksa sesi Pengelola.
+  window.location.replace("./public.html");
+</script>
 </head>
 <body>
-<main>
-<h1>ALNUM CENTER</h1>
-<p>Memeriksa akses...</p>
-<p id="fallback" hidden><a href="./public.html">Buka halaman publik</a> · <a href="./admin.html">Masuk Pengelola</a></p>
-</main>
-<script>
-(async function(){
- const publicUrl="./public.html";
- const adminUrl="./admin.html";
- let destination=publicUrl;
- try{
-  if(window.supabase&&typeof window.supabase.createClient==="function"){
-   const client=window.supabase.createClient(
-    "https://pqjfnridfyhxrysqcywz.supabase.co",
-    "sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv",
-    {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
-   );
-   const result=await Promise.race([
-    client.auth.getSession(),
-    new Promise((_,reject)=>setTimeout(()=>reject(new Error("auth-timeout")),5000))
-   ]);
-   const session=result&&result.data&&result.data.session;
-   if(session&&session.user&&session.access_token&&String(session.user.email||"").toLowerCase()==="sinia2482@gmail.com") destination=adminUrl;
-  }
- }catch(error){console.warn("ALNUM access routing:",error);}
- window.location.replace(destination);
- setTimeout(function(){const f=document.getElementById("fallback");if(f)f.hidden=false;},2500);
-})();
-</script>
-<noscript><main><a href="./public.html">Halaman Publik</a> · <a href="./admin.html">Login Pengelola</a></main></noscript>
+<p>Membuka halaman publik ALNUM CENTER...</p>
+<p><a href="./public.html">Jika halaman belum terbuka, ketuk di sini.</a></p>
 </body>
 </html>
