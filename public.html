@@ -1023,6 +1023,64 @@ nav .brand-copy .brand-reach{font-size:clamp(13px,1.15vw,16px)!important;line-he
  .units .unit p,.units .unit a{font-size:15px!important}
 }
 </style>
+
+<!-- ALNUM PUBLIC BRAND AND HORIZONTAL UNIT NAV SIZE v3 20261228 -->
+<style id="alnum-brand-horizontal-units-v3">
+/* Identitas utama: logo dan nama tetap berdampingan */
+nav .brand{display:flex!important;flex-direction:row!important;align-items:center!important;gap:18px!important;min-width:0}
+nav .brand img{width:104px!important;height:104px!important;max-width:none!important;object-fit:contain!important;flex:0 0 104px!important}
+nav .brand-copy{display:flex!important;flex-direction:column!important;align-items:flex-start!important;min-width:0}
+nav .brand-copy strong{font-size:clamp(32px,3.1vw,42px)!important;line-height:1.08!important;letter-spacing:.015em!important}
+nav .brand-copy small{font-size:clamp(18px,1.6vw,21px)!important;line-height:1.35!important}
+nav .brand-copy .brand-reach{font-size:clamp(15px,1.2vw,17px)!important;line-height:1.4!important}
+/* Empat unit tetap satu baris, ikon dan label diperbesar */
+.navlinks{display:flex!important;flex-direction:row!important;align-items:stretch!important;gap:12px!important}
+.navlinks .unit-nav{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:9px!important;min-height:66px!important;padding:12px 17px!important;border-radius:15px!important;white-space:nowrap!important}
+.navlinks .unit-nav span{font-size:31px!important;line-height:1!important}
+.navlinks .unit-nav b{font-size:17px!important;line-height:1.2!important;font-weight:900!important}
+.units .unit-icon{width:88px!important;height:88px!important;flex-basis:88px!important;font-size:49px!important}
+.units .unit h3{font-size:clamp(25px,2.3vw,32px)!important;line-height:1.2!important}
+.units .unit p{font-size:clamp(18px,1.55vw,22px)!important;line-height:1.55!important}
+.units .unit a{font-size:clamp(18px,1.5vw,21px)!important;line-height:1.4!important}
+@media(max-width:850px){
+ nav .brand{gap:14px!important}
+ nav .brand img{width:92px!important;height:92px!important;flex-basis:92px!important}
+ nav .brand-copy strong{font-size:34px!important}
+ .navlinks{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important}
+ .navlinks .unit-nav{flex-direction:column!important;gap:6px!important;min-width:0!important;min-height:76px!important;padding:9px 3px!important}
+ .navlinks .unit-nav span{font-size:30px!important}
+ .navlinks .unit-nav b{font-size:15px!important}
+}
+@media(max-width:600px){
+ nav .brand{width:100%!important;flex-direction:row!important;align-items:center!important;gap:13px!important}
+ nav .brand img{width:88px!important;height:88px!important;flex:0 0 88px!important}
+ nav .brand-copy strong{font-size:clamp(29px,8vw,35px)!important;line-height:1.08!important}
+ nav .brand-copy small{font-size:17px!important;line-height:1.35!important}
+ nav .brand-copy .brand-reach{font-size:14px!important;line-height:1.35!important}
+ .navlinks{width:100%!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important;padding-top:10px!important}
+ .navlinks .unit-nav{min-height:76px!important;padding:8px 2px!important;border-radius:13px!important}
+ .navlinks .unit-nav span{font-size:29px!important}
+ .navlinks .unit-nav b{font-size:14px!important;letter-spacing:.01em!important}
+ .units .unit{padding:20px 15px!important}
+ .units .unit-icon{width:76px!important;height:76px!important;flex-basis:76px!important;font-size:43px!important}
+ .units .unit h3{font-size:23px!important}
+ .units .unit p,.units .unit a{font-size:17px!important}
+}
+@media(max-width:380px){
+ nav .brand img{width:76px!important;height:76px!important;flex-basis:76px!important}
+ nav .brand-copy strong{font-size:27px!important}
+ nav .brand-copy small{font-size:15px!important}
+ nav .brand-copy .brand-reach{font-size:12px!important}
+ .navlinks{gap:5px!important}
+ .navlinks .unit-nav{min-height:70px!important}
+ .navlinks .unit-nav span{font-size:26px!important}
+ .navlinks .unit-nav b{font-size:12px!important}
+ .units .unit-icon{width:66px!important;height:66px!important;flex-basis:66px!important;font-size:38px!important}
+ .units .unit h3{font-size:20px!important}
+ .units .unit p,.units .unit a{font-size:15px!important}
+}
+</style>
+
 </head>
 <body>
 
