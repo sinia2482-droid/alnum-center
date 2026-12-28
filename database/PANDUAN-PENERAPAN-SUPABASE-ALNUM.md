@@ -63,6 +63,7 @@ Lalu uji dengan akun terpisah: pengelola, wali, tutor, mitra, dan pengguna publi
 
 - Fondasi tabel tidak otomatis menghubungkan transaksi aplikasi yang sudah berjalan.
 - Checkout, konfirmasi pembayaran, pengurangan stok, pencatatan komisi, refund, dan payout harus diproses oleh backend tepercaya dan diuji idempotensi.
+- RPC pencatatan komisi hanya dapat dipanggil oleh server tepercaya menggunakan service-role JWT. Jangan panggil dari browser, termasuk halaman admin; simpan service key hanya di secret Edge Function/server.
 - Buku besar komisi harus menerima transaksi yang sudah terkonfirmasi; transaksi pending/gagal/batal/refund tidak boleh dihitung sebagai pendapatan.
 - SHOP dan NUTRITION menggunakan acuan awal komisi ALNUM 20% dan mitra 80%, sesuai kesepakatan tiap produk/mitra. KIDS dan DIGITAL tetap mengikuti perjanjian yang disetujui.
 - WhatsApp memerlukan webhook/server tepercaya untuk menulis pesan; jangan letakkan service key di halaman publik.
