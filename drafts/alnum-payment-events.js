@@ -68,11 +68,19 @@
     return amount;
   }
 
+  function requireNonNegativeRupiah(value, fieldName) {
+    const amount = Number(value);
+    if (!Number.isSafeInteger(amount) || amount < 0) {
+      throw new Error((fieldName || 'Nominal') + ' harus berupa bilangan bulat rupiah nol atau lebih.');
+    }
+    return amount;
+  }
+
   // Deterministic allocation: target cumulative commission minus prior recognized amount.
   // Caller MUST execute this calculation under a database row lock in production.
   function allocateCumulativeCommission(args) {
     const gross = requirePositiveRupiah(args.cumulativeVerifiedGrossIdr, 'Akumulasi pembayaran terverifikasi');
-    const cap = requirePositiveRupiah(args.commissionCapIdr, 'Batas komisi order');
+    const cap = requireNonNegativeRupiah(args.commissionCapIdr, 'Batas komisi order');
     const rate = Number(args.rateAtSale);
     const prior = Number(args.commissionAlreadyRecognizedIdr) || 0;
     if (!Number.isFinite(rate) || rate < 0 || rate > 100) throw new Error('Tarif komisi tidak valid.');
@@ -82,13 +90,16 @@
     return Object.freeze({ cumulativeTargetIdr: target, commissionForThisEventIdr: target - prior });
   }
 
+  // Compare the immutable financial identity, not mutable display/verification metadata.
   function classifyDuplicate(existing, incoming) {
     if (!existing || !incoming || existing.paymentId !== incoming.paymentId) return 'new_event';
     const same = existing.unit === incoming.unit &&
       existing.sourceType === incoming.sourceType &&
       existing.sourceId === incoming.sourceId &&
+      existing.orderId === incoming.orderId &&
       existing.amountIdr === incoming.amountIdr &&
       existing.currency === incoming.currency &&
+      existing.providerPaymentId === incoming.providerPaymentId &&
       existing.providerEventId === incoming.providerEventId;
     return same ? 'duplicate_same_payload' : 'duplicate_conflict';
   }
