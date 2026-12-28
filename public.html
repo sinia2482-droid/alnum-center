@@ -949,50 +949,80 @@ nav .brand-copy .brand-reach{font-size:clamp(14px,1.25vw,17px)!important}
 </style>
 
 
-<style id="alnum-public-all-boxes-neat-v1-20261228">
-/* Penyelarasan seluruh kotak, kartu, dan tombol halaman publik. */
-.units,.steps{align-items:stretch}
-.unit,.step{height:100%;min-width:0;display:flex;flex-direction:column;align-items:flex-start;border:1px solid #d8e3f0;border-radius:20px;background:linear-gradient(160deg,#fff 0%,#f9fbff 100%);box-shadow:0 7px 22px rgba(9,45,99,.08);overflow-wrap:anywhere}
-.unit{gap:0}
-.unit p,.step p{width:100%;flex:1 1 auto}
-.unit a{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:9px 14px;border:1px solid #d7e5f7;border-radius:11px;background:#edf5ff;text-decoration:none}
-.unit:hover,.step:hover{border-color:#b8cce4;box-shadow:0 12px 28px rgba(9,45,99,.12)}
-.unit-icon{flex:0 0 auto;display:grid;place-items:center;border:1px solid #dce9fa;box-shadow:inset 0 1px 0 #fff}
-.steps{gap:18px}
-.step{padding:26px;border-radius:18px}
-.step .number{min-width:48px;text-align:center;border:1px solid #d7e5f7}
-.step b{width:100%;line-height:1.5}
-.partner{border:1px solid rgba(255,255,255,.25);border-radius:24px;box-shadow:0 14px 32px rgba(8,38,83,.18)}
-.partner .btn,.hero-actions .btn{min-height:54px;padding:15px 23px;border-radius:13px;white-space:normal;text-align:center}
-.trust span{display:inline-flex;align-items:center;min-height:40px;padding:8px 13px;border:1px solid #ffffff35;border-radius:999px;background:#ffffff12}
-.navlinks .unit-nav{min-height:58px;border:1px solid #d7e3f1;border-radius:13px;box-shadow:0 3px 12px rgba(9,45,99,.07)}
-.lang{border-radius:14px;padding:5px}
-.lang button{min-height:38px;border-radius:10px}
-.install-app-btn{min-height:44px;border-radius:12px}
-#alnum-public-whatsapp-cta{border-radius:16px;min-height:54px}
-footer .foot>div{min-width:0;overflow-wrap:anywhere}
+
+
+
+<style id="alnum-public-layout-readable-v3-20261228">
+/* Header brand: logo and ALNUM name are prominent without pushing navigation down. */
+nav{align-items:center;gap:14px}
+nav .brand{gap:14px;flex:0 1 auto;max-width:52%}
+nav .brand img{width:92px!important;height:92px!important}
+nav .brand-copy{gap:5px}
+nav .brand-copy strong{font-size:clamp(28px,3vw,38px)!important;line-height:1.08;letter-spacing:.025em}
+nav .brand-copy small{font-size:clamp(15px,1.45vw,19px)!important;line-height:1.35}
+nav .brand-copy .brand-reach{font-size:clamp(13px,1.15vw,16px)!important;line-height:1.45}
+.navlinks{gap:10px}
+.navlinks .unit-nav{display:flex;align-items:center;justify-content:center;gap:8px;min-height:58px;padding:10px 13px;border:1px solid #d7e3f1;border-radius:13px;background:#f7faff;box-shadow:0 3px 10px rgba(9,45,99,.06)}
+.navlinks .unit-nav span{font-size:25px;line-height:1}
+.navlinks .unit-nav b{font-size:15px;letter-spacing:.02em}
+.units{align-items:stretch;gap:18px}
+.units .unit{height:auto;min-width:0;min-height:310px;padding:27px 23px;border:1px solid #d7e3f0;border-radius:19px;background:linear-gradient(160deg,#fff,#f8fbff);box-shadow:0 7px 22px rgba(9,45,99,.08);display:flex;flex-direction:column;align-items:flex-start;gap:0;overflow-wrap:anywhere}
+.units .unit-icon{width:78px;height:78px;flex:0 0 78px;display:grid;place-items:center;border:1px solid #dce9fa;border-radius:19px;background:#eaf2ff;font-size:43px;line-height:1}
+.units .unit h3{font-size:clamp(23px,2.1vw,30px)!important;line-height:1.25;margin:18px 0 10px;color:#092d63}
+.units .unit p{width:100%;font-size:clamp(17px,1.4vw,20px)!important;line-height:1.65!important;margin:0 0 14px;color:#526783;flex:1 0 auto}
+.units .unit a{display:inline-flex;align-items:center;min-height:46px;margin-top:5px;padding:7px 0;font-size:clamp(17px,1.35vw,19px)!important;line-height:1.45;font-weight:850;color:#075bd6}
+.units .unit:hover{transform:translateY(-2px);border-color:#b9cce2;box-shadow:0 12px 26px rgba(9,45,99,.12)}
+.steps{align-items:stretch;gap:17px}
+.steps .step{height:auto;min-width:0;padding:23px;border:1px solid #d7e3f0;border-radius:18px;box-shadow:0 5px 18px rgba(9,45,99,.06)}
+.steps .step b{font-size:18px;line-height:1.45}
+.steps .step p{font-size:16px;line-height:1.65}
+.partner{border-radius:22px;box-shadow:0 10px 26px rgba(8,38,83,.14)}
+@media(max-width:850px){
+ nav .brand{max-width:100%}
+ nav .brand img{width:82px!important;height:82px!important}
+ .navlinks .unit-nav{padding:9px 10px}
+ .navlinks .unit-nav span{font-size:23px}
+ .navlinks .unit-nav b{font-size:14px}
+}
 @media(max-width:600px){
- .units{gap:12px}
- .unit{border-radius:17px;min-height:100%;height:100%;padding:22px 17px}
- .unit a{width:100%;min-height:48px;padding:10px 8px}
- .steps{gap:13px}
- .step{padding:23px 20px;border-radius:17px}
- .partner{border-radius:20px;padding:30px 24px}
- .partner .btn{width:100%;min-height:60px}
- .trust{gap:9px}
- .trust span{min-height:42px;padding:9px 12px}
- .navlinks .unit-nav{min-height:58px;border-radius:11px}
- footer .foot{gap:22px}
+ nav{padding:12px 14px;row-gap:12px}
+ nav .brand{width:100%;max-width:100%;gap:13px}
+ nav .brand img{width:76px!important;height:76px!important}
+ nav .brand-copy strong{font-size:29px!important}
+ nav .brand-copy small{font-size:16px!important}
+ nav .brand-copy .brand-reach{font-size:13px!important;max-width:none}
+ .navlinks{order:3;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding-top:11px}
+ .navlinks .unit-nav{min-width:0;min-height:64px;padding:8px 3px;flex-direction:column;gap:4px;border-radius:12px}
+ .navlinks .unit-nav span{font-size:25px}
+ .navlinks .unit-nav b{font-size:12px}
+ .units{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+ .units .unit{min-height:300px;padding:20px 15px;border-radius:16px}
+ .units .unit-icon{width:68px;height:68px;flex-basis:68px;font-size:37px;border-radius:17px}
+ .units .unit h3{font-size:21px!important;line-height:1.3;margin:15px 0 8px}
+ .units .unit p{font-size:16px!important;line-height:1.6!important;margin-bottom:12px}
+ .units .unit a{font-size:16px!important;min-height:44px}
+ .steps{gap:12px}
+ .steps .step{padding:20px 17px}
+ .steps .step b{font-size:17px}
+ .steps .step p{font-size:15px}
+ .partner{padding:25px 21px}
 }
 @media(max-width:380px){
+ nav .brand img{width:66px!important;height:66px!important}
+ nav .brand-copy strong{font-size:25px!important}
+ nav .brand-copy small{font-size:14px!important}
+ nav .brand-copy .brand-reach{font-size:12px!important}
+ .navlinks{gap:6px}
+ .navlinks .unit-nav{min-height:59px}
+ .navlinks .unit-nav span{font-size:22px}
+ .navlinks .unit-nav b{font-size:11px}
  .units{gap:9px}
- .unit{padding:18px 13px}
- .unit a{font-size:16px!important}
- .step{padding:19px 16px}
- .partner{padding:25px 19px}
+ .units .unit{padding:17px 12px;min-height:285px}
+ .units .unit-icon{width:60px;height:60px;flex-basis:60px;font-size:33px}
+ .units .unit h3{font-size:19px!important}
+ .units .unit p,.units .unit a{font-size:15px!important}
 }
 </style>
-
 </head>
 <body>
 
