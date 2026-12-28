@@ -131,6 +131,10 @@ begin
     return OLD;
   end if;
 
+  if OLD.status = 'cancelled' and NEW is distinct from OLD then
+    raise exception 'Cancelled payout is terminal; create a new payout instead of reopening it';
+  end if;
+
   if OLD.status = 'paid' then
     if NEW is distinct from OLD then
       raise exception 'Paid payout is immutable; use a separate correction or reversal process';
