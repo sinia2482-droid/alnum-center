@@ -48,9 +48,20 @@ Hasil yang diharapkan:
 7. Uji akun non-admin: tidak boleh melihat data keuangan pusat.
 8. Uji mode offline/koneksi gagal: pesan gagal tampil, tanpa menghapus atau mengubah catatan lokal.
 
+## Uji pencairan mitra (wajib sebelum produksi)
+Gunakan satu transaksi uji dengan hak mitra Rp100.000:
+1. Belum ada payout berstatus `paid`: ringkasan dibayar Rp0 dan belum dibayar Rp100.000.
+2. Buat alokasi payout Rp40.000, tetapi status payout masih `approved`: ringkasan tetap dibayar Rp0 dan belum dibayar Rp100.000.
+3. Setelah transfer Rp40.000 diverifikasi dan payout menjadi `paid`: ringkasan dibayar Rp40.000 dan belum dibayar Rp60.000.
+4. Setelah sisa Rp60.000 dibayar dan diverifikasi: ringkasan dibayar Rp100.000 dan belum dibayar Rp0.
+5. Pastikan payout yang `draft`, `approved`, atau `cancelled` tidak dihitung sebagai uang yang telah dibayar.
+
+Jumlah seluruh alokasi untuk satu payout tidak boleh melebihi nilai payout. Jumlah alokasi payout berstatus paid untuk satu transaksi juga tidak boleh melebihi hak mitra transaksi tersebut. Jika pemeriksaan ini gagal, hentikan penerapan dan perbaiki validasi alokasi terlebih dahulu.
+
 ## Perlindungan data dan batasan
 - Panel ini hanya membaca view; tidak membuat transaksi, pembayaran, komisi, atau pencairan.
+- Ringkasan pencairan dihitung dari jumlah `alnum_commission_payout_items.amount` yang terhubung ke payout berstatus `paid`. Karena itu, pencairan sebagian ditampilkan sesuai jumlah yang benar-benar dialokasikan dan diverifikasi.
 - Data lama di localStorage dan tabel transaksi yang sudah ada tidak diimpor otomatis ke ledger.
 - Angka pada panel pusat tidak boleh dijumlahkan lagi dengan statistik lokal karena keduanya adalah sumber data terpisah sampai proses migrasi dan rekonsiliasi resmi selesai.
-- Status payout pada ledger harus diperbarui hanya setelah bukti transfer diverifikasi. Sebelum produksi, audit konsistensi antara `payout_status` dan `alnum_commission_payout_items` agar label "sudah dibayar" benar-benar sesuai alokasi pembayaran.
+- Status payout hanya boleh menjadi `paid` setelah bukti transfer diverifikasi.
 - Jika salah satu pengujian gagal, jangan gabungkan PR dan jangan aktifkan sinkronisasi tulis.
