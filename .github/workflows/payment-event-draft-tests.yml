@@ -1,0 +1,22 @@
+name: Payment event draft tests
+
+on:
+  push:
+    branches:
+      - feature/central-finance-readonly-panel
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  payment-event-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run isolated payment event tests
+        run: node tests/payment-events.test.js
