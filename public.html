@@ -1591,6 +1591,83 @@ footer,
 }
 </style>
 
+
+<style id="alnum-public-layout-neatening">
+/* Rapikan jarak, perataan, dan kotak tanpa mengubah fungsi atau warna utama. */
+html,body{overflow-x:hidden}
+nav{align-items:center;row-gap:12px}
+.brand{align-items:center;min-width:0}
+.brand-copy{min-width:0}
+.navlinks{align-items:stretch}
+.navlinks .unit-nav{height:100%;min-width:0;overflow-wrap:anywhere}
+.hero-inner{max-width:1080px}
+.hero .eyebrow{display:inline-flex;max-width:100%;line-height:1.35!important;letter-spacing:.06em;padding:8px 14px}
+.hero h1{max-width:900px;line-height:1.18!important;letter-spacing:-.02em!important;margin:22px 0!important;overflow-wrap:anywhere}
+.hero p{max-width:850px;line-height:1.55!important;margin:0 0 14px!important}
+.hero .hero-actions{align-items:stretch;justify-content:center;gap:12px!important}
+.hero .hero-actions .btn{min-width:0;max-width:100%;white-space:normal;text-align:center;line-height:1.3!important;padding:14px 18px!important}
+.hero .trust{align-items:stretch;gap:10px!important}
+.hero .trust span{display:flex;align-items:center;min-width:0;line-height:1.35!important}
+.wrap{width:100%;max-width:1160px}
+.heading{align-items:center;gap:24px}
+.heading>div{min-width:0}
+.heading h2{line-height:1.25!important;letter-spacing:-.015em!important}
+.heading p{max-width:520px;line-height:1.55!important}
+.units{align-items:stretch;gap:16px}
+.unit{height:100%;min-width:0;min-height:0;gap:5px;padding:22px!important}
+.unit-icon{flex:0 0 auto}
+.unit h3{line-height:1.3!important;margin:10px 0 6px!important;overflow-wrap:anywhere}
+.unit p{line-height:1.5!important;margin:0 0 12px!important;flex:1 1 auto}
+.unit a{align-self:flex-start;line-height:1.35!important}
+.steps{align-items:stretch;gap:16px}
+.step{height:100%;min-width:0;padding:22px!important}
+.step .number{margin-bottom:4px}
+.step b{line-height:1.35!important;margin:8px 0!important}
+.step p{line-height:1.55!important}
+.partner{align-items:center;gap:24px;padding:30px!important}
+.partner>div{min-width:0;flex:1 1 auto}
+.partner h2{line-height:1.25!important}
+.partner p{line-height:1.55!important}
+.partner .btn{white-space:normal;text-align:center;line-height:1.3!important}
+footer .foot{align-items:flex-start}
+footer .foot>*{min-width:0}
+#alnum-public-whatsapp-cta{line-height:1.25!important;max-width:calc(100vw - 24px);text-align:center}
+@media(max-width:600px){
+ nav{align-items:stretch}
+ .brand{flex:1 1 100%;width:100%}
+ .brand-copy{flex:1 1 auto}
+ .navlinks{width:100%;gap:6px!important}
+ .navlinks .unit-nav{min-height:68px;height:auto;padding:8px 3px!important}
+ .hero{padding:42px 16px 46px!important}
+ .hero h1{margin:17px 0!important;line-height:1.2!important}
+ .hero p{margin-bottom:12px!important}
+ .hero .hero-actions{margin-top:18px!important;padding:10px!important;gap:9px!important}
+ .hero .hero-actions .btn{min-height:58px;height:auto}
+ .hero .trust{display:grid;grid-template-columns:1fr;gap:7px!important;margin-top:18px!important}
+ .hero .trust span{padding:7px 9px}
+ .wrap{padding:34px 14px!important}
+ .heading{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin-bottom:17px}
+ .heading p{max-width:none;margin:0!important}
+ .units{gap:10px!important}
+ .unit{padding:15px 12px!important;border-radius:15px;gap:4px}
+ .unit-icon{width:48px;height:48px}
+ .unit h3{margin:9px 0 5px!important}
+ .unit p{margin-bottom:10px!important}
+ .steps{grid-template-columns:1fr;gap:10px!important}
+ .step{padding:16px!important}
+ .partner{display:flex;flex-direction:column;align-items:stretch;gap:14px;padding:20px 16px!important}
+ .partner .btn{width:100%;min-height:56px}
+ footer{padding:22px 15px!important}
+ footer .foot{display:grid;grid-template-columns:1fr;gap:12px!important}
+ #alnum-public-whatsapp-cta{right:12px;bottom:12px;padding:12px 15px}
+}
+@media(max-width:380px){
+ .units{gap:8px!important}
+ .unit{padding:13px 10px!important}
+ .navlinks .unit-nav{padding:7px 2px!important}
+}
+</style>
+
 </head>
 <body>
 
