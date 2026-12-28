@@ -403,8 +403,24 @@ body>header .hero-actions{width:min(calc(100% - 32px),680px)!important;max-width
   const {data,error}=await client.from('alnum_shop_products').select('id,name,description,category,price,stock,image_url,store:alnum_shop_stores(store_name,whatsapp,city)').eq('status','approved').eq('is_active',true).gt('stock',0).order('updated_at',{ascending:false});
   if(error)throw error;
   if(!data?.length){target.innerHTML='<div class="step" style="grid-column:1/-1">Belum ada produk toko mitra yang disetujui. Pendaftaran toko mitra tetap dibuka.</div>';return;}
-  target.innerHTML=data.map(p=>{const store=p.store||{};let phone=String(store.whatsapp||'').replace(/\D/g,'');if(phone.startsWith('0'))phone='62'+phone.slice(1);const wa=phone||'6285242684224';const msg='Halo, saya ingin bertanya/memesan produk '+p.name+' dari toko '+(store.store_name||'mitra ALNUM SHOP')+'.';const image=p.image_url&&/^https?:\/\//i.test(p.image_url)?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" style="width:100%;height:125px;object-fit:cover;border-radius:10px">':'<div class="symbol">🛍️</div>';return '<article class="category">'+image+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.description||p.category||'Produk mitra')+'</p><p><b>Toko:</b> '+esc(store.store_name||'Toko Mitra')+' · '+esc(store.city||'')+'<br><b>Stok:</b> '+esc(p.stock)+'</p><strong style="color:#0755a5">'+money(p.price)+'</strong><a href="https://wa.me/'+wa+'?text='+encodeURIComponent(msg)+'" target="_blank" rel="noopener noreferrer">Tanya / Pesan ke Toko ↗</a></article>';}).join('');
-  if(note)note.textContent='Hubungi toko mitra untuk konfirmasi stok, ongkos kirim, dan pembayaran.';
+  target.innerHTML=data.map(p=>{const store=p.store||{};let phone=String(store.whatsapp||'').replace(/\D/g,'');if(phone.startsWith('0'))phone='62'+phone.slice(1);const wa=phone||'6285242684224';const msg='Halo, saya ingin bertanya/memesan produk '+p.name+' dari toko '+(store.store_name||'mitra ALNUM SHOP')+'.';const image=p.image_url&&/^https?:\/\//i.test(p.image_url)?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'" style="width:100%;height:125px;object-fit:cover;border-radius:10px">':'<div class="symbol">🛍️</div>';return '<article class="category">'+image+'<h3>'+esc(p.name)+'</h3><p>'+esc(p.description||p.category||'Produk mitra')+'</p><p><b>Toko:</b> '+esc(store.store_name||'Toko Mitra')+' · '+esc(store.city||'')+'<br><b>Stok:</b> '+esc(p.stock)+'</p><strong style="color:#0755a5">'+money(p.price)+'</strong><a href="#" class="alnum-shop-order" data-product-id="'+esc(p.id)+'" data-product-name="'+esc(p.name)+'" data-price="'+esc(p.price)+'" data-store="'+esc(store.store_name||'Toko Mitra')+'" data-wa="'+esc(wa)+'">Tanya / Pesan ke Toko ↗</a></article>';}).join('');
+  if(!target.dataset.alnumOrderBound){
+   target.dataset.alnumOrderBound='1';
+   target.addEventListener('click',async e=>{
+    const link=e.target.closest('a.alnum-shop-order');if(!link)return;e.preventDefault();
+    const wa=link.dataset.wa||'6285242684224';
+    const msg='Halo, saya ingin bertanya/memesan produk '+link.dataset.productName+' dari toko '+link.dataset.store+'.';
+    const waWindow=window.open('about:blank','_blank');
+    const payload={productId:link.dataset.productId,productName:link.dataset.productName,price:Number(link.dataset.price)||0,store:link.dataset.store,channel:'ALNUM SHOP'};
+    try{
+     const {error}=await client.from('alnum_public_orders').insert({owner_id:'9d119dad-3975-41ed-bae2-ea20e4d474e7',module:'shop',payload});
+     if(error)throw error;
+    }catch(err){console.warn('Pencatatan minat pesanan ALNUM SHOP belum berhasil:',err);}
+    const url='https://wa.me/'+wa+'?text='+encodeURIComponent(msg);
+    if(waWindow)waWindow.location.href=url;else window.location.href=url;
+   });
+  }
+  if(note)note.textContent='Permintaan produk dicatat ke antrean ALNUM CENTER bila layanan online tersedia, lalu WhatsApp toko terbuka untuk konfirmasi stok, ongkos kirim, dan pembayaran.';
  }catch(err){target.innerHTML='<div class="step" style="grid-column:1/-1">Katalog mitra belum dapat dimuat. Pengelola perlu mengaktifkan integrasi marketplace.</div>';if(note)note.textContent='Produk mitra akan muncul setelah toko dan produk disetujui.';console.warn(err);}
 })();
 </script>
