@@ -4581,7 +4581,7 @@ function renderAlnumExtraCharts(){
    const d=new Date(raw);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
   };
   const monthSum=(arr,getAmount)=>safeRows(arr).reduce((n,x)=>n+(dateKey(x)===monthKey?Math.max(0,Number(getAmount(x))||0):0),0);
-  const actual=monthSum(DB.payments,x=>x.amount)+monthSum(DB.shopOrders,x=>{const partner=!!x.partnerStoreId;return partner?(x.status==='Selesai'&&x.paymentStatus==='Lunas'?(+x.commissionAmount||0):0):(+x.paidAmount||0);})+monthSum(DB.serviceOrders,x=>x.paidAmount??x.amount??0)+monthSum(DB.nutritionOrders,x=>{const partner=!!x.partnerId;return partner?(x.status==='Selesai'&&x.paymentStatus==='Lunas'?(+x.commissionAmount||0):0):(+x.paidAmount||0);})+monthSum(DB.digitalPartnerTransactions,x=>x.status==='Berhasil'?(+x.alnumCommission||0):0);
+  const actual=monthSum(DB.payments,x=>x.amount)+monthSum(DB.shopOrders,x=>alnumHomeReceivedAmount('shopOrders',x))+monthSum(DB.serviceOrders,x=>alnumHomeReceivedAmount('serviceOrders',x))+monthSum(DB.nutritionOrders,x=>alnumHomeReceivedAmount('nutritionOrders',x))+monthSum(DB.digitalPartnerTransactions,x=>x.status==='Berhasil'?(+x.alnumCommission||0):0);
   const monthLabel=new Intl.DateTimeFormat('id-ID',{month:'long',year:'numeric'}).format(now);
   const input=document.getElementById('alnumMonthlyTargetInput');if(input&&document.activeElement!==input)input.value=target||'';
   const fmtTarget=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
