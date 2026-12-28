@@ -22,7 +22,13 @@ declare
   v_entitlement numeric(14,2);
   v_allocated numeric(14,2);
   v_payout_allocated numeric(14,2);
+  v_exclude_item_id uuid;
 begin
+  v_exclude_item_id := null;
+  if TG_OP = 'UPDATE' then
+    v_exclude_item_id := OLD.id;
+  end if;
+
   if TG_OP <> 'INSERT' then
     select p.status into v_payout_status
     from public.alnum_commission_payouts p
@@ -69,7 +75,7 @@ begin
     into v_payout_allocated
   from public.alnum_commission_payout_items pi
   where pi.payout_id = NEW.payout_id
-    and (TG_OP <> 'UPDATE' or pi.id <> OLD.id);
+    and pi.id is distinct from v_exclude_item_id;
 
   if v_payout_allocated + NEW.amount > v_payout_amount then
     raise exception 'Payout item total exceeds payout amount';
