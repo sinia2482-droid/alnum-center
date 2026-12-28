@@ -175,8 +175,10 @@ declare
   v_id uuid;
   v_alnum numeric(14,2);
 begin
-  if auth.uid() is null or not public.alnum_commission_is_admin() then
-    raise exception 'Not authorized';
+  -- This write endpoint is reserved for trusted Supabase Edge Functions/server
+  -- requests carrying the service-role JWT. Never call it from browser code.
+  if coalesce(auth.role(), '') <> 'service_role' then
+    raise exception 'Not authorized: trusted server role required';
   end if;
   if p_unit not in ('kids','shop','digital','nutrition') then
     raise exception 'Invalid ALNUM unit';
@@ -220,13 +222,16 @@ end;
 $alnum_record_commission$;
 
 revoke all on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) from public, anon;
-grant execute on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) to authenticated;
+revoke all on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) from authenticated;
+grant execute on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) to service_role;
 
 -- Administrator bootstrap is centralized in database/alnum-center-identity-access.sql.
 -- Do not create or maintain a separate commission administrator roster.
 
 -- IMPORTANT IMPLEMENTATION NOTES:
 -- 1) This ledger is a draft and is not connected to live payment/order events yet.
+--    The write RPC is service_role-only for trusted Edge Functions; browser clients
+--    (including authenticated administrators) must never invoke it directly.
 -- 2) Do not count pending, failed, cancelled, or refunded payments as ALNUM income.
 -- 3) For Kids, beneficiary_amount is the tutor/provider share; for Shop/Nutrition it is the partner share.
 -- 4) Digital provider/partner share is recorded separately from ALNUM's commission.
