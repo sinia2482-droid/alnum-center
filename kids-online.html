@@ -208,7 +208,29 @@ const ADMIN='6285242684224';
 function switchForm(which){const student=which==='student';document.getElementById('studentForm').classList.toggle('hidden',!student);document.getElementById('tutorForm').classList.toggle('hidden',student);document.getElementById('studentTab').classList.toggle('active',student);document.getElementById('tutorTab').classList.toggle('active',!student);}
 if(new URLSearchParams(location.search).get('type')==='tutor'){switchForm('tutor');}
 function sendForm(form,title){if(!form.reportValidity())return;const data=new FormData(form);const lines=[title,'ALNUM KIDS'];for(const [k,v] of data.entries()){if(String(v).trim())lines.push(k+': '+String(v).trim());}const url='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(lines.join('\n'));window.open(url,'_blank','noopener');}
-document.getElementById('studentForm').addEventListener('submit',e=>{e.preventDefault();sendForm(e.currentTarget,'MINAT PENDAFTARAN SISWA');});
+document.getElementById('studentForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const form=e.currentTarget;
+ if(!form.reportValidity())return;
+ const fd=new FormData(form),v=k=>String(fd.get(k)||'').trim();
+ const btn=form.querySelector('button[type="submit"]');
+ const payload={studentName:v('student'),parent:v('guardian'),wa:v('phone'),program:v('program'),mode:v('mode'),schedule:v('schedule'),region:[v('province'),v('city')].filter(Boolean).join(', '),notes:v('notes')};
+ const lines=['MINAT PENDAFTARAN SISWA','ALNUM KIDS',...Object.entries({nama_siswa:payload.studentName,orang_tua:payload.parent,whatsapp:payload.wa,program:payload.program,layanan:payload.mode,jadwal:payload.schedule,wilayah:payload.region,catatan:payload.notes}).filter(([,val])=>val).map(([k,val])=>k+': '+val)];
+ const waUrl='https://wa.me/'+ADMIN+'?text='+encodeURIComponent(lines.join('\n'));
+ const waWindow=window.open('about:blank','_blank');
+ btn.disabled=true;btn.textContent='Mengirim permintaan…';
+ let recorded=false;
+ try{
+  const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
+  const {error}=await client.from('alnum_public_orders').insert({owner_id:'9d119dad-3975-41ed-bae2-ea20e4d474e7',module:'kids_registration',payload});
+  if(error)throw error;
+  recorded=true;
+ }catch(err){console.warn('Pencatatan minat siswa online belum berhasil:',err);}
+ if(waWindow){waWindow.location.href=waUrl;}else{window.location.href=waUrl;}
+ btn.disabled=false;btn.textContent='Kirim Minat Siswa melalui WhatsApp';
+ if(recorded)alert('Permintaan berhasil dicatat dan WhatsApp ALNUM CENTER dibuka. Pendaftaran tetap menunggu konfirmasi admin.');
+ else alert('WhatsApp ALNUM CENTER dibuka. Pencatatan online belum berhasil, sehingga permintaan tetap dapat diteruskan melalui WhatsApp.');
+});
 document.getElementById('tutorForm').addEventListener('submit',async function(e){
  e.preventDefault();
  const form=this,fd=new FormData(form),v=k=>String(fd.get(k)||'').trim();
