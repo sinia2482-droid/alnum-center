@@ -187,6 +187,20 @@ begin
   where unit=p_unit and order_id=trim(p_order_id) for update;
   if not found then raise exception 'Order commission snapshot not found'; end if;
 
+  -- Recheck after acquiring the order lock: concurrent retries for the same
+  -- payment ID now observe the committed first event and return idempotently.
+  select * into v_existing from public.alnum_verified_payment_events
+  where unit=p_unit and payment_id=trim(p_payment_id);
+  if found then
+    if v_existing.order_id=trim(p_order_id) and v_existing.provider=trim(p_provider)
+       and coalesce(v_existing.provider_payment_id,'')=coalesce(p_provider_payment_id,'')
+       and coalesce(v_existing.provider_event_id,'')=coalesce(p_provider_event_id,'')
+       and v_existing.amount_idr=p_amount_idr and v_existing.payload_hash=trim(p_payload_hash) then
+      return jsonb_build_object('duplicate',true,'event_id',v_existing.id);
+    end if;
+    raise exception 'Concurrent payment ID replay conflict; manual review required';
+  end if;
+
   select coalesce(sum(amount_idr),0)::bigint into v_paid_before
   from public.alnum_verified_payment_events where unit=p_unit and order_id=trim(p_order_id);
   if v_paid_before+p_amount_idr>v_snapshot.order_gross_idr then
