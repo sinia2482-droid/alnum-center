@@ -27,6 +27,10 @@ begin
   v_exclude_item_id := null;
   if TG_OP = 'UPDATE' then
     v_exclude_item_id := OLD.id;
+    if NEW.payout_id <> OLD.payout_id
+       or NEW.commission_transaction_id <> OLD.commission_transaction_id then
+      raise exception 'Move an allocation by deleting the draft item and inserting a new item';
+    end if;
   end if;
 
   if TG_OP <> 'INSERT' then
@@ -120,6 +124,13 @@ begin
     return NEW;
   end if;
 
+  if TG_OP = 'DELETE' then
+    if OLD.status = 'paid' then
+      raise exception 'Paid payout cannot be deleted; use a separate correction or reversal process';
+    end if;
+    return OLD;
+  end if;
+
   if OLD.status = 'paid' then
     if NEW is distinct from OLD then
       raise exception 'Paid payout is immutable; use a separate correction or reversal process';
@@ -164,7 +175,7 @@ $alnum_guard_payout_update$;
 drop trigger if exists alnum_guard_commission_payout_update
   on public.alnum_commission_payouts;
 create trigger alnum_guard_commission_payout_update
-before insert or update on public.alnum_commission_payouts
+before insert or update or delete on public.alnum_commission_payouts
 for each row execute function public.alnum_guard_commission_payout_update();
 
 revoke all on function public.alnum_guard_commission_payout_item() from public, anon, authenticated;
