@@ -180,10 +180,10 @@ body > main{
 <script>
 document.getElementById('digitalServiceOrderForm').addEventListener('submit',async function(e){
  e.preventDefault();const f=this,fd=new FormData(f),v=k=>String(fd.get(k)||'').trim(),btn=f.querySelector('button[type=submit]'),note=document.getElementById('digitalServiceOrderStatus');
- const payload={customerName:v('customer_name'),customerWhatsApp:v('customer_whatsapp'),serviceType:v('service_type'),details:v('request_details'),channel:'digital_public_form'};
- const message=['PERMINTAAN LAYANAN ALNUM DIGITAL','Nama: '+payload.customerName,'WhatsApp: '+payload.customerWhatsApp,'Layanan: '+payload.serviceType,'Rincian: '+payload.details,'Sumber: Halaman publik ALNUM DIGITAL'].join('\n');
+ const payload={customer:v('customer_name'),wa:v('customer_whatsapp'),service:v('service_type'),detail:v('request_details'),channel:'digital_public_form'};
+ const message=['PERMINTAAN LAYANAN ALNUM DIGITAL','Nama: '+payload.customer,'WhatsApp: '+payload.wa,'Layanan: '+payload.service,'Rincian: '+payload.detail,'Sumber: Halaman publik ALNUM DIGITAL'].join('\n');
  btn.disabled=true;btn.textContent='Mengirim permintaan…';note.textContent='Sedang mencatat permintaan dan menyiapkan WhatsApp admin.';
- try{const c=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');const {error}=await c.from('alnum_public_orders').insert({owner_id:'7a8f2c9d-1e34-4b6a-9f20-5c8d3a1e7b42',module:'service',payload});if(error)throw error;note.textContent='Permintaan berhasil dicatat. WhatsApp admin akan dibuka untuk konfirmasi.';note.style.color='#166534';}
+ try{const c=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');const {error}=await c.from('alnum_public_orders').insert({owner_id:'9d119dad-3975-41ed-bae2-ea20e4d474e7',module:'service',payload});if(error)throw error;note.textContent='Permintaan berhasil dicatat. WhatsApp admin akan dibuka untuk konfirmasi.';note.style.color='#166534';}
  catch(err){note.textContent='Pencatatan online belum berhasil. Permintaan tetap dapat diteruskan melalui WhatsApp.';note.style.color='#9a3412';}
  btn.disabled=false;btn.textContent='BUKA WHATSAPP ADMIN';window.location.href='https://wa.me/6285242684224?text='+encodeURIComponent(message);
 });
