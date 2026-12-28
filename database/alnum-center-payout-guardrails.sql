@@ -87,7 +87,7 @@ begin
   join public.alnum_commission_payouts p on p.id = pi.payout_id
   where pi.commission_transaction_id = NEW.commission_transaction_id
     and p.status <> 'cancelled'
-    and (TG_OP <> 'UPDATE' or pi.id <> OLD.id);
+    and pi.id is distinct from v_exclude_item_id;
 
   if v_allocated + NEW.amount > v_entitlement then
     raise exception 'Allocation exceeds beneficiary entitlement';
