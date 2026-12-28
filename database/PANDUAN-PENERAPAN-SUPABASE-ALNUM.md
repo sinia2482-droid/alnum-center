@@ -65,7 +65,7 @@ Lalu uji dengan akun terpisah: pengelola, wali, tutor, mitra, dan pengguna publi
 
 ## Pengujian pencairan komisi sebelum view keuangan
 
-Setelah tahap 7, jalankan seluruh skenario pada `UJI-PENGAMANAN-PENCAIRAN-KOMISI.md` di staging. Jangan lanjut ke tahap 8 atau produksi jika ada skenario gagal. Trigger payout mengunci payout berstatus paid dan itemnya; koreksi harus melalui prosedur reversal/koreksi terpisah yang tercatat, bukan mengedit riwayat transfer.
+Sebelum tahap 7, jalankan `alnum-center-payout-preflight.sql` sebagai pemeriksaan baca-saja dan telaah semua baris yang dikembalikan. Jangan menghapus atau mengoreksi data otomatis. Setelah tahap 7, jalankan seluruh skenario pada `UJI-PENGAMANAN-PENCAIRAN-KOMISI.md` di staging. Jangan lanjut ke tahap 8 atau produksi jika ada skenario gagal. Trigger payout mengunci payout berstatus paid dan itemnya; koreksi harus melalui prosedur reversal/koreksi terpisah yang tercatat, bukan mengedit riwayat transfer.
 
 ## Batas integrasi yang belum boleh dianggap aktif
 
