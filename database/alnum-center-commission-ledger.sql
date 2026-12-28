@@ -7,21 +7,18 @@
 
 create extension if not exists pgcrypto;
 
--- Only explicitly registered ALNUM administrators may read/manage this ledger.
-create table if not exists public.alnum_commission_admins (
-  user_id uuid primary key references auth.users(id) on delete cascade,
-  created_at timestamptz not null default now()
-);
-
+-- Use the single central ALNUM CENTER administrator roster.
+-- PREREQUISITE: database/alnum-center-identity-access.sql must be reviewed
+-- and applied, and the manager Auth UUID must be registered in
+-- public.alnum_center_admins before this ledger is applied.
 create or replace function public.alnum_commission_is_admin()
 returns boolean
-language sql stable security definer
+language sql
+stable
+security definer
 set search_path = ''
 as $alnum_commission_admin$
-  select exists (
-    select 1 from public.alnum_commission_admins a
-    where a.user_id = auth.uid()
-  );
+  select public.alnum_center_is_admin();
 $alnum_commission_admin$;
 
 revoke all on function public.alnum_commission_is_admin() from public, anon;
@@ -113,16 +110,10 @@ create table if not exists public.alnum_commission_audit (
 );
 
 -- RLS: no public/anonymous access. Browser clients do not get direct write access.
-alter table public.alnum_commission_admins enable row level security;
 alter table public.alnum_commission_transactions enable row level security;
 alter table public.alnum_commission_payouts enable row level security;
 alter table public.alnum_commission_payout_items enable row level security;
 alter table public.alnum_commission_audit enable row level security;
-
-drop policy if exists "ALNUM commission admins read own admin row" on public.alnum_commission_admins;
-create policy "ALNUM commission admins read own admin row"
-  on public.alnum_commission_admins for select to authenticated
-  using (user_id = auth.uid() and public.alnum_commission_is_admin());
 
 drop policy if exists "ALNUM admins manage commission transactions" on public.alnum_commission_transactions;
 create policy "ALNUM admins manage commission transactions"
@@ -152,13 +143,11 @@ create policy "ALNUM admins append commission audit"
   on public.alnum_commission_audit for insert to authenticated
   with check (public.alnum_commission_is_admin());
 
-revoke all on public.alnum_commission_admins from public, anon, authenticated;
 revoke all on public.alnum_commission_transactions from public, anon, authenticated;
 revoke all on public.alnum_commission_payouts from public, anon, authenticated;
 revoke all on public.alnum_commission_payout_items from public, anon, authenticated;
 revoke all on public.alnum_commission_audit from public, anon, authenticated;
 
-grant select on public.alnum_commission_admins to authenticated;
 grant select, insert, update, delete on public.alnum_commission_transactions to authenticated;
 grant select, insert, update, delete on public.alnum_commission_payouts to authenticated;
 grant select, insert, update, delete on public.alnum_commission_payout_items to authenticated;
@@ -233,10 +222,8 @@ $alnum_record_commission$;
 revoke all on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) from public, anon;
 grant execute on function public.alnum_record_commission(text,text,text,text,text,text,numeric,numeric,text) to authenticated;
 
--- Bootstrap: after review, insert the manager's Supabase Auth UUID:
--- insert into public.alnum_commission_admins(user_id)
--- values ('GANTI_DENGAN_AUTH_USER_UUID_PENGELOLA')
--- on conflict do nothing;
+-- Administrator bootstrap is centralized in database/alnum-center-identity-access.sql.
+-- Do not create or maintain a separate commission administrator roster.
 
 -- IMPORTANT IMPLEMENTATION NOTES:
 -- 1) This ledger is a draft and is not connected to live payment/order events yet.
