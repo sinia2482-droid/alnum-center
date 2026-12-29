@@ -3102,13 +3102,12 @@ body #mainApp aside#alnumRightbar section.right-card-programs div.right-action>b
 
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
-   <button type="button" class="btn side-menu-toggle" onclick="var panel=document.querySelector('.app-sidebar');var opened=document.body.classList.toggle('side-menu-open');if(panel){panel.style.transform=opened?'translateX(0)':'translateX(-105%)';panel.style.visibility=opened?'visible':'';}this.setAttribute('aria-expanded',String(opened));" aria-label="Buka menu" aria-expanded="false">☰</button>
+   <button type="button" class="btn side-menu-toggle" onclick="toggleSideMenu()" aria-label="Buka menu" aria-expanded="false">☰</button>
    <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"></div>
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang, Bersama</p></div>
    <a class="public-header-link" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik" title="Halaman Publik">🌐<b>Publik</b></a>
+   <button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false" aria-label="Buka atau tutup panel kanan">☷ Panel</button>
   </div>
- 
-  <div class="manager-panel-row"><button type="button" class="right-panel-toggle" onclick="toggleAlnumRightbar()" aria-controls="alnumRightbar" aria-expanded="false">☷ Panel</button></div>
   <nav class="home-shortcut-row" aria-label="Navigasi utama">
    <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
    <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
@@ -15475,20 +15474,26 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
  window.__alnumActivityWindowPriorityV215=true;
  window.addEventListener('click',function(event){
   var target=event.target;
-  var button=target&&target.closest?target.closest('#mainApp .home-shortcut-row button[data-alnum-action="activities"]'):null;
+  var button=target&&target.closest?target.closest('#mainApp .home-shortcut-row [data-alnum-action]'):null;
   if(!button)return;
-  event.preventDefault();
-  event.stopPropagation();
+  var action=button.getAttribute('data-alnum-action');
+  event.preventDefault();event.stopPropagation();
   if(event.stopImmediatePropagation)event.stopImmediatePropagation();
   try{
-   if(typeof window.showPage==='function')window.showPage('kids');
-   else document.querySelectorAll('#mainApp .page').forEach(function(page){page.classList.toggle('active',page.id==='kids');});
-   window.setTimeout(function(){
-    var feed=document.getElementById('socialFeed');
-    if(typeof window.renderSocialFeed==='function'){try{window.renderSocialFeed();}catch(error){console.error('ALNUM Aktivitas:',error);}}
-    if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});
-   },250);
-  }catch(error){console.error('ALNUM tombol Aktivitas:',error);}
+   if(action==='activities'){
+    if(typeof window.showPage==='function')window.showPage('kids');
+    window.setTimeout(function(){
+     var feed=document.getElementById('socialFeed');
+     if(typeof window.renderSocialFeed==='function'){try{window.renderSocialFeed();}catch(error){console.error('ALNUM Aktivitas:',error);}}
+     if(feed)feed.scrollIntoView({behavior:'smooth',block:'start'});
+    },250);
+   }else if(action==='dashboard'||action==='notifications'||action==='announcements'){
+    if(typeof window.showPage==='function')window.showPage(action);
+   }
+   document.querySelectorAll('#mainApp .home-shortcut-row [data-alnum-action]').forEach(function(item){
+    item.classList.toggle('active',item===button);
+   });
+  }catch(error){console.error('ALNUM navigasi header:',error);}
  },true);
 })();
 </script>
@@ -17341,6 +17346,103 @@ html.alnum-auth-booting,html.alnum-auth-booting body{background:#103f7d!importan
  #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:10px!important}
 }
 </style>
+
+
+<style id="alnum-header-panels-functional-v2">
+/* Header manager dirapikan: identitas, tombol menu/panel dan empat ikon punya posisi jelas. */
+#mainApp>header.brand-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important;padding:12px 16px 10px!important;min-height:0!important;height:auto!important;overflow:visible!important}
+#mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:44px 58px minmax(0,1fr) auto auto!important;align-items:center!important;gap:10px!important;width:100%!important;min-width:0!important;min-height:58px!important}
+#mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{display:inline-flex!important;grid-column:1!important;grid-row:1!important;width:42px!important;height:42px!important;min-width:42px!important;align-items:center!important;justify-content:center!important;margin:0!important;padding:0!important;font-size:23px!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important;width:54px!important;height:54px!important;flex-basis:54px!important;margin:0!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important;min-width:0!important;align-self:center!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:clamp(18px,2vw,25px)!important;line-height:1.15!important;white-space:nowrap!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy p{font-size:12px!important;line-height:1.3!important;margin:4px 0 0!important}
+#mainApp>header.brand-header>.brand-top-row>.public-header-link{grid-column:4!important;grid-row:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;white-space:nowrap!important}
+#mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{grid-column:5!important;grid-row:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;min-height:40px!important;margin:0!important;padding:8px 11px!important;font-size:12px!important}
+#mainApp>header.brand-header>nav.home-shortcut-row{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:8px!important;width:100%!important;margin:0!important;padding:0!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:8px!important;min-width:0!important;min-height:46px!important;padding:7px 10px!important;border:1px solid #ffffff35!important;border-radius:10px!important;background:#ffffff12!important;color:#fff!important;box-shadow:none!important;cursor:pointer!important;touch-action:manipulation!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button span{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:25px!important;height:25px!important;flex:0 0 25px!important;font-size:21px!important;line-height:1!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:13px!important;line-height:1.2!important;color:inherit!important;white-space:nowrap!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button.active,#mainApp>header.brand-header>nav.home-shortcut-row>button:focus-visible{background:#ffd21c!important;color:#17306e!important;border-color:#ffd21c!important;outline:none!important}
+#mainApp .layout>.app-sidebar{transition:transform .2s ease,width .2s ease!important}
+#mainApp .layout>.app-rightbar{transition:transform .2s ease,opacity .2s ease!important}
+@media(min-width:801px){
+ #mainApp>.layout{grid-template-columns:252px minmax(0,1fr) 286px!important;transition:grid-template-columns .2s ease!important}
+ body.alnum-sidebar-collapsed #mainApp>.layout{grid-template-columns:0 minmax(0,1fr) 286px!important}
+ body.alnum-sidebar-collapsed #mainApp>.layout>.app-sidebar{display:none!important}
+ body.alnum-rightbar-collapsed #mainApp>.layout{grid-template-columns:252px minmax(0,1fr) 0!important}
+ body.alnum-rightbar-collapsed #mainApp>.layout>.app-rightbar{display:none!important}
+ body.alnum-sidebar-collapsed.alnum-rightbar-collapsed #mainApp>.layout{grid-template-columns:0 minmax(0,1fr) 0!important}
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header{position:sticky!important;top:0!important;z-index:2800!important;padding:8px 9px!important;gap:7px!important}
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:36px 44px minmax(0,1fr) auto auto!important;gap:6px!important;min-height:46px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{width:34px!important;height:38px!important;min-width:34px!important;font-size:21px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:42px!important;height:42px!important;flex-basis:42px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:clamp(14px,3.8vw,18px)!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy p{font-size:9px!important}
+ #mainApp>header.brand-header>.brand-top-row>.public-header-link{font-size:10px!important;gap:2px!important}
+ #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{min-height:36px!important;padding:5px 7px!important;font-size:10px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:5px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button{flex-direction:column!important;gap:2px!important;min-height:50px!important;padding:4px 2px!important;border-radius:9px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button span{width:23px!important;height:23px!important;flex-basis:23px!important;font-size:19px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:10px!important;line-height:1.15!important;white-space:normal!important;text-align:center!important}
+ #mainApp .layout>.app-sidebar{position:fixed!important;z-index:3000!important;left:0!important;top:0!important;bottom:0!important;width:min(300px,86vw)!important;max-width:86vw!important;height:100dvh!important;max-height:100dvh!important;transform:translateX(-110%)!important;visibility:hidden!important;display:block!important;overflow-y:auto!important}
+ body.side-menu-open #mainApp .layout>.app-sidebar{transform:translateX(0)!important;visibility:visible!important}
+ #mainApp .side-menu-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:2990!important;background:#0b1830a6!important;opacity:0!important;visibility:hidden!important}
+ body.side-menu-open #mainApp .side-menu-backdrop{opacity:1!important;visibility:visible!important}
+ #mainApp .layout>.app-rightbar{position:fixed!important;z-index:3100!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(340px,88vw)!important;max-width:88vw!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;display:flex!important;flex-direction:column!important;padding:14px!important;margin:0!important;background:#f4f7fc!important;transform:translateX(110%)!important;visibility:hidden!important;opacity:1!important;box-shadow:-10px 0 30px #102a4d35!important;border-radius:16px 0 0 16px!important}
+ body.right-panel-open #mainApp .layout>.app-rightbar{transform:translateX(0)!important;visibility:visible!important}
+ #mainApp .right-panel-backdrop{display:block!important;position:fixed!important;inset:0!important;z-index:3090!important;background:#0b1830a6!important;opacity:0!important;visibility:hidden!important}
+ body.right-panel-open #mainApp .right-panel-backdrop{opacity:1!important;visibility:visible!important}
+ #mainApp .rightbar-mobile-head{display:flex!important;justify-content:flex-end!important}
+}
+@media(max-width:370px){
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:30px 38px minmax(0,1fr) auto auto!important;gap:4px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:36px!important;height:36px!important;flex-basis:36px!important}
+ #mainApp>header.brand-header>.brand-top-row>.public-header-link{font-size:9px!important}
+ #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{font-size:9px!important;padding:4px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:9px!important}
+}
+</style>
+<script id="alnum-header-controls-functional-v2">
+(function(){
+ if(window.__alnumHeaderControlsV2)return;window.__alnumHeaderControlsV2=true;
+ window.toggleSideMenu=function(){
+  var mobile=window.matchMedia&&window.matchMedia('(max-width:800px)').matches;
+  if(mobile){
+   var opened=!document.body.classList.contains('side-menu-open');
+   document.body.classList.toggle('side-menu-open',opened);
+   var button=document.querySelector('#mainApp .side-menu-toggle');
+   if(button)button.setAttribute('aria-expanded',String(opened));
+  }else{
+   document.body.classList.toggle('alnum-sidebar-collapsed');
+  }
+ };
+ window.toggleAlnumRightbar=function(){
+  var mobile=window.matchMedia&&window.matchMedia('(max-width:800px)').matches;
+  if(mobile){
+   var opened=!document.body.classList.contains('right-panel-open');
+   document.body.classList.toggle('right-panel-open',opened);
+   var button=document.querySelector('#mainApp .right-panel-toggle');
+   if(button)button.setAttribute('aria-expanded',String(opened));
+  }else{
+   document.body.classList.toggle('alnum-rightbar-collapsed');
+   var button=document.querySelector('#mainApp .right-panel-toggle');
+   if(button)button.setAttribute('aria-expanded',String(!document.body.classList.contains('alnum-rightbar-collapsed')));
+  }
+ };
+ document.addEventListener('click',function(event){
+  var t=event.target;
+  var left=t&&t.closest?t.closest('#mainApp .side-menu-toggle'):null;
+  if(left){event.preventDefault();event.stopPropagation();window.toggleSideMenu();return;}
+  var panel=t&&t.closest?t.closest('#mainApp .right-panel-toggle'):null;
+  if(panel){event.preventDefault();event.stopPropagation();window.toggleAlnumRightbar();return;}
+  var close=t&&t.closest?t.closest('#mainApp .rightbar-mobile-head button'):null;
+  if(close){event.preventDefault();window.toggleAlnumRightbar();return;}
+ },true);
+})();
+</script>
 
 </body>
 </html>
