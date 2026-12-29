@@ -2071,6 +2071,38 @@ footer{font-size:15px!important;line-height:1.6!important}
 }
 </style>
 
+
+<style id="alnum-mobile-balance-20261229">
+/* Penyempurnaan tablet/HP lebar: tiga langkah lebih lapang, footer lebih teratur. */
+@media (min-width:601px) and (max-width:760px){
+  .steps{
+    grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:12px!important;
+    align-items:stretch!important;
+  }
+  .step{
+    min-width:0!important;
+    padding:18px!important;
+  }
+  .step:last-child{
+    grid-column:1/-1!important;
+    width:calc(50% - 6px)!important;
+    justify-self:center!important;
+  }
+  .step b{font-size:17px!important;line-height:1.4!important}
+  .step p{font-size:16px!important;line-height:1.6!important}
+  .number{font-size:15px!important}
+  footer .foot{
+    display:grid!important;
+    grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)!important;
+    gap:12px 20px!important;
+  }
+  footer .foot>div{min-width:0!important}
+  footer .foot>div:last-child{grid-column:1/-1!important}
+  footer{font-size:15px!important;line-height:1.65!important}
+}
+</style>
+
 </body></html>
 
 <!-- ALNUM BLUE HERO CONTENT EXTRA LARGE v3 -->
