@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="alnum-auth-booting"><head><script id="alnum-activity-early-priority-20261227">
+<html lang="id" class="alnum-auth-booting"><head><style id="alnum-login-critical-blue-v1">html,body{background:#103f7d!important}html.alnum-auth-booting body{background:#103f7d!important}</style><script id="alnum-activity-early-priority-20261227">
 /* Pengendali tunggal prioritas: tombol Aktivitas membuka Galeri Kegiatan. */
 (function(){
  if(window.__alnumActivityEarlyPriority)return;
@@ -17262,6 +17262,78 @@ html body #mainApp main#main section#dashboard.page.active>section.alnum-busines
  #mainApp>header.brand-header>nav.home-shortcut-row>button b{
   font-size:11px!important;line-height:1.2!important;text-align:center!important;
   white-space:normal!important;overflow-wrap:anywhere!important;
+ }
+}
+@media(max-width:360px){
+ #mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:10px!important}
+}
+</style>
+
+
+<style id="alnum-login-solid-blue-v1">
+/* Login: biru memenuhi seluruh layar sejak awal, tanpa bidang putih di belakang kartu. */
+html.alnum-auth-booting,html.alnum-auth-booting body{background:#103f7d!important}
+#loginScreen{
+ background:radial-gradient(circle at 15% 12%,#ffffff18 0 2px,transparent 3px),
+            radial-gradient(circle at 88% 82%,#ffffff12 0 3px,transparent 4px),
+            linear-gradient(135deg,#082b5c 0%,#104783 52%,#1768ad 100%)!important;
+ min-height:100vh!important;min-height:100svh!important;
+ padding:34px 18px!important;
+}
+#loginScreen:before{
+ top:0!important;left:0!important;right:0!important;height:100%!important;
+ border:0!important;border-radius:0!important;
+ background:radial-gradient(ellipse at 50% 0%,#ffffff10,transparent 62%)!important;
+}
+#loginScreen:after{border-color:#ffffff20!important;box-shadow:0 0 0 35px #ffffff08,0 0 0 75px #ffffff05!important}
+@media(max-width:600px){
+ #loginScreen{padding:24px 15px!important}
+ #loginScreen .login-card{max-width:440px!important}
+}
+/* Empat navigasi header: ukuran ikon, jarak, dan bidang tombol konsisten. */
+#mainApp>header.brand-header>nav.home-shortcut-row{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:9px!important;width:100%!important;
+ margin:7px 0 0!important;padding:0!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-direction:row!important;gap:9px!important;min-width:0!important;
+ min-height:48px!important;padding:8px 12px!important;
+ border:1px solid #ffffff30!important;border-radius:12px!important;
+ background:#ffffff12!important;color:#fff!important;box-shadow:none!important;
+ font:inherit!important;white-space:nowrap!important;
+ transition:background .15s ease,border-color .15s ease!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button span{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:26px!important;height:26px!important;flex:0 0 26px!important;
+ font-size:21px!important;line-height:1!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button b{
+ display:block!important;margin:0!important;color:inherit!important;
+ font-size:13px!important;font-weight:700!important;line-height:1.2!important;
+ text-align:center!important;white-space:nowrap!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button:hover,
+#mainApp>header.brand-header>nav.home-shortcut-row>button:focus-visible,
+#mainApp>header.brand-header>nav.home-shortcut-row>button.active{
+ background:#ffd21c!important;color:#17306e!important;border-color:#ffd21c!important;
+ outline:none!important;
+}
+@media(max-width:700px){
+ #mainApp>header.brand-header>nav.home-shortcut-row{gap:6px!important;margin-top:5px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button{
+  flex-direction:column!important;gap:3px!important;min-height:54px!important;
+  padding:5px 2px!important;border-radius:10px!important;white-space:normal!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>button span{
+  width:25px!important;height:25px!important;flex-basis:25px!important;font-size:20px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{
+  font-size:11px!important;line-height:1.2!important;white-space:normal!important;
+  overflow-wrap:anywhere!important;
  }
 }
 @media(max-width:360px){
