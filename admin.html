@@ -17486,8 +17486,6 @@ html.alnum-auth-booting,html.alnum-auth-booting body{background:#103f7d!importan
   var t=event.target;
   var left=t&&t.closest?t.closest('#mainApp .side-menu-toggle'):null;
   if(left){event.preventDefault();event.stopPropagation();if(event.stopImmediatePropagation)event.stopImmediatePropagation();window.toggleSideMenu();return;}
-  var panel=t&&t.closest?t.closest('#mainApp .right-panel-toggle'):null;
-  if(panel){event.preventDefault();event.stopPropagation();window.toggleAlnumRightbar();return;}
   var close=t&&t.closest?t.closest('#mainApp .rightbar-mobile-head button'):null;
   if(close){event.preventDefault();if(typeof window.closeAlnumRightbar==='function')window.closeAlnumRightbar();else document.body.classList.remove('right-panel-open');return;}
  },true);
@@ -17642,6 +17640,159 @@ html.alnum-auth-booting,html.alnum-auth-booting body{background:#103f7d!importan
     justify-content:flex-end!important;
     min-height:42px!important;
   }
+}
+</style>
+
+
+<script id="alnum-header-panel-controls-clean-v1">
+(function(){
+ if(window.__alnumHeaderPanelControlsCleanV1)return;
+ window.__alnumHeaderPanelControlsCleanV1=true;
+ function setLeft(open){
+  var mobile=window.matchMedia('(max-width:800px)').matches;
+  document.body.classList.toggle('side-menu-open',mobile&&open);
+  document.body.classList.toggle('alnum-sidebar-collapsed',!mobile&&open);
+  var b=document.querySelector('#mainApp .side-menu-toggle');
+  if(b)b.setAttribute('aria-expanded',String(open));
+ }
+ document.addEventListener('click',function(e){
+  var t=e.target&&e.target.closest?e.target.closest('#mainApp .side-menu-toggle'):null;
+  if(!t)return;
+  e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
+  var mobile=window.matchMedia('(max-width:800px)').matches;
+  var opened=mobile?document.body.classList.contains('side-menu-open'):document.body.classList.contains('alnum-sidebar-collapsed');
+  setLeft(!opened);
+ },true);
+ document.addEventListener('click',function(e){
+  var item=e.target&&e.target.closest?e.target.closest('#mainApp .app-sidebar nav button[data-page]'):null;
+  if(item&&window.matchMedia('(max-width:800px)').matches){
+   document.body.classList.remove('side-menu-open');
+   var b=document.querySelector('#mainApp .side-menu-toggle');if(b)b.setAttribute('aria-expanded','false');
+  }
+  var back=e.target&&e.target.closest?e.target.closest('.side-menu-backdrop'):null;
+  if(back){document.body.classList.remove('side-menu-open');var b2=document.querySelector('#mainApp .side-menu-toggle');if(b2)b2.setAttribute('aria-expanded','false');}
+ },false);
+})();
+</script>
+
+
+<style id="alnum-final-header-login-footer-v1">
+/* Header Pengelola: identitas di baris pertama, empat navigasi sejajar di baris kedua. */
+#mainApp>header.brand-header{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;flex-wrap:nowrap!important;gap:5px!important;
+ width:100%!important;min-height:0!important;height:auto!important;
+ margin:0!important;padding:9px 14px 7px!important;box-sizing:border-box!important;
+ overflow:visible!important;position:relative!important;top:auto!important;
+ z-index:2800!important;color:#fff!important;
+ background:linear-gradient(112deg,#103b7c 0%,#1760ad 56%,#287ec8 100%)!important;
+ border:0!important;border-bottom:3px solid #f4c542!important;
+ border-radius:0!important;box-shadow:0 4px 14px rgba(12,47,91,.18)!important;
+}
+#mainApp>header.brand-header>.brand-top-row{
+ display:grid!important;grid-template-columns:42px 48px minmax(0,1fr) auto 40px!important;
+ align-items:center!important;gap:9px!important;width:100%!important;min-width:0!important;
+ min-height:48px!important;margin:0!important;padding:0!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{
+ grid-column:1!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:40px!important;height:40px!important;min-width:40px!important;margin:0!important;padding:0!important;
+ border:1px solid rgba(255,255,255,.4)!important;border-radius:10px!important;
+ background:rgba(255,255,255,.14)!important;color:#fff!important;font-size:23px!important;
+ box-shadow:none!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{
+ grid-column:2!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ width:46px!important;height:46px!important;flex:0 0 46px!important;margin:0!important;padding:0!important;
+ border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap>.brand-logo{
+ display:block!important;width:44px!important;height:44px!important;max-width:44px!important;max-height:44px!important;object-fit:contain!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;display:flex!important;flex-direction:column!important;justify-content:center!important;min-width:0!important;margin:0!important;padding:0!important;gap:2px!important;text-align:left!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy h1{margin:0!important;padding:0!important;color:#fff!important;font-size:clamp(16px,2vw,22px)!important;line-height:1.15!important;font-weight:800!important;letter-spacing:.2px!important;white-space:nowrap!important;text-shadow:none!important}
+#mainApp>header.brand-header>.brand-top-row>.brand-copy p{margin:0!important;padding:0!important;color:#e5f1ff!important;font-size:10px!important;line-height:1.2!important;white-space:nowrap!important}
+#mainApp>header.brand-header>.brand-top-row>.public-header-link{
+ grid-column:4!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ gap:4px!important;min-width:62px!important;height:34px!important;margin:0!important;padding:0 9px!important;
+ border:1px solid rgba(255,255,255,.35)!important;border-radius:9px!important;
+ background:rgba(255,255,255,.13)!important;color:#fff!important;font-size:12px!important;text-decoration:none!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.public-header-link b{font-size:11px!important;color:#fff!important}
+#mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{
+ grid-column:5!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:38px!important;min-width:38px!important;height:38px!important;margin:0!important;padding:0!important;
+ border:1px solid rgba(255,255,255,.4)!important;border-radius:10px!important;
+ background:rgba(255,255,255,.14)!important;color:#fff!important;font-size:20px!important;box-shadow:none!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row{
+ position:relative!important;top:auto!important;z-index:1!important;
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:stretch!important;gap:6px!important;width:100%!important;min-height:44px!important;
+ margin:0!important;padding:0!important;background:transparent!important;border:0!important;
+ border-radius:0!important;box-shadow:none!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button{
+ display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;
+ gap:6px!important;width:100%!important;min-width:0!important;height:42px!important;min-height:42px!important;
+ margin:0!important;padding:5px 4px!important;border:1px solid rgba(255,255,255,.22)!important;
+ border-radius:9px!important;background:rgba(255,255,255,.10)!important;color:#fff!important;
+ box-shadow:none!important;text-align:center!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button span{font-size:18px!important;line-height:1!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:11px!important;line-height:1.2!important;font-weight:700!important;color:#fff!important;white-space:nowrap!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button.is-active,
+#mainApp>header.brand-header>nav.home-shortcut-row>button:hover{background:rgba(255,255,255,.23)!important;border-color:rgba(255,255,255,.55)!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item{display:none!important}
+@media(max-width:800px){
+ #mainApp>header.brand-header{padding:7px 8px 6px!important;gap:5px!important}
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:32px 38px minmax(0,1fr) 30px 30px!important;gap:5px!important;min-height:40px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{width:31px!important;height:34px!important;min-width:31px!important;font-size:19px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:36px!important;height:36px!important;flex-basis:36px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap>.brand-logo{width:35px!important;height:35px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:clamp(13px,3.8vw,17px)!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy p{font-size:8px!important;overflow:hidden!important;text-overflow:ellipsis!important}
+ #mainApp>header.brand-header>.brand-top-row>.public-header-link{width:29px!important;min-width:29px!important;height:31px!important;padding:0!important;font-size:15px!important}
+ #mainApp>header.brand-header>.brand-top-row>.public-header-link b{display:none!important}
+ #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{width:29px!important;min-width:29px!important;height:31px!important;font-size:17px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:4px!important;min-height:38px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button{height:37px!important;min-height:37px!important;gap:4px!important;padding:4px 1px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button span{font-size:16px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:9px!important}
+}
+@media(max-width:360px){
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:28px 34px minmax(0,1fr) 26px 26px!important;gap:4px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{width:27px!important;min-width:27px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:32px!important;height:32px!important;flex-basis:32px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap>.brand-logo{width:31px!important;height:31px!important}
+ #mainApp>header.brand-header>.brand-top-row>.public-header-link,#mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{width:25px!important;min-width:25px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:8px!important}
+}
+/* Login: pertahankan kartu login, hilangkan bidang putih di belakangnya. */
+html,body{min-height:100%!important;background:#103f7d!important}
+html.alnum-auth-booting,html.alnum-auth-booting body,
+html.alnum-auth-checking,html.alnum-auth-checking body{background:#103f7d!important}
+#loginScreen{
+ position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100svh!important;
+ min-height:100vh!important;min-height:100svh!important;box-sizing:border-box!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:22px 16px!important;background:#103f7d!important;
+}
+#loginScreen:before,#loginScreen:after{display:none!important;content:none!important}
+#loginScreen .login-card{max-width:460px!important;width:min(460px,100%)!important}
+html.alnum-auth-checking body:before{display:none!important;content:none!important}
+/* Warna dasar halaman dan footer dibuat menyatu, tidak menyisakan bidang putih di bawah. */
+body{background:#edf3fb!important;color:#1b2b45}
+#mainApp{min-height:100vh!important;min-height:100svh!important;background:#edf3fb!important}
+#mainApp>.alnum-global-footer{
+ display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;justify-content:center!important;
+ align-items:center!important;gap:8px 22px!important;width:100%!important;box-sizing:border-box!important;
+ margin:0!important;padding:17px 14px!important;
+ background:linear-gradient(105deg,#103b7c 0%,#1760ad 58%,#287ec8 100%)!important;color:#fff!important;
+}
+#mainApp>.alnum-global-footer b,#mainApp>.alnum-global-footer span,#mainApp>.alnum-global-footer div,#mainApp>.alnum-global-footer small{color:#fff!important}
+@media(max-width:700px){
+ #mainApp>.alnum-global-footer{flex-direction:column!important;gap:5px!important;padding:14px 10px!important}
 }
 </style>
 
