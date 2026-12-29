@@ -4505,3 +4505,27 @@ html body nav .navlinks .unit-nav {text-decoration:none!important}
   html body nav .install-app-btn {margin-left:auto!important}
 }
 </style>
+
+
+<style id="alnum-language-switch-clarity-20261229">
+/* Pilihan bahasa dibuat terbaca sebagai dua tombol terpisah, bukan tulisan IDEN. */
+html body nav .lang{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:7px!important;padding:4px!important;border-radius:999px!important;
+ background:#edf3fb!important;white-space:nowrap!important
+}
+html body nav .lang button{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ min-width:42px!important;min-height:34px!important;padding:8px 11px!important;
+ border:1px solid #d7e2f1!important;border-radius:999px!important;
+ font-size:12px!important;font-weight:850!important;letter-spacing:.03em!important;
+ line-height:1!important;background:#fff!important;color:#38506f!important
+}
+html body nav .lang button.active{
+ background:#092d63!important;color:#fff!important;border-color:#092d63!important
+}
+@media(max-width:600px){
+ html body nav .lang{gap:8px!important;padding:4px!important}
+ html body nav .lang button{min-width:44px!important;min-height:36px!important;font-size:12px!important}
+}
+</style>
