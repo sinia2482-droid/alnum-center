@@ -487,39 +487,73 @@ body:not(.en) [data-en]{display:none!important}
  .unit p,.unit a{font-size:11px}
 }
 
-/* SKALA BACA HP: mendekati ukuran teks percakapan, tetap proporsional di laptop */
-@media(max-width:600px){
+/* SKALA BACA MENYELURUH: nyaman seperti percakapan, responsif untuk HP dan laptop */
+body{font-size:16px;line-height:1.65}
+p{line-height:1.7}
+button,.btn,a{ -webkit-tap-highlight-color:transparent}
+@media(min-width:601px){
  body{font-size:16px}
- nav .brand-copy strong{font-size:23px}
- nav .brand-copy small{font-size:13px}
- nav .brand-copy .brand-reach{font-size:11px}
- .hero .eyebrow{font-size:12px;line-height:1.55}
- .hero h1{font-size:clamp(34px,9vw,40px);line-height:1.12}
- .hero p,.hero p[lang="en"]{font-size:16px;line-height:1.7}
- .hero-actions .btn{font-size:14px;line-height:1.4}
- .trust{font-size:13px;line-height:1.55}
- .section-kicker{font-size:11px;letter-spacing:.14em}
- .heading h2{font-size:28px;line-height:1.2}
- .heading p{font-size:16px;line-height:1.7}
- .unit h3{font-size:16px;line-height:1.3}
- .unit p{font-size:14px;line-height:1.65}
- .unit a{font-size:14px;line-height:1.5}
- .step b{font-size:17px;line-height:1.4}
- .step p{font-size:15px;line-height:1.7}
- .number{font-size:13px}
- .partner h2{font-size:25px;line-height:1.25}
- .partner p{font-size:16px;line-height:1.7}
- .partner .btn{font-size:14px}
+ .hero p,.heading p,.unit p,.step p,.partner p{font-size:16px;line-height:1.75}
+ .unit h3,.step b{font-size:18px}
  footer{font-size:14px;line-height:1.75}
+}
+@media(max-width:600px){
+ body{font-size:16px;line-height:1.65}
+ .top{font-size:13px;line-height:1.5}
+ nav{gap:12px 9px;padding:14px 14px}
+ nav .brand{gap:11px}
+ nav .brand img{width:60px;height:60px;flex-basis:60px}
+ nav .brand-copy{gap:4px}
+ nav .brand-copy strong{font-size:23px;line-height:1.2}
+ nav .brand-copy small{font-size:14px;line-height:1.4}
+ nav .brand-copy .brand-reach{font-size:12px;line-height:1.45}
+ nav .navlinks{gap:6px;padding-top:10px}
+ nav .navlinks .unit-nav{min-height:66px;padding:8px 3px}
+ nav .navlinks .unit-nav .nav-icon{width:25px;height:25px;flex-basis:25px}
+ nav .navlinks .unit-nav b{font-size:12px;line-height:1.2}
+ nav .install-app-btn{min-height:44px;font-size:14px}
+ nav .lang button{min-width:38px;min-height:36px;font-size:13px}
+ .hero{padding:42px 19px 46px}
+ .hero .eyebrow{font-size:13px;line-height:1.55}
+ .hero h1{font-size:clamp(34px,9vw,40px);line-height:1.15}
+ .hero p,.hero p[lang="en"]{font-size:16px;line-height:1.75}
+ .hero-actions{gap:10px;margin-top:21px}
+ .hero-actions .btn{min-height:48px;padding:12px 14px;font-size:15px;line-height:1.4}
+ .trust{gap:7px 13px;margin-top:19px;font-size:14px;line-height:1.55}
+ .wrap{padding:40px 16px}
+ .heading{margin-bottom:21px}
+ .heading h2{font-size:28px;line-height:1.22}
+ .heading p{margin-top:11px;font-size:16px;line-height:1.75}
+ .section-kicker{font-size:12px;line-height:1.5}
+ .units{gap:11px}
+ .unit{padding:15px 12px;border-radius:15px}
+ .unit-icon{width:45px;height:45px;font-size:24px}
+ .unit h3{margin:12px 0 8px;font-size:17px;line-height:1.3}
+ .unit p{margin-bottom:13px;font-size:14px;line-height:1.65}
+ .unit a{font-size:14px;line-height:1.5}
+ .steps{gap:12px}
+ .step{padding:18px}
+ .step b{font-size:18px;line-height:1.4}
+ .step p{font-size:15px;line-height:1.7}
+ .number{font-size:14px}
+ .partner{gap:18px;padding:23px}
+ .partner h2{font-size:26px;line-height:1.25}
+ .partner p{font-size:16px;line-height:1.75}
+ .partner .btn{min-height:48px;font-size:15px}
+ footer{padding:27px 17px 78px;font-size:14px;line-height:1.75}
+ footer .foot{gap:16px}
  footer .foot strong{font-size:18px}
- #alnum-public-whatsapp-cta{font-size:14px}
+ #alnum-public-whatsapp-cta{right:13px;bottom:13px;padding:12px 15px;font-size:14px}
 }
 @media(max-width:380px){
+ nav .brand img{width:54px;height:54px;flex-basis:54px}
  nav .brand-copy strong{font-size:21px}
- nav .brand-copy small{font-size:12px}
- nav .brand-copy .brand-reach{font-size:10px}
+ nav .brand-copy small{font-size:13px}
+ nav .brand-copy .brand-reach{font-size:11px}
+ nav .navlinks .unit-nav b{font-size:11px}
+ .units{gap:9px}
  .unit{padding:14px 10px}
- .unit h3{font-size:15px}
+ .unit h3{font-size:16px}
  .unit p,.unit a{font-size:13px}
  .heading h2{font-size:26px}
 }
