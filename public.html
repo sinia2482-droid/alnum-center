@@ -2270,6 +2270,19 @@ nav .install-app-btn{flex:none}
   #units .unit{padding:12px;min-height:218px}
 }
 </style>
+
+<style id="alnum-final-language-and-balance-20261229">
+/* Pastikan label bilingual mengikuti pilihan bahasa dan hero tetap ringkas. */
+body.en [data-id]{display:none!important}
+body:not(.en) [data-en]{display:none!important}
+.hero .eyebrow [data-id],.hero .eyebrow [data-en]{display:inline}
+.hero .eyebrow{line-height:1.4}
+@media(max-width:560px){
+  .hero .eyebrow{font-size:9px;letter-spacing:.12em;padding:7px 10px}
+  .hero .hero-actions{gap:8px}
+  .hero .btn{padding:12px 14px;font-size:12px}
+}
+</style>
 </head>
 <body>
 
@@ -2280,7 +2293,7 @@ nav .install-app-btn{flex:none}
 <div class="lang" aria-label="Language"><button id="idBtn" class="active" type="button">ID</button><button id="enBtn" type="button">EN</button></div>
 </nav>
 <header class="hero"><div class="hero-inner">
-<div class="eyebrow">One connected platform · Four business units</div>
+<div class="eyebrow"><span data-id>Satu ekosistem terhubung · Empat unit usaha</span><span data-en>One connected platform · Four business units</span></div>
 <h1 data-id>Satu platform.<br>Empat peluang untuk berkembang.</h1><h1 data-en>One platform.<br>Four ways to grow.</h1>
 <p data-id>Temukan layanan belajar, belanja produk mitra, kebutuhan digital, dan produk nutrisi dalam satu ekosistem ALNUM CENTER. Dibangun untuk menghubungkan pelanggan, pelaku usaha, tutor, dan mitra.</p>
 <p data-en>Discover learning, partner stores, digital services and nutrition products in one connected ALNUM CENTER ecosystem. Built to bring customers, entrepreneurs, tutors and partners together.</p>
