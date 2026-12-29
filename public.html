@@ -2203,11 +2203,19 @@ nav .navlinks .unit-nav .nav-icon svg{
 </style>
 
 <style id="alnum-nav-icon-optical-size-20261229">
-/* Samakan ukuran visual tiga lambang dengan lambang NUTRISI sebagai acuan. */
-nav .navlinks .unit-nav.kids .nav-icon svg{transform:scale(1.10)!important;transform-origin:center}
-nav .navlinks .unit-nav.shop .nav-icon svg{transform:scale(1.16)!important;transform-origin:center}
-nav .navlinks .unit-nav.digital .nav-icon svg{transform:scale(1.10)!important;transform-origin:center}
-nav .navlinks .unit-nav.nutrition .nav-icon svg{transform:scale(1)!important;transform-origin:center}
+/* Samakan bidang visual ikon berdasarkan ukuran gambar, bukan hanya kotak SVG. */
+nav .navlinks .unit-nav .nav-icon{
+  width:24px!important;height:24px!important;flex:0 0 24px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+}
+nav .navlinks .unit-nav .nav-icon svg{
+  width:24px!important;height:24px!important;max-width:24px!important;max-height:24px!important;
+  transform-origin:center!important;overflow:visible!important;
+}
+nav .navlinks .unit-nav.kids .nav-icon svg{transform:scale(1,1.32)!important}
+nav .navlinks .unit-nav.shop .nav-icon svg{transform:scale(1.24,1.10)!important}
+nav .navlinks .unit-nav.digital .nav-icon svg{transform:scale(1,1.16)!important}
+nav .navlinks .unit-nav.nutrition .nav-icon svg{transform:scale(1.24,1.16)!important}
 </style>
 
 <style id="alnum-public-polish-20261229">
