@@ -4475,3 +4475,33 @@ html body header.hero .hero-inner .trust span[data-id]{
   html body #units .units {grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 </style>
+
+
+<style id="alnum-header-nav-final-polish-20261229">
+/* Header akhir: identitas, empat unit, tombol pasang, dan pilihan bahasa punya ruang masing-masing. */
+html body nav .brand {flex:0 1 330px!important;min-width:0!important;align-items:center!important}
+html body nav .brand-copy {min-width:0!important}
+html body nav .brand-copy strong {display:block!important}
+html body nav .lang {display:flex!important;align-items:center!important;gap:4px!important;flex:0 0 auto!important;white-space:nowrap!important}
+html body nav .lang button {min-width:38px!important;text-align:center!important;line-height:1.2!important}
+html body nav .install-app-btn {flex:0 0 auto!important}
+html body nav .navlinks .unit-nav {text-decoration:none!important}
+@media (max-width:600px) {
+  html body nav {display:flex!important;align-items:center!important;justify-content:space-between!important;column-gap:8px!important;row-gap:11px!important}
+  html body nav .brand {flex:1 1 100%!important;width:100%!important}
+  html body nav .brand img {object-fit:contain!important}
+  html body nav .brand-copy strong {font-size:24px!important;line-height:1.2!important}
+  html body nav .brand-copy small {font-size:15px!important;line-height:1.35!important}
+  html body nav .brand-copy .brand-reach {font-size:12px!important;line-height:1.4!important}
+  html body nav .install-app-btn {order:2!important;flex:1 1 auto!important;min-width:0!important;min-height:44px!important;font-size:13px!important}
+  html body nav .lang {order:2!important;margin-left:auto!important;padding:3px!important;gap:3px!important}
+  html body nav .lang button {min-width:40px!important;padding:9px 10px!important;font-size:12px!important}
+  html body nav .navlinks {order:3!important;flex:1 1 100%!important;width:100%!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:7px!important}
+  html body nav .navlinks .unit-nav {min-width:0!important;min-height:68px!important;display:flex!important;align-items:center!important;justify-content:center!important;flex-direction:column!important}
+  html body nav .navlinks .unit-nav b {font-size:12px!important;white-space:nowrap!important}
+}
+@media (min-width:601px) and (max-width:900px) {
+  html body nav .brand {flex:1 1 100%!important}
+  html body nav .install-app-btn {margin-left:auto!important}
+}
+</style>
