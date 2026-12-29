@@ -2138,12 +2138,35 @@ nav .install-app-btn{margin-left:auto}
 }
 </style>
 
+
+<style id="alnum-navigation-icon-uniform-20261229">
+/* Ikon navigasi empat unit memakai gambar vektor dengan ukuran dan ketebalan seragam. */
+nav .navlinks .unit-nav{gap:8px!important}
+nav .navlinks .unit-nav .nav-icon{
+  width:28px!important;height:28px!important;min-width:28px!important;
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  flex:0 0 28px!important;font-size:initial!important;line-height:1!important;
+}
+nav .navlinks .unit-nav .nav-icon svg{
+  display:block!important;width:23px!important;height:23px!important;
+  fill:none!important;stroke:currentColor!important;stroke-width:1.8!important;
+  stroke-linecap:round!important;stroke-linejoin:round!important;
+}
+@media(max-width:560px){
+  nav .navlinks .unit-nav{gap:4px!important}
+  nav .navlinks .unit-nav .nav-icon{
+    width:29px!important;height:29px!important;min-width:29px!important;flex-basis:29px!important;
+  }
+  nav .navlinks .unit-nav .nav-icon svg{width:24px!important;height:24px!important}
+}
+</style>
+
 </head>
 <body>
 
 <nav>
 <a class="brand" href="./" aria-label="ALNUM CENTER Beranda"><img src="./icon.svg?v=220" alt="Logo resmi ALNUM CENTER"><span class="brand-copy"><strong>ALNUM CENTER</strong><small>Belajar • Berkembang • Bersama</small><small class="brand-reach" data-id>Terbuka untuk pelanggan dan mitra di Indonesia maupun mancanegara</small><small class="brand-reach" data-en>Open to customers and partners in Indonesia and around the world</small></span></a>
-<div class="navlinks" aria-label="Navigasi empat unit ALNUM"><a class="unit-nav kids" href="./kids-online.html"><span>🎓</span><b>KIDS</b></a><a class="unit-nav shop" href="./shop.html"><span>🛍️</span><b>SHOP</b></a><a class="unit-nav digital" href="./digital.html"><span>💻</span><b>DIGITAL</b></a><a class="unit-nav nutrition" href="./nutrition.html"><span>🌿</span><b><span data-id>NUTRISI</span><span data-en>NUTRITION</span></b></a></div>
+<div class="navlinks" aria-label="Navigasi empat unit ALNUM"><a class="unit-nav kids" href="./kids-online.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m2 9 10-5 10 5-10 5L2 9Z"/><path d="M6 11v5c3.5 3 8.5 3 12 0v-5M22 9v6"/></svg></span><b>KIDS</b></a><a class="unit-nav shop" href="./shop.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 8h14l1 13H4L5 8Z"/><path d="M9 9V6a3 3 0 0 1 6 0v3"/></svg></span><b>SHOP</b></a><a class="unit-nav digital" href="./digital.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M2 21h20"/></svg></span><b>DIGITAL</b></a><a class="unit-nav nutrition" href="./nutrition.html"><span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M20 4c-8 0-14 3-14 10a6 6 0 0 0 6 6c7 0 8-8 8-16Z"/><path d="M4 21c3-6 7-9 12-12"/></svg></span><b><span data-id>NUTRISI</span><span data-en>NUTRITION</span></b></a></div>
 <button class="install-app-btn" id="alnumInstallBtn" type="button">＋ Pasang Aplikasi</button>
 <div class="lang" aria-label="Language"><button id="idBtn" class="active" type="button">ID</button><button id="enBtn" type="button">EN</button></div>
 </nav>
