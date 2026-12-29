@@ -1768,6 +1768,70 @@ footer .foot>*{min-width:0}
 }
 </style>
 
+
+<style id="alnum-mobile-balanced-layout-20261229">
+/* Penyeimbangan akhir khusus layar HP; desktop dan isi/fungsi tidak diubah. */
+@media (max-width:600px){
+  nav{
+    display:grid;
+    grid-template-columns:minmax(0,1fr) auto auto;
+    align-items:center;
+    gap:9px 8px;
+    padding:10px 12px;
+  }
+  .brand{grid-column:1;grid-row:1;min-width:0;gap:9px}
+  .brand img{width:52px;height:52px}
+  .brand-copy{min-width:0;gap:3px}
+  .brand-copy strong{font-size:16px;line-height:1.15}
+  .brand-copy small{font-size:10px;line-height:1.25}
+  .brand-copy .brand-reach{font-size:9px;line-height:1.25;max-width:175px}
+  .install-app-btn{grid-column:2;grid-row:1;padding:10px 9px;font-size:10px;min-height:40px}
+  .lang{grid-column:3;grid-row:1;align-self:center}
+  .lang button{font-size:10px;padding:8px 9px}
+  .navlinks{
+    grid-column:1 / -1;grid-row:2;
+    display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    width:100%;gap:6px;padding-top:8px;
+    border-top:1px solid var(--line);
+  }
+  .navlinks .unit-nav{
+    min-width:0;min-height:46px;padding:5px 2px;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;border-radius:10px;font-size:9px;line-height:1.1;
+  }
+  .navlinks .unit-nav span{font-size:16px;line-height:1}
+  .navlinks .unit-nav b{font-size:9px;white-space:nowrap;overflow-wrap:normal}
+  .hero{padding:38px 18px 44px}
+  .hero-inner{width:100%;max-width:none}
+  .hero .eyebrow{
+    max-width:100%;font-size:10px;line-height:1.4;
+    letter-spacing:.10em;padding:7px 10px;
+  }
+  .hero h1{
+    max-width:100%;font-size:clamp(34px,8.7vw,40px);
+    line-height:1.08;letter-spacing:-.04em;margin:17px 0 14px;
+  }
+  .hero p{max-width:100%;font-size:15.5px;line-height:1.58}
+  .hero p[lang="en"]{font-size:14px;line-height:1.55;margin-top:13px}
+  .hero .hero-actions{margin-top:20px;gap:9px}
+  .hero .hero-actions .btn{min-height:48px;padding:12px 13px;font-size:13px}
+  .trust{gap:8px;margin-top:21px}
+  .trust span{font-size:10px;padding:8px 9px}
+}
+@media (max-width:380px){
+  nav{grid-template-columns:minmax(0,1fr) auto auto;padding-left:9px;padding-right:9px;gap:8px 6px}
+  .brand img{width:48px;height:48px}
+  .brand-copy strong{font-size:15px}
+  .brand-copy .brand-reach{font-size:8.5px;max-width:150px}
+  .install-app-btn{font-size:9px;padding:9px 7px}
+  .lang button{font-size:9px;padding:7px 8px}
+  .navlinks{gap:4px}
+  .navlinks .unit-nav{min-height:44px}
+  .hero{padding:34px 16px 40px}
+  .hero h1{font-size:34px}
+  .hero p{font-size:15px}
+}
+</style>
 </head>
 <body>
 
