@@ -1832,6 +1832,50 @@ footer .foot>*{min-width:0}
   .hero p{font-size:15px}
 }
 </style>
+
+<!-- ALNUM MOBILE/TABLET BALANCE v4 20261229 -->
+<style id="alnum-mobile-tablet-balance-v4">
+/* Menyeimbangkan area 601–760px yang tampak terlalu rapat pada layar HP lebar. */
+@media (min-width:601px) and (max-width:760px){
+  .wrap{padding:38px 22px!important}
+  #units .heading{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:end!important;gap:18px!important;margin-bottom:20px!important}
+  #units .heading h2{font-size:clamp(25px,3.5vw,30px)!important;line-height:1.22!important}
+  #units .heading p{font-size:15px!important;line-height:1.55!important}
+  #units .units{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:14px!important}
+  #units .unit{min-height:220px!important;padding:20px 17px!important;border-radius:16px!important}
+  #units .unit-icon{width:54px!important;height:54px!important;flex-basis:54px!important;font-size:30px!important}
+  #units .unit h3{font-size:19px!important;line-height:1.3!important;margin:12px 0 7px!important}
+  #units .unit p{font-size:15px!important;line-height:1.55!important}
+  #units .unit a{font-size:15px!important;line-height:1.4!important;min-height:36px!important}
+  #how .heading{display:grid!important;grid-template-columns:1fr 1fr!important;align-items:end!important;gap:18px!important}
+  #how .heading h2{font-size:clamp(25px,3.5vw,30px)!important;line-height:1.22!important}
+  #how .heading p{font-size:15px!important;line-height:1.55!important}
+  #how .steps{grid-template-columns:1fr!important;gap:11px!important}
+  #how .step{padding:17px 19px!important;border-radius:15px!important}
+  #how .step .number{font-size:12px!important;padding:7px 10px!important}
+  #how .step b{font-size:16px!important;line-height:1.35!important}
+  #how .step p{font-size:14px!important;line-height:1.55!important}
+  .partner{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:15px!important;padding:24px!important;border-radius:18px!important}
+  .partner h2{font-size:27px!important;line-height:1.22!important}
+  .partner p{font-size:16px!important;line-height:1.6!important}
+  .partner .btn{width:100%!important;min-height:48px!important;font-size:15px!important}
+  footer{padding:24px 22px!important}
+  footer .foot{gap:14px 22px!important}
+}
+@media (max-width:600px){
+  #units .unit{min-height:215px!important}
+  #units .unit-icon{width:52px!important;height:52px!important;flex-basis:52px!important;font-size:29px!important}
+  #units .unit h3{font-size:17px!important}
+  #units .unit p,#units .unit a{font-size:13px!important;line-height:1.5!important}
+  #how .steps{grid-template-columns:1fr!important}
+  #how .step{padding:17px 16px!important}
+  #how .step b{font-size:16px!important}
+  #how .step p{font-size:14px!important}
+  .partner{display:flex!important;flex-direction:column!important;align-items:stretch!important}
+  .partner .btn{width:100%!important}
+}
+</style>
+
 </head>
 <body>
 
