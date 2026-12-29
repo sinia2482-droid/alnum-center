@@ -4529,3 +4529,63 @@ html body nav .lang button.active{
  html body nav .lang button{min-width:44px!important;min-height:36px!important;font-size:12px!important}
 }
 </style>
+
+
+<style id="alnum-unit-icons-above-logo-20261229">
+/* Empat pintu unit ditempatkan di baris paling atas, identitas logo tepat di bawahnya. */
+html body nav{
+ display:flex!important;
+ flex-wrap:wrap!important;
+ align-items:center!important;
+ justify-content:center!important;
+}
+html body nav .navlinks{
+ order:0!important;
+ flex:1 1 100%!important;
+ width:100%!important;
+ display:flex!important;
+ align-items:center!important;
+ justify-content:center!important;
+ margin:0 auto 10px!important;
+ padding:0 0 10px!important;
+ border:0!important;
+ border-bottom:1px solid #e4ebf4!important;
+}
+html body nav .brand{
+ order:1!important;
+ flex:1 1 100%!important;
+ width:100%!important;
+ justify-content:center!important;
+ text-align:left!important;
+}
+html body nav .install-app-btn,
+html body nav .lang{
+ order:2!important;
+}
+@media(max-width:600px){
+ html body nav{row-gap:8px!important}
+ html body nav .navlinks{
+  order:0!important;
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:6px!important;
+  margin:0 auto 5px!important;
+  padding:0 0 9px!important;
+ }
+ html body nav .navlinks .unit-nav{
+  min-width:0!important;
+  min-height:60px!important;
+  flex-direction:column!important;
+  justify-content:center!important;
+  gap:4px!important;
+ }
+ html body nav .brand{
+  order:1!important;
+  justify-content:flex-start!important;
+  width:100%!important;
+ }
+ html body nav .brand img{flex:0 0 auto!important}
+ html body nav .install-app-btn,
+ html body nav .lang{order:2!important}
+}
+</style>
