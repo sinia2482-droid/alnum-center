@@ -5337,14 +5337,31 @@ function alnumHomeReceivedAmount(table,row){
  if(table==='digitalPartnerTransactions')return String(x.status||'').trim().toLowerCase()==='berhasil'?Math.max(0,Number(x.alnumCommission)||0):0;
  return Math.max(0,Number(x.amount)||0);
 }
+function alnumHomeUnitRows(unit){
+ const keys={shop:['shopOrders','shopWhatsAppOrders'],digital:['serviceOrders','serviceWhatsAppOrders','digitalPartnerTransactions'],nutrition:['nutritionOrders','nutritionWhatsAppOrders']}[unit]||[];
+ const result=[],seen=new Set();
+ keys.forEach(key=>(Array.isArray(DB[key])?DB[key]:[]).forEach(row=>{
+  if(!row||typeof row!=='object')return;
+  const id=row.id||row.orderId||row.order_id||row.transactionId||row.transaction_id||row.messageId||row.message_id||row.waMessageId;
+  const signature=id?'id:'+String(id):'row:'+[
+   row.date||row.tanggal||row.createdAt||row.created_at||row.orderDate||'',
+   row.customer||row.customerName||row.nama||row.phone||row.whatsapp||'',
+   row.productName||row.serviceName||row.product||row.item||'',
+   row.total??row.amount??row.paidAmount??''
+  ].map(v=>String(v).trim().toLowerCase()).join('|');
+  if(seen.has(signature))return;
+  seen.add(signature);result.push(row);
+ }));
+ return result;
+}
 function alnumHomeIncomeTotals(){
  const rows=k=>Array.isArray(DB[k])?DB[k]:[];
  const sum=(arr,table)=>arr.reduce((n,x)=>n+alnumHomeReceivedAmount(table,x),0);
  return {
   kids:sum(rows('payments'),'payments'),
-  shop:sum(rows('shopOrders'),'shopOrders'),
-  digital:sum(rows('serviceOrders'),'serviceOrders')+sum(rows('digitalPartnerTransactions'),'digitalPartnerTransactions'),
-  nutrition:sum(rows('nutritionOrders'),'nutritionOrders'),
+  shop:sum(alnumHomeUnitRows('shop'),'shopOrders'),
+  digital:sum(alnumHomeUnitRows('digital').filter(x=>!(x.status&&String(x.status).toLowerCase()==='berhasil'&&x.alnumCommission!==undefined&&x.paidAmount===undefined&&x.amount===undefined)),'serviceOrders')+sum(alnumHomeUnitRows('digital').filter(x=>x.alnumCommission!==undefined),'digitalPartnerTransactions'),
+  nutrition:sum(alnumHomeUnitRows('nutrition'),'nutritionOrders'),
   expense:rows('expenses').reduce((n,x)=>n+Math.max(0,Number(x&&x.amount)||0),0)
  };
 }
@@ -5459,7 +5476,7 @@ function renderHomeOverview(counts){
    try{if(!Array.isArray(DB.students)||!DB.students.length){const recovered=typeof mergeStudentSources==='function'?mergeStudentSources():[];if(recovered.length)DB.students=recovered;else{for(const key of ['alnum_students','acS','students','alnum_kids_students']){const raw=localStorage.getItem(key);if(raw===null)continue;const value=JSON.parse(raw);if(Array.isArray(value)&&value.length){DB.students=value;break;}}}}}catch(recoveryError){console.warn('Pemulihan data siswa Beranda tertunda:',recoveryError);}
   const activity=document.getElementById('homeActivities'), notices=document.getElementById('homeNotifications'), date=document.getElementById('homeDate'), now=new Date();
   const dateText=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline){const dayEl=dateInline.querySelector('.home-date-day'),dateTextEl=dateInline.querySelector('.home-date-text');if(dayEl)dayEl.textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',timeZone:'Asia/Makassar'}).format(now);if(dateTextEl)dateTextEl.textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);}
-  const students=Array.isArray(DB.students)?DB.students:[], payments=Array.isArray(DB.payments)?DB.payments:[], shopOrders=Array.isArray(DB.shopOrders)?DB.shopOrders:[], serviceOrders=Array.isArray(DB.serviceOrders)?DB.serviceOrders:[], nutritionOrders=Array.isArray(DB.nutritionOrders)?DB.nutritionOrders:[];
+  const students=Array.isArray(DB.students)?DB.students:[], payments=Array.isArray(DB.payments)?DB.payments:[], shopOrders=alnumHomeUnitRows('shop'), serviceOrders=alnumHomeUnitRows('digital'), nutritionOrders=alnumHomeUnitRows('nutrition');
   const studentCount=students.length, total=Object.values(counts||{}).reduce((a,n)=>a+(Number(n)||0),0);
   /* Perbarui empat angka jumlah lebih dahulu; jangan biarkan hitung pemasukan,
      grafik, siklus, atau kurikulum menahan angka pokok pada nilai awal nol. */
@@ -5531,10 +5548,11 @@ function renderAlnumTrendChart(){
   m[target]+=alnumHomeReceivedAmount(table,x);
  });};
  add(DB.payments,'kids','payments');
- add(DB.shopOrders,'shop','shopOrders');
- add(DB.serviceOrders,'digital','serviceOrders');
- add(DB.digitalPartnerTransactions,'digital','digitalPartnerTransactions');
- add(DB.nutritionOrders,'nutrition','nutritionOrders');
+ add(alnumHomeUnitRows('shop'),'shop','shopOrders');
+ const digitalRows=alnumHomeUnitRows('digital');
+ add(digitalRows.filter(x=>!(x.alnumCommission!==undefined)),'digital','serviceOrders');
+ add(digitalRows.filter(x=>x.alnumCommission!==undefined),'digital','digitalPartnerTransactions');
+ add(alnumHomeUnitRows('nutrition'),'nutrition','nutritionOrders');
  add(DB.expenses,'expense','expenses');
  const units=[{key:'kids',label:'ALNUM Kids',color:'#659bd0'},{key:'digital',label:'ALNUM Digital',color:'#70b58e'},{key:'shop',label:'ALNUM Shop',color:'#d9ad62'},{key:'nutrition',label:'ALNUM Nutrition',color:'#9b88c8'}];
   const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#d28b7a'}];
@@ -5598,9 +5616,9 @@ function renderAlnumExtraCharts(){
   for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short'}).format(d)});}
   const dateOf=x=>{const raw=x&&(x.joinDate||x.registrationDate||x.registeredAt||x.enrollmentDate||x.registration_date||x.tanggalPendaftaran||x.tanggal_daftar||x.createdAt||x.created_at||x.startDate||x.date||x.tanggal||x.orderDate||x.transactionDate||x.tanggalMasuk);if(!raw)return '';if(typeof raw==='string'&&/^\d{2}\/\d{2}\/\d{4}$/.test(raw)){const p=raw.split('/');return p[2]+'-'+p[1].padStart(2,'0');}const d=new Date(raw);return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');};
   const rows=[
-   {name:'2. ALNUM SHOP · pesanan',color:'#f59e0b',data:safeRows(DB.shopOrders)},
-   {name:'3. ALNUM DIGITAL · transaksi',color:'#0ea5e9',data:safeRows(DB.digitalPartnerTransactions).length?safeRows(DB.digitalPartnerTransactions):safeRows(DB.serviceOrders)},
-   {name:'4. ALNUM NUTRITION · pesanan',color:'#22c55e',data:safeRows(DB.nutritionOrders)}
+   {name:'2. ALNUM SHOP · pesanan',color:'#f59e0b',data:alnumHomeUnitRows('shop')},
+   {name:'3. ALNUM DIGITAL · transaksi',color:'#0ea5e9',data:alnumHomeUnitRows('digital')},
+   {name:'4. ALNUM NUTRITION · pesanan',color:'#22c55e',data:alnumHomeUnitRows('nutrition')}
   ];
   const values=rows.map(unit=>({...unit,counts:months.map(m=>unit.data.filter(x=>dateOf(x)===m.key).length)}));
   const max=Math.max(1,...values.flatMap(v=>v.counts));
@@ -5627,7 +5645,7 @@ function renderAlnumExtraCharts(){
  }else{
   mix.innerHTML='<p class="alnum-chart-empty">Belum ada pemasukan tercatat untuk ditampilkan.</p>';
  }
- const all=[...safeRows(DB.shopOrders),...safeRows(DB.serviceOrders),...safeRows(DB.nutritionOrders)];
+ const all=[...alnumHomeUnitRows('shop'),...alnumHomeUnitRows('digital'),...alnumHomeUnitRows('nutrition')];
  const labels=['Pesanan Baru','Menunggu Konfirmasi','Diproses','Siap Diambil','Menunggu Pembayaran','Selesai'];
  const normalized=x=>String(x&&x.status||'').trim().toLowerCase();
  const statusGroup={'Pesanan Baru':['pesanan baru','baru'],'Menunggu Konfirmasi':['menunggu konfirmasi'],'Diproses':['diproses','sedang diproses'],'Siap Diambil':['siap diambil'],'Menunggu Pembayaran':['menunggu pembayaran'],'Selesai':['selesai']};
