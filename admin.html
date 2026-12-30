@@ -3916,6 +3916,31 @@ html,body{background:#0b3670!important}
    <button type="button" class="btn side-menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
    <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER" width="54" height="54" loading="eager" decoding="async"></div>
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang, Bersama</p></div>
+  <aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi">
+<div class="rightbar-mobile-head"><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
+<section class="right-card right-card-schedule" aria-label="Jadwal kelas ALNUM KIDS"><h3>🗓️ Jadwal Kelas ALNUM KIDS</h3><p class="right-lead"><b>Sabtu dan Minggu</b> · Jadwal belajar</p><div class="right-schedule"><span>08.00–10.00</span><b>ALNUM KIDS SMART · Pra-TK</b></div><div class="right-schedule"><span>10.00–12.00</span><b>ALNUM KIDS CERIA · TK<br>CALISTUNG · TK/SD</b></div><div class="right-schedule"><span>12.00–14.00</span><b>MATH · SD–SMA<br>ENGLISH · SD–SMA</b></div></section>
+<section class="right-card right-card-programs" aria-label="Program kelas ALNUM KIDS"><h3>🎓 Program Kelas ALNUM KIDS</h3><p class="right-lead">Lima program sesuai jenjang pendidikan.</p><div class="right-action"><span>🧸 PRA-TK</span><b>SMART · Pengenalan huruf, angka, warna, dan kesiapan belajar.</b></div><div class="right-action"><span>🎨 TK</span><b>CERIA · Belajar sambil bermain, kreativitas, dan kemampuan dasar.</b></div><div class="right-action"><span>✏️ TK/SD</span><b>CALISTUNG · Membaca, menulis, dan berhitung.</b></div><div class="right-action"><span>➗ SD–SMA</span><b>MATH · Pembelajaran matematika sesuai tingkat sekolah.</b></div><div class="right-action"><span>🌐 SD–SMA</span><b>ENGLISH · Kosakata, percakapan, membaca, dan bahasa Inggris sesuai tingkat sekolah.</b></div></section>
+<section class="right-card right-card-promotions" aria-label="Promosi siap terbit">
+<h3>📣 Promosi Siap Terbit</h3>
+<p class="right-lead">Pilih bidang, buat teks promosi otomatis, lalu Ibu boleh mengeditnya sebelum disimpan.</p>
+<select id="alnumPromoCategory" aria-label="Bidang promosi" style="width:100%;padding:9px;border:1px solid #cbd9ea;border-radius:9px;margin:6px 0"><option value="kids">ALNUM KIDS</option><option value="shop">ALNUM SHOP</option><option value="service">ALNUM DIGITAL</option><option value="nutrition">ALNUM NUTRITION</option><option value="center">ALNUM CENTER</option></select>
+<textarea id="alnumPromoDraftText" rows="4" maxlength="3000" placeholder="Teks promosi otomatis akan muncul di sini dan dapat diedit..." aria-label="Isi promosi"></textarea>
+<button type="button" class="alnum-media-picker" onclick="openAlnumActivityGalleryPicker()">🖼️ Pilih dari Galeri Kegiatan Beranda</button>
+<label for="alnumPromoMediaFile" class="alnum-media-picker">📷 Atau ambil foto/video dari HP</label>
+<input id="alnumPromoMediaFile" type="file" accept="image/*,video/*" aria-label="Pilih foto atau video promosi" onchange="previewAlnumPromoMedia(this)" style="display:none">
+<div id="alnumActivityGalleryPicker" class="alnum-activity-gallery-picker" hidden></div>
+<div id="alnumPromoMediaPreview" class="alnum-promo-media-preview" aria-live="polite"><small>Belum ada foto/video yang dipilih.</small></div>
+<button type="button" class="btn small" data-alnum-promo-action="text">✨ Buat Teks Promosi Otomatis</button><button type="button" class="btn small" data-alnum-promo-action="poster">🎨 Buat Desain Poster Otomatis</button><div id="alnumPromoPosterPreview" class="alnum-promo-media-preview" hidden></div>
+<button type="button" class="btn small" onclick="saveAlnumPromoDraft()">💾 Simpan Draf Promosi</button>
+<div class="alnum-promo-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn primary small" data-alnum-promo-action="facebook">📘 Facebook Pro</button><button type="button" class="btn small" data-alnum-promo-action="instagram">📸 Instagram</button><button type="button" class="btn small" data-alnum-promo-action="tiktok">🎵 TikTok</button></div>
+<small>Pilih kanal untuk membuka menu berbagi HP. Periksa foto/video, caption, dan audiens sebelum menerbitkan. Setiap kanal tetap perlu dikonfirmasi di aplikasinya.</small>
+<div class="alnum-promo-publishing" style="margin-top:14px;padding:12px;border:1px solid #cbd9ea;border-radius:12px;background:rgba(255,255,255,.72)">
+<h4 style="margin:0 0 6px">📢 Penerbitan Promosi</h4>
+<p class="right-lead" style="margin:0 0 10px">Draf yang sudah disimpan akan muncul di bawah. Tekan <b>Terbitkan ke Beranda</b> untuk menampilkannya pada bagian Informasi Terbaru ALNUM CENTER.</p>
+<div id="alnumPromoDraftList" class="alnum-promo-draft-list"><p class="right-lead">Belum ada draf promosi. Buat dan simpan draf terlebih dahulu.</p></div>
+</div>
+</section>
+</aside>
   </div>
   <nav class="home-shortcut-row" aria-label="Navigasi utama">
    <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
@@ -4122,31 +4147,7 @@ html,body{background:#0b3670!important}
 <div class="tile"><h3>🔐 Backup dan Sinkronisasi Data</h3><p>Buka Pengaturan dan Data untuk mengunduh backup JSON, memulihkan backup, serta memeriksa status koneksi database. Simpan file backup di tempat aman. Sebelum memulihkan backup, pastikan file yang dipilih adalah file ALNUM CENTER yang benar.</p></div>
 <div class="tile"><h3>🆘 Jika Mengalami Kendala</h3><ol><li>Muat ulang aplikasi terlebih dahulu.</li><li>Pastikan koneksi internet aktif jika menggunakan sinkronisasi online.</li><li>Periksa status sinkronisasi pada menu Pengaturan dan Data.</li><li>Jangan menghapus data aplikasi atau browser sebelum membuat backup.</li></ol></div>
 </section></main>
-<aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi">
-<div class="rightbar-mobile-head"><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
-<section class="right-card right-card-schedule" aria-label="Jadwal kelas ALNUM KIDS"><h3>🗓️ Jadwal Kelas ALNUM KIDS</h3><p class="right-lead"><b>Sabtu dan Minggu</b> · Jadwal belajar</p><div class="right-schedule"><span>08.00–10.00</span><b>ALNUM KIDS SMART · Pra-TK</b></div><div class="right-schedule"><span>10.00–12.00</span><b>ALNUM KIDS CERIA · TK<br>CALISTUNG · TK/SD</b></div><div class="right-schedule"><span>12.00–14.00</span><b>MATH · SD–SMA<br>ENGLISH · SD–SMA</b></div></section>
-<section class="right-card right-card-programs" aria-label="Program kelas ALNUM KIDS"><h3>🎓 Program Kelas ALNUM KIDS</h3><p class="right-lead">Lima program sesuai jenjang pendidikan.</p><div class="right-action"><span>🧸 PRA-TK</span><b>SMART · Pengenalan huruf, angka, warna, dan kesiapan belajar.</b></div><div class="right-action"><span>🎨 TK</span><b>CERIA · Belajar sambil bermain, kreativitas, dan kemampuan dasar.</b></div><div class="right-action"><span>✏️ TK/SD</span><b>CALISTUNG · Membaca, menulis, dan berhitung.</b></div><div class="right-action"><span>➗ SD–SMA</span><b>MATH · Pembelajaran matematika sesuai tingkat sekolah.</b></div><div class="right-action"><span>🌐 SD–SMA</span><b>ENGLISH · Kosakata, percakapan, membaca, dan bahasa Inggris sesuai tingkat sekolah.</b></div></section>
-<section class="right-card right-card-promotions" aria-label="Promosi siap terbit">
-<h3>📣 Promosi Siap Terbit</h3>
-<p class="right-lead">Pilih bidang, buat teks promosi otomatis, lalu Ibu boleh mengeditnya sebelum disimpan.</p>
-<select id="alnumPromoCategory" aria-label="Bidang promosi" style="width:100%;padding:9px;border:1px solid #cbd9ea;border-radius:9px;margin:6px 0"><option value="kids">ALNUM KIDS</option><option value="shop">ALNUM SHOP</option><option value="service">ALNUM DIGITAL</option><option value="nutrition">ALNUM NUTRITION</option><option value="center">ALNUM CENTER</option></select>
-<textarea id="alnumPromoDraftText" rows="4" maxlength="3000" placeholder="Teks promosi otomatis akan muncul di sini dan dapat diedit..." aria-label="Isi promosi"></textarea>
-<button type="button" class="alnum-media-picker" onclick="openAlnumActivityGalleryPicker()">🖼️ Pilih dari Galeri Kegiatan Beranda</button>
-<label for="alnumPromoMediaFile" class="alnum-media-picker">📷 Atau ambil foto/video dari HP</label>
-<input id="alnumPromoMediaFile" type="file" accept="image/*,video/*" aria-label="Pilih foto atau video promosi" onchange="previewAlnumPromoMedia(this)" style="display:none">
-<div id="alnumActivityGalleryPicker" class="alnum-activity-gallery-picker" hidden></div>
-<div id="alnumPromoMediaPreview" class="alnum-promo-media-preview" aria-live="polite"><small>Belum ada foto/video yang dipilih.</small></div>
-<button type="button" class="btn small" data-alnum-promo-action="text">✨ Buat Teks Promosi Otomatis</button><button type="button" class="btn small" data-alnum-promo-action="poster">🎨 Buat Desain Poster Otomatis</button><div id="alnumPromoPosterPreview" class="alnum-promo-media-preview" hidden></div>
-<button type="button" class="btn small" onclick="saveAlnumPromoDraft()">💾 Simpan Draf Promosi</button>
-<div class="alnum-promo-actions" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button type="button" class="btn primary small" data-alnum-promo-action="facebook">📘 Facebook Pro</button><button type="button" class="btn small" data-alnum-promo-action="instagram">📸 Instagram</button><button type="button" class="btn small" data-alnum-promo-action="tiktok">🎵 TikTok</button></div>
-<small>Pilih kanal untuk membuka menu berbagi HP. Periksa foto/video, caption, dan audiens sebelum menerbitkan. Setiap kanal tetap perlu dikonfirmasi di aplikasinya.</small>
-<div class="alnum-promo-publishing" style="margin-top:14px;padding:12px;border:1px solid #cbd9ea;border-radius:12px;background:rgba(255,255,255,.72)">
-<h4 style="margin:0 0 6px">📢 Penerbitan Promosi</h4>
-<p class="right-lead" style="margin:0 0 10px">Draf yang sudah disimpan akan muncul di bawah. Tekan <b>Terbitkan ke Beranda</b> untuk menampilkannya pada bagian Informasi Terbaru ALNUM CENTER.</p>
-<div id="alnumPromoDraftList" class="alnum-promo-draft-list"><p class="right-lead">Belum ada draf promosi. Buat dan simpan draf terlebih dahulu.</p></div>
 </div>
-</section>
-</aside></div>
 <footer class="alnum-global-footer"><b>ALNUM CENTER</b><span>Belajar, Berkembang, Bersama</span><div>Tentang Kami · Bantuan · Kontak</div><small>© 2025 ALNUM CENTER. Semua hak dilindungi.</small></footer></div><div id="modalRoot"></div>
 <script>
 const PROGRAMS=[['smart','ALNUM KIDS SMART','Belum TK'],['ceria','ALNUM KIDS CERIA','Sudah TK'],['calistung','ALNUM KIDS CALISTUNG','Baca, tulis, hitung'],['math','ALNUM KIDS MATH','Matematika'],['english','ALNUM KIDS ENGLISH','Bahasa Inggris']];
@@ -19624,3 +19625,49 @@ html,body{background:#0b3670!important}
 #mainApp>header.brand-header>.brand-top-row>.public-header-link{display:none!important}
 </style>
 <!-- ALNUM CLEAN HEADER V12 -->
+
+
+<style id="alnum-rightbar-header-row-v13">
+/* Panel informasi dipindahkan ke baris identitas, sejajar dengan logo dan nama ALNUM CENTER. */
+@media(min-width:801px){
+ #mainApp>header.brand-header>.brand-top-row{
+  display:grid!important;
+  grid-template-columns:40px 54px minmax(210px,1fr) minmax(270px,340px)!important;
+  grid-template-rows:auto!important;
+  align-items:start!important;
+  gap:10px!important;
+  min-height:0!important;
+  height:auto!important;
+  padding:10px 12px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important;align-self:center!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important;align-self:center!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important;align-self:center!important;min-width:0!important}
+ #mainApp>header.brand-header>.brand-top-row>.app-rightbar{
+  grid-column:4!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;position:relative!important;
+  inset:auto!important;transform:none!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;max-width:none!important;max-height:none!important;height:auto!important;
+  overflow:visible!important;z-index:2!important;margin:0!important;padding:0!important;
+  box-shadow:none!important;border:0!important;background:transparent!important;
+ }
+ #mainApp .layout{
+  display:grid!important;
+  grid-template-columns:minmax(185px,220px) minmax(0,1fr)!important;
+  grid-template-rows:auto!important;
+  align-items:start!important;gap:12px!important;
+ }
+ #mainApp .layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
+ #mainApp .layout>.main{grid-column:2!important;grid-row:1!important}
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header>.brand-top-row>.app-rightbar{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(88vw,360px)!important;max-height:100dvh!important;overflow-y:auto!important;
+  z-index:1201!important;display:flex!important;flex-direction:column!important;
+  transform:translateX(110%)!important;background:#fff!important;
+ }
+ body.right-panel-open #mainApp>header.brand-header>.brand-top-row>.app-rightbar{transform:translateX(0)!important}
+}
+</style>
+<!-- ALNUM RIGHTBAR MOVED TO HEADER ROW V13 -->
