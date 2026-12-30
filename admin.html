@@ -20432,14 +20432,11 @@ html,body{background:#0b3670!important}
   function monthlyCount(data){return months.map(function(m){return data.filter(function(x){return dateKey(x)===m.key;}).length;});}
   var kids=arr('students'),growth=monthlyCount(kids);
   var studentsRoot=document.getElementById('alnumStudentGrowthChart');
-  /* Grafik utama dirender oleh fungsi ALNUM; cadangan hanya mengisi bila belum ada SVG. */
-  if(studentsRoot&&!studentsRoot.querySelector('svg'))svgBars('alnumStudentGrowthChart',[{label:'Siswa baru',values:growth,color:'#4387c9'}],'Grafik siswa baru');
-  var merged=function(unit,key){try{return typeof window.alnumHomeUnitRows==='function'?window.alnumHomeUnitRows(unit):arr(key);}catch(e){return arr(key);}};
-  var shop=merged('shop','shopOrders'),digital=merged('digital','serviceOrders'),nutrition=merged('nutrition','nutritionOrders');
-  var growthRoot=document.getElementById('alnumFourUnitGrowth');
-  if(growthRoot&&!growthRoot.querySelector('svg'))svgBars('alnumFourUnitGrowth',[{label:'SHOP',values:monthlyCount(shop),color:'#e5a53c'},{label:'DIGITAL',values:monthlyCount(digital),color:'#2598c5'},{label:'NUTRITION',values:monthlyCount(nutrition),color:'#4b9b68'}],'Grafik pertumbuhan tiga unit');
+  if(studentsRoot){var total=growth.reduce(function(a,b){return a+b;},0);studentsRoot.innerHTML='<div class="alnum-student-growth-summary"><b>'+kids.length+'</b><span>total siswa terdaftar</span><small style="display:block;grid-column:1/-1">'+total+' siswa bertanggal dalam enam bulan terakhir</small></div>';svgBars('alnumStudentGrowthChart',[{label:'Siswa baru',values:growth,color:'#4387c9'}],'Grafik siswa baru');var n=studentsRoot.querySelector('.alnum-student-growth-summary');if(n)n.style.marginBottom='8px';}
+  var shop=arr('shopOrders'),digital=arr('digitalPartnerTransactions').length?arr('digitalPartnerTransactions'):arr('serviceOrders'),nutrition=arr('nutritionOrders');
+  svgBars('alnumFourUnitGrowth',[{label:'SHOP',values:monthlyCount(shop),color:'#e5a53c'},{label:'DIGITAL',values:monthlyCount(digital),color:'#2598c5'},{label:'NUTRITION',values:monthlyCount(nutrition),color:'#4b9b68'}],'Grafik pertumbuhan tiga unit');
   var trend=document.getElementById('alnumTrendPlot');
-  if(trend&&!trend.querySelector('svg'))svgBars('alnumTrendPlot',[{label:'KIDS',values:monthlyCount(arr('payments'))},{label:'SHOP',values:monthlyCount(shop)},{label:'DIGITAL',values:monthlyCount(digital)},{label:'NUTRITION',values:monthlyCount(nutrition)}],'Grafik aktivitas transaksi empat unit');
+  if(trend&&!trend.querySelector('svg'))svgBars('alnumTrendPlot',[{label:'KIDS',values:monthlyCount(arr('payments'))},{label:'SHOP',values:monthlyCount(shop)},{label:'DIGITAL',values:monthlyCount(arr('serviceOrders'))},{label:'NUTRITION',values:monthlyCount(nutrition)}],'Grafik aktivitas transaksi empat unit');
   var mix=document.getElementById('alnumUnitMix');if(mix&&!mix.textContent.trim())mix.textContent='Komposisi pemasukan akan ditampilkan berdasarkan pembayaran yang tercatat.';
  }
  function run(){
