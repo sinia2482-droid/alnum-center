@@ -5852,6 +5852,9 @@ function renderAll(){
 /* Ekspor eksplisit lintas-skrip agar diagnostik dan dashboard memakai fungsi render yang sama. */
 window.renderHomeOverview=renderHomeOverview;
 window.renderDashboard=renderDashboard;
+window.renderAlnumTrendChart=renderAlnumTrendChart;
+window.renderAlnumStudentGrowthChart=renderAlnumStudentGrowthChart;
+window.renderAlnumExtraCharts=renderAlnumExtraCharts;
 window.renderAll=renderAll;
 
 function employeeLog(action,employee){DB.employeeActivity=Array.isArray(DB.employeeActivity)?DB.employeeActivity:[];DB.employeeActivity.unshift({id:id(),date:new Date().toISOString(),action,employee:employee?.name||'-',position:employee?.position||'-',business:employee?.business||'-'});DB.employeeActivity=DB.employeeActivity.slice(0,200)}
