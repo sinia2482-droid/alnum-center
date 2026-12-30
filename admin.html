@@ -4294,6 +4294,15 @@ html,body{background:#103f7d!important}
 </section>
 
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
+<section class="home-info-card alnum-unit-access" aria-label="Akses empat unit ALNUM CENTER">
+ <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">AKSES PENGELOLAAN</span><h3>🏢 Empat Unit ALNUM CENTER</h3><p>Pilih unit untuk membuka pengelolaan siswa, produk, layanan, atau pesanan.</p></div></div>
+ <div id="dashTiles" class="grid alnum-unit-access-grid" aria-live="polite">
+  <button type="button" class="tile dash-module-tile" onclick="openDashboardModule('kids')"><h3>👧 ALNUM KIDS</h3><p>Siswa, tutor, absensi, dan pembayaran.</p></button>
+  <button type="button" class="tile dash-module-tile" onclick="openDashboardModule('shop')"><h3>🛍️ ALNUM SHOP</h3><p>Produk, stok, toko mitra, dan pesanan.</p></button>
+  <button type="button" class="tile dash-module-tile" onclick="openDashboardModule('service')"><h3>🧰 ALNUM DIGITAL</h3><p>Layanan digital, transaksi, dan pesanan.</p></button>
+  <button type="button" class="tile dash-module-tile" onclick="openDashboardModule('nutrition')"><h3>🍎 ALNUM NUTRITION</h3><p>Produk nutrisi, pelanggan, dan pesanan.</p></button>
+ </div>
+</section>
 <div class="dashboard-extra-hidden">
 <p class="sub dashboard-summary-label">Ringkasan aktivitas seluruh bidang usaha ALNUM CENTER.</p><div class="cards" id="dashCards"></div><div id="dashOwnerSummary"></div></div></section>
 <section id="kids" class="page"><h2>👧 ALNUM KIDS</h2><p class="sub">Administrasi siswa, tutor, pembelajaran, kehadiran, dan pembayaran.</p>
