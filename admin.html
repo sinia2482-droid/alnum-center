@@ -8996,18 +8996,37 @@ body.alnum-login-active #mainApp{display:none!important}
  const panel=()=>document.getElementById('alnumRightbar');
  const backdrop=()=>document.querySelector('.right-panel-backdrop');
  const toggle=()=>document.querySelector('#mainApp .right-panel-toggle');
- const mobile=()=>window.matchMedia('(max-width:1000px)').matches;
+ const mobile=()=>window.matchMedia('(max-width:800px)').matches;
  function place(){
-  const p=panel(),b=backdrop(),app=document.getElementById('mainApp');if(!p||!app)return;
-  const layout=app.querySelector('.layout');
-  /* Desktop: panel menjadi kolom ketiga. HP/tablet: panel dipindahkan ke body sebagai drawer overlay, bukan isi Beranda. */
+  const p=panel(),b=backdrop(),app=document.getElementById('mainApp');
+  const header=app&&app.querySelector(':scope>header.brand-header');
+  const top=header&&header.querySelector(':scope>.brand-top-row');
+  const copy=top&&top.querySelector(':scope>.brand-copy');
+  if(!p||!app||!top||!copy)return;
   if(mobile()){
    if(p.parentElement!==document.body)document.body.appendChild(p);
    if(b&&b.parentElement!==document.body)document.body.appendChild(b);
   }else{
-   if(layout&&p.parentElement!==layout)layout.appendChild(p);
+   if(p.parentElement!==top)top.insertBefore(p,copy.nextSibling);
    if(b&&b.parentElement!==document.body)document.body.appendChild(b);
    document.body.classList.remove('right-panel-open');
+   top.style.setProperty('display','grid','important');
+   top.style.setProperty('grid-template-columns','40px 54px minmax(190px,1fr) minmax(300px,380px)','important');
+   top.style.setProperty('grid-template-rows','auto','important');
+   top.style.setProperty('align-items','start','important');
+   top.style.setProperty('gap','12px','important');
+   const menu=top.querySelector(':scope>.side-menu-toggle');
+   const logo=top.querySelector(':scope>.brand-logo-wrap');
+   if(menu){menu.style.setProperty('grid-column','1','important');menu.style.setProperty('grid-row','1','important')}
+   if(logo){logo.style.setProperty('grid-column','2','important');logo.style.setProperty('grid-row','1','important')}
+   copy.style.setProperty('grid-column','3','important');copy.style.setProperty('grid-row','1','important');
+   p.style.setProperty('grid-column','4','important');p.style.setProperty('grid-row','1','important');
+   p.style.setProperty('position','relative','important');p.style.setProperty('inset','auto','important');
+   p.style.setProperty('transform','none','important');p.style.setProperty('display','flex','important');
+   p.style.setProperty('width','100%','important');p.style.setProperty('max-width','380px','important');
+   p.style.setProperty('max-height','calc(100vh - 28px)','important');p.style.setProperty('overflow-y','auto','important');
+   p.style.setProperty('visibility','visible','important');p.style.setProperty('opacity','1','important');
+   p.style.setProperty('margin','0','important');
   }
  }
  function setOpen(value){place();const open=!!value&&mobile();document.body.classList.toggle('right-panel-open',open);const t=toggle();if(t)t.setAttribute('aria-expanded',String(open));}
@@ -9016,8 +9035,14 @@ body.alnum-login-active #mainApp{display:none!important}
   if(!t&&!x&&!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   if(t)setOpen(!document.body.classList.contains('right-panel-open'));else setOpen(false);
  }
- function bindShortcuts(){/* Navigasi cepat ditangani satu pengarah global V213; tidak memasang onclick kedua. */}
- function init(){place();document.addEventListener('click',onClick,true);bindShortcuts();window.toggleAlnumRightbar=()=>{if(mobile()){setOpen(!document.body.classList.contains('right-panel-open'));}else{document.body.classList.toggle('alnum-rightbar-collapsed');}};window.closeAlnumRightbar=()=>setOpen(false);window.addEventListener('resize',()=>{place();if(!mobile())setOpen(false)},{passive:true});window.addEventListener('pageshow',place);document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});}
+ function init(){
+  place();document.addEventListener('click',onClick,true);
+  window.toggleAlnumRightbar=()=>{if(mobile())setOpen(!document.body.classList.contains('right-panel-open'));};
+  window.closeAlnumRightbar=()=>setOpen(false);
+  window.addEventListener('resize',place,{passive:true});
+  window.addEventListener('pageshow',place);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
+ }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
