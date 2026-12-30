@@ -5471,7 +5471,10 @@ function renderHomeOverview(counts){
   setText('sumShopCount',shopOrders.length+' pesanan');
   setText('sumDigitalCount',serviceOrders.length+' pesanan');
   setText('sumNutritionCount',nutritionOrders.length+' pesanan');
-  const totalOrders=shopOrders.length+serviceOrders.length+nutritionOrders.length;
+  const digitalRows=Array.isArray(DB.digitalPartnerTransactions)?DB.digitalPartnerTransactions:[];
+  const digitalCount=Math.max(serviceOrders.length,digitalRows.length);
+  setText('sumDigitalCount',digitalCount+' transaksi');
+  const totalOrders=shopOrders.length+digitalCount+nutritionOrders.length;
   const totalRecords=studentCount+totalOrders;
   const allUnits=document.getElementById('alnumAllUnitsSummary');
   if(allUnits){const totalIncome=alnumHomeIncomeTotals();allUnits.innerHTML='<b>Jumlah keseluruhan 4 unit</b><strong>'+totalRecords.toLocaleString('id-ID')+' data tercatat</strong><span>'+studentCount.toLocaleString('id-ID')+' siswa + '+totalOrders.toLocaleString('id-ID')+' pesanan · Pemasukan diterima '+money(totalIncome.kids+totalIncome.shop+totalIncome.digital+totalIncome.nutrition)+'</span>';}
