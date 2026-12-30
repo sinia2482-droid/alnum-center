@@ -5693,7 +5693,113 @@ function exportCSV(){let rows=[['Jenis Data','Bidang','Tanggal','Nomor','Pelangg
  if(!el)return alert('Bagian yang akan dicetak tidak ditemukan.');
  const css='body{font-family:Arial,sans-serif;padding:20px;color:#1e293b}table{width:100%;border-collapse:collapse}td,th{border:1px solid #ddd;padding:7px;text-align:left}button{display:none!important}@media print{body{padding:0}}';
  w.document.open();
- w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style></head><body>'+el.innerHTML+'\n');
+ w.document.write('<!doctype html><html><head><meta charset="utf-8"><title>Cetak ALNUM CENTER</title><style>'+css+'</style>
+<style id="alnum-manager-header-final-override-20261230">
+/* Final header priority: outrank legacy rules later in admin.html */
+html body #mainApp>header.brand-header{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ height:auto!important;min-height:0!important;gap:0!important;
+ box-sizing:border-box!important;overflow:visible!important;
+}
+html body #mainApp>header.brand-header>.brand-top-row{
+ display:grid!important;
+ grid-template-columns:42px 52px minmax(160px,1fr) auto 38px!important;
+ align-items:center!important;justify-content:stretch!important;
+ gap:10px!important;width:100%!important;min-width:0!important;
+ min-height:72px!important;height:auto!important;padding:9px 14px!important;
+ box-sizing:border-box!important;
+}
+html body #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle,
+html body #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:38px!important;min-width:38px!important;height:40px!important;min-height:40px!important;
+ box-sizing:border-box!important;
+}
+html body #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap,
+html body #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap>img.brand-logo{
+ display:flex!important;width:50px!important;height:50px!important;
+ min-width:50px!important;min-height:50px!important;object-fit:contain!important;
+}
+html body #mainApp>header.brand-header>.brand-top-row>.brand-copy{
+ display:flex!important;flex-direction:column!important;justify-content:center!important;
+ min-width:0!important;overflow:hidden!important;gap:2px!important;
+}
+html body #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{
+ margin:0!important;font-size:clamp(17px,2vw,23px)!important;
+ line-height:1.15!important;white-space:nowrap!important;
+}
+html body #mainApp>header.brand-header>.brand-top-row>.brand-copy p{
+ margin:2px 0 0!important;font-size:11px!important;line-height:1.25!important;
+ white-space:nowrap!important;
+}
+html body #mainApp>header.brand-header>.brand-top-row>.public-header-link{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ white-space:nowrap!important;min-width:0!important;
+}
+html body #mainApp>header.brand-header>nav.home-shortcut-row{
+ display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+ align-items:stretch!important;justify-content:stretch!important;
+ width:100%!important;height:auto!important;min-height:56px!important;
+ padding:3px 10px!important;gap:6px!important;box-sizing:border-box!important;
+}
+html body #mainApp>header.brand-header>nav.home-shortcut-row>button{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex-direction:row!important;gap:8px!important;min-width:0!important;
+ width:100%!important;height:50px!important;min-height:50px!important;
+ box-sizing:border-box!important;
+}
+html body #mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item{display:none!important}
+@media(max-width:800px){
+ html body #mainApp>header.brand-header>.brand-top-row{
+  grid-template-columns:30px 40px minmax(0,1fr) 38px 30px!important;
+  gap:6px!important;padding:7px 8px!important;min-height:62px!important;
+ }
+ html body #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle,
+ html body #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{
+  width:30px!important;min-width:30px!important;height:36px!important;min-height:36px!important;
+ }
+ html body #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap,
+ html body #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap>img.brand-logo{
+  width:40px!important;height:40px!important;min-width:40px!important;min-height:40px!important;
+ }
+ html body #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{
+  font-size:clamp(14px,3.6vw,18px)!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ }
+ html body #mainApp>header.brand-header>.brand-top-row>.brand-copy p{
+  font-size:clamp(8px,2.4vw,10px)!important;overflow:hidden!important;text-overflow:ellipsis!important;
+ }
+ html body #mainApp>header.brand-header>.brand-top-row>.public-header-link{
+  font-size:11px!important;padding:5px 4px!important;
+ }
+ html body #mainApp>header.brand-header>nav.home-shortcut-row{
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  min-height:52px!important;padding:2px 4px!important;gap:2px!important;
+ }
+ html body #mainApp>header.brand-header>nav.home-shortcut-row>button{
+  flex-direction:column!important;gap:1px!important;height:48px!important;min-height:48px!important;
+ }
+ html body #mainApp>header.brand-header>nav.home-shortcut-row>button span{
+  font-size:18px!important;line-height:20px!important;
+ }
+ html body #mainApp>header.brand-header>nav.home-shortcut-row>button b{
+  font-size:9px!important;line-height:11px!important;
+ }
+}
+@media(max-width:380px){
+ html body #mainApp>header.brand-header>.brand-top-row{
+  grid-template-columns:27px 36px minmax(0,1fr) 34px 27px!important;
+  gap:4px!important;padding:6px!important;
+ }
+ html body #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap,
+ html body #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap>img.brand-logo{
+  width:36px!important;height:36px!important;min-width:36px!important;min-height:36px!important;
+ }
+ html body #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:13px!important}
+ html body #mainApp>header.brand-header>.brand-top-row>.brand-copy p{font-size:8px!important}
+}
+</style>
+</head><body>'+el.innerHTML+'\n');
  w.document.close();
  w.focus();
  w.print();
