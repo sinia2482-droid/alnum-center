@@ -19269,6 +19269,53 @@ html body #loginScreen:before,html body #loginScreen:after{display:none!importan
 html body #loginScreen .login-card{background:#fff!important;transform:none!important}
 </style>
 
+
+<!-- ALNUM HEADER STRUCTURE FIX V20 -->
+<script id="alnum-header-structure-fix-v20">
+(function(){
+ function placeAlnumRightPanel(){
+  const app=document.getElementById('mainApp');
+  const header=app&&app.querySelector(':scope>header.brand-header');
+  const top=header&&header.querySelector(':scope>.brand-top-row');
+  const panel=document.getElementById('alnumRightbar');
+  const copy=top&&top.querySelector(':scope>.brand-copy');
+  if(!top||!panel||!copy)return;
+  if(panel.parentElement!==top) top.insertBefore(panel,copy.nextSibling);
+  if(window.innerWidth>=801){
+   top.style.setProperty('display','grid','important');
+   top.style.setProperty('grid-template-columns','40px 54px minmax(190px,1fr) minmax(300px,380px)','important');
+   top.style.setProperty('grid-template-rows','auto','important');
+   top.style.setProperty('align-items','start','important');
+   top.style.setProperty('gap','12px','important');
+   const menu=top.querySelector(':scope>.side-menu-toggle');
+   const logo=top.querySelector(':scope>.brand-logo-wrap');
+   if(menu){menu.style.setProperty('grid-column','1','important');menu.style.setProperty('grid-row','1','important')}
+   if(logo){logo.style.setProperty('grid-column','2','important');logo.style.setProperty('grid-row','1','important')}
+   copy.style.setProperty('grid-column','3','important');copy.style.setProperty('grid-row','1','important');
+   panel.style.setProperty('grid-column','4','important');
+   panel.style.setProperty('grid-row','1','important');
+   panel.style.setProperty('position','relative','important');
+   panel.style.setProperty('inset','auto','important');
+   panel.style.setProperty('transform','none','important');
+   panel.style.setProperty('display','flex','important');
+   panel.style.setProperty('width','100%','important');
+   panel.style.setProperty('max-width','380px','important');
+   panel.style.setProperty('max-height','calc(100vh - 28px)','important');
+   panel.style.setProperty('overflow-y','auto','important');
+   panel.style.setProperty('visibility','visible','important');
+   panel.style.setProperty('opacity','1','important');
+   panel.style.setProperty('margin','0','important');
+  }
+ }
+ placeAlnumRightPanel();
+ document.addEventListener('DOMContentLoaded',placeAlnumRightPanel);
+ window.addEventListener('load',placeAlnumRightPanel);
+ window.addEventListener('resize',placeAlnumRightPanel);
+ setTimeout(placeAlnumRightPanel,250);
+ setTimeout(placeAlnumRightPanel,1000);
+})();
+</script>
+
 </body>
 </html>
 
