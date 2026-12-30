@@ -4599,9 +4599,10 @@ function addPayment(){modal('Catat Pembayaran Siswa',[{name:'student',label:'Nam
 function pname(k){return PROGRAMS.find(p=>p[0]===k)?.[1]||''}
 function renderKids(){
  if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();
- renderPrivateLearning();
- if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();
- if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();let q=(document.getElementById('kidSearch')?.value||'').toLowerCase(),mode=document.getElementById('kidMode')?.value||'';let arr=DB.students.filter(s=>(s.name||'').toLowerCase().includes(q)&&(!mode||s.mode===mode));document.getElementById('kidRows').innerHTML=arr.map(s=>`<tr><td><b>${safe(s.name)}</b></td><td>${safe(pname(s.program))}</td><td>${safe(s.mode||'Offline')}</td><td>${safe(s.parent||'-')}</td><td>${safe(s.wa||'-')}</td><td>${statusTag(s.status)}</td><td><button class="btn small" onclick="editStudent(${s.id})">Edit</button> <button class="btn small" onclick="contactStudent(${s.id})">WhatsApp</button> <button class="btn small" onclick="viewStudentCard(${s.id})">Kartu Siswa</button> <button class="btn small" onclick="viewPaymentCard(${s.id})">Kartu Bayar</button> <button class="btn small danger" onclick="deleteStudent(${s.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="7" class="empty">Belum ada data siswa.</td></tr>`;document.getElementById('kidsStats').innerHTML=[['Jumlah Siswa',DB.students.length],['Siswa Online',DB.students.filter(s=>s.mode==='Online').length],['Siswa Offline',DB.students.filter(s=>s.mode==='Offline'||!s.mode).length],['Siswa Hybrid',DB.students.filter(s=>s.mode==='Hybrid').length],['Pembayaran Tercatat',DB.payments.length]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');document.getElementById('programTiles').innerHTML=PROGRAMS.map(p=>`<div class="tile"><h3>${p[1]}</h3><p>${p[2]} · ${DB.students.filter(s=>s.program===p[0]).length} siswa</p></div>`).join('');document.getElementById('tutorRows').innerHTML=DB.tutors.map(t=>`<tr><td>${safe(t.name)}</td><td>${safe(t.program||'-')}</td><td>${safe(t.wa||'-')}</td><td>${safe(t.schedule||'-')}</td><td><button class="btn small danger" onclick="deleteItem('tutors',${t.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="5" class="empty">Belum ada data tutor.</td></tr>`;renderStudentCards()}
+ try{renderPrivateLearning();}catch(e){console.warn('ALNUM KIDS: komponen belajar tertunda',e);}
+ if(typeof window.renderAlnumHomeCurriculum==='function'){try{window.renderAlnumHomeCurriculum();}catch(e){console.warn('ALNUM KIDS: kurikulum tertunda',e);}}
+ if(typeof window.renderSocialFeed==='function'){try{window.renderSocialFeed();}catch(e){console.warn('ALNUM KIDS: galeri tertunda',e);}}let q=(document.getElementById('kidSearch')?.value||'').toLowerCase(),mode=document.getElementById('kidMode')?.value||'';let arr=DB.students.filter(s=>(s.name||'').toLowerCase().includes(q)&&(!mode||s.mode===mode));document.getElementById('kidRows').innerHTML=arr.map(s=>`<tr><td><b>${safe(s.name)}</b></td><td>${safe(pname(s.program))}</td><td>${safe(s.mode||'Offline')}</td><td>${safe(s.parent||'-')}</td><td>${safe(s.wa||'-')}</td><td>${statusTag(s.status)}</td><td><button class="btn small" onclick="editStudent(${s.id})">Edit</button> <button class="btn small" onclick="contactStudent(${s.id})">WhatsApp</button> <button class="btn small" onclick="viewStudentCard(${s.id})">Kartu Siswa</button> <button class="btn small" onclick="viewPaymentCard(${s.id})">Kartu Bayar</button> <button class="btn small danger" onclick="deleteStudent(${s.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="7" class="empty">Belum ada data siswa.</td></tr>`;document.getElementById('kidsStats').innerHTML=[['Jumlah Siswa',DB.students.length],['Siswa Online',DB.students.filter(s=>s.mode==='Online').length],['Siswa Offline',DB.students.filter(s=>s.mode==='Offline'||!s.mode).length],['Siswa Hybrid',DB.students.filter(s=>s.mode==='Hybrid').length],['Pembayaran Tercatat',DB.payments.length]].map(x=>`<div class="card"><div class="metric">${x[0]}</div><div class="value">${x[1]}</div></div>`).join('');document.getElementById('programTiles').innerHTML=PROGRAMS.map(p=>`<div class="tile"><h3>${p[1]}</h3><p>${p[2]} · ${DB.students.filter(s=>s.program===p[0]).length} siswa</p></div>`).join('');document.getElementById('tutorRows').innerHTML=DB.tutors.map(t=>`<tr><td>${safe(t.name)}</td><td>${safe(t.program||'-')}</td><td>${safe(t.wa||'-')}</td><td>${safe(t.schedule||'-')}</td><td><button class="btn small danger" onclick="deleteItem('tutors',${t.id})">Hapus</button></td></tr>`).join('')||`<tr><td colspan="5" class="empty">Belum ada data tutor.</td></tr>`;renderStudentCards()}
+window.renderKids=renderKids;
 function privateLearningFields(){return [
 {name:'student',label:'Nama Siswa',required:true},{name:'parent',label:'Nama Orang Tua / Wali',required:true},{name:'wa',label:'WhatsApp Orang Tua / Wali',required:true},
 {name:'program',label:'Program',type:'select',options:[{value:'smart',label:'Smart · Pra-TK'},{value:'ceria',label:'Ceria · TK'},{value:'calistung',label:'Calistung'},{value:'math',label:'Math'},{value:'english',label:'English'}]},
@@ -19394,6 +19395,46 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
  },1000);
 })();
 </script>
+
+
+<style id="alnum-final-layout-students-v15-20261231">
+/* PERBAIKAN FINAL: panel informasi berada pada baris identitas header, bukan di bawah konten. */
+@media (min-width:801px){
+ #mainApp>header.brand-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;}
+ #mainApp>header.brand-header>.brand-top-row{
+  display:grid!important;
+  grid-template-columns:40px 54px minmax(150px,1fr) minmax(270px,340px)!important;
+  grid-template-rows:auto!important;align-items:start!important;gap:10px!important;
+  width:100%!important;height:auto!important;min-height:0!important;overflow:visible!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important;}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important;}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important;min-width:0!important;}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
+  grid-column:4!important;grid-row:1!important;display:flex!important;
+  position:relative!important;inset:auto!important;transform:none!important;
+  width:100%!important;max-width:340px!important;height:auto!important;max-height:calc(100vh - 24px)!important;
+  overflow-y:auto!important;visibility:visible!important;opacity:1!important;align-self:start!important;
+  margin:0!important;z-index:5!important;
+ }
+ #mainApp>.layout>#alnumRightbar{display:none!important;}
+ #mainApp>.layout{display:grid!important;grid-template-columns:minmax(185px,220px) minmax(0,1fr)!important;grid-template-rows:auto!important;align-items:start!important;}
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important;}
+ #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important;}
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(88vw,360px)!important;height:100dvh!important;max-height:100dvh!important;
+  overflow-y:auto!important;z-index:2147483000!important;display:flex!important;flex-direction:column!important;
+  transform:translateX(110%)!important;background:#fff!important;
+ }
+ body.right-panel-open #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{transform:translateX(0)!important;}
+}
+/* Tabel siswa tetap dapat dirender walau widget tambahan mengalami gangguan. */
+#studentDataSection .tablewrap{display:block!important;visibility:visible!important;opacity:1!important;}
+#studentDataSection #kidRows{visibility:visible!important;}
+</style>
 
 </body>
 </html>
