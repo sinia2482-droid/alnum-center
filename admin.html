@@ -4190,6 +4190,50 @@ html,body{background:#103f7d!important}
 #mainApp #dashboard svg,#mainApp #dashboard canvas{display:block!important;max-width:100%!important;height:auto!important}
 @media(max-width:700px){#mainApp #dashboard #alnumExtraCharts,#mainApp #dashboard .alnum-growth-cycle-layout{grid-template-columns:minmax(0,1fr)!important}}
 </style>
+
+<!-- ALNUM CHART VISIBILITY AND DATABASE RETRY FIX 20261231 -->
+<style id="alnum-chart-visible-final-20261231">
+#mainApp #dashboard .alnum-growth-cycle-layout,
+#mainApp #dashboard #alnumExtraCharts,
+#mainApp #dashboard #alnumTrendChart,
+#mainApp #dashboard .alnum-extra-card,
+#mainApp #dashboard #alnumStudentGrowthChart,
+#mainApp #dashboard #alnumFourUnitGrowth,
+#mainApp #dashboard #alnumUnitMix,
+#mainApp #dashboard #alnumOrderStatus,
+#mainApp #dashboard #alnumTrendPlot{
+ display:block!important;visibility:visible!important;opacity:1!important;
+ position:relative!important;float:none!important;clear:both!important;
+ width:100%!important;max-width:100%!important;min-width:0!important;
+ height:auto!important;max-height:none!important;overflow:visible!important;
+}
+#mainApp #dashboard .alnum-growth-cycle-layout,
+#mainApp #dashboard #alnumExtraCharts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#mainApp #dashboard .alnum-extra-card{min-height:180px!important}
+#mainApp #dashboard #alnumTrendPlot svg,
+#mainApp #dashboard #alnumStudentGrowthChart svg,
+#mainApp #dashboard #alnumFourUnitGrowth svg{display:block!important;visibility:visible!important;opacity:1!important;width:100%!important;height:auto!important;min-height:150px!important;max-width:100%!important}
+@media(max-width:700px){#mainApp #dashboard .alnum-growth-cycle-layout,#mainApp #dashboard #alnumExtraCharts{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+<script id="alnum-chart-database-retry-20261231">
+(function(){
+ if(window.__alnumChartDbRetry)return;window.__alnumChartDbRetry=true;
+ function getDB(){try{return window.DB||(typeof DB!=='undefined'?DB:null);}catch(e){return window.DB||null;}}
+ function run(){
+  var d=document.getElementById('dashboard');if(!d||!d.classList.contains('active'))return;
+  var db=getDB();if(!db)return;
+  try{if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();}catch(e){}
+  ['alnumTrendChart','alnumExtraCharts','alnumStudentGrowthChart','alnumFourUnitGrowth','alnumUnitMix','alnumOrderStatus','alnumTrendPlot'].forEach(function(id){var el=document.getElementById(id);if(el){el.style.setProperty('display',id==='alnumExtraCharts'?'grid':'block','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');}});
+  ['renderDashboard','renderAlnumTrendChart','renderAlnumStudentGrowthChart','renderAlnumExtraCharts'].forEach(function(fn){try{if(typeof window[fn]==='function')window[fn]();}catch(e){console.error('ALNUM '+fn,e);}});
+ }
+ function retry(){[250,800,1600,3000,5000].forEach(function(ms){setTimeout(run,ms);});}
+ window.addEventListener('load',retry);window.addEventListener('pageshow',retry);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)retry();});
+ var d=document.getElementById('dashboard');
+ if(d&&window.MutationObserver)new MutationObserver(function(){if(d.classList.contains('active'))retry();}).observe(d,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
