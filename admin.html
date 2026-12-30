@@ -4997,7 +4997,6 @@ body.alnum-authenticated #mainApp{display:block!important;visibility:visible!imp
  #mainApp .brand-header .right-panel-toggle{padding:5px 6px!important;font-size:9px!important}
 }
 </style>
-
 <style id="alnum-header-final-cleanup">
 /* Satu susunan header yang konsisten; meniadakan aturan lama yang saling bertumpuk. */
 #mainApp>header.brand-header{
@@ -9997,8 +9996,7 @@ body.alnum-login-active #mainApp{display:none!important}
 </style>
 
 <style id="alnum-sidebar-menu-title-clearance-one-step">
-/* Satu langkah kecil untuk memberi ruang agar MENU UTAMA tidak bertabrakan dengan Pilih Foto dari Galeri. */
-#mainApp .app-sidebar #nav > .nav-group-label:first-of-type{
+/* Satu langkah kecil untuk memberi ruang agar MENU UTAMA tidak bertabrakan dengan Pilih Foto dari Galeri. */#mainApp .app-sidebar #nav > .nav-group-label:first-of-type{
  margin-top:12px!important;
  padding-top:21px!important;
 }
@@ -14997,8 +14995,7 @@ html,body{background:var(--alnum-bg)!important;color:var(--alnum-ink)!important;
 }
 @media(max-width:800px){
  #mainApp>header.brand-header>.home-shortcut-row{gap:4px!important}
- #mainApp>header.brand-header>.home-shortcut-row>button{
-  grid-template-columns:17px minmax(0,max-content)!important;
+ #mainApp>header.brand-header>.home-shortcut-row>button{  grid-template-columns:17px minmax(0,max-content)!important;
   column-gap:3px!important;
   padding:5px 2px!important;
  }
@@ -19997,8 +19994,7 @@ html,body{background:#0b3670!important}
  background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
 }
 #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap>img.brand-logo{
- display:block!important;visibility:visible!important;opacity:1!important;
- width:54px!important;height:54px!important;max-width:none!important;max-height:none!important;
+ display:block!important;visibility:visible!important;opacity:1!important; width:54px!important;height:54px!important;max-width:none!important;max-height:none!important;
  object-fit:contain!important;object-position:center!important;
 }
 #mainApp>header.brand-header>.brand-top-row>.brand-copy{
@@ -20554,5 +20550,104 @@ html,body{width:100%!important;max-width:100%!important;margin:0!important;overf
 @media(max-width:800px){
  #mainApp>.layout{display:block!important;width:100%!important;max-width:100%!important}
  #mainApp>.layout>.main{width:100%!important;max-width:100%!important;min-width:0!important}
+}
+</style>
+
+<style id="alnum-finish-polish-20261231">
+/* Penyempurnaan visual terpadu: menjaga struktur, fungsi, dan data yang sudah ada. */
+:root{
+ --alnum-navy:#083b82;--alnum-blue:#075bd6;--alnum-sky:#1689e8;
+ --alnum-ink:#19324f;--alnum-muted:#64748b;--alnum-line:#dce6f3;
+}
+html,body{max-width:100%;overflow-x:hidden}
+#mainApp{color:var(--alnum-ink);background:#f3f7fd}
+#mainApp>header.brand-header{
+ background:linear-gradient(118deg,#082f70 0%,#0754b8 55%,#0879d4 100%)!important;
+ border-bottom:3px solid #f5c842!important;
+ box-shadow:0 5px 18px rgba(5,35,82,.16)!important;
+}
+#mainApp>header.brand-header .brand-copy h1{
+ color:#fff!important;font-weight:850!important;letter-spacing:.35px!important;
+ text-shadow:0 1px 2px #001d4a55!important;
+}
+#mainApp>header.brand-header .brand-copy p{color:#eaf4ff!important;font-weight:600!important}
+#mainApp>header.brand-header .brand-logo-wrap{overflow:hidden!important}
+#mainApp>header.brand-header .brand-logo{object-fit:contain!important}
+#mainApp>header.brand-header .home-shortcut-row>button{
+ border:1px solid rgba(255,255,255,.24)!important;
+ background:rgba(255,255,255,.13)!important;
+ border-radius:9px!important;box-shadow:none!important;
+}
+#mainApp>header.brand-header .home-shortcut-row>button:hover,
+#mainApp>header.brand-header .home-shortcut-row>button.active{
+ background:rgba(255,255,255,.25)!important;
+}
+#mainApp>.layout>.app-sidebar{
+ border:1px solid #e0e8f3!important;border-radius:0 0 15px 0!important;
+ box-shadow:3px 5px 18px rgba(20,48,84,.07)!important;
+}
+#mainApp>.layout>.app-sidebar nav{gap:5px!important}
+#mainApp>.layout>.app-sidebar nav button{
+ min-height:42px!important;border-radius:9px!important;
+ transition:background .16s ease,color .16s ease!important;
+}
+#mainApp>.layout>.app-sidebar nav button.active{
+ background:#e7f1ff!important;color:#0a55aa!important;
+ box-shadow:inset 3px 0 #f0bd32!important;
+}
+#mainApp>.layout>.main{min-width:0!important}
+#mainApp .page{
+ border:1px solid #dfe8f3!important;border-radius:17px!important;
+ box-shadow:0 6px 22px rgba(24,55,94,.055)!important;
+}
+#mainApp .page h2{letter-spacing:-.2px!important;line-height:1.3!important}
+#mainApp .page .card,#mainApp .page .tile,
+#mainApp .page .tablewrap,#mainApp .page .home-info-card{
+ border-color:#e0e8f2!important;border-radius:13px!important;
+ box-shadow:0 3px 12px rgba(25,54,91,.055)!important;
+}
+#mainApp .page .card:hover,#mainApp .page .tile:hover{
+ box-shadow:0 7px 17px rgba(25,54,91,.09)!important;
+}
+#mainApp .page input,#mainApp .page select,#mainApp .page textarea{
+ min-height:40px;border-radius:9px!important;border-color:#d5e0ee!important;
+}
+#mainApp .page button.btn{min-height:38px;border-radius:9px!important;font-weight:650}
+#mainApp .app-rightbar .right-card{
+ border:1px solid #e0e8f2!important;border-radius:14px!important;
+ box-shadow:0 4px 14px rgba(25,54,91,.055)!important;
+}
+#mainApp .alnum-global-footer{
+ background:linear-gradient(110deg,#082f70,#0754b8)!important;
+ border-top:3px solid #f2c342!important;
+}
+#loginScreen{
+ background:linear-gradient(135deg,#062b62 0%,#0754a8 58%,#0878ca 100%)!important;
+}
+#loginScreen .login-card{
+ border:1px solid #e2eaf5!important;border-top:5px solid #f2c342!important;
+ border-radius:18px!important;box-shadow:0 18px 50px rgba(0,20,55,.22)!important;
+}
+#loginScreen .login-card h1{color:#124a91!important}
+#loginScreen .login-card input{min-height:46px!important;border-radius:10px!important}
+#loginScreen .login-card .btn{min-height:46px!important;border-radius:10px!important}
+@media(max-width:800px){
+ #mainApp>header.brand-header{position:relative!important}
+ #mainApp>.layout{padding:9px!important}
+ #mainApp>.layout>.main{padding:10px 8px 78px!important}
+ #mainApp>.layout>.main .page{padding:14px!important;border-radius:14px!important}
+ #mainApp .page .card,#mainApp .page .tile{padding:13px!important}
+ #mainApp .page h2{font-size:20px!important}
+ #mainApp .app-rightbar{margin-top:12px!important}
+ #mainApp .alnum-global-footer{margin-top:10px!important}
+}
+@media(max-width:420px){
+ #mainApp>.layout{padding:7px!important}
+ #mainApp>.layout>.main{padding:8px 5px 72px!important}
+ #mainApp>.layout>.main .page{padding:11px!important}
+ #mainApp .page h2{font-size:18px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #mainApp *,#mainApp *:before,#mainApp *:after{scroll-behavior:auto!important}
 }
 </style>
