@@ -20455,3 +20455,22 @@ html,body{background:#0b3670!important}
  alignPanel();window.addEventListener('resize',alignPanel);window.addEventListener('load',alignPanel);
 })();
 </script>
+
+
+<style id="alnum-single-page-containment-fix">
+/* Batasi seluruh dashboard pada satu kanvas halaman; cegah konten melebar ke samping. */
+html,body{width:100%!important;max-width:100%!important;margin:0!important;overflow-x:hidden!important}
+#mainApp{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:clip!important;box-sizing:border-box!important}
+#mainApp>header.brand-header,#mainApp>.layout{width:100%!important;max-width:100%!important;min-width:0!important;box-sizing:border-box!important}
+#mainApp>.layout{display:grid!important;grid-template-columns:minmax(185px,220px) minmax(0,1fr)!important;align-items:start!important}
+#mainApp>.layout>.app-sidebar,#mainApp>.layout>.main{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#mainApp>.layout>.main{grid-column:2!important;grid-row:1!important;overflow-x:hidden!important}
+#mainApp .page,#mainApp .page.active,#mainApp #dashboard{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#mainApp #dashboard>*{min-width:0!important;max-width:100%!important;box-sizing:border-box!important}
+#mainApp #dashboard table{display:block!important;max-width:100%!important;overflow-x:auto!important}
+#mainApp #dashboard img,#mainApp #dashboard canvas,#mainApp #dashboard svg{max-width:100%!important}
+@media(max-width:800px){
+ #mainApp>.layout{display:block!important;width:100%!important;max-width:100%!important}
+ #mainApp>.layout>.main{width:100%!important;max-width:100%!important;min-width:0!important}
+}
+</style>
