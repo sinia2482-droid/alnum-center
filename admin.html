@@ -20271,17 +20271,23 @@ html,body{background:#0b3670!important}
 <script id="alnum-rightbar-layout-repair-v347">
 (function(){
  function placePanel(){
-  var app=document.getElementById('mainApp'),layout=app&&app.querySelector(':scope>.layout'),panel=document.getElementById('alnumRightbar');
-  if(!layout||!panel)return;
-  if(panel.parentElement!==layout)layout.appendChild(panel);
+  var app=document.getElementById('mainApp'),header=app&&app.querySelector(':scope>header.brand-header>.brand-top-row'),panel=document.getElementById('alnumRightbar');
+  if(!header||!panel)return;
+  /* Panel kanan memang harus berada di baris identitas header, bukan di baris bawah layout. */
+  if(panel.parentElement!==header)header.appendChild(panel);
   if(window.innerWidth>800){
    panel.style.setProperty('display','flex','important');panel.style.setProperty('position',window.innerWidth>1100?'sticky':'static','important');
    panel.style.setProperty('transform','none','important');panel.style.setProperty('visibility','visible','important');panel.style.setProperty('opacity','1','important');
    panel.style.setProperty('width','100%','important');panel.style.setProperty('max-width','none','important');
    panel.style.setProperty('max-height',window.innerWidth>1100?'calc(100vh - 24px)':'none','important');
    panel.style.setProperty('overflow-y',window.innerWidth>1100?'auto':'visible','important');
-   panel.style.setProperty('grid-column',window.innerWidth>1100?'3':'2','important');
-   panel.style.setProperty('grid-row',window.innerWidth>1100?'1':'2','important');
+   panel.style.setProperty('grid-column','4','important');
+   panel.style.setProperty('grid-row','1','important');
+   panel.style.setProperty('position','relative','important');
+   panel.style.setProperty('inset','auto','important');
+   panel.style.setProperty('height','auto','important');
+   panel.style.setProperty('max-height','none','important');
+   panel.style.setProperty('overflow','visible','important');
   }else{
    panel.style.setProperty('position','fixed','important');panel.style.setProperty('top','0','important');panel.style.setProperty('right','0','important');panel.style.setProperty('bottom','0','important');panel.style.setProperty('left','auto','important');
    panel.style.setProperty('width','min(88vw,360px)','important');panel.style.setProperty('height','100dvh','important');panel.style.setProperty('max-height','100dvh','important');
@@ -20292,5 +20298,64 @@ html,body{background:#0b3670!important}
  placePanel();document.addEventListener('DOMContentLoaded',placePanel);window.addEventListener('load',placePanel);window.addEventListener('resize',placePanel);setTimeout(placePanel,350);setTimeout(placePanel,1400);
  window.toggleAlnumRightbar=function(){var opened=document.body.classList.toggle('right-panel-open');var button=document.querySelector('.right-panel-toggle');if(button)button.setAttribute('aria-expanded',String(opened));placePanel();};
  window.addEventListener('pageshow',placePanel);
+})();
+</script>
+
+<style id="alnum-header-rightbar-final-v348">
+@media(min-width:801px){
+ #mainApp>header.brand-header>.brand-top-row{
+  display:grid!important;
+  grid-template-columns:40px 54px minmax(180px,1fr) minmax(260px,340px)!important;
+  grid-template-rows:auto!important;align-items:start!important;gap:10px!important;
+  min-height:0!important;height:auto!important;padding:10px 12px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important;align-self:center!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important;align-self:center!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important;align-self:center!important;min-width:0!important}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
+  grid-column:4!important;grid-row:1!important;display:flex!important;flex-direction:column!important;
+  position:relative!important;inset:auto!important;transform:none!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;min-width:0!important;max-width:none!important;height:auto!important;max-height:none!important;
+  overflow:visible!important;align-self:start!important;margin:0!important;padding:0!important;
+  background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ #mainApp>.layout{display:grid!important;grid-template-columns:minmax(185px,220px) minmax(0,1fr)!important;grid-template-rows:auto!important;gap:12px!important;align-items:start!important}
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
+ #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important}
+ #mainApp>.layout>#alnumRightbar{display:none!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{display:none!important}
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(88vw,360px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;
+  z-index:2147483001!important;display:flex!important;flex-direction:column!important;
+  transform:translate3d(110%,0,0)!important;visibility:hidden!important;background:#fff!important;padding:14px!important;
+ }
+ body.right-panel-open #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important}
+ #mainApp>.layout>#alnumRightbar{display:none!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{display:flex!important}
+}
+</style>
+<script id="alnum-chart-render-after-dashboard-v348">
+(function(){
+ function draw(){
+  var main=document.getElementById('mainApp'),dash=document.getElementById('dashboard');
+  if(!main||!dash||!dash.classList.contains('active')||typeof window.renderDashboard!=='function')return;
+  try{if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();}catch(e){}
+  ['alnumTrendPlot','alnumStudentGrowthChart','alnumFourUnitGrowth','alnumUnitMix','alnumOrderStatus'].forEach(function(id){
+   var el=document.getElementById(id);if(el){el.style.setProperty('display','block','important');el.style.setProperty('visibility','visible','important');el.style.setProperty('opacity','1','important');el.style.setProperty('width','100%','important');el.style.setProperty('min-height','120px','important');}
+  });
+  try{if(typeof window.renderAlnumTrendChart==='function')window.renderAlnumTrendChart();}catch(e){console.error('Grafik tren:',e);}
+  try{if(typeof window.renderAlnumStudentGrowthChart==='function')window.renderAlnumStudentGrowthChart();}catch(e){console.error('Grafik siswa:',e);}
+  try{if(typeof window.renderAlnumExtraCharts==='function')window.renderAlnumExtraCharts();}catch(e){console.error('Grafik unit:',e);}
+ }
+ window.addEventListener('load',function(){setTimeout(draw,500);setTimeout(draw,1800);});
+ document.addEventListener('DOMContentLoaded',function(){setTimeout(draw,700);});
+ var target=document.getElementById('dashboard');
+ if(target&&window.MutationObserver){new MutationObserver(function(){if(target.classList.contains('active'))setTimeout(draw,100);}).observe(target,{attributes:true,attributeFilter:['class']});}
+ window.addEventListener('pageshow',function(){setTimeout(draw,400);});
+ window.addEventListener('resize',function(){setTimeout(draw,200);});
+ window.renderAlnumDashboardCharts=draw;
 })();
 </script>
