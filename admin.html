@@ -18936,6 +18936,34 @@ html,body{min-height:100%;background:#0b3978!important}
 }
 </style>
 
+
+<script id="alnum-header-inline-layout-v9">
+(function(){
+ function alnumFixHeaderRows(){
+  const header=document.querySelector('#mainApp>header.brand-header');
+  if(!header)return;
+  const top=header.querySelector(':scope>.brand-top-row');
+  const nav=header.querySelector(':scope>nav.home-shortcut-row');
+  const set=(el,props)=>{if(!el)return;Object.keys(props).forEach(k=>el.style.setProperty(k,props[k],'important'));};
+  set(header,{display:'flex', 'flex-direction':'column', 'align-items':'stretch', 'justify-content':'flex-start',gap:'0',height:'auto','min-height':'0','max-height':'none',position:'sticky',top:'0',width:'100%',padding:'0',margin:'0',overflow:'visible','box-sizing':'border-box'});
+  set(top,{display:'grid',position:'relative',inset:'auto',transform:'none',float:'none',clear:'both',order:'1',flex:'0 0 auto',width:'100%',height:'auto','min-height':window.innerWidth<=520?'68px':'78px','max-height':'none',margin:'0',padding:window.innerWidth<=520?'7px 7px':'9px 12px','box-sizing':'border-box', 'z-index':'2'});
+  set(nav,{display:'grid',position:'relative',inset:'auto',transform:'none',float:'none',clear:'both',order:'2',flex:'0 0 auto',width:'100%',height:window.innerWidth<=520?'58px':'62px','min-height':window.innerWidth<=520?'58px':'62px','max-height':window.innerWidth<=520?'58px':'62px',margin:'0',padding:'2px 6px','box-sizing':'border-box','grid-template-columns':'repeat(4,minmax(0,1fr))','z-index':'2'});
+  if(top){
+   const publicLink=top.querySelector('.public-header-link');
+   if(publicLink)set(publicLink,{display:'flex',position:'static',transform:'none',visibility:'visible'});
+  }
+  if(nav){
+   nav.querySelectorAll('button').forEach(btn=>set(btn,{display:'flex',position:'relative',inset:'auto',transform:'none',height:window.innerWidth<=520?'54px':'58px','min-height':window.innerWidth<=520?'54px':'58px','max-height':window.innerWidth<=520?'54px':'58px',margin:'0','box-sizing':'border-box','flex-direction':'column','align-items':'center','justify-content':'center'}));
+  }
+ }
+ alnumFixHeaderRows();
+ window.addEventListener('load',alnumFixHeaderRows);
+ window.addEventListener('resize',alnumFixHeaderRows);
+ setTimeout(alnumFixHeaderRows,300);
+ setTimeout(alnumFixHeaderRows,1200);
+})();
+</script>
+
 </body>
 </html>
 
