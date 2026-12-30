@@ -8994,41 +8994,21 @@ body.alnum-login-active #mainApp{display:none!important}
 <script id="alnum-right-panel-single-controller">
 (function(){
  const panel=()=>document.getElementById('alnumRightbar');
- const app=()=>document.getElementById('mainApp');
- const header=()=>{const a=app();return a&&a.querySelector(':scope>header.brand-header')};
- const top=()=>{const h=header();return h&&h.querySelector(':scope>.brand-top-row')};
  const backdrop=()=>document.querySelector('.right-panel-backdrop');
  const toggle=()=>document.querySelector('#mainApp .right-panel-toggle');
- const mobile=()=>window.matchMedia('(max-width:800px)').matches;
+ const mobile=()=>window.matchMedia('(max-width:1000px)').matches;
  function place(){
-  const p=panel(),a=app(),t=top(),copy=t&&t.querySelector(':scope>.brand-copy'),b=backdrop();
-  if(!p||!a||!t||!copy)return;
+  const p=panel(),b=backdrop(),app=document.getElementById('mainApp');if(!p||!app)return;
+  const layout=app.querySelector('.layout');
+  /* Desktop: panel menjadi kolom ketiga. HP/tablet: panel dipindahkan ke body sebagai drawer overlay, bukan isi Beranda. */
   if(mobile()){
    if(p.parentElement!==document.body)document.body.appendChild(p);
    if(b&&b.parentElement!==document.body)document.body.appendChild(b);
+  }else{
+   if(layout&&p.parentElement!==layout)layout.appendChild(p);
+   if(b&&b.parentElement!==document.body)document.body.appendChild(b);
    document.body.classList.remove('right-panel-open');
-   return;
   }
-  if(p.parentElement!==t)t.insertBefore(p,copy.nextSibling);
-  if(b&&b.parentElement!==document.body)document.body.appendChild(b);
-  document.body.classList.remove('right-panel-open');
-  t.style.setProperty('display','grid','important');
-  t.style.setProperty('grid-template-columns','40px 54px minmax(190px,1fr) minmax(300px, min(34vw, 420px))','important');
-  t.style.setProperty('grid-template-rows','auto','important');
-  t.style.setProperty('align-items','start','important');
-  t.style.setProperty('gap','12px','important');
-  const menu=t.querySelector(':scope>.side-menu-toggle');
-  const logo=t.querySelector(':scope>.brand-logo-wrap');
-  if(menu){menu.style.setProperty('grid-column','1','important');menu.style.setProperty('grid-row','1','important')}
-  if(logo){logo.style.setProperty('grid-column','2','important');logo.style.setProperty('grid-row','1','important')}
-  copy.style.setProperty('grid-column','3','important');copy.style.setProperty('grid-row','1','important');
-  p.style.setProperty('grid-column','4','important');p.style.setProperty('grid-row','1','important');
-  p.style.setProperty('position','relative','important');p.style.setProperty('inset','auto','important');
-  p.style.setProperty('transform','none','important');p.style.setProperty('display','flex','important');
-  p.style.setProperty('width','100%','important');p.style.setProperty('max-width','420px','important');
-  p.style.setProperty('min-width','0','important');p.style.setProperty('max-height','calc(100vh - 100px)','important');
-  p.style.setProperty('overflow-y','auto','important');p.style.setProperty('visibility','visible','important');
-  p.style.setProperty('opacity','1','important');p.style.setProperty('margin','0','important');
  }
  function setOpen(value){place();const open=!!value&&mobile();document.body.classList.toggle('right-panel-open',open);const t=toggle();if(t)t.setAttribute('aria-expanded',String(open));}
  function onClick(e){
@@ -9036,14 +9016,8 @@ body.alnum-login-active #mainApp{display:none!important}
   if(!t&&!x&&!b)return;e.preventDefault();e.stopPropagation();e.stopImmediatePropagation();
   if(t)setOpen(!document.body.classList.contains('right-panel-open'));else setOpen(false);
  }
- function init(){
-  place();document.addEventListener('click',onClick,true);
-  window.toggleAlnumRightbar=()=>setOpen(!document.body.classList.contains('right-panel-open'));
-  window.closeAlnumRightbar=()=>setOpen(false);
-  window.addEventListener('resize',()=>{place();if(!mobile())setOpen(false)},{passive:true});
-  window.addEventListener('pageshow',place);
-  document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});
- }
+ function bindShortcuts(){/* Navigasi cepat ditangani satu pengarah global V213; tidak memasang onclick kedua. */}
+ function init(){place();document.addEventListener('click',onClick,true);bindShortcuts();window.toggleAlnumRightbar=()=>{if(mobile()){setOpen(!document.body.classList.contains('right-panel-open'));}else{document.body.classList.toggle('alnum-rightbar-collapsed');}};window.closeAlnumRightbar=()=>setOpen(false);window.addEventListener('resize',()=>{place();if(!mobile())setOpen(false)},{passive:true});window.addEventListener('pageshow',place);document.addEventListener('keydown',e=>{if(e.key==='Escape')setOpen(false);});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
 </script>
@@ -19296,7 +19270,51 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
 </style>
 
 
-
+<!-- ALNUM HEADER STRUCTURE FIX V20 -->
+<script id="alnum-header-structure-fix-v20">
+(function(){
+ function placeAlnumRightPanel(){
+  const app=document.getElementById('mainApp');
+  const header=app&&app.querySelector(':scope>header.brand-header');
+  const top=header&&header.querySelector(':scope>.brand-top-row');
+  const panel=document.getElementById('alnumRightbar');
+  const copy=top&&top.querySelector(':scope>.brand-copy');
+  if(!top||!panel||!copy)return;
+  if(panel.parentElement!==top) top.insertBefore(panel,copy.nextSibling);
+  if(window.innerWidth>=801){
+   top.style.setProperty('display','grid','important');
+   top.style.setProperty('grid-template-columns','40px 54px minmax(190px,1fr) minmax(300px,380px)','important');
+   top.style.setProperty('grid-template-rows','auto','important');
+   top.style.setProperty('align-items','start','important');
+   top.style.setProperty('gap','12px','important');
+   const menu=top.querySelector(':scope>.side-menu-toggle');
+   const logo=top.querySelector(':scope>.brand-logo-wrap');
+   if(menu){menu.style.setProperty('grid-column','1','important');menu.style.setProperty('grid-row','1','important')}
+   if(logo){logo.style.setProperty('grid-column','2','important');logo.style.setProperty('grid-row','1','important')}
+   copy.style.setProperty('grid-column','3','important');copy.style.setProperty('grid-row','1','important');
+   panel.style.setProperty('grid-column','4','important');
+   panel.style.setProperty('grid-row','1','important');
+   panel.style.setProperty('position','relative','important');
+   panel.style.setProperty('inset','auto','important');
+   panel.style.setProperty('transform','none','important');
+   panel.style.setProperty('display','flex','important');
+   panel.style.setProperty('width','100%','important');
+   panel.style.setProperty('max-width','380px','important');
+   panel.style.setProperty('max-height','calc(100vh - 28px)','important');
+   panel.style.setProperty('overflow-y','auto','important');
+   panel.style.setProperty('visibility','visible','important');
+   panel.style.setProperty('opacity','1','important');
+   panel.style.setProperty('margin','0','important');
+  }
+ }
+ placeAlnumRightPanel();
+ document.addEventListener('DOMContentLoaded',placeAlnumRightPanel);
+ window.addEventListener('load',placeAlnumRightPanel);
+ window.addEventListener('resize',placeAlnumRightPanel);
+ setTimeout(placeAlnumRightPanel,250);
+ setTimeout(placeAlnumRightPanel,1000);
+})();
+</script>
 
 </body>
 </html>
@@ -20006,5 +20024,48 @@ html,body{background:#0b3670!important}
 </style>
 <!-- ALNUM RIGHTBAR MOVED TO HEADER ROW V13 -->
 
+
+<style id="alnum-header-final-single-global-v14">
+@media(min-width:801px){
+ #mainApp>header.brand-header>.brand-top-row{
+  display:grid!important;
+  grid-template-columns:40px 54px minmax(180px,1fr) minmax(260px,340px)!important;
+  grid-template-areas:none!important;
+  align-items:start!important;gap:10px!important;
+  min-height:0!important;height:auto!important;padding:10px 12px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important;min-width:0!important}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
+  grid-column:4!important;grid-row:1!important;
+  display:flex!important;position:relative!important;inset:auto!important;
+  width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important;
+  flex-direction:column!important;transform:none!important;visibility:visible!important;opacity:1!important;
+  margin:0!important;padding:0!important;background:transparent!important;border:0!important;box-shadow:none!important;
+ }
+ #mainApp>.layout{
+  display:grid!important;grid-template-columns:minmax(185px,220px) minmax(0,1fr)!important;
+  grid-template-rows:auto!important;align-items:start!important;gap:12px!important;
+ }
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
+ #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important}
+ #mainApp>.layout>#alnumRightbar{display:none!important}
+}
+#mainApp>header.brand-header .public-header-link,
+#mainApp>header.brand-header>.brand-top-row>.public-header-link{display:none!important;visibility:hidden!important}
+#mainApp>header.brand-header .public-header-link:before,
+#mainApp>header.brand-header .public-header-link:after{content:none!important;display:none!important}
+@media(max-width:800px){
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(88vw,360px)!important;height:auto!important;max-height:100dvh!important;overflow-y:auto!important;
+  z-index:1201!important;display:flex!important;flex-direction:column!important;
+  transform:translateX(110%)!important;background:#fff!important;
+ }
+ body.right-panel-open #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{transform:translateX(0)!important}
+}
+</style>
+<!-- ALNUM HEADER FINAL SINGLE GLOBAL V14 -->
 
 
