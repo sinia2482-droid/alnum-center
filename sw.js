@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alnum-center-v328-brand-identity-restore-20261230';
+const CACHE_NAME = 'alnum-center-v329-right-panel-position-v16-20261230';
 const APP_SHELL=['./','./public.html','./jelajahi.html','./index.html','./kids-online.html','./shop.html','./digital.html','./nutrition.html','./mitra.html','./akses.html','./manifest.json','./icon-192.png?v=268','./icon-512.svg?v=1','./icon.svg?v=220'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
