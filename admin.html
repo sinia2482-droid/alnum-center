@@ -4226,7 +4226,7 @@ html,body{background:#103f7d!important}
 </div>
 <div class="alnum-cycle-loop" id="alnumCycleAdvice">↻ Hasil pemantauan akan menjadi dasar evaluasi dan perbaikan berikutnya.</div>
 </section>
-<section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-digital"><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-nutrition"><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></article></div></section>
+<section class="home-info-card home-summary-card alnum-three-recap" aria-label="Rekap jumlah empat unit ALNUM CENTER"><h3>📊 Rekap Jumlah · 4 Unit ALNUM CENTER</h3><div class="home-summary-grid home-business-grid alnum-three-recap-grid"><article class="alnum-recap-card alnum-recap-kids"><b>👧 ALNUM KIDS</b><strong id="sumKidsCount">0 siswa</strong><span id="sumKidsIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-shop"><b>🛍️ ALNUM SHOP</b><strong id="sumShopCount">0 pesanan</strong><span id="sumShopIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-digital"><b>🖨️ ALNUM DIGITAL</b><strong id="sumDigitalCount">0 pesanan</strong><span id="sumDigitalIncome">Pemasukan Rp0</span></article><article class="alnum-recap-card alnum-recap-nutrition"><b>🍎 ALNUM NUTRITION</b><strong id="sumNutritionCount">0 pesanan</strong><span id="sumNutritionIncome">Pemasukan Rp0</span></article></div><div id="alnumAllUnitsSummary" class="alnum-all-units-total" aria-live="polite"><b>Jumlah keseluruhan 4 unit</b><strong>Memuat data…</strong><span>Siswa ALNUM KIDS + pesanan SHOP, DIGITAL, dan NUTRITION</span></div></section>
 
 <div class="alnum-growth-cycle-layout" aria-label="Grafik pertumbuhan siswa dan siklus usaha ALNUM CENTER">
 <article class="home-info-card alnum-extra-card">
@@ -5471,10 +5471,14 @@ function renderHomeOverview(counts){
   setText('sumShopCount',shopOrders.length+' pesanan');
   setText('sumDigitalCount',serviceOrders.length+' pesanan');
   setText('sumNutritionCount',nutritionOrders.length+' pesanan');
+  const totalOrders=shopOrders.length+serviceOrders.length+nutritionOrders.length;
+  const totalRecords=studentCount+totalOrders;
+  const allUnits=document.getElementById('alnumAllUnitsSummary');
+  if(allUnits){const totalIncome=alnumHomeIncomeTotals();allUnits.innerHTML='<b>Jumlah keseluruhan 4 unit</b><strong>'+totalRecords.toLocaleString('id-ID')+' data tercatat</strong><span>'+studentCount.toLocaleString('id-ID')+' siswa + '+totalOrders.toLocaleString('id-ID')+' pesanan · Pemasukan diterima '+money(totalIncome.kids+totalIncome.shop+totalIncome.digital+totalIncome.nutrition)+'</span>';}
   try{const totals=alnumHomeIncomeTotals();setText('sumKidsIncome','Pemasukan '+money(totals.kids));}catch(e){console.warn('Rekap pemasukan KIDS tertunda:',e);}
   try{const totals=alnumHomeIncomeTotals();setText('sumShopIncome','Pemasukan '+money(totals.shop));}catch(e){console.warn('Rekap pemasukan SHOP tertunda:',e);}
   try{const totals=alnumHomeIncomeTotals();setText('sumDigitalIncome','Pemasukan '+money(totals.digital));}catch(e){console.warn('Rekap pemasukan DIGITAL tertunda:',e);}
-  try{const totals=alnumHomeIncomeTotals();setText('sumNutritionIncome','Pemasukan '+money(totals.nutrition));}catch(e){throw e;}
+  try{const totals=alnumHomeIncomeTotals();setText('sumNutritionIncome','Pemasukan '+money(totals.nutrition));}catch(e){console.warn('Rekap pemasukan NUTRITION tertunda:',e);}
   const activeStudents=students.filter(x=>!x.status||['aktif','active'].includes(String(x.status).trim().toLowerCase())).length;
   try{if(typeof renderAlnumBusinessCycle==='function')renderAlnumBusinessCycle(counts);}catch(e){console.warn('Panel siklus ALNUM tertunda:',e);}
   try{if(typeof window.renderAlnumHomeCurriculum==='function')window.renderAlnumHomeCurriculum();}catch(e){console.warn('Panel kurikulum ALNUM tertunda:',e);}
@@ -5795,6 +5799,9 @@ function renderDashboard(){
   try{if(typeof renderAlnumPartnerPipeline==='function')renderAlnumPartnerPipeline();}catch(e){console.warn('Panel mitra ALNUM tertunda:',e);}
   /* Pastikan seluruh sumber utama berbentuk array agar satu modul kosong tidak menghentikan Beranda. */
   ['students','payments','shopOrders','serviceOrders','nutritionOrders','expenses','legacyTransactions','products','digitalPartnerTransactions'].forEach(k=>{if(!Array.isArray(DB[k]))DB[k]=[];});
+  try{renderAlnumTrendChart();}catch(e){console.error('Grafik utama ALNUM gagal:',e);}
+  try{renderAlnumStudentGrowthChart();}catch(e){console.error('Grafik siswa ALNUM gagal:',e);}
+  try{renderAlnumExtraCharts();}catch(e){console.error('Grafik unit ALNUM gagal:',e);}
   const orders=DB.shopOrders.length+DB.serviceOrders.length+DB.nutritionOrders.length;
   const kidsPaid=DB.payments.reduce((a,p)=>a+(+p.amount||0),0);
   const shopValue=alnumNetOrderIncome('shopOrders',DB.shopOrders);
@@ -20219,3 +20226,68 @@ html,body{background:#0b3670!important}
 <!-- ALNUM HEADER FINAL SINGLE GLOBAL V14 -->
 
 
+
+
+<style id="alnum-dashboard-repair-v347">
+#mainApp #dashboard .alnum-all-units-total{display:flex!important;flex-wrap:wrap!important;align-items:center!important;gap:6px 14px!important;margin-top:12px!important;padding:12px 14px!important;border:1px solid #dce7f4!important;border-left:4px solid #7da7d2!important;border-radius:11px!important;background:#f7faff!important;color:#425d78!important}
+#mainApp #dashboard .alnum-all-units-total b{font-size:12px!important}
+#mainApp #dashboard .alnum-all-units-total strong{font-size:20px!important;color:#315d89!important}
+#mainApp #dashboard .alnum-all-units-total span{font-size:11px!important;line-height:1.5!important}
+#mainApp #dashboard .alnum-growth-cycle-layout,#mainApp #dashboard #alnumExtraCharts,#mainApp #dashboard #alnumTrendChart{display:block!important;visibility:visible!important;opacity:1!important;position:relative!important;clear:both!important;float:none!important;width:100%!important;max-width:100%!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#mainApp #dashboard .alnum-growth-cycle-layout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;margin:14px 0!important}
+#mainApp #dashboard .alnum-growth-cycle-layout>.alnum-extra-card,#mainApp #dashboard #alnumExtraCharts>.alnum-extra-card{display:block!important;visibility:visible!important;opacity:1!important;min-width:0!important;width:auto!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#mainApp #dashboard #alnumStudentGrowthChart,#mainApp #dashboard #alnumFourUnitGrowth,#mainApp #dashboard #alnumUnitMix,#mainApp #dashboard #alnumOrderStatus,#mainApp #dashboard #alnumTrendPlot{display:block!important;visibility:visible!important;opacity:1!important;min-height:120px!important;width:100%!important;max-width:100%!important}
+#mainApp #dashboard #alnumTrendPlot svg,#mainApp #dashboard #alnumStudentGrowthChart svg,#mainApp #dashboard #alnumFourUnitGrowth svg{display:block!important;visibility:visible!important;width:100%!important;height:auto!important;max-width:100%!important}
+@media(max-width:700px){#mainApp #dashboard .alnum-growth-cycle-layout{grid-template-columns:minmax(0,1fr)!important}}
+@media(min-width:1101px){
+ #mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:42px 54px minmax(0,1fr)!important;grid-template-areas:none!important;align-items:center!important;min-height:68px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important}
+ #mainApp>.layout{display:grid!important;grid-template-columns:minmax(190px,220px) minmax(0,1fr) minmax(255px,285px)!important;grid-template-rows:auto!important;gap:12px!important;align-items:start!important}
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important;position:sticky!important;top:12px!important;width:auto!important;min-width:0!important}
+ #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important;width:auto!important}
+ #mainApp>.layout>#alnumRightbar{grid-column:3!important;grid-row:1!important;display:flex!important;flex-direction:column!important;position:sticky!important;top:12px!important;inset:auto!important;transform:none!important;visibility:visible!important;opacity:1!important;width:100%!important;min-width:0!important;max-width:none!important;max-height:calc(100vh - 24px)!important;overflow-y:auto!important;align-self:start!important;margin:0!important;padding:0!important;background:transparent!important}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{display:none!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{display:none!important}
+}
+@media(min-width:801px) and (max-width:1100px){
+ #mainApp>.layout{display:grid!important;grid-template-columns:200px minmax(0,1fr)!important;gap:10px!important}
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
+ #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important}
+ #mainApp>.layout>#alnumRightbar{grid-column:2!important;grid-row:2!important;display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;position:static!important;max-height:none!important;overflow:visible!important}
+}
+@media(max-width:800px){
+ #mainApp>.layout{display:block!important}
+ #mainApp>.layout>#alnumRightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:2147483001!important;display:flex!important;flex-direction:column!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;background:#fff!important;padding:14px!important}
+ body.right-panel-open #mainApp>.layout>#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{display:none!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{display:flex!important}
+}
+</style>
+<script id="alnum-rightbar-layout-repair-v347">
+(function(){
+ function placePanel(){
+  var app=document.getElementById('mainApp'),layout=app&&app.querySelector(':scope>.layout'),panel=document.getElementById('alnumRightbar');
+  if(!layout||!panel)return;
+  if(panel.parentElement!==layout)layout.appendChild(panel);
+  if(window.innerWidth>800){
+   panel.style.setProperty('display','flex','important');panel.style.setProperty('position',window.innerWidth>1100?'sticky':'static','important');
+   panel.style.setProperty('transform','none','important');panel.style.setProperty('visibility','visible','important');panel.style.setProperty('opacity','1','important');
+   panel.style.setProperty('width','100%','important');panel.style.setProperty('max-width','none','important');
+   panel.style.setProperty('max-height',window.innerWidth>1100?'calc(100vh - 24px)':'none','important');
+   panel.style.setProperty('overflow-y',window.innerWidth>1100?'auto':'visible','important');
+   panel.style.setProperty('grid-column',window.innerWidth>1100?'3':'2','important');
+   panel.style.setProperty('grid-row',window.innerWidth>1100?'1':'2','important');
+  }else{
+   panel.style.setProperty('position','fixed','important');panel.style.setProperty('top','0','important');panel.style.setProperty('right','0','important');panel.style.setProperty('bottom','0','important');panel.style.setProperty('left','auto','important');
+   panel.style.setProperty('width','min(88vw,360px)','important');panel.style.setProperty('height','100dvh','important');panel.style.setProperty('max-height','100dvh','important');
+   panel.style.setProperty('transform',document.body.classList.contains('right-panel-open')?'translate3d(0,0,0)':'translate3d(110%,0,0)','important');
+   panel.style.setProperty('visibility',document.body.classList.contains('right-panel-open')?'visible':'hidden','important');panel.style.setProperty('z-index','2147483001','important');
+  }
+ }
+ placePanel();document.addEventListener('DOMContentLoaded',placePanel);window.addEventListener('load',placePanel);window.addEventListener('resize',placePanel);setTimeout(placePanel,350);setTimeout(placePanel,1400);
+ window.toggleAlnumRightbar=function(){var opened=document.body.classList.toggle('right-panel-open');var button=document.querySelector('.right-panel-toggle');if(button)button.setAttribute('aria-expanded',String(opened));placePanel();};
+ window.addEventListener('pageshow',placePanel);
+})();
+</script>
