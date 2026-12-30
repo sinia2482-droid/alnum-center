@@ -3917,7 +3917,6 @@ html,body{background:#0b3670!important}
    <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER" width="54" height="54" loading="eager" decoding="async"></div>
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang, Bersama</p></div>
    <a class="public-header-link" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik" title="Halaman Publik">🌐<b>Publik</b></a>
-   <button type="button" class="right-panel-toggle" aria-controls="alnumRightbar" aria-expanded="false" aria-label="Buka atau tutup panel kanan" title="Panel informasi">☷</button>
   </div>
   <nav class="home-shortcut-row" aria-label="Navigasi utama">
    <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
@@ -3925,6 +3924,7 @@ html,body{background:#0b3670!important}
    <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
    <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
    <a class="public-nav-item" href="./public.html" target="_blank" rel="noopener" aria-label="Buka ALNUM CENTER Global"><span>🌐</span><b>GLOBAL</b></a>
+   <button type="button" class="right-panel-toggle" aria-controls="alnumRightbar" aria-expanded="false" aria-label="Buka atau tutup panel kanan" title="Panel informasi">☷</button>
   </nav>
  </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-brand"><img class="sidebar-brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"><div class="sidebar-brand-copy"><b>ALNUM CENTER</b><small>Belajar, Berkembang, Bersama</small></div></div><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><nav id="nav">
@@ -7609,7 +7609,7 @@ grant insert, update, delete on public.alnum_shop_catalog to authenticated;`;
 const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([sql],{type:'text/plain'}));a.download='SQL_ALNUM_CENTER_PESANAN_ONLINE_v4.txt';a.click();URL.revokeObjectURL(a.href)}
 // Sesi dan sinkronisasi awal ditangani satu kali oleh bootAlnumAuth().
 
-if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=293',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js?v=294',{updateViaCache:'none'}).then(reg=>reg.update()).catch(err=>console.warn('PWA belum aktif:',err)));}
 
 /* ALNUM mobile navigation recovery v2 — guarded page switch in main application document */
 (function(){
@@ -18947,7 +18947,7 @@ html,body{min-height:100%;background:#0b3978!important}
   const set=(el,props)=>{if(!el)return;Object.keys(props).forEach(k=>el.style.setProperty(k,props[k],'important'));};
   set(header,{display:'flex', 'flex-direction':'column', 'align-items':'stretch', 'justify-content':'flex-start',gap:'0',height:'auto','min-height':'0','max-height':'none',position:'sticky',top:'0',width:'100%',padding:'0',margin:'0',overflow:'visible','box-sizing':'border-box'});
   set(top,{display:'grid',position:'relative',inset:'auto',transform:'none',float:'none',clear:'both',order:'1',flex:'0 0 auto',width:'100%',height:'auto','min-height':window.innerWidth<=520?'68px':'78px','max-height':'none',margin:'0',padding:window.innerWidth<=520?'7px 7px':'9px 12px','box-sizing':'border-box', 'z-index':'2'});
-  set(nav,{display:'grid',position:'relative',inset:'auto',transform:'none',float:'none',clear:'both',order:'2',flex:'0 0 auto',width:'100%',height:window.innerWidth<=520?'58px':'62px','min-height':window.innerWidth<=520?'58px':'62px','max-height':window.innerWidth<=520?'58px':'62px',margin:'0',padding:'2px 6px','box-sizing':'border-box','grid-template-columns':'repeat(4,minmax(0,1fr))','z-index':'2'});
+  set(nav,{display:'grid',position:'relative',inset:'auto',transform:'none',float:'none',clear:'both',order:'2',flex:'0 0 auto',width:'100%',height:window.innerWidth<=520?'58px':'62px','min-height':window.innerWidth<=520?'58px':'62px','max-height':window.innerWidth<=520?'58px':'62px',margin:'0',padding:'2px 6px','box-sizing':'border-box','grid-template-columns':'repeat(6,minmax(0,1fr))','z-index':'2'});
   if(top){
    const publicLink=top.querySelector('.public-header-link');
    if(publicLink)set(publicLink,{display:'flex',position:'static',transform:'none',visibility:'visible'});
@@ -19593,3 +19593,10 @@ html,body{background:#0b3670!important}
 }
 </style>
 <!-- ALNUM RIGHT PANEL FIRST ROW V10 -->
+
+<style id="alnum-panel-toggle-beside-global-v11">
+#mainApp>header.brand-header>nav.home-shortcut-row{grid-template-columns:repeat(6,minmax(0,1fr))!important;align-items:stretch!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{display:flex!important;position:relative!important;inset:auto!important;transform:none!important;grid-column:auto!important;align-items:center!important;justify-content:center!important;justify-self:stretch!important;align-self:stretch!important;min-width:0!important;width:100%!important;height:100%!important;min-height:44px!important;margin:0!important;padding:5px!important;border:1px solid #ffffff55!important;border-radius:9px!important;background:#ffffff16!important;color:#fff!important;font-size:22px!important;line-height:1!important;box-shadow:none!important;cursor:pointer!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle:hover{background:#ffffff2b!important}
+@media(max-width:520px){#mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important;padding:2px 4px!important}#mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{font-size:19px!important;padding:3px!important}}
+</style>
