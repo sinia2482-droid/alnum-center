@@ -19450,3 +19450,48 @@ html,body{background:#0b3670!important}
  #mainApp>header.brand-header>.brand-copy p{font-size:7px!important}
 }
 </style>
+
+<style id="alnum-header-two-row-separation-v7-20261230">
+/* Pastikan identitas dan navigasi menempati dua baris fisik yang terpisah. */
+#mainApp>header.brand-header{
+ display:flex!important;flex-direction:column!important;align-items:stretch!important;
+ justify-content:flex-start!important;gap:0!important;
+ height:auto!important;min-height:0!important;max-height:none!important;
+ padding:0!important;overflow:visible!important;box-sizing:border-box!important;
+}
+#mainApp>header.brand-header>.brand-top-row{
+ display:grid!important;position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;
+ float:none!important;clear:both!important;transform:none!important;
+ flex:0 0 auto!important;order:1!important;
+ width:100%!important;height:auto!important;min-height:78px!important;
+ margin:0!important;padding:9px 12px!important;box-sizing:border-box!important;
+ align-self:stretch!important;z-index:1!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row{
+ display:grid!important;position:relative!important;inset:auto!important;top:auto!important;bottom:auto!important;
+ float:none!important;clear:both!important;transform:none!important;
+ flex:0 0 auto!important;order:2!important;
+ width:100%!important;height:62px!important;min-height:62px!important;max-height:62px!important;
+ margin:0!important;padding:2px 6px!important;box-sizing:border-box!important;
+ align-self:stretch!important;z-index:1!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button{
+ position:relative!important;inset:auto!important;transform:none!important;
+ height:58px!important;min-height:58px!important;max-height:58px!important;
+ margin:0!important;box-sizing:border-box!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row>button span{line-height:22px!important}
+#mainApp>header.brand-header>nav.home-shortcut-row>button b{line-height:13px!important}
+@media(max-width:520px){
+ #mainApp>header.brand-header>.brand-top-row{
+  min-height:68px!important;height:auto!important;padding:7px 7px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row{
+  height:58px!important;min-height:58px!important;max-height:58px!important;
+  margin-top:0!important;padding:2px 3px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>button{
+  height:54px!important;min-height:54px!important;max-height:54px!important;
+ }
+}
+</style>
