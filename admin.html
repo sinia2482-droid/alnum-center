@@ -5808,7 +5808,28 @@ function renderDashboard(){
   const dashTiles=document.getElementById('dashTiles');if(dashTiles)dashTiles.innerHTML=tileInfo.map(x=>{const n=counts[x[0]],badge=`<span class="notification-badge ${n?'':'zero'}">${n}</span>`,msg=n?`Ada ${n} pesanan/permintaan baru yang perlu diperiksa.`:'Tidak ada pesanan baru.';return `<div class="tile dash-module-tile" role="button" tabindex="0" onclick="openDashboardModule('${x[0]}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashboardModule('${x[0]}')}"><div class="dash-module-head"><h3>${x[1]}</h3>${badge}</div><p>${x[2]}</p><div class="module-alert ${n?'':'clear'}"><span>${msg}</span><span class="btn small">Buka Modul →</span></div></div>`}).join('');
   const notice=document.querySelector('#dashboard .notice');if(notice)notice.textContent=totalNew?`Ada ${totalNew} notifikasi baru di seluruh modul. Periksa kartu modul yang memiliki angka merah. Angka akan berkurang setelah pesanan ditandai diproses atau statusnya diperbarui.`:'Belum ada pesanan baru. Notifikasi setiap modul akan muncul otomatis di kartu Dashboard saat pesanan baru tercatat.';
 }
-function renderAll(){renderDashboard();if(typeof renderAlnumStudentGrowthChart==='function')renderAlnumStudentGrowthChart();if(typeof renderAlnumExtraCharts==='function')renderAlnumExtraCharts();renderKids();renderAttendance();renderShop();renderServices();renderNutrition();renderFinance();renderReports();renderWhatsAppModuleOrders();renderEmployees()}
+function renderAll(){
+  /* Isolasi setiap renderer: satu modul yang bermasalah tidak boleh menghentikan
+     ALNUM KIDS, SHOP, DIGITAL, atau NUTRITION ikut tampil. Tidak mengubah data. */
+  const tasks=[
+    ['Beranda',()=>renderDashboard()],
+    ['Grafik pertumbuhan siswa',()=>{if(typeof renderAlnumStudentGrowthChart==='function')renderAlnumStudentGrowthChart();}],
+    ['Grafik unit usaha',()=>{if(typeof renderAlnumExtraCharts==='function')renderAlnumExtraCharts();}],
+    ['ALNUM KIDS',()=>renderKids()],
+    ['Absensi',()=>renderAttendance()],
+    ['ALNUM SHOP',()=>renderShop()],
+    ['ALNUM DIGITAL',()=>renderServices()],
+    ['ALNUM NUTRITION',()=>renderNutrition()],
+    ['Keuangan',()=>renderFinance()],
+    ['Laporan',()=>renderReports()],
+    ['Pesanan WhatsApp',()=>renderWhatsAppModuleOrders()],
+    ['Pegawai',()=>renderEmployees()]
+  ];
+  const failed=[];
+  tasks.forEach(([name,fn])=>{try{fn();}catch(err){failed.push(name);console.error('Renderer '+name+' gagal; modul lain tetap dilanjutkan.',err);}});
+  window.alnumRenderStatus={ok:failed.length===0,failed,updatedAt:new Date().toISOString()};
+  if(failed.length)console.warn('Sebagian tampilan ALNUM perlu pemeriksaan:',failed.join(', '));
+}
 /* Ekspor eksplisit lintas-skrip agar diagnostik dan dashboard memakai fungsi render yang sama. */
 window.renderHomeOverview=renderHomeOverview;
 window.renderDashboard=renderDashboard;
