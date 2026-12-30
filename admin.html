@@ -4021,12 +4021,80 @@ html,body{background:#0b3670!important}
 }
 </style>
 
+
+<style id="alnum-panel-aligned-global-nav-v17">
+@media(min-width:801px){
+ #mainApp>header.brand-header>.brand-top-row{
+  display:grid!important;grid-template-columns:40px 58px minmax(0,1fr)!important;
+  grid-template-rows:auto!important;align-items:center!important;
+  min-height:76px!important;height:auto!important;overflow:visible!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{
+  display:grid!important;
+  grid-template-columns:repeat(5,minmax(82px,1fr)) 0 minmax(300px,360px)!important;
+  align-items:start!important;gap:8px!important;width:100%!important;
+  min-width:0!important;overflow:visible!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{display:none!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>#alnumRightbar{
+  grid-column:7!important;grid-row:1!important;
+  display:flex!important;flex-direction:column!important;position:relative!important;
+  inset:auto!important;transform:none!important;visibility:visible!important;opacity:1!important;
+  width:100%!important;max-width:360px!important;height:auto!important;
+  max-height:calc(100vh - 180px)!important;overflow-y:auto!important;overflow-x:hidden!important;
+  align-self:start!important;justify-self:end!important;z-index:25!important;
+  margin:0!important;padding:8px!important;box-sizing:border-box!important;
+  border-radius:14px!important;background:#f1f6ff!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>#alnumRightbar .right-card{
+  width:100%!important;box-sizing:border-box!important;margin:0 0 8px!important;
+  padding:10px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>#alnumRightbar .right-card h3{
+  font-size:13px!important;line-height:1.3!important;margin:0 0 6px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>#alnumRightbar .right-lead{
+  font-size:11px!important;line-height:1.4!important;margin:4px 0 7px!important;
+ }
+}
+@media(min-width:801px) and (max-width:1100px){
+ #mainApp>header.brand-header>nav.home-shortcut-row{
+  grid-template-columns:repeat(5,minmax(65px,1fr)) 0 minmax(260px,300px)!important;
+  gap:5px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>#alnumRightbar{max-width:300px!important}
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header>nav.home-shortcut-row>#alnumRightbar{
+  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
+  width:min(88vw,360px)!important;max-width:360px!important;max-height:100dvh!important;
+  overflow-y:auto!important;z-index:1201!important;display:flex!important;
+  flex-direction:column!important;transform:translateX(110%)!important;
+  background:#f4f7fc!important;padding:14px!important;
+ }
+ body.right-panel-open #mainApp>header.brand-header>nav.home-shortcut-row>#alnumRightbar{transform:translateX(0)!important}
+}
+</style>
+
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
    <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER" width="54" height="54" loading="eager" decoding="async"></div>
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang, Bersama</p></div>
-  <aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi">
+  
+  </div>
+  <nav class="home-shortcut-row" aria-label="Navigasi utama">
+   <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
+   <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
+   <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
+   <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
+   <a class="public-nav-item" href="./public.html" target="_blank" rel="noopener" aria-label="Buka ALNUM CENTER Global"><span>🌐</span><b>GLOBAL</b></a>
+   <button type="button" class="right-panel-toggle" aria-controls="alnumRightbar" aria-expanded="false" aria-label="Buka atau tutup panel kanan" title="Panel informasi">☷</button>
+  
+   <aside class="app-rightbar" id="alnumRightbar" aria-label="Panel informasi">
 <div class="rightbar-mobile-head"><button type="button" onclick="closeAlnumRightbar()" aria-label="Tutup panel">✕</button></div>
 <section class="right-card right-card-schedule" aria-label="Jadwal kelas ALNUM KIDS"><h3>🗓️ Jadwal Kelas ALNUM KIDS</h3><p class="right-lead"><b>Sabtu dan Minggu</b> · Jadwal belajar</p><div class="right-schedule"><span>08.00–10.00</span><b>ALNUM KIDS SMART · Pra-TK</b></div><div class="right-schedule"><span>10.00–12.00</span><b>ALNUM KIDS CERIA · TK<br>CALISTUNG · TK/SD</b></div><div class="right-schedule"><span>12.00–14.00</span><b>MATH · SD–SMA<br>ENGLISH · SD–SMA</b></div></section>
 <section class="right-card right-card-programs" aria-label="Program kelas ALNUM KIDS"><h3>🎓 Program Kelas ALNUM KIDS</h3><p class="right-lead">Lima program sesuai jenjang pendidikan.</p><div class="right-action"><span>🧸 PRA-TK</span><b>SMART · Pengenalan huruf, angka, warna, dan kesiapan belajar.</b></div><div class="right-action"><span>🎨 TK</span><b>CERIA · Belajar sambil bermain, kreativitas, dan kemampuan dasar.</b></div><div class="right-action"><span>✏️ TK/SD</span><b>CALISTUNG · Membaca, menulis, dan berhitung.</b></div><div class="right-action"><span>➗ SD–SMA</span><b>MATH · Pembelajaran matematika sesuai tingkat sekolah.</b></div><div class="right-action"><span>🌐 SD–SMA</span><b>ENGLISH · Kosakata, percakapan, membaca, dan bahasa Inggris sesuai tingkat sekolah.</b></div></section>
@@ -4051,14 +4119,6 @@ html,body{background:#0b3670!important}
 </div>
 </section>
 </aside>
-  </div>
-  <nav class="home-shortcut-row" aria-label="Navigasi utama">
-   <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
-   <button type="button" data-alnum-action="activities"><span>🕘</span><b>Aktivitas</b></button>
-   <button type="button" data-alnum-action="notifications"><span>🔔</span><b>Notifikasi</b></button>
-   <button type="button" data-alnum-action="announcements"><span>📢</span><b>Pengumuman</b></button>
-   <a class="public-nav-item" href="./public.html" target="_blank" rel="noopener" aria-label="Buka ALNUM CENTER Global"><span>🌐</span><b>GLOBAL</b></a>
-   <button type="button" class="right-panel-toggle" aria-controls="alnumRightbar" aria-expanded="false" aria-label="Buka atau tutup panel kanan" title="Panel informasi">☷</button>
   </nav>
  </header>
 <div class="side-menu-backdrop" onclick="document.body.classList.remove('side-menu-open');var panel=document.querySelector('.app-sidebar');if(panel)panel.style.transform='translateX(-105%)';"></div><div class="right-panel-backdrop" onclick="closeAlnumRightbar()"></div><div class="layout"><aside class="app-sidebar"><div class="sidebar-brand"><img class="sidebar-brand-logo" src="./icon.svg?v=5" alt="Logo resmi ALNUM CENTER"><div class="sidebar-brand-copy"><b>ALNUM CENTER</b><small>Belajar, Berkembang, Bersama</small></div></div><div class="sidebar-profile"><img id="managerProfilePhoto" alt="Foto pengelola" src="" style="display:none"><div id="managerProfilePlaceholder" class="manager-profile-placeholder">👤</div><b>Pengelola</b><label class="btn small" for="managerPhotoInput">📷 Pilih Foto dari Galeri</label><input id="managerPhotoInput" type="file" accept="image/*" style="display:none" onchange="saveManagerPhoto(this.files&&this.files[0])"></div><nav id="nav">
