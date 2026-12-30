@@ -20362,3 +20362,78 @@ html,body{background:#0b3670!important}
  window.renderAlnumDashboardCharts=draw;
 })();
 </script>
+
+<!-- ALNUM FINAL REPAIR: dashboard charts and right panel row -->
+<style id="alnum-final-dashboard-layout-20261231">
+@media(min-width:801px){
+ #mainApp>header.brand-header{display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-rows:auto auto!important;align-items:start!important;gap:8px!important;width:100%!important;overflow:visible!important}
+ #mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:40px 54px minmax(180px,1fr) minmax(280px,360px)!important;grid-template-rows:auto!important;grid-template-areas:"menu logo identity panel"!important;align-items:start!important;width:100%!important;min-width:0!important;overflow:visible!important;gap:10px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-area:menu!important;align-self:center!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-area:logo!important;align-self:center!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-area:identity!important;align-self:center!important;min-width:0!important}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{grid-area:panel!important;grid-column:4!important;grid-row:1!important;display:flex!important;position:relative!important;inset:auto!important;transform:none!important;visibility:visible!important;opacity:1!important;width:100%!important;min-width:0!important;max-width:360px!important;height:auto!important;max-height:calc(100vh - 20px)!important;overflow-y:auto!important;overflow-x:hidden!important;align-self:start!important;justify-self:end!important;margin:0!important;padding:0!important;z-index:30!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{grid-row:2!important;display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;width:100%!important;min-width:0!important;margin:0!important;padding:0 12px!important;gap:6px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{display:none!important}
+ #mainApp>.layout>#alnumRightbar{display:none!important}
+}
+@media(min-width:801px) and (max-width:1100px){
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:34px 46px minmax(120px,1fr) minmax(250px,300px)!important;gap:7px!important}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{max-width:300px!important}
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header{display:flex!important;flex-direction:column!important;gap:6px!important}
+ #mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:32px 42px minmax(0,1fr)!important;grid-template-areas:"menu logo identity"!important;width:100%!important}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:2147483001!important;display:flex!important;flex-direction:column!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important;background:#fff!important;padding:14px!important}
+ body.right-panel-open #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;width:100%!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{display:flex!important}
+ #mainApp>.layout>#alnumRightbar{display:none!important}
+}
+#mainApp #dashboard #alnumTrendChart,#mainApp #dashboard #alnumExtraCharts,#mainApp #dashboard .alnum-growth-cycle-layout,#mainApp #dashboard #alnumTrendPlot,#mainApp #dashboard #alnumStudentGrowthChart,#mainApp #dashboard #alnumFourUnitGrowth,#mainApp #dashboard #alnumUnitMix,#mainApp #dashboard #alnumOrderStatus{display:block!important;visibility:visible!important;opacity:1!important;height:auto!important;max-height:none!important;overflow:visible!important}
+#mainApp #dashboard #alnumExtraCharts{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#mainApp #dashboard .alnum-growth-cycle-layout{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important}
+#mainApp #dashboard svg{max-width:100%!important}
+@media(max-width:700px){#mainApp #dashboard #alnumExtraCharts,#mainApp #dashboard .alnum-growth-cycle-layout{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+<script id="alnum-final-chart-render-20261231">
+(function(){
+ if(window.__alnumFinalChartRender)return;window.__alnumFinalChartRender=true;
+ function drawFallbackCharts(){
+  var db=window.DB;if(!db)return;
+  var months=[],now=new Date();
+  for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short'}).format(d)});}
+  function dateKey(x){var raw=x&&(x.joinDate||x.registrationDate||x.registeredAt||x.enrollmentDate||x.registration_date||x.tanggalPendaftaran||x.tanggal_daftar||x.createdAt||x.created_at||x.startDate||x.date||x.tanggal||x.orderDate||x.transactionDate||x.paymentDate||x.paidAt);if(!raw)return '';var d;if(typeof raw==='string'&&/^\d{2}\/\d{2}\/\d{4}$/.test(raw)){var p=raw.split('/');d=new Date(+p[2],+p[1]-1,+p[0]);}else d=new Date(raw);return isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');}
+  function arr(k){return Array.isArray(db[k])?db[k]:[];}
+  function svgBars(target,series,unit){
+   var root=document.getElementById(target);if(!root)return;
+   var max=Math.max(1,...series.flatMap(function(s){return s.values;})),colors=['#4387c9','#e5a53c','#2e9b83','#9278bd'];
+   var body=months.map(function(m,mi){var x=35+mi*68;return series.map(function(s,si){var n=s.values[mi],h=n?Math.max(4,n/max*100):2,y=120-h;return '<rect x="'+(x+si*14)+'" y="'+y+'" width="11" height="'+h+'" rx="2" fill="'+(s.color||colors[si%4])+'"><title>'+s.label+' · '+m.label+': '+n+'</title></rect>';}).join('')+'<text x="'+(x+18)+'" y="140" text-anchor="middle" font-size="10" fill="#52677f">'+m.label+'</text>';}).join('');
+   var legend=series.map(function(s,i){return '<span style="display:inline-flex;align-items:center;gap:5px;margin:3px 9px 5px 0;font-size:11px"><i style="width:9px;height:9px;border-radius:2px;background:'+(s.color||colors[i%4])+'"></i>'+s.label+'</span>';}).join('');
+   root.innerHTML='<div style="display:flex;flex-wrap:wrap">'+legend+'</div><svg viewBox="0 0 450 150" role="img" aria-label="'+unit+'" style="width:100%;height:auto"><line x1="20" y1="120" x2="435" y2="120" stroke="#dce7f4"/>'+body+'</svg>';
+  }
+  function monthlyCount(data){return months.map(function(m){return data.filter(function(x){return dateKey(x)===m.key;}).length;});}
+  var kids=arr('students'),growth=monthlyCount(kids);
+  var studentsRoot=document.getElementById('alnumStudentGrowthChart');
+  if(studentsRoot){var total=growth.reduce(function(a,b){return a+b;},0);studentsRoot.innerHTML='<div class="alnum-student-growth-summary"><b>'+kids.length+'</b><span>total siswa terdaftar</span><small style="display:block;grid-column:1/-1">'+total+' siswa bertanggal dalam enam bulan terakhir</small></div>';svgBars('alnumStudentGrowthChart',[{label:'Siswa baru',values:growth,color:'#4387c9'}],'Grafik siswa baru');var n=studentsRoot.querySelector('.alnum-student-growth-summary');if(n)n.style.marginBottom='8px';}
+  var shop=arr('shopOrders'),digital=arr('digitalPartnerTransactions').length?arr('digitalPartnerTransactions'):arr('serviceOrders'),nutrition=arr('nutritionOrders');
+  svgBars('alnumFourUnitGrowth',[{label:'SHOP',values:monthlyCount(shop),color:'#e5a53c'},{label:'DIGITAL',values:monthlyCount(digital),color:'#2598c5'},{label:'NUTRITION',values:monthlyCount(nutrition),color:'#4b9b68'}],'Grafik pertumbuhan tiga unit');
+  var trend=document.getElementById('alnumTrendPlot');
+  if(trend&&!trend.querySelector('svg'))svgBars('alnumTrendPlot',[{label:'KIDS',values:monthlyCount(arr('payments'))},{label:'SHOP',values:monthlyCount(shop)},{label:'DIGITAL',values:monthlyCount(arr('serviceOrders'))},{label:'NUTRITION',values:monthlyCount(nutrition)}],'Grafik aktivitas transaksi empat unit');
+  var mix=document.getElementById('alnumUnitMix');if(mix&&!mix.textContent.trim())mix.textContent='Komposisi pemasukan akan ditampilkan berdasarkan pembayaran yang tercatat.';
+ }
+ function run(){
+  var dash=document.getElementById('dashboard');if(!dash||!dash.classList.contains('active')||!window.DB)return;
+  try{if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();}catch(e){}
+  try{if(typeof window.renderAlnumTrendChart==='function')window.renderAlnumTrendChart();}catch(e){console.error('Grafik tren utama:',e);}
+  try{if(typeof window.renderAlnumStudentGrowthChart==='function')window.renderAlnumStudentGrowthChart();}catch(e){console.error('Grafik siswa:',e);}
+  try{if(typeof window.renderAlnumExtraCharts==='function')window.renderAlnumExtraCharts();}catch(e){console.error('Grafik unit:',e);}
+  drawFallbackCharts();
+ }
+ function schedule(){setTimeout(run,350);setTimeout(run,1200);setTimeout(run,2600);}
+ window.addEventListener('load',schedule);window.addEventListener('pageshow',schedule);
+ var old=window.showPage;if(typeof old==='function'&&!old.__alnumFinalChart){var wrapped=function(){var out=old.apply(this,arguments);if(arguments[0]==='dashboard')schedule();return out;};wrapped.__alnumFinalChart=true;window.showPage=wrapped;}
+ var panel=document.getElementById('alnumRightbar'),row=document.querySelector('#mainApp>header.brand-header>.brand-top-row');
+ function alignPanel(){if(!panel||!row)return;if(innerWidth>800&&panel.parentElement!==row)row.appendChild(panel);if(innerWidth>800){panel.style.setProperty('grid-column','4','important');panel.style.setProperty('grid-row','1','important');panel.style.setProperty('display','flex','important');panel.style.setProperty('position','relative','important');panel.style.setProperty('transform','none','important');panel.style.setProperty('visibility','visible','important');} }
+ alignPanel();window.addEventListener('resize',alignPanel);window.addEventListener('load',alignPanel);
+})();
+</script>
