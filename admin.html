@@ -19316,6 +19316,85 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
 })();
 </script>
 
+
+<script id="alnum-student-visible-recovery-v1">
+/* Render aman khusus daftar siswa: membaca window.DB yang sudah ada, tanpa mengubah penyimpanan. */
+(function(){
+ if(window.__alnumStudentVisibleRecoveryV1)return;
+ window.__alnumStudentVisibleRecoveryV1=true;
+ function valueOf(s,keys,fallback){
+  for(var i=0;i<keys.length;i++){var v=s&&s[keys[i]];if(v!==undefined&&v!==null&&String(v).trim()!=='')return String(v);}
+  return fallback||'';
+ }
+ function cell(row,value,bold){
+  var td=document.createElement('td');
+  td.textContent=value;
+  if(bold){var b=document.createElement('b');b.textContent=value;td.textContent='';td.appendChild(b);}
+  row.appendChild(td);return td;
+ }
+ function draw(){
+  var db=window.DB;
+  if(!db||!Array.isArray(db.students))return false;
+  var rows=document.getElementById('kidRows');
+  if(!rows)return false;
+  var students=db.students;
+  rows.textContent='';
+  if(!students.length){
+   var empty=document.createElement('tr'),td=document.createElement('td');
+   td.colSpan=7;td.className='empty';td.textContent='Data siswa sedang dimuat. Data lama tidak dihapus.';
+   empty.appendChild(td);rows.appendChild(empty);
+  }else{
+   students.forEach(function(s){
+    s=s&&typeof s==='object'?s:{name:String(s||'')};
+    var tr=document.createElement('tr');
+    var name=valueOf(s,['name','nama','nama_murid','student_name','full_name'],'Nama belum diisi');
+    cell(tr,name,true);
+    var program=valueOf(s,['program','kelas'],'-');
+    var programNames={smart:'ALNUM KIDS SMART',ceria:'ALNUM KIDS CERIA',calistung:'ALNUM KIDS CALISTUNG',math:'ALNUM KIDS MATH',english:'ALNUM KIDS ENGLISH'};
+    cell(tr,programNames[program]||program);
+    cell(tr,valueOf(s,['mode','jenisBelajar','jenis_belajar'],'Offline'));
+    cell(tr,valueOf(s,['parent','orangTua','orang_tua','wali'],'-'));
+    cell(tr,valueOf(s,['wa','whatsapp','phone','no_hp'],'-'));
+    cell(tr,valueOf(s,['status'],'Aktif'));
+    var actions=cell(tr,'');
+    var id=s.id;
+    [['Edit','editStudent'],['Kartu Siswa','viewStudentCard'],['Kartu Bayar','viewPaymentCard']].forEach(function(item){
+     if(typeof window[item[1]]!=='function')return;
+     var button=document.createElement('button');button.type='button';button.className='btn small';button.textContent=item[0];
+     button.addEventListener('click',function(){window[item[1]](id);});actions.appendChild(button);actions.appendChild(document.createTextNode(' '));
+    });
+    rows.appendChild(tr);
+   });
+  }
+  var stats=document.getElementById('kidsStats');
+  if(stats){
+   stats.textContent='';
+   [['Jumlah Siswa',students.length],['Siswa Online',students.filter(function(s){return s&&s.mode==='Online';}).length],['Siswa Offline',students.filter(function(s){return !s||s.mode==='Offline'||!s.mode;}).length],['Siswa Hybrid',students.filter(function(s){return s&&s.mode==='Hybrid';}).length],['Pembayaran Tercatat',Array.isArray(db.payments)?db.payments.length:0]].forEach(function(item){
+    var card=document.createElement('div');card.className='card';
+    var label=document.createElement('div');label.className='metric';label.textContent=item[0];
+    var number=document.createElement('div');number.className='value';number.textContent=String(item[1]);
+    card.appendChild(label);card.appendChild(number);stats.appendChild(card);
+   });
+  }
+  var total=document.getElementById('sumKidsCount');
+  if(total)total.textContent=students.length+' siswa';
+  return true;
+ }
+ window.alnumForceRenderStudents=draw;
+ function schedule(){window.setTimeout(draw,80);window.setTimeout(draw,500);window.setTimeout(draw,1300);}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule);else schedule();
+ document.addEventListener('click',function(event){
+  var target=event.target&&event.target.closest?event.target.closest('#nav button[data-page="kids"], [onclick*="showStudentData"]'):null;
+  if(target)schedule();
+ },true);
+ var tries=0;
+ var timer=window.setInterval(function(){
+  tries++;
+  if(draw()||tries>=60)window.clearInterval(timer);
+ },1000);
+})();
+</script>
+
 </body>
 </html>
 
