@@ -19316,60 +19316,6 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
 })();
 </script>
 
-
-<style id="alnum-header-stable-layout-v15">
-/* Tata letak tunggal: panel kanan berada di baris identitas pada desktop. */
-#mainApp>header.brand-header,
-#mainApp>header.brand-header>.brand-top-row,
-#mainApp>header.brand-header>nav.home-shortcut-row{
- animation:none!important;
-}
-#mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
- animation:none!important;
- transition:none!important;
-}
-@media(min-width:801px){
- #mainApp>header.brand-header>.brand-top-row{
-  display:grid!important;
-  grid-template-columns:40px 54px minmax(180px,1fr) minmax(260px,340px)!important;
-  align-items:start!important;
-  gap:10px!important;
-  width:100%!important;height:auto!important;min-height:0!important;
-  padding:10px 12px!important;box-sizing:border-box!important;
- }
- #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;grid-row:1!important}
- #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-column:2!important;grid-row:1!important}
- #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-column:3!important;grid-row:1!important;min-width:0!important}
- #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
-  grid-column:4!important;grid-row:1!important;
-  display:flex!important;flex-direction:column!important;
-  position:relative!important;inset:auto!important;transform:none!important;
-  visibility:visible!important;opacity:1!important;
-  width:100%!important;max-width:none!important;height:auto!important;max-height:none!important;
-  overflow:visible!important;margin:0!important;padding:0!important;
- }
- #mainApp>.layout{
-  display:grid!important;grid-template-columns:minmax(185px,220px) minmax(0,1fr)!important;
-  grid-template-rows:auto!important;align-items:start!important;gap:12px!important;
- }
- #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important}
- #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important}
-}
-@media(max-width:800px){
- #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
-  position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;
-  width:min(88vw,360px)!important;height:auto!important;max-height:100dvh!important;
-  overflow-y:auto!important;z-index:1201!important;display:flex!important;
-  flex-direction:column!important;transform:translateX(110%)!important;
-  transition:none!important;animation:none!important;background:#fff!important;
- }
- body.right-panel-open #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{
-  transform:translateX(0)!important;
- }
-}
-</style>
-<!-- ALNUM HEADER STABLE LAYOUT V15 -->
-
 </body>
 </html>
 
@@ -19978,7 +19924,26 @@ html,body{background:#0b3670!important}
 }
 </style>
 
-
+<style id="alnum-right-panel-first-row-v10">
+/* Panel kanan selalu sejajar pada baris pertama area kerja di layar desktop/tablet. */
+@media (min-width:801px){
+ #mainApp .layout{
+  display:grid!important;
+  grid-template-columns:minmax(185px,220px) minmax(0,1fr) minmax(245px,285px)!important;
+  grid-template-rows:auto!important;
+  align-items:start!important;
+  gap:12px!important;
+ }
+ #mainApp .layout>.app-sidebar{grid-column:1!important;grid-row:1!important;min-width:0!important;}
+ #mainApp .layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important;}
+ #mainApp .layout>.app-rightbar{grid-column:3!important;grid-row:1!important;position:sticky!important;top:12px!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;align-self:start!important;min-width:0!important;margin:0!important;}
+}
+@media (max-width:800px){
+ #mainApp .layout{display:block!important;}
+ #mainApp .layout>.app-rightbar{position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;max-height:100dvh!important;overflow-y:auto!important;z-index:1201!important;display:flex!important;flex-direction:column!important;transform:translateX(110%);}
+ body.right-panel-open #mainApp .layout>.app-rightbar{transform:translateX(0)!important;}
+}
+</style>
 <!-- ALNUM RIGHT PANEL FIRST ROW V10 -->
 
 <style id="alnum-panel-toggle-beside-global-v11">
