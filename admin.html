@@ -3916,7 +3916,6 @@ html,body{background:#0b3670!important}
    <button type="button" class="btn side-menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
    <div class="brand-logo-wrap"><img class="brand-logo" src="./icon.svg?v=7" alt="Logo resmi ALNUM CENTER" width="54" height="54" loading="eager" decoding="async"></div>
    <div class="brand-copy"><h1>ALNUM CENTER</h1><p>Belajar, Berkembang, Bersama</p></div>
-   <a class="public-header-link" href="https://sinia2482-droid.github.io/alnum-center/public.html" target="_blank" rel="noopener" aria-label="Buka Halaman Publik" title="Halaman Publik">🌐<b>Publik</b></a>
   </div>
   <nav class="home-shortcut-row" aria-label="Navigasi utama">
    <button type="button" data-alnum-action="dashboard"><span>🏠</span><b>Beranda</b></button>
@@ -19600,3 +19599,28 @@ html,body{background:#0b3670!important}
 #mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle:hover{background:#ffffff2b!important}
 @media(max-width:520px){#mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important;padding:2px 4px!important}#mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{font-size:19px!important;padding:3px!important}}
 </style>
+
+
+<style id="alnum-clean-header-v12">
+/* Satu akses publik saja: GLOBAL. Bersihkan garis dan bayangan pada header. */
+#mainApp>header.brand-header,
+#mainApp>header.brand-header>.brand-top-row,
+#mainApp>header.brand-header>nav.home-shortcut-row{
+ box-shadow:none!important;
+ outline:0!important;
+}
+#mainApp>header.brand-header{
+ border:0!important;
+ border-bottom:0!important;
+}
+#mainApp>header.brand-header>.brand-top-row{
+ border:0!important;
+ border-bottom:0!important;
+}
+#mainApp>header.brand-header>nav.home-shortcut-row{
+ border-top:0!important;
+ border-bottom:0!important;
+}
+#mainApp>header.brand-header>.brand-top-row>.public-header-link{display:none!important}
+</style>
+<!-- ALNUM CLEAN HEADER V12 -->
