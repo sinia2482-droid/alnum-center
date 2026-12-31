@@ -20651,3 +20651,117 @@ html,body{max-width:100%;overflow-x:hidden}
  #mainApp *,#mainApp *:before,#mainApp *:after{scroll-behavior:auto!important}
 }
 </style>
+
+
+<!-- ALNUM MOBILE HEADER FINISH · 2026-12-31 -->
+<style id="alnum-mobile-header-finish-20261231">
+@media(max-width:800px){
+ #mainApp>header.brand-header>.brand-top-row{
+  display:grid!important;
+  grid-template-columns:34px 42px minmax(0,1fr) 36px!important;
+  grid-template-areas:"menu logo identity paneltoggle"!important;
+  align-items:center!important;gap:5px!important;
+  width:100%!important;min-width:0!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{
+  grid-area:menu!important;justify-self:start!important;
+  width:32px!important;min-width:32px!important;height:38px!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{
+  grid-area:logo!important;width:38px!important;height:38px!important;flex-basis:38px!important;
+  border:0!important;box-shadow:none!important;background:transparent!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{
+  grid-area:identity!important;min-width:0!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{
+  font-size:clamp(16px,4.5vw,20px)!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy p{
+  font-size:10px!important;line-height:1.25!important;white-space:nowrap!important;
+  overflow:hidden!important;text-overflow:ellipsis!important;
+ }
+ #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{
+  grid-area:paneltoggle!important;display:inline-flex!important;
+  align-items:center!important;justify-content:center!important;
+  justify-self:end!important;width:34px!important;min-width:34px!important;
+  height:38px!important;min-height:38px!important;margin:0!important;padding:0!important;
+  border-radius:9px!important;background:rgba(255,255,255,.16)!important;
+  color:#fff!important;border:1px solid rgba(255,255,255,.3)!important;
+  font-size:21px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row{
+  display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;
+  grid-template-rows:1fr!important;gap:5px!important;width:100%!important;
+  margin:0!important;padding:7px 0 0!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>*{
+  min-width:0!important;min-height:54px!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>button,
+ #mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item{
+  display:flex!important;flex-direction:column!important;align-items:center!important;
+  justify-content:center!important;gap:3px!important;padding:5px 2px!important;
+  border-radius:9px!important;text-align:center!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>button span,
+ #mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item span{
+  font-size:20px!important;line-height:1!important;
+ }
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b,
+ #mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item b{
+  font-size:10px!important;line-height:1.1!important;white-space:normal!important;
+ }
+}
+@media(max-width:380px){
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:30px 36px minmax(0,1fr) 32px!important;gap:4px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{width:34px!important;height:34px!important;flex-basis:34px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{gap:3px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b,
+ #mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item b{font-size:9px!important}
+}
+</style>
+<script id="alnum-mobile-header-finish-script-20261231">
+(function(){
+ function placePanelToggle(){
+  var header=document.querySelector('#mainApp>header.brand-header');
+  if(!header)return;
+  var top=header.querySelector('.brand-top-row');
+  var nav=header.querySelector('nav.home-shortcut-row');
+  var toggle=header.querySelector('.right-panel-toggle');
+  if(!top||!nav||!toggle)return;
+  if(window.innerWidth<=800){
+   if(toggle.parentElement!==top)top.appendChild(toggle);
+  }else if(toggle.parentElement!==nav){
+   nav.appendChild(toggle);
+  }
+ }
+ placePanelToggle();
+ window.addEventListener('DOMContentLoaded',placePanelToggle);
+ window.addEventListener('load',placePanelToggle);
+ window.addEventListener('resize',placePanelToggle);
+})();
+</script>
+<script id="alnum-cycle-refresh-finish-20261231">
+(function(){
+ function refreshCycle(){
+  if(!document.getElementById('dashboard')||!window.DB)return;
+  if(typeof window.renderAlnumBusinessCycle==='function'){
+   try{window.renderAlnumBusinessCycle({});}
+   catch(error){console.warn('ALNUM: pemantauan siklus menunggu data siap.',error);}
+  }
+ }
+ window.addEventListener('load',function(){
+  window.setTimeout(refreshCycle,700);
+  window.setTimeout(refreshCycle,1800);
+ });
+ window.addEventListener('pageshow',function(){window.setTimeout(refreshCycle,500);});
+ var dashboard=document.getElementById('dashboard');
+ if(dashboard&&window.MutationObserver){
+  new MutationObserver(function(){
+   if(dashboard.classList.contains('active'))window.setTimeout(refreshCycle,250);
+  }).observe(dashboard,{attributes:true,attributeFilter:['class']});
+ }
+})();
+</script>
