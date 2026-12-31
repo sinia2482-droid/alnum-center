@@ -21127,3 +21127,33 @@ html.alnum-auth-checking body::before{
 }
 html.alnum-auth-checking body::after{display:none!important;content:none!important}
 </style>
+
+
+<style id="alnum-auth-blue-screen-final-override-20261231">
+/* Override paling akhir: cegah lapisan login biru menutupi proses pemulihan sesi. */
+html.alnum-auth-checking body #loginScreen,
+html.alnum-auth-booting.alnum-auth-checking body #loginScreen{
+ display:none!important;
+ visibility:hidden!important;
+ opacity:0!important;
+ pointer-events:none!important;
+}
+html.alnum-auth-checking,
+html.alnum-auth-checking body,
+html.alnum-auth-booting.alnum-auth-checking,
+html.alnum-auth-booting.alnum-auth-checking body{
+ background:#f3f6fb!important;
+ background-color:#f3f6fb!important;
+ background-image:none!important;
+}
+html.alnum-auth-checking body::before{
+ content:"ALNUM CENTER\\A Memeriksa sesi, mohon tunggu..."!important;
+ white-space:pre!important;
+ position:fixed!important;inset:0!important;z-index:2147483646!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ padding:24px!important;box-sizing:border-box!important;text-align:center!important;
+ color:#173b70!important;background:#f3f6fb!important;
+ font:700 17px/2 Arial,sans-serif!important;
+}
+html.alnum-auth-checking body::after{content:none!important;display:none!important}
+</style>
