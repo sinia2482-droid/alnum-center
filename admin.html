@@ -21031,3 +21031,77 @@ html,body{max-width:100%;overflow-x:hidden}
  }
 })();
 </script>
+
+
+<!-- ALNUM FINAL RIGHT PANEL + HEADER FLOW REPAIR 2026-12-31 -->
+<style id="alnum-final-right-panel-flow-20261231">
+@media(min-width:1101px){
+ #mainApp>header.brand-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;min-height:0!important;height:auto!important;padding:10px 14px!important}
+ #mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:42px 54px minmax(0,1fr) auto!important;grid-template-areas:"menu logo identity public"!important;align-items:center!important;gap:10px!important;width:100%!important;min-height:58px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-area:menu!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-area:logo!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-area:identity!important;min-width:0!important}
+ #mainApp>header.brand-header>.brand-top-row>.public-header-link{grid-area:public!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:7px!important;width:100%!important;margin:0!important;padding:0 2px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>.right-panel-toggle{display:none!important}
+ #mainApp>.layout{display:grid!important;grid-template-columns:220px minmax(0,1fr) 300px!important;grid-template-areas:"sidebar content info"!important;gap:16px!important;align-items:start!important;width:100%!important;max-width:1600px!important;margin:0 auto!important}
+ #mainApp>.layout>.app-sidebar{grid-area:sidebar!important;position:sticky!important;top:12px!important;width:auto!important;min-width:0!important;max-height:calc(100vh - 24px)!important}
+ #mainApp>.layout>.main{grid-area:content!important;min-width:0!important;width:auto!important;max-width:none!important;overflow-x:hidden!important}
+ #mainApp>.layout>.app-rightbar{grid-area:info!important;display:flex!important;position:sticky!important;top:12px!important;align-self:start!important;width:100%!important;min-width:0!important;max-width:300px!important;max-height:calc(100vh - 24px)!important;height:auto!important;overflow-y:auto!important;overflow-x:hidden!important;visibility:visible!important;transform:none!important;z-index:25!important;padding:0!important}
+ #mainApp>.layout>.app-rightbar .rightbar-mobile-head{display:none!important}
+}
+@media(min-width:801px) and (max-width:1100px){
+ #mainApp>header.brand-header{display:flex!important;flex-direction:column!important;gap:7px!important}
+ #mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:34px 42px minmax(0,1fr) 34px!important;grid-template-areas:"menu logo identity paneltoggle"!important;gap:5px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-area:menu!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-area:logo!important;width:40px!important;height:40px!important;flex-basis:40px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-area:identity!important;min-width:0!important}
+ #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{grid-area:paneltoggle!important;display:inline-flex!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important}
+ #mainApp>.layout{display:grid!important;grid-template-columns:205px minmax(0,1fr)!important;gap:12px!important;align-items:start!important}
+ #mainApp>.layout>.app-sidebar{grid-column:1!important;grid-row:1!important;position:sticky!important;top:10px!important;width:auto!important}
+ #mainApp>.layout>.main{grid-column:2!important;grid-row:1!important;min-width:0!important}
+ #mainApp>.layout>.app-rightbar{display:none!important}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{display:flex!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;width:min(360px,88vw)!important;max-height:100dvh!important;height:100dvh!important;overflow-y:auto!important;z-index:2147483001!important;background:#fff!important;padding:14px!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important}
+ body.right-panel-open #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important}
+}
+@media(max-width:800px){
+ #mainApp>header.brand-header{display:flex!important;flex-direction:column!important;gap:6px!important}
+ #mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:34px 42px minmax(0,1fr) 36px!important;grid-template-areas:"menu logo identity paneltoggle"!important;gap:5px!important}
+ #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-area:menu!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-logo-wrap{grid-area:logo!important;width:38px!important;height:38px!important;flex-basis:38px!important;background:transparent!important;box-shadow:none!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy{grid-area:identity!important;min-width:0!important}
+ #mainApp>header.brand-header>.brand-top-row>.right-panel-toggle{grid-area:paneltoggle!important;display:inline-flex!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:4px!important;width:100%!important}
+ #mainApp>.layout{display:block!important;width:100%!important;max-width:100%!important}
+ #mainApp>.layout>.app-sidebar{display:block!important}
+ #mainApp>.layout>.main{width:100%!important;max-width:100%!important;min-width:0!important}
+ #mainApp>.layout>.app-rightbar{display:none!important}
+ #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{display:flex!important;position:fixed!important;top:0!important;right:0!important;bottom:0!important;left:auto!important;width:min(88vw,360px)!important;height:100dvh!important;max-height:100dvh!important;overflow-y:auto!important;z-index:2147483001!important;background:#fff!important;padding:14px!important;transform:translate3d(110%,0,0)!important;visibility:hidden!important}
+ body.right-panel-open #mainApp>header.brand-header>.brand-top-row>#alnumRightbar{transform:translate3d(0,0,0)!important;visibility:visible!important}
+}
+</style>
+<script id="alnum-final-right-panel-flow-script-20261231">
+(function(){
+ var header=document.querySelector('#mainApp>header.brand-header');
+ var top=header&&header.querySelector('.brand-top-row');
+ var layout=document.querySelector('#mainApp>.layout');
+ var panel=document.getElementById('alnumRightbar');
+ var toggle=header&&header.querySelector('.right-panel-toggle');
+ if(!header||!top||!layout||!panel)return;
+ function place(){
+  if(window.innerWidth>1100){
+   if(panel.parentElement!==layout)layout.appendChild(panel);
+   var nav=header.querySelector('nav.home-shortcut-row');
+   if(toggle&&nav&&toggle.parentElement!==nav)nav.appendChild(toggle);
+  }else{
+   if(panel.parentElement!==top)top.appendChild(panel);
+   if(toggle&&toggle.parentElement!==top)top.appendChild(toggle);
+  }
+ }
+ place();
+ window.addEventListener('DOMContentLoaded',place);
+ window.addEventListener('load',place);
+ window.addEventListener('resize',place);
+})();
+</script>
