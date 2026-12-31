@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id" class="alnum-auth-booting"><head><style id="alnum-login-critical-blue-v2">html,body{background:#0b3670!important}html.alnum-auth-booting body{background:#0b3670!important}#loginScreen{background:linear-gradient(135deg,#082b60 0%,#0b4b91 55%,#07336e 100%)!important}#loginScreen .login-card{background:#fff!important}</style><style id="alnum-header-first-paint-v3">
+<html lang="id" class="alnum-auth-booting alnum-auth-checking"><head><style id="alnum-login-critical-blue-v2">html,body{background:#0b3670!important}html.alnum-auth-booting body{background:#0b3670!important}#loginScreen{background:linear-gradient(135deg,#082b60 0%,#0b4b91 55%,#07336e 100%)!important}#loginScreen .login-card{background:#fff!important}</style><style id="alnum-header-first-paint-v3">
 #mainApp>header.brand-header{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:8px!important;padding:10px 14px!important;min-height:0!important;height:auto!important;overflow:visible!important}
 #mainApp>header.brand-header>.brand-top-row{display:grid!important;grid-template-columns:42px 52px minmax(0,1fr) auto auto!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important;min-height:54px!important}
 #mainApp>header.brand-header>.brand-top-row>.side-menu-toggle{grid-column:1!important;width:40px!important;height:40px!important;min-width:40px!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;margin:0!important}
@@ -1246,7 +1246,7 @@ window.setTimeout(function(){
   if(document.body)document.body.classList.remove('alnum-auth-booting');
   if(login&&(!app||getComputedStyle(app).display==='none'))login.style.display='flex';
  }
-},10000);
+},30000);
 </script>
 <style id="alnum-auth-checking-final-override">
 /* Aturan akhir: mengalahkan aturan Login lama yang memaksa display:flex saat sesi dipulihkan. */
