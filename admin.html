@@ -7893,9 +7893,11 @@ async function bootAlnumAuth(){
   const message=String(error&&error.message||error);
   const temporaryNetworkIssue=/timeout|waktu pemeriksaan|failed to fetch|networkerror|fetch failed|network/i.test(message);
   if(temporaryNetworkIssue){
-   document.documentElement.classList.add('alnum-auth-checking');
-   document.body.classList.remove('alnum-login-active');
-   console.warn('Sesi dipertahankan dalam status pemeriksaan; tidak menghapus sesi atau data lokal.');
+   /* Jangan biarkan layar pemeriksaan menggantung tanpa batas saat jaringan/Supabase gagal.
+      Tampilkan login sebagai jalur pemulihan; sesi lokal dan seluruh data tetap dipertahankan.
+      Tidak melakukan signOut, reset, atau penghapusan data. */
+   showAlnumLoginScreen();
+   showLoginError('Koneksi ke layanan login belum stabil. Silakan periksa internet lalu masuk kembali. Data ALNUM CENTER tidak dihapus.');
   }else{
    showAlnumLoginScreen();
    showLoginError('Sesi belum dapat diperiksa. Periksa koneksi internet lalu muat ulang halaman.');
