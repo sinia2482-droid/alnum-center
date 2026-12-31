@@ -21105,3 +21105,25 @@ html,body{max-width:100%;overflow-x:hidden}
  window.addEventListener('resize',place);
 })();
 </script>
+
+
+<style id="alnum-auth-startup-neutral-20261231">
+/* Ganti layar biru penuh saat pemulihan sesi dengan layar netral yang stabil.
+   Login biru hanya tampil sekali jika memang sesi tidak ada; Beranda tampil setelah sesi valid. */
+html.alnum-auth-checking,
+html.alnum-auth-checking body,
+html.alnum-auth-booting,
+html.alnum-auth-booting body{
+ background:#f3f6fb!important;
+}
+html.alnum-auth-checking body::before{
+ content:"ALNUM CENTER\\A Memeriksa sesi, mohon tunggu..."!important;
+ white-space:pre!important;
+ position:fixed!important;inset:0!important;z-index:2147483646!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ text-align:center!important;padding:24px!important;box-sizing:border-box!important;
+ color:#173b70!important;background:#f3f6fb!important;
+ font:700 17px/2 Arial,sans-serif!important;letter-spacing:.2px!important;
+}
+html.alnum-auth-checking body::after{display:none!important;content:none!important}
+</style>
