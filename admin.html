@@ -4740,7 +4740,7 @@ html.alnum-auth-checking body::after{
 <div class="alnum-growth-cycle-layout" aria-label="Grafik pertumbuhan unit usaha dan siklus usaha ALNUM CENTER">
 <article class="home-info-card alnum-extra-card">
   <div class="alnum-extra-head"><div><span class="alnum-extra-kicker">PERKEMBANGAN USAHA</span><h3>📈 Pertumbuhan 4 Unit Usaha ALNUM</h3><p>Perkembangan ALNUM KIDS, ALNUM SHOP, ALNUM DIGITAL, dan ALNUM NUTRITION per bulan, enam bulan terakhir.</p></div></div>
-  <div id="alnumFourUnitGrowth" class="alnum-four-unit-growth" aria-live="polite"><p class="alnum-chart-empty">Grafik tiga unit usaha akan mengikuti tanggal transaksi yang tercatat.</p></div>
+  <div id="alnumFourUnitGrowth" class="alnum-four-unit-growth" aria-live="polite"><p class="alnum-chart-empty">Grafik empat unit usaha akan mengikuti tanggal transaksi yang tercatat.</p></div>
  </article>
 </div>
 
@@ -6207,7 +6207,7 @@ function renderAlnumExtraCharts(){
   growthRoot.innerHTML='<div class="alnum-growth-legend">'+legend+'</div><div class="alnum-growth-chart-scroll"><svg class="alnum-growth-vertical-chart" viewBox="0 0 '+chartW+' '+chartH+'" role="img" aria-label="Grafik batang vertikal pertumbuhan ALNUM KIDS, ALNUM SHOP, ALNUM DIGITAL, dan ALNUM NUTRITION selama enam bulan terakhir">'+grid+bars+'</svg></div><div class="alnum-unit-growth-cards">'+values.map(v=>'<div style="padding:8px 10px;border:1px solid #e4ebf4;border-radius:9px;font-size:12px"><b>'+v.name+'</b><div style="font-size:18px;font-weight:800;color:#24466f">'+v.data.length+'</div><span style="color:#64748b">total data tersimpan</span><small style="display:block;color:#64748b;margin-top:3px">'+v.counts.reduce((a,b)=>a+b,0)+' data bertanggal · 6 bulan</small></div>').join('')+'</div><p class="alnum-chart-empty" style="margin-top:9px">Batang menunjukkan jumlah catatan pembayaran KIDS dan pesanan/transaksi SHOP, DIGITAL, serta NUTRITION per bulan. Hanya data bertanggal yang masuk grafik.</p>';
  }
 
- }catch(growthError){console.error('Grafik pertumbuhan tiga unit gagal; grafik kontribusi dan status tetap dilanjutkan.',growthError);}
+ }catch(growthError){console.error('Grafik pertumbuhan empat unit gagal; grafik kontribusi dan status tetap dilanjutkan.',growthError);}
  const mix=document.getElementById('alnumUnitMix'),ordersRoot=document.getElementById('alnumOrderStatus');
  if(!mix)return;
  try{
