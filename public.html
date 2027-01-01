@@ -650,8 +650,11 @@ if ("serviceWorker" in navigator) { window.addEventListener("load", function () 
  button.addEventListener('click',async function(){
   if(installPrompt){installPrompt.prompt();try{await installPrompt.userChoice;}catch(error){}installPrompt=null;return;}
   const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
-  if(isIOS){alert('Untuk memasang ALNUM CENTER: tekan tombol Bagikan di Safari, lalu pilih “Tambahkan ke Layar Utama”.');}
-  else{alert('Jika pilihan instalasi belum muncul, buka halaman ini di Chrome, tunggu sampai selesai dimuat, lalu coba lagi. Anda juga dapat memilih “Instal aplikasi” dari menu Chrome.');}
+  button.textContent='Instalasi belum tersedia';
+  button.disabled=true;
+  button.setAttribute('aria-label','Pemasangan langsung belum tersedia pada browser ini');
+  button.title='Browser belum menyediakan perintah pemasangan langsung. Muat ulang halaman dan coba kembali.';
+
  });
 })();
 
