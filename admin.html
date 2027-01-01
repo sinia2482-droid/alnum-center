@@ -5236,11 +5236,12 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
  window.__alnumChartFinalRenderV219=true;
  function draw(){
   var dash=document.getElementById('dashboard');
-  if(!dash)return;
+  if(!dash||!window.DB)return;
   try{
-   if(typeof renderAlnumTrendChart==='function')renderAlnumTrendChart();
-   if(typeof renderAlnumStudentGrowthChart==='function')renderAlnumStudentGrowthChart();
-   if(typeof renderAlnumExtraCharts==='function')renderAlnumExtraCharts();
+   if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();
+   if(typeof window.renderAlnumTrendChart==='function')window.renderAlnumTrendChart();
+   if(typeof window.renderAlnumStudentGrowthChart==='function')window.renderAlnumStudentGrowthChart();
+   if(typeof window.renderAlnumExtraCharts==='function')window.renderAlnumExtraCharts();
   }catch(error){
    console.error('ALNUM grafik belum berhasil ditampilkan:',error);
    ['alnumTrendPlot','alnumStudentGrowthChart','alnumFourUnitGrowth','alnumUnitMix','alnumOrderStatus'].forEach(function(id){
@@ -5249,7 +5250,7 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
    });
   }
  }
- function schedule(){[250,900,1800,3200].forEach(function(ms){setTimeout(draw,ms)});}
+ function schedule(){[250,900,1800,3200,5200].forEach(function(ms){setTimeout(draw,ms)});}
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',schedule,{once:true});else schedule();
  window.addEventListener('pageshow',schedule);
  var original=window.showPage;
@@ -6116,10 +6117,10 @@ function renderAlnumTrendChart(){
   return Number.isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
  };
  const rows=(arr)=>Array.isArray(arr)?arr:[];
- const add=(arr,target,table)=>{rows(arr).forEach(x=>{
+ const add=(arr,target,table,amountOf)=>{rows(arr).forEach(x=>{
   const rawDate=x.date||x.tanggal||x.paymentDate||x.payment_date||x.paidDate||x.paid_date||x.paidAt||x.paid_at||x.transactionDate||x.transaction_date||x.orderDate||x.order_date||x.createdAt||x.created_at||x.created_on||x.timestamp||x.tanggalPesanan||x.tanggal_pesanan||x.waktuPesanan||x.waktu_pesanan||x.registeredAt||x.registrationDate||x.registration_date||x.joinDate||x.enrollmentDate||x.startDate||x.tanggalPendaftaran||x.tanggal_daftar||x.tanggalMasuk||x.updatedAt||x.updated_at;
   const m=byKey.get(keyOf(rawDate));if(!m)return;
-  m[target]+=alnumHomeReceivedAmount(table,x);
+  m[target]+=Math.max(0,Number(typeof amountOf==='function'?amountOf(x):alnumHomeReceivedAmount(table,x))||0);
  });};
  add(DB.payments,'kids','payments');
  add(alnumHomeUnitRows('shop'),'shop','shopOrders');
@@ -6128,7 +6129,7 @@ function renderAlnumTrendChart(){
  add(digitalRows.filter(x=>x.alnumCommission!==undefined),'digital','digitalPartnerTransactions');
  add(alnumHomeUnitRows('nutrition'),'nutrition','nutritionOrders');
  add(DB.expenses,'expense','expenses');
- add(DB.legacyTransactions,'legacy','legacyTransactions');
+ add(DB.legacyTransactions,'legacy','legacyTransactions',x=>x.paidAmount??x.amount??0);
  const units=[{key:'kids',label:'ALNUM Kids',color:'#659bd0'},{key:'digital',label:'ALNUM Digital',color:'#70b58e'},{key:'shop',label:'ALNUM Shop',color:'#d9ad62'},{key:'nutrition',label:'ALNUM Nutrition',color:'#9b88c8'}];
  months.forEach(m=>{m.income=units.reduce((sum,u)=>sum+m[u.key],0)+m.legacy;});
  const chartSeries=[{key:'income',label:'Total Pemasukan',color:'#16865b'},{key:'expense',label:'Total Pengeluaran',color:'#dc6b55'}];
