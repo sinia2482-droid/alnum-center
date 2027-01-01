@@ -6235,22 +6235,31 @@ function renderAlnumExtraCharts(){
   {key:'nutrition',label:'ALNUM NUTRITION',data:alnumHomeUnitRows('nutrition')}
  ];
  const statusLabel=row=>{
-  const raw=String(row&&row.status||'').trim();
+  const raw=String(row&&(row.status||row.orderStatus||row.statusPesanan||row.order_status)||'').trim().replace(/\s+/g,' ');
   if(!raw)return 'Belum ada status';
-  const key=raw.toLocaleLowerCase('id-ID').replace(/\\s+/g,' ');
-  if(key==='pesan baru'||key==='pesanan baru')return 'Pesanan Baru';
-  if(key==='selesai'||key==='completed'||key==='complete')return 'Selesai';
+  const key=raw.toLocaleLowerCase('id-ID');
+  if(key==='pesan baru'||key==='pesanan baru'||key==='new')return 'Pesanan Baru';
+  if(key==='menunggu pembayaran'||key==='belum dibayar'||key==='pending payment')return 'Menunggu Pembayaran';
+  if(key==='diproses'||key==='diproses penjual'||key==='processing'||key==='in progress')return 'Diproses';
+  if(key==='selesai'||key==='completed'||key==='complete'||key==='done')return 'Selesai';
   if(key==='siap diambil'||key==='ready for pickup')return 'Siap Diambil';
   return raw;
  };
  try{
- const statusKeys=[];
+ const statusColors={'pesanan baru':'#EAB308','menunggu pembayaran':'#F59E0B','diproses':'#2563EB','siap diambil':'#F97316','selesai':'#16A34A','belum ada status':'#94A3B8'};
+ const statusData=[
+  {key:'pesanan baru',label:'Pesanan Baru',color:statusColors['pesanan baru']},
+  {key:'diproses',label:'Diproses',color:statusColors.diproses},
+  {key:'siap diambil',label:'Siap Diambil',color:statusColors['siap diambil']},
+  {key:'selesai',label:'Selesai',color:statusColors.selesai},
+  {key:'menunggu pembayaran',label:'Menunggu Pembayaran',color:statusColors['menunggu pembayaran']}
+ ];
+ const extraStatuses=[];
  unitStatusRows.forEach(unit=>unit.data.forEach(row=>{
   const label=statusLabel(row),key=label.toLocaleLowerCase('id-ID');
-  if(!statusKeys.some(x=>x.key===key))statusKeys.push({key,label});
+  if(!statusData.some(x=>x.key===key)&&!extraStatuses.some(x=>x.key===key))extraStatuses.push({key,label,color:'#64748B'});
  }));
- const statusColors={'pesanan baru':'#EAB308','menunggu pembayaran':'#F59E0B','diproses':'#2563EB','siap diambil':'#F97316','selesai':'#16A34A'};
- const statusData=statusKeys.map(item=>({...item,color:statusColors[item.key]||'#64748B'}));
+ statusData.push(...extraStatuses);
  const totalOrders=unitStatusRows.reduce((n,u)=>n+u.data.length,0);
  if(ordersRoot){
   if(!totalOrders){ordersRoot.innerHTML='<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';}
