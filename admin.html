@@ -22390,3 +22390,37 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
  let count=0;const timer=setInterval(()=>{safe();if(++count>=40)clearInterval(timer);},2000);
 })();
 </script>
+
+<script id="alnum-pie-final-v225">
+(function(){
+ if(window.__alnumPieFinalV225)return;window.__alnumPieFinalV225=true;
+ function draw(){
+  try{
+   var root=document.getElementById('alnumUnitMix');if(!root)return;
+   var db=typeof DB!=='undefined'?DB:window.DB;if(!db)return;
+   var totals={kids:0,shop:0,digital:0,nutrition:0};
+   try{if(typeof alnumHomeIncomeTotals==='function')totals=alnumHomeIncomeTotals()||totals;}catch(e){}
+   function list(k){return Array.isArray(db[k])?db[k]:[]}
+   function n(v){var x=Number(String(v??0).replace(/[^0-9.-]/g,''));return Number.isFinite(x)&&x>0?x:0}
+   function paid(x,unit){
+    if(unit==='digital'&&x.alnumCommission!==undefined)return String(x.status||'').toLowerCase()==='berhasil'?n(x.alnumCommission):0;
+    if((unit==='shop'&&x.partnerStoreId)||(unit==='nutrition'&&x.partnerId))return x.status==='Selesai'&&x.paymentStatus==='Lunas'?n(x.commissionAmount):0;
+    return n(x.paidAmount??x.amount??x.totalPaid??x.total??x.commissionAmount);
+   }
+   function sum(keys,unit){var seen=new Set(),out=0;keys.forEach(k=>list(k).forEach(x=>{var id=x.id||x.orderId||x.order_id||x.transactionId||x.transaction_id;var sig=id?String(id):JSON.stringify([x.date||x.tanggal,x.customer||x.nama,x.product||x.serviceName,x.amount||x.paidAmount||x.total]);if(seen.has(sig))return;seen.add(sig);out+=paid(x,unit)}));return out}
+   var fallback={kids:list('payments').reduce((a,x)=>a+paid(x,'kids'),0),shop:sum(['shopOrders','shopWhatsAppOrders'],'shop'),digital:sum(['serviceOrders','serviceWhatsAppOrders','digitalPartnerTransactions'],'digital'),nutrition:sum(['nutritionOrders','nutritionWhatsAppOrders'],'nutrition')};
+   ['kids','shop','digital','nutrition'].forEach(k=>{if(n(totals[k])===0&&fallback[k]>0)totals[k]=fallback[k]});
+   var vals=[['KIDS',n(totals.kids),'#4387c9'],['SHOP',n(totals.shop),'#e5a43b'],['DIGITAL',n(totals.digital),'#2698c5'],['NUTRITION',n(totals.nutrition),'#39966d']];
+   var total=vals.reduce((a,x)=>a+x[1],0),cursor=0;
+   var stops=vals.map(x=>{var a=cursor;cursor+=total?x[1]/total*100:25;return x[2]+' '+a.toFixed(2)+'% '+cursor.toFixed(2)+'%'}).join(',');
+   var money=v=>'Rp'+Math.round(v).toLocaleString('id-ID');
+   root.innerHTML='<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:10px"><div class="alnum-pie" role="img" aria-label="Diagram lingkaran kontribusi pemasukan empat bidang usaha" style="flex:0 0 170px;width:170px;height:170px;max-width:42vw;border-radius:50%;background:conic-gradient('+stops+');border:1px solid #e5e7eb"></div><div class="alnum-mix-legend" style="flex:1;min-width:170px">'+vals.map(x=>'<div style="display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #e7edf4"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+x[2]+';margin-right:7px"></i>'+x[0]+'</span><b>'+money(x[1])+(total?' · '+(x[1]/total*100).toFixed(1)+'%':'')+'</b></div>').join('')+'<div style="display:flex;justify-content:space-between;padding-top:10px"><b>Total pemasukan</b><b>'+money(total)+'</b></div>'+(total?'':'<small style="display:block;color:#64748b;margin-top:8px">Diagram lingkaran ditampilkan; nominal pemasukan belum terbaca dari sumber data.</small>')+'</div></div>';
+  }catch(e){console.error('ALNUM pie v225',e)}
+ }
+ function run(){draw();setTimeout(draw,500);setTimeout(draw,1800)}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run,{once:true});else run();
+ window.addEventListener('load',run);window.addEventListener('pageshow',run);window.addEventListener('focus',run);
+ var dash=document.getElementById('dashboard');if(dash&&window.MutationObserver)new MutationObserver(run).observe(dash,{attributes:true,attributeFilter:['class']});
+ var count=0,timer=setInterval(function(){draw();if(++count>90)clearInterval(timer)},2000);
+})();
+</script>
