@@ -6215,9 +6215,9 @@ function renderAlnumExtraCharts(){
  try{
  const totals=alnumHomeIncomeTotals();
  const values=[
-  {name:'ALNUM KIDS',value:totals.kids,color:'#78a8d8'},
+  {name:'ALNUM KIDS',value:totals.kids,color:'#8b5cf6'},
   {name:'ALNUM SHOP',value:totals.shop,color:'#d9b36e'},
-  {name:'ALNUM DIGITAL',value:totals.digital,color:'#78b6a0'},
+  {name:'ALNUM DIGITAL',value:totals.digital,color:'#06b6d4'},
   {name:'ALNUM NUTRITION',value:totals.nutrition,color:'#a394ca'}
  ];
  const total=values.reduce((n,x)=>n+x.value,0);
@@ -21351,7 +21351,7 @@ html,body{background:#0b3670!important}
   function arr(k){return Array.isArray(db[k])?db[k]:[];}
   function svgBars(target,series,unit){
    var root=document.getElementById(target);if(!root)return;
-   var max=Math.max(1,...series.flatMap(function(s){return s.values;})),colors=['#4387c9','#e5a53c','#2e9b83','#9278bd'];
+   var max=Math.max(1,...series.flatMap(function(s){return s.values;})),colors=['#8b5cf6','#e5a53c','#2e9b83','#9278bd'];
    var body=months.map(function(m,mi){var x=35+mi*68;return series.map(function(s,si){var n=s.values[mi],h=n?Math.max(4,n/max*100):2,y=120-h;return '<rect x="'+(x+si*14)+'" y="'+y+'" width="11" height="'+h+'" rx="2" fill="'+(s.color||colors[si%4])+'"><title>'+s.label+' · '+m.label+': '+n+'</title></rect>';}).join('')+'<text x="'+(x+18)+'" y="140" text-anchor="middle" font-size="10" fill="#52677f">'+m.label+'</text>';}).join('');
    var legend=series.map(function(s,i){return '<span style="display:inline-flex;align-items:center;gap:5px;margin:3px 9px 5px 0;font-size:11px"><i style="width:9px;height:9px;border-radius:2px;background:'+(s.color||colors[i%4])+'"></i>'+s.label+'</span>';}).join('');
    root.innerHTML='<div style="display:flex;flex-wrap:wrap">'+legend+'</div><svg viewBox="0 0 450 150" role="img" aria-label="'+unit+'" style="width:100%;height:auto"><line x1="20" y1="120" x2="435" y2="120" stroke="#dce7f4"/>'+body+'</svg>';
@@ -21359,7 +21359,7 @@ html,body{background:#0b3670!important}
   function monthlyCount(data){return months.map(function(m){return data.filter(function(x){return dateKey(x)===m.key;}).length;});}
   var kids=arr('students'),growth=monthlyCount(kids);
   var studentsRoot=document.getElementById('alnumStudentGrowthChart');
-  if(studentsRoot){var total=growth.reduce(function(a,b){return a+b;},0);studentsRoot.innerHTML='<div class="alnum-student-growth-summary"><b>'+kids.length+'</b><span>total siswa terdaftar</span><small style="display:block;grid-column:1/-1">'+total+' siswa bertanggal dalam enam bulan terakhir</small></div>';svgBars('alnumStudentGrowthChart',[{label:'Siswa baru',values:growth,color:'#4387c9'}],'Grafik siswa baru');var n=studentsRoot.querySelector('.alnum-student-growth-summary');if(n)n.style.marginBottom='8px';}
+  if(studentsRoot){var total=growth.reduce(function(a,b){return a+b;},0);studentsRoot.innerHTML='<div class="alnum-student-growth-summary"><b>'+kids.length+'</b><span>total siswa terdaftar</span><small style="display:block;grid-column:1/-1">'+total+' siswa bertanggal dalam enam bulan terakhir</small></div>';svgBars('alnumStudentGrowthChart',[{label:'Siswa baru',values:growth,color:'#8b5cf6'}],'Grafik siswa baru');var n=studentsRoot.querySelector('.alnum-student-growth-summary');if(n)n.style.marginBottom='8px';}
   var shop=arr('shopOrders'),digital=arr('digitalPartnerTransactions').length?arr('digitalPartnerTransactions'):arr('serviceOrders'),nutrition=arr('nutritionOrders');
   svgBars('alnumFourUnitGrowth',[{label:'SHOP',values:monthlyCount(shop),color:'#e5a53c'},{label:'DIGITAL',values:monthlyCount(digital),color:'#2598c5'},{label:'NUTRITION',values:monthlyCount(nutrition),color:'#4b9b68'}],'Grafik pertumbuhan tiga unit');
   var trend=document.getElementById('alnumTrendPlot');
@@ -22349,7 +22349,7 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
    const getPaid=(x,unit)=>{if(!x)return 0;if(unit==='digital'&&x.alnumCommission!==undefined)return String(x.status||'').trim().toLowerCase()==='berhasil'?Math.max(0,Number(x.alnumCommission)||0):0;if((unit==='shop'&&x.partnerStoreId)||(unit==='nutrition'&&x.partnerId))return x.status==='Selesai'&&x.paymentStatus==='Lunas'?Math.max(0,Number(x.commissionAmount)||0):0;return Math.max(0,Number(x.paidAmount??x.amount??x.totalPaid??x.paymentAmount??x.nominal)||0);};
    const fallback={kids:arr('payments').reduce((n,x)=>n+getPaid(x,'kids'),0),shop:rows('shop').reduce((n,x)=>n+getPaid(x,'shop'),0),digital:rows('digital').reduce((n,x)=>n+getPaid(x,'digital'),0),nutrition:rows('nutrition').reduce((n,x)=>n+getPaid(x,'nutrition'),0)};
    ['kids','shop','digital','nutrition'].forEach(k=>{if(!(Number(t[k])>0)&&fallback[k]>0)t[k]=fallback[k];});
-   const vals=[['KIDS',Number(t.kids)||0,'#4387c9'],['SHOP',Number(t.shop)||0,'#e5a43b'],['DIGITAL',Number(t.digital)||0,'#2698c5'],['NUTRITION',Number(t.nutrition)||0,'#39966d']];
+   const vals=[['KIDS',Number(t.kids)||0,'#8b5cf6'],['SHOP',Number(t.shop)||0,'#e5a43b'],['DIGITAL',Number(t.digital)||0,'#06b6d4'],['NUTRITION',Number(t.nutrition)||0,'#39966d']];
    const total=vals.reduce((a,x)=>a+x[1],0);
    if(total>0){
     let cursor=0;const stops=vals.map(x=>{const start=cursor;cursor+=x[1]/total*100;return x[2]+' '+start.toFixed(2)+'% '+cursor.toFixed(2)+'%';}).join(',');
@@ -22360,7 +22360,7 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
   const statusRoot=$('alnumOrderStatus');
   if(statusRoot){
    const units=[['SHOP',rows('shop')],['DIGITAL',rows('digital')],['NUTRITION',rows('nutrition')]];
-   const palette=['#4387c9','#e5a43b','#39966d','#9278bd','#d97757'];
+   const palette=['#8b5cf6','#e5a43b','#39966d','#9278bd','#d97757'];
    const groups=units.map(([name,list])=>{const map={};list.forEach(x=>{const st=String(x.status||x.orderStatus||x.paymentStatus||'Belum ada status').trim()||'Belum ada status';map[st]=(map[st]||0)+1;});return {name,list,map,total:list.length};});
    const max=Math.max(1,...groups.map(x=>x.total));
    statusRoot.innerHTML='<div style="padding:8px">'+groups.map(g=>'<div style="margin:10px 0 16px"><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px"><span>ALNUM '+g.name+'</span><span>'+g.total+' pesanan/transaksi</span></div><div style="height:18px;background:#edf2f7;border-radius:6px;overflow:hidden;display:flex;width:100%">'+Object.entries(g.map).map(([st,n],i)=>'<div title="'+st+': '+n+'" style="width:'+(n/Math.max(1,g.total)*100)+'%;background:'+palette[i%palette.length]+'"></div>').join('')+'</div><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">'+(Object.entries(g.map).map(([st,n],i)=>'<small><i style="display:inline-block;width:8px;height:8px;background:'+palette[i%palette.length]+';margin-right:4px"></i>'+st+': '+n+'</small>').join('')||'<small>Belum ada transaksi</small>')+'</div></div>').join('')+'</div>';
@@ -22410,7 +22410,7 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
    function sum(keys,unit){var seen=new Set(),out=0;keys.forEach(k=>list(k).forEach(x=>{var id=x.id||x.orderId||x.order_id||x.transactionId||x.transaction_id;var sig=id?String(id):JSON.stringify([x.date||x.tanggal,x.customer||x.nama,x.product||x.serviceName,x.amount||x.paidAmount||x.total]);if(seen.has(sig))return;seen.add(sig);out+=paid(x,unit)}));return out}
    var fallback={kids:list('payments').reduce((a,x)=>a+paid(x,'kids'),0),shop:sum(['shopOrders','shopWhatsAppOrders'],'shop'),digital:sum(['serviceOrders','serviceWhatsAppOrders','digitalPartnerTransactions'],'digital'),nutrition:sum(['nutritionOrders','nutritionWhatsAppOrders'],'nutrition')};
    ['kids','shop','digital','nutrition'].forEach(k=>{if(n(totals[k])===0&&fallback[k]>0)totals[k]=fallback[k]});
-   var vals=[['KIDS',n(totals.kids),'#4387c9'],['SHOP',n(totals.shop),'#e5a43b'],['DIGITAL',n(totals.digital),'#2698c5'],['NUTRITION',n(totals.nutrition),'#39966d']];
+   var vals=[['KIDS',n(totals.kids),'#8b5cf6'],['SHOP',n(totals.shop),'#e5a43b'],['DIGITAL',n(totals.digital),'#06b6d4'],['NUTRITION',n(totals.nutrition),'#39966d']];
    var total=vals.reduce((a,x)=>a+x[1],0),cursor=0;
    var stops=vals.map(x=>{var a=cursor;cursor+=total?x[1]/total*100:25;return x[2]+' '+a.toFixed(2)+'% '+cursor.toFixed(2)+'%'}).join(',');
    var money=v=>'Rp'+Math.round(v).toLocaleString('id-ID');
