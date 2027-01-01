@@ -20395,13 +20395,9 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
    }
    /* Grafik tiga unit hanya dirender oleh renderAlnumExtraCharts agar tidak ditimpa renderer lama. */
    if(typeof window.renderAlnumExtraCharts==='function')window.renderAlnumExtraCharts();
-   var mix=document.getElementById('alnumUnitMix');
-   if(mix){
-    var vals=[{n:'KIDS',v:students.length,c:'#78a8d8'},{n:'SHOP',v:shopCount,c:'#f59e0b'},{n:'DIGITAL',v:digitalCount,c:'#0ea5e9'},{n:'NUTRITION',v:nutritionCount,c:'#22c55e'}],mx=Math.max(1,...vals.map(function(x){return x.v;}));
-    mix.innerHTML=vals.map(function(x){return '<div style="margin:9px 0"><div style="display:flex;justify-content:space-between;font-size:13px"><b>'+x.n+'</b><b>'+x.v+'</b></div><div style="height:10px;background:#edf2f7;border-radius:8px;overflow:hidden"><i style="display:block;width:'+(x.v/mx*100)+'%;height:10px;background:'+x.c+';border-radius:8px"></i></div></div>';}).join('');
-   }
-   var status=document.getElementById('alnumOrderStatus');
-   if(status)status.innerHTML=[{n:'SHOP',v:shopCount},{n:'DIGITAL',v:digitalCount},{n:'NUTRITION',v:nutritionCount}].map(function(x){return '<div style="display:flex;justify-content:space-between;padding:8px;border-bottom:1px solid #e5eaf1"><span>'+x.n+'</span><b>'+x.v+' pesanan/transaksi</b></div>';}).join('');
+   /* V321: grafik kontribusi rupiah dan status batang horizontal hanya
+      boleh ditulis oleh renderAlnumExtraCharts. Renderer ringkasan lama
+      tidak lagi menimpa kedua grafik dengan hitungan siswa/pesanan. */
    window.alnumRenderStatus={ok:true,source:'independent-home-renderer',updatedAt:new Date().toISOString(),counts:{students:students.length,shop:shopCount,digital:digitalCount,nutrition:nutritionCount},elements:{kids:!!document.getElementById('sumKidsCount'),shop:!!document.getElementById('sumShopCount'),digital:!!document.getElementById('sumDigitalCount'),nutrition:!!document.getElementById('sumNutritionCount'),studentChart:!!studentRoot,unitChart:!!unitRoot,unitMix:!!mix}};
   }catch(e){window.alnumRenderStatus={ok:false,source:'independent-home-renderer',error:String(e),updatedAt:new Date().toISOString()};console.error('ALNUM home renderer:',e);}
  }
