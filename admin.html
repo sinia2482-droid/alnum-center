@@ -6067,7 +6067,8 @@ function renderHomeOverview(counts){
   const totalOrders=shopOrders.length+digitalCount+nutritionOrders.length;
   const totalRecords=studentCount+totalOrders;
   const allUnits=document.getElementById('alnumAllUnitsSummary');
-  if(allUnits){const totalIncome=alnumHomeIncomeTotals();allUnits.innerHTML='<b>Jumlah keseluruhan 4 unit</b><strong>'+totalRecords.toLocaleString('id-ID')+' data tercatat</strong><span>'+studentCount.toLocaleString('id-ID')+' siswa + '+totalOrders.toLocaleString('id-ID')+' pesanan · Pemasukan diterima '+money(totalIncome.kids+totalIncome.shop+totalIncome.digital+totalIncome.nutrition)+'</span>';}
+  /* Angka jumlah harus tetap tampil walaupun kalkulasi pemasukan mengalami error. */
+  if(allUnits){allUnits.innerHTML='<b>Jumlah keseluruhan 4 unit</b><strong>'+totalRecords.toLocaleString('id-ID')+' data tercatat</strong><span>'+studentCount.toLocaleString('id-ID')+' siswa + '+totalOrders.toLocaleString('id-ID')+' pesanan</span>';try{const totalIncome=alnumHomeIncomeTotals();const detail=allUnits.querySelector('span');if(detail)detail.textContent=studentCount.toLocaleString('id-ID')+' siswa + '+totalOrders.toLocaleString('id-ID')+' pesanan · Pemasukan diterima '+money(totalIncome.kids+totalIncome.shop+totalIncome.digital+totalIncome.nutrition);}catch(incomeError){console.warn('Rincian pemasukan empat unit tertunda; jumlah data tetap ditampilkan.',incomeError);}}
   try{const totals=alnumHomeIncomeTotals();setText('sumKidsIncome','Pemasukan '+money(totals.kids));}catch(e){console.warn('Rekap pemasukan KIDS tertunda:',e);}
   try{const totals=alnumHomeIncomeTotals();setText('sumShopIncome','Pemasukan '+money(totals.shop));}catch(e){console.warn('Rekap pemasukan SHOP tertunda:',e);}
   try{const totals=alnumHomeIncomeTotals();setText('sumDigitalIncome','Pemasukan '+money(totals.digital));}catch(e){console.warn('Rekap pemasukan DIGITAL tertunda:',e);}
