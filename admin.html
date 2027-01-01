@@ -6215,7 +6215,7 @@ function renderAlnumExtraCharts(){
  if(total>0){
   let offset=0;
   const stops=values.map(v=>{const start=offset;offset+=v.value/total*100;return v.color+' '+start+'% '+offset+'%';}).join(',');
-  mix.innerHTML='<div class="alnum-donut" style="background:conic-gradient('+stops+')"><div class="alnum-donut-hole"><b>'+fmt(total)+'</b><small>Total tercatat</small></div></div><div class="alnum-mix-legend">'+values.map(v=>'<div><i style="background:'+v.color+'"></i><span>'+v.name+'</span><b>'+fmt(v.value)+'</b></div>').join('')+'</div>';
+  mix.innerHTML='<div class="alnum-pie-wrap"><div class="alnum-pie" role="img" aria-label="Diagram lingkaran kontribusi empat bidang usaha" style="background:conic-gradient('+stops+')"></div><div class="alnum-pie-total"><b>'+fmt(total)+'</b><span>Total kontribusi tercatat</span></div></div><div class="alnum-mix-legend">'+values.map(v=>'<div><i style="background:'+v.color+'"></i><span>'+v.name+'</span><b>'+fmt(v.value)+'</b><em>'+((v.value/total)*100).toFixed(1).replace('.',',')+'%</em></div>').join('')+'</div>';
  }else{
   mix.innerHTML='<p class="alnum-chart-empty">Belum ada pemasukan tercatat untuk ditampilkan.</p>';
  }
@@ -6883,6 +6883,23 @@ html body #mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item{di
 }
 </style>
 
+
+<style id="alnum-contribution-pie-chart-20270101">
+/* Kontribusi empat bidang: diagram lingkaran penuh, bukan donut/batang. */
+#mainApp #dashboard #alnumUnitMix{display:flex!important;align-items:center!important;justify-content:center!important;flex-wrap:wrap!important;gap:20px!important;min-height:190px!important;width:100%!important;box-sizing:border-box!important}
+#mainApp #dashboard #alnumUnitMix .alnum-pie-wrap{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;flex:0 1 180px!important;min-width:145px!important}
+#mainApp #dashboard #alnumUnitMix .alnum-pie{width:170px!important;height:170px!important;max-width:100%!important;aspect-ratio:1/1!important;border-radius:50%!important;flex:0 0 auto!important;border:1px solid #ffffff!important;box-shadow:0 2px 8px #18324d18!important}
+#mainApp #dashboard #alnumUnitMix .alnum-pie-total{display:flex!important;flex-direction:column!important;align-items:center!important;text-align:center!important;gap:2px!important}
+#mainApp #dashboard #alnumUnitMix .alnum-pie-total b{font-size:15px!important;color:#183f70!important}
+#mainApp #dashboard #alnumUnitMix .alnum-pie-total span{font-size:11px!important;color:#718096!important}
+#mainApp #dashboard #alnumUnitMix .alnum-mix-legend{flex:1 1 230px!important;min-width:190px!important;display:grid!important;gap:9px!important}
+#mainApp #dashboard #alnumUnitMix .alnum-mix-legend>div{display:grid!important;grid-template-columns:10px minmax(0,1fr) auto!important;align-items:center!important;gap:3px 8px!important;font-size:11px!important}
+#mainApp #dashboard #alnumUnitMix .alnum-mix-legend i{width:10px!important;height:10px!important;border-radius:50%!important;grid-row:1/span 2!important}
+#mainApp #dashboard #alnumUnitMix .alnum-mix-legend span{font-weight:700!important;color:#40566f!important}
+#mainApp #dashboard #alnumUnitMix .alnum-mix-legend b{font-size:11px!important;color:#183f70!important;text-align:right!important}
+#mainApp #dashboard #alnumUnitMix .alnum-mix-legend em{grid-column:2/4!important;font-style:normal!important;font-size:10px!important;color:#718096!important}
+@media(max-width:520px){#mainApp #dashboard #alnumUnitMix{flex-direction:column!important;gap:14px!important}#mainApp #dashboard #alnumUnitMix .alnum-pie{width:155px!important;height:155px!important}#mainApp #dashboard #alnumUnitMix .alnum-mix-legend{width:100%!important;flex-basis:auto!important}}
+</style>
 </head><body>'+el.innerHTML+'\n');
  w.document.close();
  w.focus();
