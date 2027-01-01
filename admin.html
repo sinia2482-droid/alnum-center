@@ -6215,7 +6215,7 @@ function renderAlnumExtraCharts(){
  try{
  const totals=alnumHomeIncomeTotals();
  const values=[
-  {name:'ALNUM KIDS',value:totals.kids,color:'#F97316'},
+  {name:'ALNUM KIDS',value:totals.kids,color:'#EC4899'},
   {name:'ALNUM SHOP',value:totals.shop,color:'#EAB308'},
   {name:'ALNUM DIGITAL',value:totals.digital,color:'#2563EB'},
   {name:'ALNUM NUTRITION',value:totals.nutrition,color:'#16A34A'}
@@ -21356,7 +21356,7 @@ html,body{background:#0b3670!important}
   function arr(k){return Array.isArray(db[k])?db[k]:[];}
   function svgBars(target,series,unit){
    var root=document.getElementById(target);if(!root)return;
-   var max=Math.max(1,...series.flatMap(function(s){return s.values;})),colors=['#F97316','#e5a53c','#2e9b83','#9278bd'];
+   var max=Math.max(1,...series.flatMap(function(s){return s.values;})),colors=['#EC4899','#EAB308','#2563EB','#16A34A'];
    var body=months.map(function(m,mi){var x=35+mi*68;return series.map(function(s,si){var n=s.values[mi],h=n?Math.max(4,n/max*100):2,y=120-h;return '<rect x="'+(x+si*14)+'" y="'+y+'" width="11" height="'+h+'" rx="2" fill="'+(s.color||colors[si%4])+'"><title>'+s.label+' · '+m.label+': '+n+'</title></rect>';}).join('')+'<text x="'+(x+18)+'" y="140" text-anchor="middle" font-size="10" fill="#52677f">'+m.label+'</text>';}).join('');
    var legend=series.map(function(s,i){return '<span style="display:inline-flex;align-items:center;gap:5px;margin:3px 9px 5px 0;font-size:11px"><i style="width:9px;height:9px;border-radius:2px;background:'+(s.color||colors[i%4])+'"></i>'+s.label+'</span>';}).join('');
    root.innerHTML='<div style="display:flex;flex-wrap:wrap">'+legend+'</div><svg viewBox="0 0 450 150" role="img" aria-label="'+unit+'" style="width:100%;height:auto"><line x1="20" y1="120" x2="435" y2="120" stroke="#dce7f4"/>'+body+'</svg>';
@@ -21364,7 +21364,7 @@ html,body{background:#0b3670!important}
   function monthlyCount(data){return months.map(function(m){return data.filter(function(x){return dateKey(x)===m.key;}).length;});}
   var kids=arr('students'),growth=monthlyCount(kids);
   var studentsRoot=document.getElementById('alnumStudentGrowthChart');
-  if(studentsRoot){var total=growth.reduce(function(a,b){return a+b;},0);studentsRoot.innerHTML='<div class="alnum-student-growth-summary"><b>'+kids.length+'</b><span>total siswa terdaftar</span><small style="display:block;grid-column:1/-1">'+total+' siswa bertanggal dalam enam bulan terakhir</small></div>';svgBars('alnumStudentGrowthChart',[{label:'Siswa baru',values:growth,color:'#F97316'}],'Grafik siswa baru');var n=studentsRoot.querySelector('.alnum-student-growth-summary');if(n)n.style.marginBottom='8px';}
+  if(studentsRoot){var total=growth.reduce(function(a,b){return a+b;},0);studentsRoot.innerHTML='<div class="alnum-student-growth-summary"><b>'+kids.length+'</b><span>total siswa terdaftar</span><small style="display:block;grid-column:1/-1">'+total+' siswa bertanggal dalam enam bulan terakhir</small></div>';svgBars('alnumStudentGrowthChart',[{label:'Siswa baru',values:growth,color:'#EC4899'}],'Grafik siswa baru');var n=studentsRoot.querySelector('.alnum-student-growth-summary');if(n)n.style.marginBottom='8px';}
   var shop=arr('shopOrders'),digital=arr('digitalPartnerTransactions').length?arr('digitalPartnerTransactions'):arr('serviceOrders'),nutrition=arr('nutritionOrders');
   svgBars('alnumFourUnitGrowth',[{label:'SHOP',values:monthlyCount(shop),color:'#EAB308'},{label:'DIGITAL',values:monthlyCount(digital),color:'#2563EB'},{label:'NUTRITION',values:monthlyCount(nutrition),color:'#16A34A'}],'Grafik pertumbuhan tiga unit');
   var trend=document.getElementById('alnumTrendPlot');
@@ -22354,7 +22354,7 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
    const getPaid=(x,unit)=>{if(!x)return 0;if(unit==='digital'&&x.alnumCommission!==undefined)return String(x.status||'').trim().toLowerCase()==='berhasil'?Math.max(0,Number(x.alnumCommission)||0):0;if((unit==='shop'&&x.partnerStoreId)||(unit==='nutrition'&&x.partnerId))return x.status==='Selesai'&&x.paymentStatus==='Lunas'?Math.max(0,Number(x.commissionAmount)||0):0;return Math.max(0,Number(x.paidAmount??x.amount??x.totalPaid??x.paymentAmount??x.nominal)||0);};
    const fallback={kids:arr('payments').reduce((n,x)=>n+getPaid(x,'kids'),0),shop:rows('shop').reduce((n,x)=>n+getPaid(x,'shop'),0),digital:rows('digital').reduce((n,x)=>n+getPaid(x,'digital'),0),nutrition:rows('nutrition').reduce((n,x)=>n+getPaid(x,'nutrition'),0)};
    ['kids','shop','digital','nutrition'].forEach(k=>{if(!(Number(t[k])>0)&&fallback[k]>0)t[k]=fallback[k];});
-   const vals=[['KIDS',Number(t.kids)||0,'#F97316'],['SHOP',Number(t.shop)||0,'#EAB308'],['DIGITAL',Number(t.digital)||0,'#2563EB'],['NUTRITION',Number(t.nutrition)||0,'#16A34A']];
+   const vals=[['KIDS',Number(t.kids)||0,'#EC4899'],['SHOP',Number(t.shop)||0,'#EAB308'],['DIGITAL',Number(t.digital)||0,'#2563EB'],['NUTRITION',Number(t.nutrition)||0,'#16A34A']];
    const total=vals.reduce((a,x)=>a+x[1],0);
    if(total>0){
     let cursor=0;const stops=vals.map(x=>{const start=cursor;cursor+=x[1]/total*100;return x[2]+' '+start.toFixed(2)+'% '+cursor.toFixed(2)+'%';}).join(',');
@@ -22415,7 +22415,7 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
    function sum(keys,unit){var seen=new Set(),out=0;keys.forEach(k=>list(k).forEach(x=>{var id=x.id||x.orderId||x.order_id||x.transactionId||x.transaction_id;var sig=id?String(id):JSON.stringify([x.date||x.tanggal,x.customer||x.nama,x.product||x.serviceName,x.amount||x.paidAmount||x.total]);if(seen.has(sig))return;seen.add(sig);out+=paid(x,unit)}));return out}
    var fallback={kids:list('payments').reduce((a,x)=>a+paid(x,'kids'),0),shop:sum(['shopOrders','shopWhatsAppOrders'],'shop'),digital:sum(['serviceOrders','serviceWhatsAppOrders','digitalPartnerTransactions'],'digital'),nutrition:sum(['nutritionOrders','nutritionWhatsAppOrders'],'nutrition')};
    ['kids','shop','digital','nutrition'].forEach(k=>{if(n(totals[k])===0&&fallback[k]>0)totals[k]=fallback[k]});
-   var vals=[['KIDS',n(totals.kids),'#F97316'],['SHOP',n(totals.shop),'#EAB308'],['DIGITAL',n(totals.digital),'#2563EB'],['NUTRITION',n(totals.nutrition),'#16A34A']];
+   var vals=[['KIDS',n(totals.kids),'#EC4899'],['SHOP',n(totals.shop),'#EAB308'],['DIGITAL',n(totals.digital),'#2563EB'],['NUTRITION',n(totals.nutrition),'#16A34A']];
    var total=vals.reduce((a,x)=>a+x[1],0),cursor=0;
    var stops=vals.map(x=>{var a=cursor;cursor+=total?x[1]/total*100:25;return x[2]+' '+a.toFixed(2)+'% '+cursor.toFixed(2)+'%'}).join(',');
    var money=v=>'Rp'+Math.round(v).toLocaleString('id-ID');
