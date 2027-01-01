@@ -6053,7 +6053,7 @@ function renderHomeOverview(counts){
   const studentCount=students.length, total=Object.values(counts||{}).reduce((a,n)=>a+(Number(n)||0),0);
   /* Perbarui empat angka jumlah lebih dahulu; jangan biarkan hitung pemasukan,
      grafik, siklus, atau kurikulum menahan angka pokok pada nilai awal nol. */
-  const setText=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  const setText=(id,value)=>{document.querySelectorAll('[id="'+id+'"]).forEach(el=>{el.textContent=value;});};
   const studentEl=document.getElementById('homeStudentCount'), orderEl=document.getElementById('homeOrderCount');
   if(studentEl)studentEl.textContent=studentCount;
   if(orderEl)orderEl.textContent=total;
@@ -6402,7 +6402,7 @@ function renderDashboard(){
        hanya karena kalkulasi pemasukan atau panel lain gagal. Baca array aktif saja. */
     try{
       const arr=k=>Array.isArray(DB[k])?DB[k]:[];
-      const count=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+      const count=(id,value)=>{document.querySelectorAll('[id="'+id+'"]').forEach(el=>{el.textContent=value;});};
       const kids=arr('students').length;
       const shop=arr('shopOrders').length+arr('shopWhatsAppOrders').length;
       const digital=Math.max(arr('serviceOrders').length+arr('serviceWhatsAppOrders').length,arr('digitalPartnerTransactions').length);
@@ -6454,7 +6454,7 @@ function renderAlnumFourUnitSummarySafe(){
   const shop=arr('shopOrders').length;
   const digital=Math.max(arr('serviceOrders').length,arr('digitalPartnerTransactions').length);
   const nutrition=arr('nutritionOrders').length;
-  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  const put=(id,value)=>{document.querySelectorAll('[id="'+id+'"]').forEach(el=>{el.textContent=value;});};
   put('sumKidsCount',kids.toLocaleString('id-ID')+' siswa');
   put('sumShopCount',shop.toLocaleString('id-ID')+' pesanan');
   put('sumDigitalCount',digital.toLocaleString('id-ID')+' transaksi');
@@ -6514,7 +6514,7 @@ function renderAll(){
   ];
   const failed=[];
   tasks.forEach(([name,fn])=>{try{fn();}catch(err){failed.push(name);console.error('Renderer '+name+' gagal; modul lain tetap dilanjutkan.',err);}});
-  window.alnumRenderStatus={ok:failed.length===0,failed,updatedAt:new Date().toISOString()};
+  window.alnumRenderStatus={ok:failed.length===0,failed,updatedAt:new Date().toISOString(),counts:{students:Array.isArray(DB.students)?DB.students.length:null,shopOrders:Array.isArray(DB.shopOrders)?DB.shopOrders.length:null,serviceOrders:Array.isArray(DB.serviceOrders)?DB.serviceOrders.length:null,nutritionOrders:Array.isArray(DB.nutritionOrders)?DB.nutritionOrders.length:null},summaryElements:Object.fromEntries(['sumKidsCount','sumShopCount','sumDigitalCount','sumNutritionCount'].map(id=>[id,document.querySelectorAll('[id="'+id+'"]').length]))};
   if(failed.length)console.warn('Sebagian tampilan ALNUM perlu pemeriksaan:',failed.join(', '));
 }
 /* Ekspor eksplisit lintas-skrip agar diagnostik dan dashboard memakai fungsi render yang sama. */
