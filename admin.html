@@ -6187,6 +6187,7 @@ function renderAlnumStudentGrowthChart(){
 function renderAlnumExtraCharts(){
  const safeRows=a=>Array.isArray(a)?a:[];
  if(typeof DB==='undefined')return;
+ try{
  const growthRoot=document.getElementById('alnumFourUnitGrowth');
  if(growthRoot){
   const now=new Date(),months=[];
@@ -6207,8 +6208,11 @@ function renderAlnumExtraCharts(){
   const legend=values.map(v=>'<span class="alnum-growth-legend-item"><i style="background:'+v.color+'"></i>'+v.name+'</span>').join('');
   growthRoot.innerHTML='<div class="alnum-growth-legend">'+legend+'</div><div class="alnum-growth-chart-scroll"><svg class="alnum-growth-vertical-chart" viewBox="0 0 '+chartW+' '+chartH+'" role="img" aria-label="Grafik batang vertikal pertumbuhan ALNUM SHOP, ALNUM DIGITAL, dan ALNUM NUTRITION selama enam bulan terakhir">'+grid+bars+'</svg></div><div class="alnum-unit-growth-cards">'+values.map(v=>'<div style="padding:8px 10px;border:1px solid #e4ebf4;border-radius:9px;font-size:12px"><b>'+v.name+'</b><div style="font-size:18px;font-weight:800;color:#24466f">'+v.data.length+'</div><span style="color:#64748b">total data tersimpan</span><small style="display:block;color:#64748b;margin-top:3px">'+v.counts.reduce((a,b)=>a+b,0)+' data bertanggal · 6 bulan</small></div>').join('')+'</div><p class="alnum-chart-empty" style="margin-top:9px">Batang menunjukkan jumlah pesanan/transaksi per bulan untuk ketiga unit. Hanya data bertanggal yang masuk grafik.</p>';
  }
+
+ }catch(growthError){console.error('Grafik pertumbuhan tiga unit gagal; grafik kontribusi dan status tetap dilanjutkan.',growthError);}
  const mix=document.getElementById('alnumUnitMix'),ordersRoot=document.getElementById('alnumOrderStatus');
  if(!mix)return;
+ try{
  const totals=alnumHomeIncomeTotals();
  const values=[
   {name:'ALNUM KIDS',value:totals.kids,color:'#78a8d8'},
@@ -6225,6 +6229,8 @@ function renderAlnumExtraCharts(){
  }else{
   mix.innerHTML='<p class="alnum-chart-empty">Belum ada pemasukan tercatat untuk ditampilkan.</p>';
  }
+
+ }catch(pieError){console.error('Grafik kontribusi empat bidang gagal:',pieError);mix.innerHTML='<p class="alnum-chart-empty">Grafik kontribusi belum dapat dihitung. Data transaksi tetap aman.</p>';}
  const unitStatusRows=[
   {key:'shop',label:'ALNUM SHOP',data:alnumHomeUnitRows('shop')},
   {key:'digital',label:'ALNUM DIGITAL',data:alnumHomeUnitRows('digital')},
@@ -6234,6 +6240,7 @@ function renderAlnumExtraCharts(){
   const raw=String(row&&row.status||'').trim();
   return raw||'Belum ada status';
  };
+ try{
  const statusKeys=[];
  unitStatusRows.forEach(unit=>unit.data.forEach(row=>{
   const label=statusLabel(row),key=label.toLocaleLowerCase('id-ID');
@@ -6264,6 +6271,8 @@ function renderAlnumExtraCharts(){
    ordersRoot.innerHTML='<div class="alnum-status-chart-wrap"><div style="display:flex;flex-wrap:wrap;margin:0 0 10px 8px">'+legend+'</div><div style="width:100%;overflow-x:auto"><svg class="alnum-status-bar-chart" viewBox="0 0 650 '+chartH+'" role="img" aria-label="Grafik batang horizontal jumlah pesanan ALNUM SHOP, ALNUM DIGITAL, dan ALNUM NUTRITION yang dikelompokkan menurut status terakhir tersimpan" style="min-width:560px"><text x="'+barX+'" y="14" font-size="10" fill="#8293a7">JUMLAH PESANAN PER UNIT · BERDASARKAN STATUS</text>'+chartRows+'</svg></div><p class="alnum-status-chart-note">Total pesanan: '+totalOrders+' · Angka di ujung batang menunjukkan total pesanan tiap unit; warna menunjukkan status terakhir yang tersimpan.</p></div>';
   }
  }
+
+ }catch(statusError){console.error('Grafik status pesanan gagal:',statusError);if(ordersRoot)ordersRoot.innerHTML='<p class="alnum-chart-empty">Grafik status pesanan belum dapat dihitung. Data pesanan tetap aman.</p>';}
  const targetRoot=document.getElementById('alnumTargetChart');
  if(targetRoot){
   const target=Math.max(0,Number(DB.monthlyIncomeTarget)||0);
