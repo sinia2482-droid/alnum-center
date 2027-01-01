@@ -6053,7 +6053,7 @@ function renderHomeOverview(counts){
   const studentCount=students.length, total=Object.values(counts||{}).reduce((a,n)=>a+(Number(n)||0),0);
   /* Perbarui empat angka jumlah lebih dahulu; jangan biarkan hitung pemasukan,
      grafik, siklus, atau kurikulum menahan angka pokok pada nilai awal nol. */
-  const setText=(id,value)=>{document.querySelectorAll('[id="'+id+'"]).forEach(el=>{el.textContent=value;});};
+  const setText=(id,value)=>{document.querySelectorAll('[id="'+id+'"]') .forEach(el=>{el.textContent=value;});};
   const studentEl=document.getElementById('homeStudentCount'), orderEl=document.getElementById('homeOrderCount');
   if(studentEl)studentEl.textContent=studentCount;
   if(orderEl)orderEl.textContent=total;
@@ -6466,8 +6466,10 @@ function renderAlnumFourUnitSummarySafe(){
    try{const income=alnumHomeIncomeTotals();detail+=' · Pemasukan diterima '+money(income.kids+income.shop+income.digital+income.nutrition);}catch(e){}
    root.innerHTML='<b>Jumlah keseluruhan 4 unit</b><strong>'+total.toLocaleString('id-ID')+' data tercatat</strong><span>'+detail+'</span>';
   }
-  return {kids,shop,digital,nutrition,total};
- }catch(e){console.error('Rekap 4 unit gagal:',e);return null;}
+  const result={kids,shop,digital,nutrition,total};
+  window.alnumRenderStatus={ok:true,failed:[],source:'renderAlnumFourUnitSummarySafe',updatedAt:new Date().toISOString(),counts:{students:kids,shopOrders:shop,serviceOrders:arr('serviceOrders').length,nutritionOrders:nutrition},summaryValues:{kids:document.getElementById('sumKidsCount')?.textContent||'',shop:document.getElementById('sumShopCount')?.textContent||'',digital:document.getElementById('sumDigitalCount')?.textContent||'',nutrition:document.getElementById('sumNutritionCount')?.textContent||''}};
+  return result;
+ }catch(e){window.alnumRenderStatus={ok:false,failed:['renderAlnumFourUnitSummarySafe'],error:String(e),updatedAt:new Date().toISOString()};console.error('Rekap 4 unit gagal:',e);return null;}
 }
 window.renderAlnumFourUnitSummarySafe=renderAlnumFourUnitSummarySafe;
 /* Segarkan rekap setelah data Supabase selesai dimuat. Hanya membaca array dan merender DOM; tidak menyimpan/mengubah data. */
