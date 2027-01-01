@@ -6469,6 +6469,30 @@ function renderAlnumFourUnitSummarySafe(){
  }catch(e){console.error('Rekap 4 unit gagal:',e);return null;}
 }
 window.renderAlnumFourUnitSummarySafe=renderAlnumFourUnitSummarySafe;
+/* Segarkan rekap setelah data Supabase selesai dimuat. Hanya membaca array dan merender DOM; tidak menyimpan/mengubah data. */
+(function(){
+ if(window.__alnumLateDashboardRefresh)return;window.__alnumLateDashboardRefresh=true;
+ var attempts=0,timer=null;
+ function refresh(){
+  var dashboard=document.getElementById('dashboard');
+  if(!dashboard||!dashboard.classList.contains('active'))return;
+  try{if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();}catch(e){}
+  var db=window.DB;if(!db)return;
+  var ready=['students','shopOrders','serviceOrders','nutritionOrders'].some(function(k){return Array.isArray(db[k])&&db[k].length>0;});
+  if(!ready&&attempts<24)return;
+  try{window.renderAlnumFourUnitSummarySafe();}catch(e){console.warn('Penyegaran rekap ALNUM tertunda:',e);}
+  try{if(typeof window.renderAlnumStudentGrowthChart==='function')window.renderAlnumStudentGrowthChart();}catch(e){}
+  try{if(typeof window.renderAlnumExtraCharts==='function')window.renderAlnumExtraCharts();}catch(e){}
+  attempts++;
+  if(attempts>=24&&timer){clearInterval(timer);timer=null;}
+ }
+ function start(){attempts=0;if(timer)clearInterval(timer);refresh();timer=setInterval(refresh,1500);}
+ window.addEventListener('load',start);window.addEventListener('pageshow',start);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)start();});
+ var dash=document.getElementById('dashboard');
+ if(dash&&window.MutationObserver)new MutationObserver(function(){if(dash.classList.contains('active'))start();}).observe(dash,{attributes:true,attributeFilter:['class']});
+})();
+
 function renderAll(){
   /* Isolasi setiap renderer: satu modul yang bermasalah tidak boleh menghentikan
      ALNUM KIDS, SHOP, DIGITAL, atau NUTRITION ikut tampil. Tidak mengubah data. */
