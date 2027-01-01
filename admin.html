@@ -5236,7 +5236,7 @@ function printStudentCard(id,kind){const s=DB.students.find(x=>x.id==id);if(!s)r
  window.__alnumChartFinalRenderV219=true;
  function draw(){
   var dash=document.getElementById('dashboard');
-  if(!dash||!window.DB)return;
+  if(!dash)return; /* DB adalah variabel aplikasi; renderer grafik memeriksa kesiapan datanya sendiri. */
   try{
    if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();
    if(typeof window.renderAlnumTrendChart==='function')window.renderAlnumTrendChart();
