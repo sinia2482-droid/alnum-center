@@ -21929,3 +21929,60 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
  window.addEventListener('pageshow',sync);
 })();
 </script>
+
+
+<style id="alnum-pengelola-mobile-login-20270101">
+/* Pengalaman login dan dashboard pada HP */
+@media(max-width:600px){
+ html,body{width:100%!important;max-width:100%!important;overflow-x:hidden!important}
+ html body #loginScreen{
+  position:fixed!important;inset:0!important;width:100%!important;height:100vh!important;height:100dvh!important;
+  min-height:100vh!important;min-height:100dvh!important;box-sizing:border-box!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  padding: max(18px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom))!important;
+  overflow-y:auto!important;overflow-x:hidden!important
+ }
+ #loginScreen .login-card{
+  width:100%!important;max-width:390px!important;min-width:0!important;
+  max-height:calc(100dvh - 36px)!important;overflow-y:auto!important;
+  box-sizing:border-box!important;margin:auto!important;
+  padding:24px 19px!important;border-radius:18px!important
+ }
+ #loginScreen .login-logo{display:block!important;width:76px!important;height:76px!important;max-width:24vw!important;object-fit:contain!important;margin:0 auto 10px!important}
+ #loginScreen .login-card h1{font-size:clamp(21px,6vw,27px)!important;line-height:1.15!important;text-align:center!important;margin:8px 0!important}
+ #loginScreen .login-card>b{display:block!important;text-align:center!important;font-size:15px!important;margin:5px 0!important}
+ #loginScreen .login-card>p{font-size:13px!important;line-height:1.5!important;text-align:center!important;margin:8px 0 16px!important}
+ #loginScreen .login-card .form{width:100%!important;min-width:0!important}
+ #loginScreen .login-card .form label{display:block!important;font-size:13px!important;margin:11px 0 5px!important}
+ #loginScreen .login-card input{width:100%!important;min-width:0!important;min-height:48px!important;box-sizing:border-box!important;font-size:16px!important;padding:11px 12px!important}
+ #loginScreen .login-card .btn{width:100%!important;min-height:48px!important;font-size:14px!important;touch-action:manipulation!important}
+ #loginScreen .login-card .login-hint{font-size:11px!important;line-height:1.45!important;margin-top:12px!important}
+ #loginScreen .login-card .login-error{font-size:12px!important;overflow-wrap:anywhere!important}
+ #mainApp>header.brand-header{position:sticky!important;top:0!important;padding-left:6px!important;padding-right:6px!important}
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:30px 36px minmax(0,1fr) 30px!important;gap:5px!important;min-height:52px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:clamp(14px,4.1vw,18px)!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy p{font-size:9px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:3px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button{min-width:0!important;min-height:46px!important;flex-direction:column!important;gap:3px!important;padding:4px 1px!important}
+ #mainApp>header.brand-header>nav.home-shortcut-row>button b{font-size:clamp(8px,2.4vw,10px)!important;white-space:normal!important;text-align:center!important}
+ #mainApp>.layout{display:block!important;width:100%!important;max-width:100%!important;padding:7px!important;box-sizing:border-box!important}
+ #mainApp>.layout>.main{width:100%!important;max-width:100%!important;min-width:0!important;padding:3px!important}
+ #mainApp #dashboard .home-summary-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #mainApp #dashboard .alnum-growth-cycle-layout,#mainApp #dashboard .alnum-extra-charts{grid-template-columns:minmax(0,1fr)!important}
+}
+@media(max-width:360px){
+ #loginScreen{padding-left:11px!important;padding-right:11px!important}
+ #loginScreen .login-card{padding:20px 15px!important}
+ #loginScreen .login-logo{width:65px!important;height:65px!important}
+ #mainApp>header.brand-header>.brand-top-row{grid-template-columns:27px 32px minmax(0,1fr) 27px!important;gap:4px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy h1{font-size:13px!important}
+ #mainApp>header.brand-header>.brand-top-row>.brand-copy p{font-size:8px!important}
+}
+@media(max-height:560px) and (max-width:600px){
+ #loginScreen{align-items:flex-start!important;padding-top:12px!important;padding-bottom:12px!important}
+ #loginScreen .login-card{max-height:none!important;padding:16px!important}
+ #loginScreen .login-logo{width:52px!important;height:52px!important;margin-bottom:4px!important}
+ #loginScreen .login-card>p{margin:5px 0 8px!important}
+ #loginScreen .login-card .form label{margin-top:7px!important}
+}
+</style>
