@@ -21889,3 +21889,43 @@ html.alnum-auth-checking body::after{content:none!important;display:none!importa
  window.addEventListener('pageshow',normalize);
 })();
 </script>
+
+
+<style id="alnum-login-visibility-recovery-20270101">
+/* Login harus terlihat setiap kali belum ada sesi pengelola yang sah. */
+html body #loginScreen{
+ display:flex!important;visibility:visible!important;opacity:1!important;
+ pointer-events:auto!important;z-index:2147483000!important;
+}
+html body #mainApp{display:none!important;visibility:hidden!important;opacity:0!important}
+html body.alnum-authenticated #loginScreen{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+html body.alnum-authenticated #mainApp{display:block!important;visibility:visible!important;opacity:1!important}
+html.alnum-auth-checking body::before,
+html.alnum-auth-booting body::before{display:none!important;content:none!important}
+html.alnum-auth-checking body::after,
+html.alnum-auth-booting body::after{display:none!important;content:none!important}
+</style>
+<script id="alnum-login-visibility-recovery-script-20270101">
+(function(){
+ function sync(){
+  var authenticated=document.body.classList.contains('alnum-authenticated');
+  var login=document.getElementById('loginScreen'),app=document.getElementById('mainApp');
+  if(login){
+   login.style.setProperty('display',authenticated?'none':'flex','important');
+   login.style.setProperty('visibility',authenticated?'hidden':'visible','important');
+   login.style.setProperty('opacity',authenticated?'0':'1','important');
+   login.style.setProperty('pointer-events',authenticated?'none':'auto','important');
+  }
+  if(app){
+   app.style.setProperty('display',authenticated?'block':'none','important');
+   app.style.setProperty('visibility',authenticated?'visible':'hidden','important');
+   app.style.setProperty('opacity',authenticated?'1':'0','important');
+  }
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',sync,{once:true});else sync();
+ if(window.MutationObserver){
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});
+ }
+ window.addEventListener('pageshow',sync);
+})();
+</script>
