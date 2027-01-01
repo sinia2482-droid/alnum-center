@@ -6224,9 +6224,9 @@ function renderAlnumExtraCharts(){
   mix.innerHTML='<p class="alnum-chart-empty">Belum ada pemasukan tercatat untuk ditampilkan.</p>';
  }
  const unitStatusRows=[
-  {key:'shop',label:'SHOP',color:'#e5a43b',data:alnumHomeUnitRows('shop')},
-  {key:'digital',label:'DIGITAL',color:'#3698cf',data:alnumHomeUnitRows('digital')},
-  {key:'nutrition',label:'NUTRITION',color:'#35a477',data:alnumHomeUnitRows('nutrition')}
+  {key:'shop',label:'ALNUM SHOP',data:alnumHomeUnitRows('shop')},
+  {key:'digital',label:'ALNUM DIGITAL',data:alnumHomeUnitRows('digital')},
+  {key:'nutrition',label:'ALNUM NUTRITION',data:alnumHomeUnitRows('nutrition')}
  ];
  const statusLabel=row=>{
   const raw=String(row&&row.status||'').trim();
@@ -6237,23 +6237,29 @@ function renderAlnumExtraCharts(){
   const label=statusLabel(row),key=label.toLocaleLowerCase('id-ID');
   if(!statusKeys.some(x=>x.key===key))statusKeys.push({key,label});
  }));
+ const statusColors=['#e5a43b','#3698cf','#35a477','#9879bd','#dc6b78','#8293a7','#c28b58','#5d9e9a'];
+ const statusData=statusKeys.map((item,index)=>({...item,color:statusColors[index%statusColors.length]}));
  const totalOrders=unitStatusRows.reduce((n,u)=>n+u.data.length,0);
- const statusData=statusKeys.map(item=>({label:item.label,values:unitStatusRows.map(u=>u.data.filter(row=>statusLabel(row).toLocaleLowerCase('id-ID')===item.key).length)}));
- const maxStatus=Math.max(1,...statusData.flatMap(x=>x.values));
  if(ordersRoot){
   if(!totalOrders){ordersRoot.innerHTML='<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';}
   else{
-   const rowH=58,chartH=Math.max(90,statusData.length*rowH+35),barX=190,barW=390;
-   const chartRows=statusData.map((item,index)=>{
-    const yy=30+index*rowH;
-    const bars=item.values.map((count,ui)=>{
-     const u=unitStatusRows[ui],y=yy-17+ui*15,w=count?Math.max(3,count/maxStatus*barW):0;
-     return '<rect x="'+barX+'" y="'+y+'" width="'+barW+'" height="11" rx="5" fill="#edf2f8"/><rect x="'+barX+'" y="'+y+'" width="'+w+'" height="11" rx="5" fill="'+u.color+'"><title>'+u.label+' · '+item.label+': '+count+' pesanan</title></rect><text x="'+(barX+barW+10)+'" y="'+(y+10)+'" font-size="11" font-weight="750" fill="#40566f">'+count+'</text>';
+   const barX=166,barW=430,rowH=66,chartH=unitStatusRows.length*rowH+54;
+   const unitMax=Math.max(1,...unitStatusRows.map(u=>u.data.length));
+   const chartRows=unitStatusRows.map((unit,index)=>{
+    const yy=36+index*rowH;
+    let cursor=barX;
+    const segments=statusData.map(status=>{
+     const count=unit.data.filter(row=>statusLabel(row).toLocaleLowerCase('id-ID')===status.key).length;
+     const width=count?(count/unitMax)*barW:0;
+     const rect=count?'<rect x="'+cursor+'" y="'+(yy-15)+'" width="'+width+'" height="25" fill="'+status.color+'"><title>'+unit.label+' · '+status.label+': '+count+' pesanan</title></rect>'+(width>30?'<text x="'+(cursor+width/2)+'" y="'+(yy+2)+'" text-anchor="middle" font-size="11" font-weight="750" fill="#fff">'+count+'</text>':''): '';
+     cursor+=width;
+     return rect;
     }).join('');
-    return '<text x="174" y="'+(yy+4)+'" text-anchor="end" font-size="12" font-weight="650" fill="#40566f">'+item.label+'</text>'+bars;
+    const total=unit.data.length;
+    return '<text x="150" y="'+(yy+3)+'" text-anchor="end" font-size="12" font-weight="700" fill="#40566f">'+unit.label+'</text><rect x="'+barX+'" y="'+(yy-15)+'" width="'+barW+'" height="25" rx="5" fill="#edf2f8"/>'+segments+'<text x="'+(barX+barW+12)+'" y="'+(yy+3)+'" font-size="12" font-weight="800" fill="#40566f">'+total+'</text>';
    }).join('');
-   const legend=unitStatusRows.map(u=>'<span style="display:inline-flex;align-items:center;gap:5px;margin:0 12px 6px 0;font-size:12px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+u.color+'"></i>'+u.label+'</span>').join('');
-   ordersRoot.innerHTML='<div class="alnum-status-chart-wrap"><div style="margin:0 0 8px 190px">'+legend+'</div><div style="width:100%;overflow-x:auto"><svg class="alnum-status-bar-chart" viewBox="0 0 650 '+chartH+'" role="img" aria-label="Grafik batang horizontal jumlah pesanan SHOP, DIGITAL, dan NUTRITION berdasarkan status terakhir yang tersimpan" style="min-width:560px"><text x="190" y="14" font-size="10" fill="#8293a7">JUMLAH PESANAN PER UNIT</text>'+chartRows+'</svg></div><p class="alnum-status-chart-note">Total pesanan: '+totalOrders+' · Status mengikuti nilai terakhir yang tersimpan pada setiap pesanan.</p></div>';
+   const legend=statusData.map(status=>'<span style="display:inline-flex;align-items:center;gap:5px;margin:0 12px 7px 0;font-size:12px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+status.color+'"></i>'+status.label+'</span>').join('');
+   ordersRoot.innerHTML='<div class="alnum-status-chart-wrap"><div style="display:flex;flex-wrap:wrap;margin:0 0 10px 8px">'+legend+'</div><div style="width:100%;overflow-x:auto"><svg class="alnum-status-bar-chart" viewBox="0 0 650 '+chartH+'" role="img" aria-label="Grafik batang horizontal jumlah pesanan ALNUM SHOP, ALNUM DIGITAL, dan ALNUM NUTRITION yang dikelompokkan menurut status terakhir tersimpan" style="min-width:560px"><text x="'+barX+'" y="14" font-size="10" fill="#8293a7">JUMLAH PESANAN PER UNIT · BERDASARKAN STATUS</text>'+chartRows+'</svg></div><p class="alnum-status-chart-note">Total pesanan: '+totalOrders+' · Angka di ujung batang menunjukkan total pesanan tiap unit; warna menunjukkan status terakhir yang tersimpan.</p></div>';
   }
  }
  const targetRoot=document.getElementById('alnumTargetChart');
