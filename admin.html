@@ -6131,9 +6131,9 @@ function renderAlnumTrendChart(){
  add(alnumHomeUnitRows('nutrition'),'nutrition','nutritionOrders');
  add(DB.expenses,'expense','expenses');
  add(DB.legacyTransactions,'legacy','legacyTransactions',x=>x.paidAmount??x.amount??0);
- const units=[{key:'kids',label:'ALNUM Kids',color:'#659bd0'},{key:'digital',label:'ALNUM Digital',color:'#70b58e'},{key:'shop',label:'ALNUM Shop',color:'#d9ad62'},{key:'nutrition',label:'ALNUM Nutrition',color:'#9b88c8'}];
+ const units=[{key:'kids',label:'ALNUM KIDS',color:'#EC4899'},{key:'shop',label:'ALNUM SHOP',color:'#EAB308'},{key:'digital',label:'ALNUM DIGITAL',color:'#2563EB'},{key:'nutrition',label:'ALNUM NUTRITION',color:'#16A34A'}];
  months.forEach(m=>{m.income=units.reduce((sum,u)=>sum+m[u.key],0)+m.legacy;});
- const chartSeries=[{key:'income',label:'Total Pemasukan',color:'#16865b'},{key:'expense',label:'Total Pengeluaran',color:'#dc6b55'}];
+ const chartSeries=[{key:'income',label:'Total Pemasukan',color:'#16A34A'},{key:'expense',label:'Total Pengeluaran',color:'#EF4444'}];
  const totals=Object.fromEntries(units.map(u=>[u.key,months.reduce((a,m)=>a+m[u.key],0)]));
  const totalIn=Object.values(totals).reduce((a,n)=>a+n,0)+months.reduce((a,m)=>a+m.legacy,0),totalOut=months.reduce((a,m)=>a+m.expense,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
@@ -6147,7 +6147,7 @@ function renderAlnumTrendChart(){
  const hasData=totalIn>0||totalOut>0;
  root.innerHTML='<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik pemasukan empat unit ALNUM CENTER dan pengeluaran selama enam bulan terakhir">'+grid+lines+months.map((m,i)=>'<text x="'+x(i)+'" y="500" text-anchor="middle" font-size="15" font-weight="750" fill="#304b69">'+m.label+'</text>').join('')+'</svg>'+(hasData?'':'<p class="alnum-trend-note" style="text-align:center;margin:0 8px 8px">Belum ada transaksi bertanggal dalam enam bulan terakhir. Catat tanggal pembayaran atau pengeluaran agar grafik terisi.</p>');
  const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=chartSeries.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('');
- if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b><span style="color:#16865b">Total pemasukan: '+fmt(m.income)+'</span><span style="color:#dc6b55">Total pengeluaran: '+fmt(m.expense)+'</span>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'</div>').join('');
+ if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b><span style="color:#16A34A">Total pemasukan: '+fmt(m.income)+'</span><span style="color:#EF4444">Total pengeluaran: '+fmt(m.expense)+'</span>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'</div>').join('');
  renderAlnumStudentGrowthChart();
  renderAlnumExtraCharts();
 }
