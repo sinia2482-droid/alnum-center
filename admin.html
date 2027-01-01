@@ -6228,20 +6228,23 @@ function renderAlnumExtraCharts(){
   {key:'digital',label:'DIGITAL',color:'#3698cf',data:alnumHomeUnitRows('digital')},
   {key:'nutrition',label:'NUTRITION',color:'#35a477',data:alnumHomeUnitRows('nutrition')}
  ];
- const labels=['Pesanan Baru','Menunggu Konfirmasi','Diproses','Siap Diambil','Menunggu Pembayaran','Selesai','Status lainnya'];
- const normalized=x=>String(x&&x.status||'').trim().toLowerCase();
- const statusGroup={'Pesanan Baru':['pesanan baru','baru'],'Menunggu Konfirmasi':['menunggu konfirmasi'],'Diproses':['diproses','sedang diproses'],'Siap Diambil':['siap diambil'],'Menunggu Pembayaran':['menunggu pembayaran'],'Selesai':['selesai']};
- const matchesStatus=(row,label)=>label==='Status lainnya'?!Object.values(statusGroup).some(list=>list.includes(normalized(row))):((statusGroup[label]||[]).includes(normalized(row)));
+ const statusLabel=row=>{
+  const raw=String(row&&row.status||'').trim();
+  return raw||'Belum ada status';
+ };
+ const statusKeys=[];
+ unitStatusRows.forEach(unit=>unit.data.forEach(row=>{
+  const label=statusLabel(row),key=label.toLocaleLowerCase('id-ID');
+  if(!statusKeys.some(x=>x.key===key))statusKeys.push({key,label});
+ }));
  const totalOrders=unitStatusRows.reduce((n,u)=>n+u.data.length,0);
- const statusData=labels.map(label=>({label,values:unitStatusRows.map(u=>u.data.filter(row=>matchesStatus(row,label)).length)}));
- const hasOther=statusData[0].values.concat(...statusData.slice(1).map(x=>x.values)).some(Boolean);
- const shownStatus=statusData.filter((item,index)=>index<6||unitStatusRows.some(u=>u.data.some(row=>matchesStatus(row,'Status lainnya'))));
- const maxStatus=Math.max(1,...shownStatus.flatMap(x=>x.values));
+ const statusData=statusKeys.map(item=>({label:item.label,values:unitStatusRows.map(u=>u.data.filter(row=>statusLabel(row).toLocaleLowerCase('id-ID')===item.key).length)}));
+ const maxStatus=Math.max(1,...statusData.flatMap(x=>x.values));
  if(ordersRoot){
   if(!totalOrders){ordersRoot.innerHTML='<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';}
   else{
-   const rowH=62,chartH=shownStatus.length*rowH+35,barX=190,barW=390;
-   const chartRows=shownStatus.map((item,index)=>{
+   const rowH=58,chartH=Math.max(90,statusData.length*rowH+35),barX=190,barW=390;
+   const chartRows=statusData.map((item,index)=>{
     const yy=30+index*rowH;
     const bars=item.values.map((count,ui)=>{
      const u=unitStatusRows[ui],y=yy-17+ui*15,w=count?Math.max(3,count/maxStatus*barW):0;
@@ -6250,7 +6253,7 @@ function renderAlnumExtraCharts(){
     return '<text x="174" y="'+(yy+4)+'" text-anchor="end" font-size="12" font-weight="650" fill="#40566f">'+item.label+'</text>'+bars;
    }).join('');
    const legend=unitStatusRows.map(u=>'<span style="display:inline-flex;align-items:center;gap:5px;margin:0 12px 6px 0;font-size:12px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+u.color+'"></i>'+u.label+'</span>').join('');
-   ordersRoot.innerHTML='<div class="alnum-status-chart-wrap"><div style="margin:0 0 8px 190px">'+legend+'</div><svg class="alnum-status-bar-chart" viewBox="0 0 650 '+chartH+'" role="img" aria-label="Grafik batang horizontal perbandingan jumlah pesanan SHOP, DIGITAL, dan NUTRITION menurut status"><text x="190" y="14" font-size="10" fill="#8293a7">JUMLAH PESANAN PER UNIT</text>'+chartRows+'</svg><p class="alnum-status-chart-note">Total pesanan: '+totalOrders+' · Setiap status dibandingkan untuk SHOP, DIGITAL, dan NUTRITION.</p></div>';
+   ordersRoot.innerHTML='<div class="alnum-status-chart-wrap"><div style="margin:0 0 8px 190px">'+legend+'</div><div style="width:100%;overflow-x:auto"><svg class="alnum-status-bar-chart" viewBox="0 0 650 '+chartH+'" role="img" aria-label="Grafik batang horizontal jumlah pesanan SHOP, DIGITAL, dan NUTRITION berdasarkan status terakhir yang tersimpan" style="min-width:560px"><text x="190" y="14" font-size="10" fill="#8293a7">JUMLAH PESANAN PER UNIT</text>'+chartRows+'</svg></div><p class="alnum-status-chart-note">Total pesanan: '+totalOrders+' · Status mengikuti nilai terakhir yang tersimpan pada setiap pesanan.</p></div>';
   }
  }
  const targetRoot=document.getElementById('alnumTargetChart');
