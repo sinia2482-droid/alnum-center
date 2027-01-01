@@ -8260,7 +8260,8 @@ function showAlnumAuthenticatedApp(session){
  });
  if(dashboard){dashboard.style.setProperty('min-height','60vh','important');dashboard.style.setProperty('width','100%','important');}
  if(login){login.style.setProperty('display','none','important');login.style.setProperty('visibility','hidden','important');login.style.setProperty('opacity','0','important');}
- setTimeout(()=>{document.documentElement.classList.remove('alnum-auth-checking','alnum-auth-booting');document.body.classList.add('alnum-authenticated');document.body.classList.remove('alnum-auth-transitioning');if(app){app.style.setProperty('display','block','important');app.style.setProperty('visibility','visible','important');app.style.setProperty('opacity','1','important');}if(login)login.style.setProperty('display','none','important');},1500);
+ document.body.classList.add('alnum-authenticated');
+ document.body.classList.remove('alnum-auth-transitioning');
  Promise.resolve()
   .then(()=>startAlnumCloudSync())
   .catch(err=>console.warn('Sinkronisasi ALNUM tertunda:',err))
