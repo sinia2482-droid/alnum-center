@@ -20411,6 +20411,51 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
  document.addEventListener('visibilitychange',function(){if(!document.hidden)run();});
 })();
 </script>
+
+<script id="alnum-chart-auth-final-v220">
+/* Pemanggil terakhir setelah seluruh modul ALNUM dimuat.
+   Menjalankan ulang grafik setelah autentikasi dan sinkronisasi; tidak menulis data. */
+(function(){
+ if(window.__alnumChartAuthFinalV220)return;
+ window.__alnumChartAuthFinalV220=true;
+ var timer=null;
+ function draw(){
+  timer=null;
+  if(!document.body.classList.contains('alnum-authenticated'))return;
+  var dash=document.getElementById('dashboard');
+  if(!dash)return;
+  try{if(typeof renderAlnumTrendChart==='function')renderAlnumTrendChart();}catch(e){console.error('Grafik pemasukan/pengeluaran:',e);}
+  try{if(typeof renderAlnumStudentGrowthChart==='function')renderAlnumStudentGrowthChart();}catch(e){console.error('Grafik pertumbuhan siswa:',e);}
+  try{if(typeof renderAlnumExtraCharts==='function')renderAlnumExtraCharts();}catch(e){console.error('Grafik kontribusi/status/unit:',e);}
+ }
+ function schedule(){if(timer!==null)clearTimeout(timer);timer=setTimeout(draw,350);}
+ function wrap(name){
+  var original=window[name];
+  if(typeof original!=='function'||original.__alnumChartAuthWrapped)return;
+  var wrapped=function(){
+   var result=original.apply(this,arguments);
+   if(document.body.classList.contains('alnum-authenticated'))schedule();
+   return result;
+  };
+  wrapped.__alnumChartAuthWrapped=true;
+  window[name]=wrapped;
+ }
+ wrap('renderAll');
+ wrap('renderDashboard');
+ document.addEventListener('DOMContentLoaded',schedule);
+ window.addEventListener('pageshow',schedule);
+ window.addEventListener('focus',schedule);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)schedule();});
+ var bodyObserver=new MutationObserver(function(records){
+  if(records.some(function(r){return r.attributeName==='class';}))schedule();
+ });
+ bodyObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
+ var dash=document.getElementById('dashboard');
+ if(dash){var pageObserver=new MutationObserver(schedule);pageObserver.observe(dash,{attributes:true,attributeFilter:['class']});}
+ schedule();
+})();
+</script>
+
 </body>
 </html>
 
