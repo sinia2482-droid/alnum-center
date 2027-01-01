@@ -6374,11 +6374,20 @@ function ensureAlnumDashboardDataSources(){
   if(!DB.students.length)DB.students=fallback(DB.students,['alnum_students','acS','students','alnum_kids_students']);
  }
  DB.payments=fallback(DB.payments,['alnum_payments','acPayments','payments']);
- DB.shopOrders=fallback(DB.shopOrders,['alnum_shop_orders','acShopOrders']);
- DB.serviceOrders=fallback(DB.serviceOrders,['alnum_service_orders','acServiceOrders']);
- DB.nutritionOrders=fallback(DB.nutritionOrders,['alnum_nutrition_orders','acNutritionOrders']);
+ DB.shopOrders=fallback(DB.shopOrders,['alnum_shop_orders','alnum_shopOrders','acShopOrders','shopOrders']);
+ DB.serviceOrders=fallback(DB.serviceOrders,['alnum_service_orders','alnum_serviceOrders','acServiceOrders','serviceOrders']);
+ DB.digitalPartnerTransactions=fallback(DB.digitalPartnerTransactions,['alnum_digital_partner_transactions','alnum_digitalPartnerTransactions','digitalPartnerTransactions']);
+ DB.digitalPartners=fallback(DB.digitalPartners,['alnum_digital_partners','alnum_digitalPartners','digitalPartners']);
+ DB.digitalPartnerServices=fallback(DB.digitalPartnerServices,['alnum_digital_partner_services','alnum_digitalPartnerServices','digitalPartnerServices']);
+ DB.nutritionOrders=fallback(DB.nutritionOrders,['alnum_nutrition_orders','alnum_nutritionOrders','acNutritionOrders','nutritionOrders']);
+ DB.nutritionProducts=fallback(DB.nutritionProducts,['alnum_nutrition_products','alnum_nutritionProducts','nutritionProducts']);
+ DB.nutritionCustomers=fallback(DB.nutritionCustomers,['alnum_nutrition_customers','alnum_nutritionCustomers','nutritionCustomers']);
+ DB.nutritionPartners=fallback(DB.nutritionPartners,['alnum_nutrition_partners','alnum_nutritionPartners','nutritionPartners']);
+ DB.nutritionPartnerProducts=fallback(DB.nutritionPartnerProducts,['alnum_nutrition_partner_products','alnum_nutritionPartnerProducts','nutritionPartnerProducts']);
+ DB.merchantStores=fallback(DB.merchantStores,['alnum_merchant_stores','alnum_merchantStores','merchantStores']);
+ DB.products=fallback(DB.products,['alnum_products','acP','products']);
  DB.expenses=fallback(DB.expenses,['alnum_expenses','acExpense']);
- DB.digitalPartnerTransactions=fallback(DB.digitalPartnerTransactions,['alnum_digital_partner_transactions']);
+ DB.stockIn=fallback(DB.stockIn,['alnum_stockin','alnum_stockIn','acStockIn']);
 }
 /* Ekspor eksplisit agar sinkronisasi dan pengaturan lintas-script memakai pembaca data yang sama. */
 window.ensureAlnumDashboardDataSources=ensureAlnumDashboardDataSources;
@@ -8410,7 +8419,8 @@ function buildAlnumLocalDBSnapshot(){
  snapshot.paymentSettings=readAlnumPaymentSettings();
  for(const key of arrayKeys){
   let raw=null;
-  try{raw=localStorage.getItem('alnum_'+key);}catch(e){}
+  const legacyName='alnum_'+key.replace(/[A-Z]/g,letter=>'_'+letter.toLowerCase());
+  try{raw=localStorage.getItem('alnum_'+key);if(raw===null)raw=localStorage.getItem(legacyName);}catch(e){}
   if(raw!==null){try{const value=JSON.parse(raw);if(Array.isArray(value))snapshot[key]=value;}catch(e){}}
   if(!Array.isArray(snapshot[key]))snapshot[key]=[];
  }
