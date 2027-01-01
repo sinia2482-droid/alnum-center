@@ -6444,11 +6444,37 @@ function renderDashboard(){
   const dashTiles=document.getElementById('dashTiles');if(dashTiles)dashTiles.innerHTML=tileInfo.map(x=>{const n=counts[x[0]],badge=`<span class="notification-badge ${n?'':'zero'}">${n}</span>`,msg=n?`Ada ${n} pesanan/permintaan baru yang perlu diperiksa.`:'Tidak ada pesanan baru.';return `<div class="tile dash-module-tile" role="button" tabindex="0" onclick="openDashboardModule('${x[0]}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openDashboardModule('${x[0]}')}"><div class="dash-module-head"><h3>${x[1]}</h3>${badge}</div><p>${x[2]}</p><div class="module-alert ${n?'':'clear'}"><span>${msg}</span><span class="btn small">Buka Modul →</span></div></div>`}).join('');
   const notice=document.querySelector('#dashboard .notice');if(notice)notice.textContent=totalNew?`Ada ${totalNew} notifikasi baru di seluruh modul. Periksa kartu modul yang memiliki angka merah. Angka akan berkurang setelah pesanan ditandai diproses atau statusnya diperbarui.`:'Belum ada pesanan baru. Notifikasi setiap modul akan muncul otomatis di kartu Dashboard saat pesanan baru tercatat.';
 }
+function renderAlnumFourUnitSummarySafe(){
+ try{
+  if(typeof DB==='undefined'||!DB)return;
+  const arr=k=>Array.isArray(DB[k])?DB[k]:[];
+  const rows=unit=>typeof alnumHomeUnitRows==='function'?alnumHomeUnitRows(unit):[];
+  const kids=arr('students').length;
+  const shop=rows('shop').length;
+  const digital=Math.max(rows('digital').length,arr('digitalPartnerTransactions').length);
+  const nutrition=rows('nutrition').length;
+  const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+  put('sumKidsCount',kids.toLocaleString('id-ID')+' siswa');
+  put('sumShopCount',shop.toLocaleString('id-ID')+' pesanan');
+  put('sumDigitalCount',digital.toLocaleString('id-ID')+' transaksi');
+  put('sumNutritionCount',nutrition.toLocaleString('id-ID')+' pesanan');
+  const totalOrders=shop+digital+nutrition,total=kids+totalOrders;
+  const root=document.getElementById('alnumAllUnitsSummary');
+  if(root){
+   let detail=kids.toLocaleString('id-ID')+' siswa + '+totalOrders.toLocaleString('id-ID')+' pesanan/transaksi';
+   try{const income=alnumHomeIncomeTotals();detail+=' · Pemasukan diterima '+money(income.kids+income.shop+income.digital+income.nutrition);}catch(e){}
+   root.innerHTML='<b>Jumlah keseluruhan 4 unit</b><strong>'+total.toLocaleString('id-ID')+' data tercatat</strong><span>'+detail+'</span>';
+  }
+  return {kids,shop,digital,nutrition,total};
+ }catch(e){console.error('Rekap 4 unit gagal:',e);return null;}
+}
+window.renderAlnumFourUnitSummarySafe=renderAlnumFourUnitSummarySafe;
 function renderAll(){
   /* Isolasi setiap renderer: satu modul yang bermasalah tidak boleh menghentikan
      ALNUM KIDS, SHOP, DIGITAL, atau NUTRITION ikut tampil. Tidak mengubah data. */
   const tasks=[
     ['Beranda',()=>renderDashboard()],
+    ['Rekap 4 unit (jalur mandiri)',()=>renderAlnumFourUnitSummarySafe()],
     ['Grafik pertumbuhan siswa',()=>{if(typeof renderAlnumStudentGrowthChart==='function')renderAlnumStudentGrowthChart();}],
     ['Grafik unit usaha',()=>{if(typeof renderAlnumExtraCharts==='function')renderAlnumExtraCharts();}],
     ['ALNUM KIDS',()=>renderKids()],
