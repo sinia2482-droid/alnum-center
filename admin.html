@@ -6159,14 +6159,14 @@ function renderAlnumStudentGrowthChart(){
  const byKey=new Map(months.map(m=>[m.key,m]));
  let dated=0,undated=0;
  students.forEach(student=>{
-  const raw=student&&(student.joinDate||student.registrationDate||student.registeredAt||student.enrollmentDate||student.registration_date||student.tanggalPendaftaran||student.tanggal_daftar||student.createdAt||student.created_at||student.startDate||student.tanggalMasuk||student.date);
+  const raw=student&&(student.joinDate||student.join_date||student.joinedAt||student.joined_at||student.registrationDate||student.registration_date||student.registeredAt||student.registered_at||student.enrollmentDate||student.enrollment_date||student.startDate||student.start_date||student.tanggalBergabung||student.tanggal_bergabung||student.tglGabung||student.tgl_gabung||student.tanggalPendaftaran||student.tanggal_pendaftaran||student.tanggal_daftar||student.tanggalMasuk||student.tanggal_masuk||student.tglMasuk||student.tgl_masuk||student.createdAt||student.created_at||student.date||student.tanggal);
   if(!raw){undated++;return;}
   let date;
-  if(typeof raw==='string'&&/^\d{2}\/\d{2}\/\d{4}$/.test(raw)){
-   const parts=raw.split('/');
+  if(typeof raw==='string'&&/^\d{1,2}[\/-]\d{1,2}[\/-]\d{4}$/.test(raw)){
+   const parts=raw.split(/[\/-]/);
    date=new Date(Number(parts[2]),Number(parts[1])-1,Number(parts[0]));
-  }else if(typeof raw==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(raw)){
-   const parts=raw.split('-');
+  }else if(typeof raw==='string'&&/^\d{4}-\d{2}-\d{2}/.test(raw)){
+   const parts=raw.slice(0,10).split('-');
    date=new Date(Number(parts[0]),Number(parts[1])-1,Number(parts[2]));
   }else{
    date=new Date(raw);
@@ -6238,7 +6238,12 @@ function renderAlnumExtraCharts(){
  ];
  const statusLabel=row=>{
   const raw=String(row&&row.status||'').trim();
-  return raw||'Belum ada status';
+  if(!raw)return 'Belum ada status';
+  const key=raw.toLocaleLowerCase('id-ID').replace(/\\s+/g,' ');
+  if(key==='pesan baru'||key==='pesanan baru')return 'Pesanan Baru';
+  if(key==='selesai'||key==='completed'||key==='complete')return 'Selesai';
+  if(key==='siap diambil'||key==='ready for pickup')return 'Siap Diambil';
+  return raw;
  };
  try{
  const statusKeys=[];
