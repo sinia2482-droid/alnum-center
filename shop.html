@@ -446,5 +446,35 @@ body>header .hero-actions{width:min(calc(100% - 32px),680px)!important;max-width
 </style>
 <a id="alnum-shop-whatsapp-cta" href="https://wa.me/6285242684224?text=Halo%20ALNUM%20CENTER%2C%20saya%20ingin%20bertanya%20tentang%20produk%20toko%20mitra%20ALNUM%20SHOP." target="_blank" rel="noopener noreferrer" aria-label="Tanya / Pesan Produk"><span aria-hidden="true">●</span>Tanya / Pesan Produk</a>
 
+
+<style id="alnum-shop-marketplace-cards">
+/* Marketplace catalog presentation */
+#partnerStores{display:flex!important;flex-wrap:nowrap!important;gap:12px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:4px 2px 14px!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch}
+#partnerStores>a{flex:0 0 220px!important;min-width:0!important;scroll-snap-align:start!important;border:1px solid #eadfc9!important;background:#fffaf0!important;border-radius:15px!important;padding:14px!important;box-shadow:0 3px 12px rgba(65,48,20,.06)!important}
+#partnerProducts{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:14px!important;align-items:stretch!important}
+#partnerProducts>article.category{display:flex!important;flex-direction:column!important;min-width:0!important;margin:0!important;padding:10px!important;gap:7px!important;text-align:left!important;background:#fff!important;border:1px solid #e8edf3!important;border-radius:14px!important;box-shadow:0 3px 12px rgba(22,42,70,.07)!important;overflow:hidden!important}
+#partnerProducts>article.category>img{display:block!important;width:100%!important;aspect-ratio:1/1!important;height:auto!important;object-fit:cover!important;border-radius:10px!important;background:#f5f7fa!important}
+#partnerProducts>article.category>.symbol{display:grid!important;place-items:center!important;width:100%!important;aspect-ratio:1/1!important;height:auto!important;margin:0!important;border-radius:10px!important;background:#fff8e7!important;font-size:42px!important}
+#partnerProducts>article.category h3{font-size:14px!important;line-height:1.4!important;margin:3px 0 0!important;display:-webkit-box!important;-webkit-line-clamp:2!important;-webkit-box-orient:vertical!important;overflow:hidden!important;min-height:2.8em!important}
+#partnerProducts>article.category p{font-size:12px!important;line-height:1.45!important;margin:0!important;color:#64748b!important}
+#partnerProducts>article.category>strong{font-size:16px!important;line-height:1.35!important;color:#b77908!important;margin-top:auto!important}
+#partnerProducts>article.category>a{display:block!important;font-size:12px!important;font-weight:750!important;line-height:1.4!important;padding:8px 9px!important;border-radius:9px!important;background:#fff8e7!important;color:#8a5b08!important;text-align:center!important;text-decoration:none!important}
+#partnerProducts>article.category>a:last-child{background:#16834a!important;color:#fff!important}
+#partnerProducts>article.category a:focus-visible,#partnerStores>a:focus-visible{outline:3px solid #2563eb!important;outline-offset:2px!important}
+@media(max-width:900px){#partnerProducts{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:600px){
+ #partnerProducts{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ #partnerProducts>article.category{padding:8px!important;border-radius:12px!important;gap:6px!important}
+ #partnerProducts>article.category h3{font-size:13px!important}
+ #partnerProducts>article.category>strong{font-size:15px!important}
+ #partnerStores>a{flex-basis:205px!important}
+}
+@media(max-width:360px){
+ #partnerProducts{gap:8px!important}
+ #partnerProducts>article.category{padding:7px!important}
+ #partnerProducts>article.category p{font-size:11px!important}
+}
+</style>
+
 </body>
 </html>
