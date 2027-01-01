@@ -6229,7 +6229,18 @@ function renderAlnumExtraCharts(){
  const other=all.length-known;
  if(other>0)counts.push({label:'Status lainnya',count:other});
  const max=Math.max(1,...counts.map(x=>x.count));
- if(ordersRoot)ordersRoot.innerHTML=all.length?counts.map(x=>'<div class="alnum-status-row"><div><span>'+x.label+'</span><b>'+x.count+'</b></div><div class="alnum-status-track"><i style="width:'+(x.count/max*100)+'%"></i></div></div>').join(''):'<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';
+ if(ordersRoot){
+  if(!all.length){ordersRoot.innerHTML='<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';}
+  else{
+   const chartColors=['#4f91cf','#e5a43b','#6c9fc9','#8b79bd','#d28b7a','#36a37a','#8293a7'];
+   const rowH=46,chartH=counts.length*rowH+18,barX=190,barW=440;
+   const chartRows=counts.map((item,index)=>{
+    const yy=24+index*rowH,ww=item.count?Math.max(3,item.count/max*barW):0,color=chartColors[index%chartColors.length];
+    return '<text x="174" y="'+(yy+5)+'" text-anchor="end" font-size="13" font-weight="650" fill="#40566f">'+item.label+'</text><rect x="'+barX+'" y="'+(yy-10)+'" width="'+barW+'" height="17" rx="8" fill="#edf2f8"/><rect x="'+barX+'" y="'+(yy-10)+'" width="'+ww+'" height="17" rx="8" fill="'+color+'"><title>'+item.label+': '+item.count+' pesanan</title></rect><text x="'+(barX+barW+14)+'" y="'+(yy+4)+'" font-size="13" font-weight="800" fill="#24466f">'+item.count+'</text>';
+   }).join('');
+   ordersRoot.innerHTML='<div class="alnum-status-chart-wrap"><svg class="alnum-status-bar-chart" viewBox="0 0 690 '+chartH+'" role="img" aria-label="Grafik batang horizontal jumlah pesanan SHOP, DIGITAL, dan NUTRITION berdasarkan status"><text x="190" y="12" font-size="10" fill="#8293a7">JUMLAH PESANAN</text>'+chartRows+'</svg><p class="alnum-status-chart-note">Total pesanan: '+all.length+' · Data gabungan SHOP, DIGITAL, dan NUTRITION.</p></div>';
+  }
+ }
  const targetRoot=document.getElementById('alnumTargetChart');
  if(targetRoot){
   const target=Math.max(0,Number(DB.monthlyIncomeTarget)||0);
@@ -6910,6 +6921,14 @@ html body #mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item{di
 #mainApp #dashboard .alnum-trend-legend>span{display:inline-flex!important;align-items:center!important;gap:6px!important;font-size:12px!important;font-weight:700!important;color:#40566f!important}
 #mainApp #dashboard .alnum-trend-dot{display:inline-block!important;width:10px!important;height:10px!important;border-radius:50%!important}
 @media(max-width:600px){#mainApp #dashboard #alnumTrendPlot svg{min-width:560px!important}}
+</style>
+
+<style id="alnum-order-status-horizontal-bars-20270101">
+/* Status pesanan: diagram batang horizontal dengan label dan nilai jelas. */
+#mainApp #dashboard #alnumOrderStatus{display:block!important;width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;padding:8px 0!important;box-sizing:border-box!important}
+#mainApp #dashboard #alnumOrderStatus .alnum-status-chart-wrap{width:100%!important;min-width:0!important}
+#mainApp #dashboard #alnumOrderStatus .alnum-status-bar-chart{display:block!important;width:100%!important;min-width:530px!important;height:auto!important;max-width:none!important}
+#mainApp #dashboard #alnumOrderStatus .alnum-status-chart-note{margin:8px 4px 2px!important;font-size:11px!important;color:#718096!important}
 </style>
 </head><body>'+el.innerHTML+'\n');
  w.document.close();
