@@ -4969,7 +4969,48 @@ var DB={students:oldStudents,tutors:read('alnum_tutors',[]),attendance:read('aln
 /* DB dideklarasikan sebagai var global; browser otomatis menyediakan window.DB sebagai referensi yang sama.
    Jangan definisikan ulang properti window.DB karena properti global var tidak dapat dikonfigurasi ulang. */
 
-function read(k,d){try{let x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}}function persist(){Object.entries(DB).forEach(([k,v])=>localStorage.setItem('alnum_'+k,JSON.stringify(v)));localStorage.acS=JSON.stringify(DB.students);localStorage.acP=JSON.stringify(DB.products);localStorage.acExpense=JSON.stringify(DB.expenses);localStorage.acStockIn=JSON.stringify(DB.stockIn);localStorage.setItem('alnum_service_stock_history',JSON.stringify(DB.serviceStockHistory||[]));if(typeof scheduleAlnumCloudSync==='function')scheduleAlnumCloudSync()}
+function read(k,d){
+ const aliases={
+  alnum_shop_orders:'alnum_shopOrders',
+  alnum_service_catalog:'alnum_serviceCatalog',
+  alnum_digital_partners:'alnum_digitalPartners',
+  alnum_digital_partner_services:'alnum_digitalPartnerServices',
+  alnum_digital_partner_transactions:'alnum_digitalPartnerTransactions',
+  alnum_service_stock_history:'alnum_serviceStockHistory',
+  alnum_service_orders:'alnum_serviceOrders',
+  alnum_nutrition_products:'alnum_nutritionProducts',
+  alnum_nutrition_orders:'alnum_nutritionOrders',
+  alnum_nutrition_customers:'alnum_nutritionCustomers',
+  alnum_nutrition_partners:'alnum_nutritionPartners',
+  alnum_nutrition_partner_products:'alnum_nutritionPartnerProducts',
+  alnum_merchant_stores:'alnum_merchantStores',
+  alnum_stockin:'alnum_stockIn',
+  alnum_legacy_transactions:'alnum_legacyTransactions',
+  alnum_kids_whatsapp_orders:'alnum_kidsWhatsAppOrders',
+  alnum_shop_whatsapp_orders:'alnum_shopWhatsAppOrders',
+  alnum_service_whatsapp_orders:'alnum_serviceWhatsAppOrders',
+  alnum_nutrition_whatsapp_orders:'alnum_nutritionWhatsAppOrders',
+  alnum_processed_whatsapp_message_ids:'alnum_processedWhatsAppMessageIds',
+  alnum_employee_activity:'alnum_employeeActivity',
+  alnum_task_assignments:'alnum_taskAssignments',
+  alnum_employee_attendance:'alnum_employeeAttendance',
+  alnum_tutor_applications:'alnum_tutorApplications',
+  alnum_online_class_sessions:'alnum_onlineClassSessions'
+ };
+ const candidates=[k,aliases[k]||k.replace(/_([a-z])/g,(_,letter)=>letter.toUpperCase())].filter((v,i,a)=>v&&a.indexOf(v)===i);
+ let emptyValue;
+ for(const key of candidates){
+  try{
+   const raw=localStorage.getItem(key);
+   if(raw===null)continue;
+   const value=JSON.parse(raw);
+   if(emptyValue===undefined)emptyValue=value;
+   const hasData=Array.isArray(value)?value.length>0:(value!==null&&value!==undefined&&value!=='');
+   if(hasData)return value;
+  }catch(e){}
+ }
+ return emptyValue===undefined?d:emptyValue;
+}function persist(){Object.entries(DB).forEach(([k,v])=>localStorage.setItem('alnum_'+k,JSON.stringify(v)));localStorage.acS=JSON.stringify(DB.students);localStorage.acP=JSON.stringify(DB.products);localStorage.acExpense=JSON.stringify(DB.expenses);localStorage.acStockIn=JSON.stringify(DB.stockIn);localStorage.setItem('alnum_service_stock_history',JSON.stringify(DB.serviceStockHistory||[]));if(typeof scheduleAlnumCloudSync==='function')scheduleAlnumCloudSync()}
 function renderAlnumPaymentSettings(){
  const p=DB.paymentSettings||{provider:'DANA Bisnis',phone:'',nmid:'',accountName:'ALNUM CENTER',qrisStatus:'Belum diverifikasi',instructions:'Pembayaran diverifikasi manual oleh pengelola.'};
  const set=(id,value)=>{const el=document.getElementById(id);if(el)el.value=value??'';};
