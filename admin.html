@@ -6129,7 +6129,8 @@ function renderAlnumTrendChart(){
  add(alnumHomeUnitRows('nutrition'),'nutrition','nutritionOrders');
  add(DB.expenses,'expense','expenses');
  const units=[{key:'kids',label:'ALNUM Kids',color:'#659bd0'},{key:'digital',label:'ALNUM Digital',color:'#70b58e'},{key:'shop',label:'ALNUM Shop',color:'#d9ad62'},{key:'nutrition',label:'ALNUM Nutrition',color:'#9b88c8'}];
-  const chartSeries=[...units,{key:'expense',label:'Pengeluaran',color:'#d28b7a'}];
+ months.forEach(m=>{m.income=units.reduce((sum,u)=>sum+m[u.key],0);});
+ const chartSeries=[{key:'income',label:'Total Pemasukan',color:'#16865b'},{key:'expense',label:'Total Pengeluaran',color:'#dc6b55'}];
  const totals=Object.fromEntries(units.map(u=>[u.key,months.reduce((a,m)=>a+m[u.key],0)]));
  const totalIn=Object.values(totals).reduce((a,n)=>a+n,0),totalOut=months.reduce((a,m)=>a+m.expense,0);
  const fmt=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(n);
@@ -6143,7 +6144,7 @@ function renderAlnumTrendChart(){
  const hasData=totalIn>0||totalOut>0;
  root.innerHTML='<svg viewBox="0 0 980 560" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Grafik pemasukan empat unit ALNUM CENTER dan pengeluaran selama enam bulan terakhir">'+grid+lines+months.map((m,i)=>'<text x="'+x(i)+'" y="500" text-anchor="middle" font-size="15" font-weight="750" fill="#304b69">'+m.label+'</text>').join('')+'</svg>'+(hasData?'':'<p class="alnum-trend-note" style="text-align:center;margin:0 8px 8px">Belum ada transaksi bertanggal dalam enam bulan terakhir. Catat tanggal pembayaran atau pengeluaran agar grafik terisi.</p>');
  const legend=root.parentElement.querySelector('.alnum-trend-legend');if(legend)legend.innerHTML=chartSeries.map(u=>'<span><i class="alnum-trend-dot" style="background:'+u.color+'"></i>'+u.label+'</span>').join('');
- if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'<span style="color:#bd583b">Pengeluaran: '+fmt(m.expense)+'</span></div>').join('');
+ if(details)details.innerHTML=months.map(m=>'<div class="alnum-trend-month"><b>'+m.label+'</b><span style="color:#16865b">Total pemasukan: '+fmt(m.income)+'</span><span style="color:#dc6b55">Total pengeluaran: '+fmt(m.expense)+'</span>'+units.map(u=>'<span style="color:'+u.color+'">'+u.label+': '+fmt(m[u.key])+'</span>').join('')+'</div>').join('');
  renderAlnumStudentGrowthChart();
  renderAlnumExtraCharts();
 }
@@ -6899,6 +6900,16 @@ html body #mainApp>header.brand-header>nav.home-shortcut-row>.public-nav-item{di
 #mainApp #dashboard #alnumUnitMix .alnum-mix-legend b{font-size:11px!important;color:#183f70!important;text-align:right!important}
 #mainApp #dashboard #alnumUnitMix .alnum-mix-legend em{grid-column:2/4!important;font-style:normal!important;font-size:10px!important;color:#718096!important}
 @media(max-width:520px){#mainApp #dashboard #alnumUnitMix{flex-direction:column!important;gap:14px!important}#mainApp #dashboard #alnumUnitMix .alnum-pie{width:155px!important;height:155px!important}#mainApp #dashboard #alnumUnitMix .alnum-mix-legend{width:100%!important;flex-basis:auto!important}}
+</style>
+
+<style id="alnum-income-expense-line-chart-20270101">
+/* Grafik tren utama: dua garis total pemasukan dan pengeluaran per bulan. */
+#mainApp #dashboard #alnumTrendPlot{display:block!important;width:100%!important;min-width:0!important;min-height:250px!important;overflow-x:auto!important;overflow-y:hidden!important;padding:8px 0!important;box-sizing:border-box!important}
+#mainApp #dashboard #alnumTrendPlot svg{display:block!important;width:100%!important;min-width:560px!important;height:auto!important;max-width:none!important}
+#mainApp #dashboard .alnum-trend-legend{display:flex!important;flex-wrap:wrap!important;gap:10px 18px!important;margin:8px 0 12px!important}
+#mainApp #dashboard .alnum-trend-legend>span{display:inline-flex!important;align-items:center!important;gap:6px!important;font-size:12px!important;font-weight:700!important;color:#40566f!important}
+#mainApp #dashboard .alnum-trend-dot{display:inline-block!important;width:10px!important;height:10px!important;border-radius:50%!important}
+@media(max-width:600px){#mainApp #dashboard #alnumTrendPlot svg{min-width:560px!important}}
 </style>
 </head><body>'+el.innerHTML+'\n');
  w.document.close();
