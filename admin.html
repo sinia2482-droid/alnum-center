@@ -20289,9 +20289,9 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
    var monthKeys=[],now=new Date();
    for(var i=5;i>=0;i--){var d=new Date(now.getFullYear(),now.getMonth()-i,1);monthKeys.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short'}).format(d)});}
    function dateKey(x){
-    var raw=x&&(x.joinDate||x.registrationDate||x.registeredAt||x.enrollmentDate||x.registration_date||x.tanggalPendaftaran||x.tanggal_daftar||x.createdAt||x.created_at||x.startDate||x.date||x.tanggal||x.orderDate||x.transactionDate||x.tanggalMasuk);
+    var raw=x&&(x.joinDate||x.registrationDate||x.registeredAt||x.enrollmentDate||x.registration_date||x.tanggalPendaftaran||x.tanggal_daftar||x.createdAt||x.created_at||x.startDate||x.date||x.tanggal||x.orderDate||x.transactionDate||x.paymentDate||x.paidAt||x.tanggalMasuk);
     if(!raw)return '';
-    if(typeof raw==='string'&&/^\\d{2}\\/\\d{2}\\/\\d{4}$/.test(raw)){var p=raw.split('/');return p[2]+'-'+p[1].padStart(2,'0');}
+    if(typeof raw==='string'&&/^\d{2}\/\d{2}\/\d{4}$/.test(raw)){var p=raw.split('/');return p[2]+'-'+p[1].padStart(2,'0');}
     var dt=new Date(raw);return Number.isNaN(dt.getTime())?'':dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0');
    }
    function makeMonthly(rows,label,color){
