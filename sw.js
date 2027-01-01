@@ -1,4 +1,4 @@
-const CACHE_NAME = 'alnum-center-v360-admin-pwa-fix-20270101';
+const CACHE_NAME = 'alnum-center-v361-admin-pwa-fix-20270101';
 const APP_SHELL=['./','./public.html','./jelajahi.html','./index.html','./kids-online.html','./shop.html','./digital.html','./nutrition.html','./admin.html','./mitra.html','./akses.html','./manifest.json','./manifest-admin.json','./manifest-admin.json?v=7','./icon-admin-192-install.svg','./icon-admin-512-install.svg','./icon.svg?v=222','./icon-512.svg?v=2','./icon.svg?v=222'];
 self.addEventListener('install',event=>{event.waitUntil(caches.open(CACHE_NAME).then(cache=>cache.addAll(APP_SHELL)).then(()=>self.skipWaiting()));});
 self.addEventListener('activate',event=>{event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE_NAME).map(key=>caches.delete(key)))).then(()=>self.clients.claim()));});
