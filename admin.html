@@ -719,7 +719,8 @@ nav button:hover,nav button.active{background:#dceaff;color:#073b8c;font-weight:
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<link rel="manifest" href="./manifest-admin.json?v=4">
+<link rel="manifest" href="./manifest-admin.json?v=5">
+<link rel="apple-touch-icon" href="./icon-admin-192-install.svg?v=1">
 <link rel="icon" href="./icon.svg?v=6" type="image/svg+xml">
 
 <style id="alnum-mobile-sidebar-fix">
@@ -20459,6 +20460,46 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
  bodyObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
  var dashboard=document.getElementById('dashboard');
  if(dashboard)new MutationObserver(burst).observe(dashboard,{attributes:true,attributeFilter:['class']});
+})();
+</script>
+
+
+<style id="alnum-install-app-control-v1">
+#alnumInstallAppBtn{position:fixed;right:18px;bottom:18px;z-index:99999;border:0;border-radius:999px;padding:12px 17px;background:#075bd6;color:#fff;font:700 14px Arial,sans-serif;box-shadow:0 5px 18px #0b367044;cursor:pointer;display:flex;align-items:center;gap:8px}
+#alnumInstallAppBtn:focus-visible{outline:3px solid #facc15;outline-offset:3px}
+@media(max-width:520px){#alnumInstallAppBtn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:11px 14px;font-size:13px}}
+</style>
+<script id="alnum-install-app-control-v1">
+(function(){
+ if(window.__alnumInstallControlReady)return;window.__alnumInstallControlReady=true;
+ var deferredPrompt=null,btn;
+ function makeButton(){
+  if(btn||!document.body)return;
+  btn=document.createElement('button');btn.id='alnumInstallAppBtn';btn.type='button';
+  btn.innerHTML='<span aria-hidden="true">⬇</span><span>Instal ALNUM</span>';
+  btn.setAttribute('aria-label','Instal ALNUM CENTER sebagai aplikasi');
+  btn.addEventListener('click',async function(){
+   if(deferredPrompt){
+    deferredPrompt.prompt();
+    try{await deferredPrompt.userChoice;}catch(e){}
+    deferredPrompt=null;btn.hidden=true;return;
+   }
+   var ua=navigator.userAgent||'';
+   if(/iphone|ipad|ipod/i.test(ua)){
+    alert('Untuk memasang ALNUM di iPhone/iPad:\n1. Buka halaman ini di Safari.\n2. Tekan tombol Bagikan.\n3. Pilih Tambahkan ke Layar Utama.');
+   }else if(/android/i.test(ua)){
+    alert('Untuk memasang ALNUM di HP Android:\n1. Buka halaman ini di Chrome.\n2. Tekan menu ⋮ di kanan atas.\n3. Pilih Instal aplikasi atau Tambahkan ke layar utama.\n4. Konfirmasi Instal.');
+   }else{
+    alert('Untuk memasang ALNUM di komputer:\nBuka menu Chrome (⋮), lalu pilih Simpan dan bagikan atau Instal ALNUM CENTER jika tersedia.');
+   }
+  });
+  document.body.appendChild(btn);
+ }
+ window.addEventListener('beforeinstallprompt',function(event){
+  event.preventDefault();deferredPrompt=event;makeButton();if(btn)btn.hidden=false;
+ });
+ window.addEventListener('appinstalled',function(){if(btn)btn.hidden=true;deferredPrompt=null;});
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',makeButton,{once:true});else makeButton();
 })();
 </script>
 
