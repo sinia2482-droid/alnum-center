@@ -4406,16 +4406,15 @@ html,body,#loginScreen{
   justify-self:end!important;
  }
 }
-/* Hentikan kedipan dari lapisan pembuka lama (pseudo-element dan spinner). */
+/* Samakan warna dasar saat pemeriksaan sesi agar refresh tidak berkedip biru-putih. */
 html,html body,html.alnum-auth-booting,html.alnum-auth-booting body,
-html.alnum-auth-checking,html.alnum-auth-checking body,
-#loginScreen{
- background:#0754a8!important;
- background-color:#0754a8!important;
- background-image:none!important;
+html.alnum-auth-checking,html.alnum-auth-checking body{
+ background:#f3f6fb!important;
+ background-color:#f3f6fb!important;
  animation:none!important;
  transition:none!important;
 }
+/* Login tetap memakai latar resmi; hilangkan hanya lapisan pemuat yang dapat berkedip. */
 html.alnum-auth-checking body::before,
 html.alnum-auth-checking body::after{
  content:none!important;
