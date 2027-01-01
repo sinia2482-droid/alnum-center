@@ -6396,7 +6396,23 @@ function renderDashboard(){
   try{if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();}catch(dataSourceError){console.warn('Pembaca data ALNUM belum tersedia; Beranda memakai pemulihan langsung.',dataSourceError);}
   /* Isi kartu rekap jumlah terlebih dahulu. Perhitungan lanjutan tidak boleh
      membuat angka awal HTML tetap 0 jika ada modul tambahan yang bermasalah. */
-  try{renderHomeOverview({});}catch(summaryError){console.warn('Rekap jumlah ALNUM tertunda:',summaryError);}
+  try{renderHomeOverview({});}catch(summaryError){
+    console.warn('Rekap jumlah ALNUM tertunda:',summaryError);
+    /* Jalur cadangan independen: jangan biarkan angka rekap tetap 0/Memuat data
+       hanya karena kalkulasi pemasukan atau panel lain gagal. Baca array aktif saja. */
+    try{
+      const arr=k=>Array.isArray(DB[k])?DB[k]:[];
+      const count=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
+      const kids=arr('students').length;
+      const shop=arr('shopOrders').length+arr('shopWhatsAppOrders').length;
+      const digital=Math.max(arr('serviceOrders').length+arr('serviceWhatsAppOrders').length,arr('digitalPartnerTransactions').length);
+      const nutrition=arr('nutritionOrders').length+arr('nutritionWhatsAppOrders').length;
+      count('sumKidsCount',kids+' siswa');count('sumShopCount',shop+' pesanan');
+      count('sumDigitalCount',digital+' transaksi');count('sumNutritionCount',nutrition+' pesanan');
+      const total=kids+shop+digital+nutrition,root=document.getElementById('alnumAllUnitsSummary');
+      if(root)root.innerHTML='<b>Jumlah keseluruhan 4 unit</b><strong>'+total.toLocaleString('id-ID')+' data tercatat</strong><span>'+kids.toLocaleString('id-ID')+' siswa + '+(shop+digital+nutrition).toLocaleString('id-ID')+' pesanan/transaksi</span>';
+    }catch(fallbackError){console.error('Jalur cadangan rekap ALNUM gagal:',fallbackError);}
+  }
   /* Panel samping/mitra bukan syarat untuk menampilkan ringkasan utama. */
   try{if(typeof renderAlnumRightPanelInfo==='function')renderAlnumRightPanelInfo();}catch(e){console.warn('Panel samping ALNUM tertunda:',e);}
   try{if(typeof window.renderSocialFeed==='function')window.renderSocialFeed();}catch(e){console.warn('Aktivitas ALNUM tertunda:',e);}
