@@ -22315,3 +22315,75 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
  #loginScreen .login-card .form label{margin-top:7px!important}
 }
 </style>
+
+
+<script id="alnum-chart-single-owner-v223">
+/* Satu pemilik render terakhir untuk tiga grafik utama. Hanya membaca data DB dan menulis elemen grafik. */
+(function(){
+ if(window.__alnumChartSingleOwnerV223)return;window.__alnumChartSingleOwnerV223=true;
+ const $=id=>document.getElementById(id), arr=k=>Array.isArray(window.DB&&window.DB[k])?window.DB[k]:[];
+ const money=n=>'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID');
+ function dateKey(x){
+  if(!x)return '';
+  let v=x.date||x.tanggal||x.createdAt||x.created_at||x.orderDate||x.order_date||x.transactionDate||x.transaction_date||x.paymentDate||x.payment_date||x.paidAt||x.paid_at||x.timestamp||x.tanggalPesanan||x.tanggal_pesanan;
+  if(v===undefined||v===null||v==='')return '';
+  if(typeof v==='string'){let m=v.trim().match(/^(\d{1,2})[\/-](\d{1,2})[\/-](\d{4})/);if(m)return m[3]+'-'+m[2].padStart(2,'0');}
+  const d=typeof v==='number'?new Date(v<1e12?v*1000:v):new Date(v);
+  return isNaN(d.getTime())?'':d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
+ }
+ function amount(x,keys){for(const k of keys){const n=Number(x&&x[k]);if(Number.isFinite(n)&&n>0)return n;}return 0;}
+ function rows(unit){
+  const keys={shop:['shopOrders','shopWhatsAppOrders'],digital:['serviceOrders','serviceWhatsAppOrders','digitalPartnerTransactions'],nutrition:['nutritionOrders','nutritionWhatsAppOrders']}[unit];
+  const out=[],seen=new Set();
+  keys.forEach(k=>arr(k).forEach(x=>{if(!x||typeof x!=='object')return;const id=x.id||x.orderId||x.order_id||x.transactionId||x.messageId;const sig=id?'id:'+id:JSON.stringify([x.date||x.tanggal||x.createdAt,x.customer||x.nama,x.product||x.serviceName,x.amount||x.paidAmount]);if(!seen.has(sig)){seen.add(sig);out.push(x);}}));
+  return out;
+ }
+ function render(){
+  if(typeof window.ensureAlnumDashboardDataSources==='function'){try{window.ensureAlnumDashboardDataSources();}catch(e){}}
+  const db=window.DB;if(!db)return;
+  /* Grafik kontribusi: nilai rupiah dari helper utama, bukan jumlah siswa/pesanan. */
+  const mix=$('alnumUnitMix');
+  if(mix){
+   let t={kids:0,shop:0,digital:0,nutrition:0};
+   try{if(typeof window.alnumHomeIncomeTotals==='function')t=window.alnumHomeIncomeTotals();else if(typeof alnumHomeIncomeTotals==='function')t=alnumHomeIncomeTotals();}catch(e){}
+   const vals=[['KIDS',Number(t.kids)||0,'#4387c9'],['SHOP',Number(t.shop)||0,'#e5a43b'],['DIGITAL',Number(t.digital)||0,'#2698c5'],['NUTRITION',Number(t.nutrition)||0,'#39966d']];
+   const total=vals.reduce((a,x)=>a+x[1],0);
+   if(total>0){
+    let cursor=0;const stops=vals.map(x=>{const start=cursor;cursor+=x[1]/total*100;return x[2]+' '+start.toFixed(2)+'% '+cursor.toFixed(2)+'%';}).join(',');
+    mix.innerHTML='<div style="display:flex;align-items:center;gap:18px;flex-wrap:wrap;padding:8px"><div role="img" aria-label="Diagram lingkaran kontribusi pemasukan empat unit" style="width:170px;height:170px;max-width:42vw;border-radius:50%;background:conic-gradient('+stops+')"></div><div style="flex:1;min-width:150px">'+vals.map(x=>'<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid #e7edf4"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:'+x[2]+';margin-right:7px"></i>'+x[0]+'</span><b>'+money(x[1])+'</b></div>').join('')+'<div style="display:flex;justify-content:space-between;padding-top:10px"><b>Total pemasukan</b><b>'+money(total)+'</b></div></div></div>';
+   }else if(/Komposisi pendapatan akan tampil|Komposisi pemasukan akan ditampilkan/.test(mix.textContent))mix.innerHTML='<p style="padding:12px;color:#64748b">Belum ada pemasukan bernilai positif yang dapat digambarkan.</p>';
+  }
+  /* Status pesanan: batang horizontal per unit dan status terakhir tersimpan. */
+  const statusRoot=$('alnumOrderStatus');
+  if(statusRoot){
+   const units=[['SHOP',rows('shop')],['DIGITAL',rows('digital')],['NUTRITION',rows('nutrition')]];
+   const palette=['#4387c9','#e5a43b','#39966d','#9278bd','#d97757'];
+   const groups=units.map(([name,list])=>{const map={};list.forEach(x=>{const st=String(x.status||x.orderStatus||x.paymentStatus||'Belum ada status').trim()||'Belum ada status';map[st]=(map[st]||0)+1;});return {name,list,map,total:list.length};});
+   const max=Math.max(1,...groups.map(x=>x.total));
+   statusRoot.innerHTML='<div style="padding:8px">'+groups.map(g=>'<div style="margin:10px 0 16px"><div style="display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px"><span>ALNUM '+g.name+'</span><span>'+g.total+' pesanan/transaksi</span></div><div style="height:18px;background:#edf2f7;border-radius:6px;overflow:hidden;display:flex;width:100%">'+Object.entries(g.map).map(([st,n],i)=>'<div title="'+st+': '+n+'" style="width:'+(n/Math.max(1,g.total)*100)+'%;background:'+palette[i%palette.length]+'"></div>').join('')+'</div><div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:6px">'+(Object.entries(g.map).map(([st,n],i)=>'<small><i style="display:inline-block;width:8px;height:8px;background:'+palette[i%palette.length]+';margin-right:4px"></i>'+st+': '+n+'</small>').join('')||'<small>Belum ada transaksi</small>')+'</div></div>').join('')+'</div>';
+  }
+  /* Tren enam bulan: pemasukan dan pengeluaran dalam rupiah. */
+  const trend=$('alnumTrendPlot');
+  if(trend){
+   const now=new Date(),months=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1);months.push({key:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),label:new Intl.DateTimeFormat('id-ID',{month:'short'}).format(d)});}
+   const payment=arr('payments'),shop=rows('shop'),digital=rows('digital'),nutrition=rows('nutrition'),expenses=arr('expenses');
+   const incomeKeys=['amount','paidAmount','totalPaid','total','nominal'];
+   const series=[
+    {name:'Pemasukan',color:'#23865a',data:months.map(m=>payment.filter(x=>dateKey(x)===m.key).reduce((n,x)=>n+amount(x,incomeKeys),0)+[shop,digital,nutrition].flat().filter(x=>dateKey(x)===m.key).reduce((n,x)=>n+amount(x,incomeKeys.concat(['alnumCommission','commissionAmount'])),0))},
+    {name:'Pengeluaran',color:'#d97757',data:months.map(m=>expenses.filter(x=>dateKey(x)===m.key).reduce((n,x)=>n+amount(x,['amount','nominal','total']),0))}
+   ];
+   const max=Math.max(1,...series.flatMap(x=>x.data)),W=620,H=220,L=48,R=14,T=22,B=38;
+   const points=series.map(z=>z.data.map((v,i)=>({x:L+i*(W-L-R)/5,y:T+(H-T-B)*(1-v/max)})));
+   const grid=[0,1,2,3,4].map(i=>{const y=T+i*(H-T-B)/4;return '<line x1="'+L+'" y1="'+y+'" x2="'+(W-R)+'" y2="'+y+'" stroke="#e5ebf2"/>';}).join('');
+   const lines=series.map((z,i)=>'<polyline fill="none" stroke="'+z.color+'" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points="'+points[i].map(p=>p.x+','+p.y).join(' ')+'"/>'+points[i].map((p,j)=>'<circle cx="'+p.x+'" cy="'+p.y+'" r="4" fill="'+z.color+'"><title>'+z.name+' '+months[j].label+': '+money(z.data[j])+'</title></circle>').join('')).join('');
+   trend.innerHTML='<div style="display:flex;gap:16px;flex-wrap:wrap;padding:4px 8px">'+series.map(z=>'<span><i style="display:inline-block;width:10px;height:10px;background:'+z.color+';margin-right:5px"></i>'+z.name+'</span>').join('')+'</div><div style="width:100%;overflow-x:auto"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Grafik garis pemasukan dan pengeluaran enam bulan terakhir" style="width:100%;min-width:300px;height:auto">'+grid+lines+months.map((m,i)=>'<text x="'+(L+i*(W-L-R)/5)+'" y="'+(H-10)+'" text-anchor="middle" font-size="11" fill="#64748b">'+m.label+'</text>').join('')+'</svg></div><small style="color:#64748b">Nilai dihitung dari transaksi yang memiliki tanggal dan nominal.</small>';
+  }
+ }
+ function safe(){try{render();}catch(e){console.error('ALNUM grafik utama v223:',e);}}
+ function burst(){[0,500,1500,3500,7000].forEach(ms=>setTimeout(safe,ms));}
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',burst,{once:true});else burst();
+ window.addEventListener('load',burst);window.addEventListener('pageshow',burst);window.addEventListener('focus',burst);
+ const dash=$('dashboard');if(dash&&window.MutationObserver)new MutationObserver(burst).observe(dash,{attributes:true,attributeFilter:['class']});
+ let count=0;const timer=setInterval(()=>{safe();if(++count>=40)clearInterval(timer);},2000);
+})();
+</script>
