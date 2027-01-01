@@ -22321,7 +22321,7 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
 /* Satu pemilik render terakhir untuk tiga grafik utama. Hanya membaca data DB dan menulis elemen grafik. */
 (function(){
  if(window.__alnumChartSingleOwnerV223)return;window.__alnumChartSingleOwnerV223=true;
- const $=id=>document.getElementById(id), arr=k=>Array.isArray(window.DB&&window.DB[k])?window.DB[k]:[];
+ const $=id=>document.getElementById(id), getDB=()=>typeof DB!=='undefined'?DB:window.DB, arr=k=>{const d=getDB();return Array.isArray(d&&d[k])?d[k]:[];};
  const money=n=>'Rp'+Math.round(Number(n)||0).toLocaleString('id-ID');
  function dateKey(x){
   if(!x)return '';
@@ -22339,13 +22339,13 @@ html.alnum-auth-booting body::after{display:none!important;content:none!importan
   return out;
  }
  function render(){
-  if(typeof window.ensureAlnumDashboardDataSources==='function'){try{window.ensureAlnumDashboardDataSources();}catch(e){}}
-  const db=window.DB;if(!db)return;
+  try{if(typeof ensureAlnumDashboardDataSources==='function')ensureAlnumDashboardDataSources();else if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();}catch(e){}
+  const db=getDB();if(!db)return;
   /* Grafik kontribusi: nilai rupiah dari helper utama, bukan jumlah siswa/pesanan. */
   const mix=$('alnumUnitMix');
   if(mix){
    let t={kids:0,shop:0,digital:0,nutrition:0};
-   try{if(typeof window.alnumHomeIncomeTotals==='function')t=window.alnumHomeIncomeTotals();else if(typeof alnumHomeIncomeTotals==='function')t=alnumHomeIncomeTotals();}catch(e){}
+   try{if(typeof alnumHomeIncomeTotals==='function')t=alnumHomeIncomeTotals();else if(typeof window.alnumHomeIncomeTotals==='function')t=window.alnumHomeIncomeTotals();}catch(e){}
    const vals=[['KIDS',Number(t.kids)||0,'#4387c9'],['SHOP',Number(t.shop)||0,'#e5a43b'],['DIGITAL',Number(t.digital)||0,'#2698c5'],['NUTRITION',Number(t.nutrition)||0,'#39966d']];
    const total=vals.reduce((a,x)=>a+x[1],0);
    if(total>0){
