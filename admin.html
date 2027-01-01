@@ -6117,7 +6117,7 @@ function renderAlnumTrendChart(){
  };
  const rows=(arr)=>Array.isArray(arr)?arr:[];
  const add=(arr,target,table)=>{rows(arr).forEach(x=>{
-  const rawDate=x.date||x.tanggal||x.paymentDate||x.paidAt||x.transactionDate||x.orderDate||x.createdAt||x.created_at||x.updatedAt;
+  const rawDate=x.date||x.tanggal||x.paymentDate||x.payment_date||x.paidAt||x.paid_at||x.transactionDate||x.transaction_date||x.orderDate||x.order_date||x.createdAt||x.created_at||x.timestamp||x.tanggalPesanan||x.tanggal_pesanan||x.waktuPesanan||x.waktu_pesanan||x.registeredAt||x.registrationDate||x.registration_date||x.joinDate||x.enrollmentDate||x.startDate||x.tanggalPendaftaran||x.tanggal_daftar||x.tanggalMasuk||x.updatedAt||x.updated_at;
   const m=byKey.get(keyOf(rawDate));if(!m)return;
   m[target]+=alnumHomeReceivedAmount(table,x);
  });};
@@ -6223,25 +6223,34 @@ function renderAlnumExtraCharts(){
  }else{
   mix.innerHTML='<p class="alnum-chart-empty">Belum ada pemasukan tercatat untuk ditampilkan.</p>';
  }
- const all=[...alnumHomeUnitRows('shop'),...alnumHomeUnitRows('digital'),...alnumHomeUnitRows('nutrition')];
- const labels=['Pesanan Baru','Menunggu Konfirmasi','Diproses','Siap Diambil','Menunggu Pembayaran','Selesai'];
+ const unitStatusRows=[
+  {key:'shop',label:'SHOP',color:'#e5a43b',data:alnumHomeUnitRows('shop')},
+  {key:'digital',label:'DIGITAL',color:'#3698cf',data:alnumHomeUnitRows('digital')},
+  {key:'nutrition',label:'NUTRITION',color:'#35a477',data:alnumHomeUnitRows('nutrition')}
+ ];
+ const labels=['Pesanan Baru','Menunggu Konfirmasi','Diproses','Siap Diambil','Menunggu Pembayaran','Selesai','Status lainnya'];
  const normalized=x=>String(x&&x.status||'').trim().toLowerCase();
  const statusGroup={'Pesanan Baru':['pesanan baru','baru'],'Menunggu Konfirmasi':['menunggu konfirmasi'],'Diproses':['diproses','sedang diproses'],'Siap Diambil':['siap diambil'],'Menunggu Pembayaran':['menunggu pembayaran'],'Selesai':['selesai']};
- const counts=labels.map(label=>({label,count:all.filter(x=>(statusGroup[label]||[label.toLowerCase()]).includes(normalized(x))).length}));
- const known=counts.reduce((n,x)=>n+x.count,0);
- const other=all.length-known;
- if(other>0)counts.push({label:'Status lainnya',count:other});
- const max=Math.max(1,...counts.map(x=>x.count));
+ const matchesStatus=(row,label)=>label==='Status lainnya'?!Object.values(statusGroup).some(list=>list.includes(normalized(row))):((statusGroup[label]||[]).includes(normalized(row)));
+ const totalOrders=unitStatusRows.reduce((n,u)=>n+u.data.length,0);
+ const statusData=labels.map(label=>({label,values:unitStatusRows.map(u=>u.data.filter(row=>matchesStatus(row,label)).length)}));
+ const hasOther=statusData[0].values.concat(...statusData.slice(1).map(x=>x.values)).some(Boolean);
+ const shownStatus=statusData.filter((item,index)=>index<6||unitStatusRows.some(u=>u.data.some(row=>matchesStatus(row,'Status lainnya'))));
+ const maxStatus=Math.max(1,...shownStatus.flatMap(x=>x.values));
  if(ordersRoot){
-  if(!all.length){ordersRoot.innerHTML='<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';}
+  if(!totalOrders){ordersRoot.innerHTML='<p class="alnum-chart-empty">Belum ada pesanan yang tercatat.</p>';}
   else{
-   const chartColors=['#4f91cf','#e5a43b','#6c9fc9','#8b79bd','#d28b7a','#36a37a','#8293a7'];
-   const rowH=46,chartH=counts.length*rowH+18,barX=190,barW=440;
-   const chartRows=counts.map((item,index)=>{
-    const yy=24+index*rowH,ww=item.count?Math.max(3,item.count/max*barW):0,color=chartColors[index%chartColors.length];
-    return '<text x="174" y="'+(yy+5)+'" text-anchor="end" font-size="13" font-weight="650" fill="#40566f">'+item.label+'</text><rect x="'+barX+'" y="'+(yy-10)+'" width="'+barW+'" height="17" rx="8" fill="#edf2f8"/><rect x="'+barX+'" y="'+(yy-10)+'" width="'+ww+'" height="17" rx="8" fill="'+color+'"><title>'+item.label+': '+item.count+' pesanan</title></rect><text x="'+(barX+barW+14)+'" y="'+(yy+4)+'" font-size="13" font-weight="800" fill="#24466f">'+item.count+'</text>';
+   const rowH=62,chartH=shownStatus.length*rowH+35,barX=190,barW=390;
+   const chartRows=shownStatus.map((item,index)=>{
+    const yy=30+index*rowH;
+    const bars=item.values.map((count,ui)=>{
+     const u=unitStatusRows[ui],y=yy-17+ui*15,w=count?Math.max(3,count/maxStatus*barW):0;
+     return '<rect x="'+barX+'" y="'+y+'" width="'+barW+'" height="11" rx="5" fill="#edf2f8"/><rect x="'+barX+'" y="'+y+'" width="'+w+'" height="11" rx="5" fill="'+u.color+'"><title>'+u.label+' · '+item.label+': '+count+' pesanan</title></rect><text x="'+(barX+barW+10)+'" y="'+(y+10)+'" font-size="11" font-weight="750" fill="#40566f">'+count+'</text>';
+    }).join('');
+    return '<text x="174" y="'+(yy+4)+'" text-anchor="end" font-size="12" font-weight="650" fill="#40566f">'+item.label+'</text>'+bars;
    }).join('');
-   ordersRoot.innerHTML='<div class="alnum-status-chart-wrap"><svg class="alnum-status-bar-chart" viewBox="0 0 690 '+chartH+'" role="img" aria-label="Grafik batang horizontal jumlah pesanan SHOP, DIGITAL, dan NUTRITION berdasarkan status"><text x="190" y="12" font-size="10" fill="#8293a7">JUMLAH PESANAN</text>'+chartRows+'</svg><p class="alnum-status-chart-note">Total pesanan: '+all.length+' · Data gabungan SHOP, DIGITAL, dan NUTRITION.</p></div>';
+   const legend=unitStatusRows.map(u=>'<span style="display:inline-flex;align-items:center;gap:5px;margin:0 12px 6px 0;font-size:12px"><i style="display:inline-block;width:10px;height:10px;border-radius:3px;background:'+u.color+'"></i>'+u.label+'</span>').join('');
+   ordersRoot.innerHTML='<div class="alnum-status-chart-wrap"><div style="margin:0 0 8px 190px">'+legend+'</div><svg class="alnum-status-bar-chart" viewBox="0 0 650 '+chartH+'" role="img" aria-label="Grafik batang horizontal perbandingan jumlah pesanan SHOP, DIGITAL, dan NUTRITION menurut status"><text x="190" y="14" font-size="10" fill="#8293a7">JUMLAH PESANAN PER UNIT</text>'+chartRows+'</svg><p class="alnum-status-chart-note">Total pesanan: '+totalOrders+' · Setiap status dibandingkan untuk SHOP, DIGITAL, dan NUTRITION.</p></div>';
   }
  }
  const targetRoot=document.getElementById('alnumTargetChart');
