@@ -6049,7 +6049,7 @@ function renderHomeOverview(counts){
    try{if(!Array.isArray(DB.students)||!DB.students.length){const recovered=typeof mergeStudentSources==='function'?mergeStudentSources():[];if(recovered.length)DB.students=recovered;else{for(const key of ['alnum_students','acS','students','alnum_kids_students']){const raw=localStorage.getItem(key);if(raw===null)continue;const value=JSON.parse(raw);if(Array.isArray(value)&&value.length){DB.students=value;break;}}}}}catch(recoveryError){console.warn('Pemulihan data siswa Beranda tertunda:',recoveryError);}
   const activity=document.getElementById('homeActivities'), notices=document.getElementById('homeNotifications'), date=document.getElementById('homeDate'), now=new Date();
   const dateText=new Intl.DateTimeFormat('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);if(date)date.textContent=dateText;const dateInline=document.getElementById('homeDateInline');if(dateInline){const dayEl=dateInline.querySelector('.home-date-day'),dateTextEl=dateInline.querySelector('.home-date-text');if(dayEl)dayEl.textContent=new Intl.DateTimeFormat('id-ID',{weekday:'long',timeZone:'Asia/Makassar'}).format(now);if(dateTextEl)dateTextEl.textContent=new Intl.DateTimeFormat('id-ID',{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Makassar'}).format(now);}
-  const students=Array.isArray(DB.students)?DB.students:[], payments=Array.isArray(DB.payments)?DB.payments:[], shopOrders=alnumHomeUnitRows('shop'), serviceOrders=alnumHomeUnitRows('digital'), nutritionOrders=alnumHomeUnitRows('nutrition');
+  const students=Array.isArray(DB.students)?DB.students:[], payments=Array.isArray(DB.payments)?DB.payments:[], shopOrders=Array.isArray(DB.shopOrders)?DB.shopOrders:[], serviceOrders=Array.isArray(DB.serviceOrders)?DB.serviceOrders:[], nutritionOrders=Array.isArray(DB.nutritionOrders)?DB.nutritionOrders:[];
   const studentCount=students.length, total=Object.values(counts||{}).reduce((a,n)=>a+(Number(n)||0),0);
   /* Perbarui empat angka jumlah lebih dahulu; jangan biarkan hitung pemasukan,
      grafik, siklus, atau kurikulum menahan angka pokok pada nilai awal nol. */
@@ -6448,11 +6448,12 @@ function renderAlnumFourUnitSummarySafe(){
  try{
   if(typeof DB==='undefined'||!DB)return;
   const arr=k=>Array.isArray(DB[k])?DB[k]:[];
-  const rows=unit=>typeof alnumHomeUnitRows==='function'?alnumHomeUnitRows(unit):[];
+  /* Jumlah pesanan memakai panjang array sumber utama yang telah diperiksa,
+     bukan hasil deduplikasi baris. Deduplikasi hanya untuk grafik/daftar. */
   const kids=arr('students').length;
-  const shop=rows('shop').length;
-  const digital=Math.max(rows('digital').length,arr('digitalPartnerTransactions').length);
-  const nutrition=rows('nutrition').length;
+  const shop=arr('shopOrders').length;
+  const digital=Math.max(arr('serviceOrders').length,arr('digitalPartnerTransactions').length);
+  const nutrition=arr('nutritionOrders').length;
   const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=value;};
   put('sumKidsCount',kids.toLocaleString('id-ID')+' siswa');
   put('sumShopCount',shop.toLocaleString('id-ID')+' pesanan');
