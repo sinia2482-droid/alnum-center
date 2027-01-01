@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0755a5"><meta name="robots" content="index,follow">
+<title>Detail Produk | ALNUM SHOP</title><meta name="description" content="Lihat detail produk dari toko mitra ALNUM SHOP.">
+<link rel="canonical" href="https://sinia2482-droid.github.io/alnum-center/produk.html">
+<meta property="og:type" content="product"><meta property="og:site_name" content="ALNUM SHOP">
+<style>body{margin:0;background:#f3f6fc;color:#17243b;font:16px Arial,sans-serif}.wrap{max-width:850px;margin:28px auto;padding:18px}.card{background:#fff;border:1px solid #dce5f2;border-radius:18px;padding:22px}img{width:100%;max-height:430px;object-fit:contain;background:#f6f8fb;border-radius:12px}h1{font-size:26px}p{line-height:1.6;color:#52627a}.price{font-size:24px;font-weight:800;color:#9a6414}.btn{display:inline-block;padding:13px 17px;border-radius:10px;background:#16834a;color:white;text-decoration:none;font-weight:700;margin:8px 8px 0 0}.back{color:#245fbd;text-decoration:none}</style></head>
+<body><main class="wrap"><a class="back" href="shop.html">← Kembali ke ALNUM SHOP</a><section class="card" id="detail"><p>Memuat informasi produk...</p></section></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+(async()=>{const id=new URLSearchParams(location.search).get('id');const box=document.getElementById('detail');if(!id){box.innerHTML='<p>Produk tidak ditemukan. Silakan kembali ke ALNUM SHOP.</p>';return;}
+const db=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>new Intl.NumberFormat('id-ID',{style:'currency',currency:'IDR',maximumFractionDigits:0}).format(Number(n)||0);
+const {data:p,error}=await db.from('alnum_shop_products').select('id,name,description,category,price,stock,image_url,store:alnum_shop_stores(id,store_name,whatsapp,city)').eq('id',id).eq('status','approved').eq('is_active',true).maybeSingle();
+if(error||!p){box.innerHTML='<p>Produk tidak tersedia atau belum disetujui untuk ditampilkan.</p>';return;}
+const s=p.store||{};let phone=String(s.whatsapp||'').replace(/\D/g,'');if(phone.startsWith('0'))phone='62'+phone.slice(1);const wa=phone||'6285242684224';const url=location.href;
+document.title=p.name+' | ALNUM SHOP';
+document.querySelector('meta[name="description"]').content=(p.description||p.name)+' Harga '+money(p.price)+'. Tersedia di '+(s.store_name||'toko mitra ALNUM SHOP')+'.';
+let canonical=document.querySelector('link[rel="canonical"]');canonical.href=url;
+document.querySelector('meta[property="og:title"]').content=p.name+' | ALNUM SHOP';document.querySelector('meta[property="og:description"]').content=p.description||('Produk '+p.name+' dari '+s.store_name);
+if(p.image_url){document.querySelector('meta[property="og:image"]')?.remove();const m=document.createElement('meta');m.setAttribute('property','og:image');m.content=p.image_url;document.head.append(m);}
+box.innerHTML=(p.image_url?'<img src="'+esc(p.image_url)+'" alt="'+esc(p.name)+'">':'')+'<h1>'+esc(p.name)+'</h1><div class="price">'+money(p.price)+'</div><p>'+esc(p.description||p.category||'Produk toko mitra ALNUM SHOP')+'</p><p>Stok tersedia: '+esc(p.stock)+'</p><p>Toko: <a href="toko.html?id='+encodeURIComponent(s.id||'')+'">'+esc(s.store_name||'Toko Mitra')+'</a> · '+esc(s.city||'')+'</p><a class="btn" target="_blank" rel="noopener" href="https://wa.me/'+wa+'?text='+encodeURIComponent('Halo, saya ingin bertanya/memesan '+p.name+' dari '+(s.store_name||'ALNUM SHOP'))+'">Tanya / Pesan via WhatsApp</a>';
+const ld={'@context':'https://schema.org','@type':'Product','name':p.name,'description':p.description||p.name,'image':p.image_url?[p.image_url]:undefined,'sku':String(p.id),'offers':{'@type':'Offer','priceCurrency':'IDR','price':String(p.price||0),'availability':Number(p.stock)>0?'https://schema.org/InStock':'https://schema.org/OutOfStock','url':url,'seller':{'@type':'Store','name':s.store_name||'Toko Mitra ALNUM SHOP'}}};const script=document.createElement('script');script.type='application/ld+json';script.textContent=JSON.stringify(ld);document.head.append(script);
+})();
+</script></body></html>
