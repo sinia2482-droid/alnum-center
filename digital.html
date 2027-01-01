@@ -192,6 +192,23 @@ document.getElementById('digitalPartnerForm').addEventListener('submit',async fu
 #alnum-digital-whatsapp-cta:hover{transform:translateY(-2px);box-shadow:0 13px 32px rgba(8,35,72,.32)}
 #alnum-digital-whatsapp-cta:focus-visible{outline:3px solid #ffcf40;outline-offset:3px}
 @media(max-width:480px){#alnum-digital-whatsapp-cta{right:12px;bottom:12px;padding:12px 15px;font-size:12px}}
+
+/* ALNUM mobile comfort safeguards — additive, keeps existing desktop layout */
+@media (max-width: 600px) {
+  html, body { width:100%; max-width:100%; overflow-x:clip; }
+  *, *::before, *::after { box-sizing:border-box; }
+  img, video, canvas, iframe, svg { max-width:100%; }
+  input, select, textarea, button { max-width:100%; font:inherit; }
+  input, select, textarea { min-width:0; }
+  p, h1, h2, h3, h4, a, button, label, td, th { overflow-wrap:anywhere; }
+  button, [role="button"], input[type="button"], input[type="submit"] { min-height:42px; }
+  table { max-width:100%; }
+  pre, code { max-width:100%; overflow-x:auto; }
+}
+@media (max-width: 380px) {
+  body { font-size:14px; }
+  input, select, textarea { font-size:16px; }
+}
 </style>
 <a id="alnum-digital-whatsapp-cta" href="https://wa.me/6285242684224?text=Halo%20ALNUM%20CENTER%2C%20saya%20ingin%20memesan%20layanan%20ALNUM%20DIGITAL." target="_blank" rel="noopener noreferrer" aria-label="Pesan Layanan Digital"><span aria-hidden="true">●</span>Pesan Layanan Digital</a>
 
