@@ -20477,37 +20477,41 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
 #alnumInstallAppBtn:focus-visible{outline:3px solid #facc15;outline-offset:3px}
 @media(max-width:520px){#alnumInstallAppBtn{right:12px;bottom:calc(12px + env(safe-area-inset-bottom));padding:11px 14px;font-size:13px}}
 </style>
-<script id="alnum-install-app-control-v1">
+<script id="alnum-install-app-control-v2">
 (function(){
- if(window.__alnumInstallControlReady)return;window.__alnumInstallControlReady=true;
+ if(window.__alnumInstallControlReady)return;
+ window.__alnumInstallControlReady=true;
  var deferredPrompt=null,btn;
  function makeButton(){
   if(btn||!document.body)return;
-  btn=document.createElement('button');btn.id='alnumInstallAppBtn';btn.type='button';
+  btn=document.createElement('button');
+  btn.id='alnumInstallAppBtn';
+  btn.type='button';
   btn.innerHTML='<span aria-hidden="true">⬇</span><span>Instal ALNUM</span>';
   btn.setAttribute('aria-label','Instal ALNUM CENTER sebagai aplikasi');
+  btn.hidden=true;
   btn.addEventListener('click',async function(){
-   if(deferredPrompt){
-    deferredPrompt.prompt();
-    try{await deferredPrompt.userChoice;}catch(e){}
-    deferredPrompt=null;btn.hidden=true;return;
-   }
-   var ua=navigator.userAgent||'';
-   if(/iphone|ipad|ipod/i.test(ua)){
-    alert('Untuk memasang ALNUM di iPhone/iPad:\n1. Buka halaman ini di Safari.\n2. Tekan tombol Bagikan.\n3. Pilih Tambahkan ke Layar Utama.');
-   }else if(/android/i.test(ua)){
-    alert('Untuk memasang ALNUM di HP Android:\n1. Buka halaman ini di Chrome.\n2. Tekan menu ⋮ di kanan atas.\n3. Pilih Instal aplikasi atau Tambahkan ke layar utama.\n4. Konfirmasi Instal.');
-   }else{
-    alert('Untuk memasang ALNUM di komputer:\nBuka menu Chrome (⋮), lalu pilih Simpan dan bagikan atau Instal ALNUM CENTER jika tersedia.');
-   }
+   if(!deferredPrompt)return;
+   var promptEvent=deferredPrompt;
+   deferredPrompt=null;
+   promptEvent.prompt();
+   try{await promptEvent.userChoice;}catch(e){}
+   btn.hidden=true;
   });
   document.body.appendChild(btn);
  }
  window.addEventListener('beforeinstallprompt',function(event){
-  event.preventDefault();deferredPrompt=event;makeButton();if(btn)btn.hidden=false;
+  event.preventDefault();
+  deferredPrompt=event;
+  makeButton();
+  if(btn)btn.hidden=false;
  });
- window.addEventListener('appinstalled',function(){if(btn)btn.hidden=true;deferredPrompt=null;});
- if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',makeButton,{once:true});else makeButton();
+ window.addEventListener('appinstalled',function(){
+  deferredPrompt=null;
+  if(btn)btn.hidden=true;
+ });
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',makeButton,{once:true});
+ else makeButton();
 })();
 </script>
 
