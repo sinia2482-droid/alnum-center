@@ -20408,47 +20408,62 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
 })();
 </script>
 
-<script id="alnum-chart-auth-final-v220">
-/* Pemanggil terakhir setelah seluruh modul ALNUM dimuat.
-   Menjalankan ulang grafik setelah autentikasi dan sinkronisasi; tidak menulis data. */
+<script id="alnum-chart-auth-final-v221">
+/* Pemanggil grafik yang menunggu autentikasi dan sinkronisasi data selesai.
+   Hanya membaca DB dan memperbarui elemen grafik; tidak menulis/menghapus data. */
 (function(){
- if(window.__alnumChartAuthFinalV220)return;
- window.__alnumChartAuthFinalV220=true;
- var timer=null;
+ if(window.__alnumChartAuthFinalV221)return;
+ window.__alnumChartAuthFinalV221=true;
+ var timer=null,until=0,lastSignature='';
+ function ready(){
+  return document.body.classList.contains('alnum-authenticated') &&
+    document.getElementById('dashboard') &&
+    document.getElementById('dashboard').classList.contains('active');
+ }
  function draw(){
   timer=null;
-  if(!document.body.classList.contains('alnum-authenticated'))return;
-  var dash=document.getElementById('dashboard');
-  if(!dash)return;
-  try{if(typeof renderAlnumTrendChart==='function')renderAlnumTrendChart();}catch(e){console.error('Grafik pemasukan/pengeluaran:',e);}
-  try{if(typeof renderAlnumStudentGrowthChart==='function')renderAlnumStudentGrowthChart();}catch(e){console.error('Grafik pertumbuhan siswa:',e);}
-  try{if(typeof renderAlnumExtraCharts==='function')renderAlnumExtraCharts();}catch(e){console.error('Grafik kontribusi/status/unit:',e);}
+  if(!ready())return;
+  try{if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();}catch(e){console.warn('Sumber data grafik ALNUM:',e);}
+  try{if(typeof window.renderAlnumTrendChart==='function')window.renderAlnumTrendChart();}catch(e){console.error('Grafik pemasukan/pengeluaran ALNUM:',e);}
+  try{if(typeof window.renderAlnumStudentGrowthChart==='function')window.renderAlnumStudentGrowthChart();}catch(e){console.error('Grafik pertumbuhan siswa ALNUM:',e);}
+  try{if(typeof window.renderAlnumExtraCharts==='function')window.renderAlnumExtraCharts();}catch(e){console.error('Grafik kontribusi/status/unit ALNUM:',e);}
+  var ids=['alnumTrendPlot','alnumUnitMix','alnumOrderStatus','alnumFourUnitGrowth'];
+  var signature=ids.map(function(id){var el=document.getElementById(id);return el?el.innerHTML.length+':'+el.textContent.slice(0,80):'missing';}).join('|');
+  lastSignature=signature;
+  if(Date.now()<until && ids.some(function(id){var el=document.getElementById(id);return el&&/Area grafik menunggu data transaksi|Komposisi pendapatan akan tampil setelah data pemasukan tersedia|Status pesanan akan tampil setelah transaksi tercatat/.test(el.textContent);}))schedule(1200);
  }
- function schedule(){if(timer!==null)clearTimeout(timer);timer=setTimeout(draw,350);}
+ function schedule(delay){
+  if(timer!==null)clearTimeout(timer);
+  timer=setTimeout(draw,delay===undefined?300:delay);
+ }
+ function beginBurst(){
+  until=Date.now()+60000;
+  [0,700,1600,3000,5000,8000,12000].forEach(function(ms){setTimeout(draw,ms);});
+ }
  function wrap(name){
   var original=window[name];
-  if(typeof original!=='function'||original.__alnumChartAuthWrapped)return;
+  if(typeof original!=='function'||original.__alnumChartAuthWrappedV221)return;
   var wrapped=function(){
    var result=original.apply(this,arguments);
-   if(document.body.classList.contains('alnum-authenticated'))schedule();
+   if(ready())beginBurst();
    return result;
   };
-  wrapped.__alnumChartAuthWrapped=true;
+  wrapped.__alnumChartAuthWrappedV221=true;
   window[name]=wrapped;
  }
  wrap('renderAll');
  wrap('renderDashboard');
- document.addEventListener('DOMContentLoaded',schedule);
- window.addEventListener('pageshow',schedule);
- window.addEventListener('focus',schedule);
- document.addEventListener('visibilitychange',function(){if(!document.hidden)schedule();});
+ document.addEventListener('DOMContentLoaded',beginBurst);
+ window.addEventListener('pageshow',beginBurst);
+ window.addEventListener('focus',beginBurst);
+ document.addEventListener('visibilitychange',function(){if(!document.hidden)beginBurst();});
  var bodyObserver=new MutationObserver(function(records){
-  if(records.some(function(r){return r.attributeName==='class';}))schedule();
+  if(records.some(function(r){return r.attributeName==='class';})&&ready())beginBurst();
  });
  bodyObserver.observe(document.body,{attributes:true,attributeFilter:['class']});
  var dash=document.getElementById('dashboard');
- if(dash){var pageObserver=new MutationObserver(schedule);pageObserver.observe(dash,{attributes:true,attributeFilter:['class']});}
- schedule();
+ if(dash)new MutationObserver(function(){if(ready())beginBurst();}).observe(dash,{attributes:true,attributeFilter:['class']});
+ schedule(500);
 })();
 </script>
 
