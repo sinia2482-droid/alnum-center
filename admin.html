@@ -6446,14 +6446,17 @@ function renderDashboard(){
 }
 function renderAlnumFourUnitSummarySafe(){
  try{
-  if(typeof DB==='undefined'||!DB)return;
-  const arr=k=>Array.isArray(DB[k])?DB[k]:[];
-  /* Jumlah pesanan memakai panjang array sumber utama yang telah diperiksa,
-     bukan hasil deduplikasi baris. Deduplikasi hanya untuk grafik/daftar. */
+  if(typeof window.ensureAlnumDashboardDataSources==='function')window.ensureAlnumDashboardDataSources();
+  const db=(typeof window.DB!=='undefined'&&window.DB)||(typeof DB!=='undefined'?DB:null);
+  if(!db)return null;
+  const arr=k=>Array.isArray(db[k])?db[k]:[];
+  /* Sumber pesanan dibaca langsung dari DB aktif. Array WhatsApp ikut dihitung
+     bila tersedia; tidak menggabungkan salinan yang sama ke dalam DB. */
+  const countRows=(...keys)=>keys.reduce((n,k)=>n+arr(k).length,0);
   const kids=arr('students').length;
-  const shop=arr('shopOrders').length;
-  const digital=Math.max(arr('serviceOrders').length,arr('digitalPartnerTransactions').length);
-  const nutrition=arr('nutritionOrders').length;
+  const shop=countRows('shopOrders','shopWhatsAppOrders');
+  const digital=Math.max(countRows('serviceOrders','serviceWhatsAppOrders'),arr('digitalPartnerTransactions').length);
+  const nutrition=countRows('nutritionOrders','nutritionWhatsAppOrders');
   const put=(id,value)=>{document.querySelectorAll('[id="'+id+'"]').forEach(el=>{el.textContent=value;});};
   put('sumKidsCount',kids.toLocaleString('id-ID')+' siswa');
   put('sumShopCount',shop.toLocaleString('id-ID')+' pesanan');
@@ -6466,8 +6469,11 @@ function renderAlnumFourUnitSummarySafe(){
    try{const income=alnumHomeIncomeTotals();detail+=' · Pemasukan diterima '+money(income.kids+income.shop+income.digital+income.nutrition);}catch(e){}
    root.innerHTML='<b>Jumlah keseluruhan 4 unit</b><strong>'+total.toLocaleString('id-ID')+' data tercatat</strong><span>'+detail+'</span>';
   }
+  const chartResults={student:false,units:false};
+  try{if(typeof window.renderAlnumStudentGrowthChart==='function'){window.renderAlnumStudentGrowthChart();chartResults.student=!!document.getElementById('alnumStudentGrowthChart')?.innerHTML;}}catch(e){console.warn('Grafik pertumbuhan siswa tertunda:',e);}
+  try{if(typeof window.renderAlnumExtraCharts==='function'){window.renderAlnumExtraCharts();chartResults.units=!!document.getElementById('alnumFourUnitGrowth')?.innerHTML;}}catch(e){console.warn('Grafik tiga unit usaha tertunda:',e);}
   const result={kids,shop,digital,nutrition,total};
-  window.alnumRenderStatus={ok:true,failed:[],source:'renderAlnumFourUnitSummarySafe',updatedAt:new Date().toISOString(),counts:{students:kids,shopOrders:shop,serviceOrders:arr('serviceOrders').length,nutritionOrders:nutrition},summaryValues:{kids:document.getElementById('sumKidsCount')?.textContent||'',shop:document.getElementById('sumShopCount')?.textContent||'',digital:document.getElementById('sumDigitalCount')?.textContent||'',nutrition:document.getElementById('sumNutritionCount')?.textContent||''}};
+  window.alnumRenderStatus={ok:true,failed:[],source:'renderAlnumFourUnitSummarySafe',updatedAt:new Date().toISOString(),counts:{students:kids,shopOrders:shop,serviceOrders:countRows('serviceOrders','serviceWhatsAppOrders'),nutritionOrders:nutrition},summaryValues:{kids:document.getElementById('sumKidsCount')?.textContent||'',shop:document.getElementById('sumShopCount')?.textContent||'',digital:document.getElementById('sumDigitalCount')?.textContent||'',nutrition:document.getElementById('sumNutritionCount')?.textContent||''},chartResults};
   return result;
  }catch(e){window.alnumRenderStatus={ok:false,failed:['renderAlnumFourUnitSummarySafe'],error:String(e),updatedAt:new Date().toISOString()};console.error('Rekap 4 unit gagal:',e);return null;}
 }
