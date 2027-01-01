@@ -12829,31 +12829,45 @@ body.alnum-login-active #mainApp{display:none!important}
 
 <script id="alnum-live-home-clock-runtime">
 (function(){
+  "use strict";
+  var timer=null;
   function updateAlnumHomeClockRuntime(){
-    var now = new Date();
-    var day = document.querySelector("#homeDateInline .home-date-day");
-    var date = document.querySelector("#homeDateInline .home-date-text");
-    var clock = document.getElementById("homeClockWita");
-    try {
-      var fmt = function(options){
-        return new Intl.DateTimeFormat("id-ID", Object.assign({timeZone:"Asia/Makassar"}, options)).format(now);
-      };
-      if(day) day.textContent = fmt({weekday:"long"});
-      if(date) date.textContent = fmt({day:"numeric", month:"long", year:"numeric"});
-      if(clock) clock.textContent = fmt({hour:"2-digit", minute:"2-digit", second:"2-digit", hourCycle:"h23"});
-    } catch(error) {
-      if(day) day.textContent = now.toLocaleDateString("id-ID", {weekday:"long"});
-      if(date) date.textContent = now.toLocaleDateString("id-ID", {day:"numeric", month:"long", year:"numeric"});
-      if(clock) clock.textContent = now.toLocaleTimeString("id-ID", {hour12:false});
+    var now=new Date();
+    var root=document.getElementById("homeDateInline");
+    if(!root)return;
+    var day=root.querySelector(".home-date-day");
+    var date=root.querySelector(".home-date-text");
+    var clock=document.getElementById("homeClockWita");
+    try{
+      var parts=new Intl.DateTimeFormat("id-ID",{
+        timeZone:"Asia/Makassar",weekday:"long",day:"numeric",month:"long",year:"numeric",
+        hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"
+      }).formatToParts(now);
+      var value={};parts.forEach(function(p){if(p.type!=="literal")value[p.type]=p.value;});
+      if(day)day.textContent=value.weekday||"";
+      if(date)date.textContent=[value.day,value.month,value.year].filter(Boolean).join(" ") ;
+      if(clock)clock.textContent=[value.hour,value.minute,value.second].join(":");
+    }catch(error){
+      /* WITA = UTC+8; fallback does not depend on the computer's timezone. */
+      var wita=new Date(now.getTime()+8*60*60*1000);
+      var wd=["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+      var months=["Januari","Februari","Maret","April","Mei","Juni","Juli","Agustus","September","Oktober","November","Desember"];
+      if(day)day.textContent=wd[wita.getUTCDay()];
+      if(date)date.textContent=wita.getUTCDate()+" "+months[wita.getUTCMonth()]+" "+wita.getUTCFullYear();
+      if(clock)clock.textContent=[wita.getUTCHours(),wita.getUTCMinutes(),wita.getUTCSeconds()].map(function(n){return String(n).padStart(2,"0");}).join(":");
     }
   }
-  updateAlnumHomeClockRuntime();
-  if(!window.alnumHomeClockRuntimeTimer){
-    window.alnumHomeClockRuntimeTimer = window.setInterval(updateAlnumHomeClockRuntime, 1000);
+  function start(){
+    updateAlnumHomeClockRuntime();
+    if(timer)clearInterval(timer);
+    timer=setInterval(updateAlnumHomeClockRuntime,1000);
   }
-  if(document.readyState === "loading"){
-    document.addEventListener("DOMContentLoaded", updateAlnumHomeClockRuntime);
-  }
+  start();
+  document.addEventListener("DOMContentLoaded",start);
+  window.addEventListener("pageshow",start);
+  window.addEventListener("focus",updateAlnumHomeClockRuntime);
+  document.addEventListener("visibilitychange",function(){if(!document.hidden)updateAlnumHomeClockRuntime();});
+  window.alnumUpdateHomeClock=start;
 })();
 </script>
 
