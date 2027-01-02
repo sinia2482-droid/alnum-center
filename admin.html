@@ -4682,6 +4682,43 @@ html.alnum-auth-checking body::after{
 }
 </style>
 
+<style id="alnum-refresh-loader-and-overlay-fix-20270102">
+/* Refresh: jangan biarkan layar putih saat sesi pengelola dipulihkan. */
+html.alnum-auth-checking body{
+  background:#0754b8!important;
+}
+html.alnum-auth-checking body::before{
+  content:"ALNUM CENTER\A Belajar • Berkembang • Bersama\A\A Sedang menyiapkan Beranda Pengelola...";
+  white-space:pre-line;
+  position:fixed!important;inset:0!important;z-index:2147483646!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;
+  flex-direction:column!important;text-align:center!important;
+  padding:28px!important;box-sizing:border-box!important;
+  color:#fff!important;font:700 19px/1.9 Arial,sans-serif!important;
+  background:radial-gradient(circle at 50% 30%,#2879dc 0%,#075bd6 48%,#063f9f 100%)!important;
+  pointer-events:none!important;
+}
+html.alnum-auth-checking body::after{
+  content:""!important;display:block!important;position:fixed!important;
+  z-index:2147483647!important;width:30px!important;height:30px!important;
+  left:calc(50% - 15px)!important;top:calc(50% + 82px)!important;
+  border:3px solid #ffffff66!important;border-top-color:#ffd34e!important;
+  border-radius:50%!important;animation:alnum-refresh-spin .8s linear infinite!important;
+  pointer-events:none!important;
+}
+@keyframes alnum-refresh-spin{to{transform:rotate(360deg)}}
+/* Backdrop panel/menu hanya menerima sentuhan saat panel terkait dibuka. */
+#mainApp .right-panel-backdrop,#mainApp .side-menu-backdrop{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+}
+body.right-panel-open #mainApp .right-panel-backdrop,
+body.side-menu-open #mainApp .side-menu-backdrop{
+  opacity:1!important;visibility:visible!important;pointer-events:auto!important;
+}
+@media(prefers-reduced-motion:reduce){
+ html.alnum-auth-checking body::after{animation:none!important}
+}
+</style>
 </head><body><div id="loginScreen"><div class="login-card"><img class="login-logo" src="./icon.svg?v=221" alt="Logo resmi ALNUM CENTER"><h1>ALNUM CENTER</h1><b>Login Pengelola</b><p>Silakan masuk untuk mengelola seluruh modul ALNUM CENTER.</p><div class="form"><label>Email Pengelola</label><input id="loginUser" type="email" autocomplete="username" placeholder="Masukkan email pengelola"><label>Password</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Masukkan password" ><button type="button" class="btn" id="loginSubmit"  style="cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation">🔐 Masuk ke Dashboard</button><button type="button" class="btn login-forgot" >Lupa Password?</button></div><div id="loginError" class="login-error"></div><div class="login-hint">Gunakan email dan password Pengelola yang terdaftar di Authentication Supabase.</div></div></div><div id="mainApp"><header class="brand-header">
   <div class="brand-top-row">
    <button type="button" class="btn side-menu-toggle" aria-label="Buka menu" aria-expanded="false">☰</button>
