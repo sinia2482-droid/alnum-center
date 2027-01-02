@@ -20597,10 +20597,10 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
  const money=v=>'Rp'+Number(v||0).toLocaleString('id-ID');
  window.loadAlnumShopProductReviews=async function(force){
   const body=$('alnumShopProductReviewRows');if(!body)return;
-  if(!window.supabaseClient||!window.alnumCloudUser){body.innerHTML='<tr><td colspan="6" class="empty">Masuk sebagai pengelola ALNUM CENTER untuk memeriksa produk.</td></tr>';return;}
+  if(!supabaseClient||!alnumCloudUser){body.innerHTML='<tr><td colspan="6" class="empty">Masuk sebagai pengelola ALNUM CENTER untuk memeriksa produk.</td></tr>';return;}
   body.innerHTML='<tr><td colspan="6" class="empty">Memuat pengajuan produk…</td></tr>';
   try{
-   const {data,error}=await window.supabaseClient.from('alnum_shop_products')
+   const {data,error}=await supabaseClient.from('alnum_shop_products')
     .select('id,name,category,price,stock,image_url,status,is_active,created_at,store:alnum_shop_stores(id,store_name,whatsapp,city,province)')
     .eq('status','pending').order('created_at',{ascending:false}).limit(200);
    if(error)throw error;
@@ -20618,12 +20618,12 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
   }
  };
  window.reviewAlnumShopProduct=async function(productId,nextStatus){
-  if(!window.supabaseClient||!window.alnumCloudUser)return alert('Silakan masuk sebagai pengelola ALNUM CENTER.');
+  if(!supabaseClient||!alnumCloudUser)return alert('Silakan masuk sebagai pengelola ALNUM CENTER.');
   if(!['approved','rejected'].includes(nextStatus))return;
   const action=nextStatus==='approved'?'menyetujui dan menampilkan':'menolak';
   if(!confirm('Anda akan '+action+' produk mitra ini. Lanjutkan?'))return;
   try{
-   const {data,error}=await window.supabaseClient.from('alnum_shop_products')
+   const {data,error}=await supabaseClient.from('alnum_shop_products')
     .update({status:nextStatus,is_active:nextStatus==='approved',updated_at:new Date().toISOString()})
     .eq('id',productId).eq('status','pending')
     .select('id,name,status').maybeSingle();
