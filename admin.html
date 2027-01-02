@@ -4822,6 +4822,13 @@ html.alnum-auth-checking body::after{
    <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Kode / Tanggal</th><th>Pembeli</th><th>Produk</th><th>Subtotal</th><th>Pembayaran</th><th>Status</th></tr></thead><tbody id="alnumShopOrderRows"><tr><td colspan="6" class="empty">Tekan muat ulang untuk melihat pesanan.</td></tr></tbody></table></div>
    <p class="muted" style="margin:10px 0 0">Pesanan baru belum berarti sudah dibayar. Jangan mengubah status menjadi lunas sebelum pembayaran benar-benar diverifikasi.</p>
   </div>
+  <div id="alnumAffiliateAdminPanel" style="margin-top:22px;padding-top:18px;border-top:1px solid #e2eaf5">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><span style="font-size:11px;font-weight:800;letter-spacing:1px;color:#075bd6">KEMITRAAN PEMASARAN</span><h3 style="margin:5px 0">🤝 Pendaftaran Affiliate</h3><p class="sub" style="margin:0">Periksa calon affiliate sebelum kode referral dapat digunakan.</p></div>
+    <button type="button" class="btn primary small" onclick="loadAlnumAffiliateApplications()">Muat ulang pendaftar ↻</button>
+   </div>
+   <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Nama / Kontak</th><th>Kode</th><th>Tanggal</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="alnumAffiliateRows"><tr><td colspan="5" class="empty">Tekan muat ulang untuk melihat pendaftar.</td></tr></tbody></table></div>
+  </div>
 </section>
 
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
@@ -20644,6 +20651,34 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
   }
  };
 
+ window.setAlnumAffiliateStatus=async function(userId,status){
+  if(!['approved','rejected','suspended'].includes(status))return;
+  if(!confirm(status==='approved'?'Setujui pendaftaran affiliate ini?':'Ubah status pendaftaran affiliate ini?'))return;
+  try{
+   const {error}=await supabaseClient.from('alnum_shop_affiliates').update({status}).eq('user_id',userId);
+   if(error)throw error;
+   await loadAlnumAffiliateApplications();
+  }catch(e){alert('Status affiliate belum dapat diubah: '+(e.message||'Periksa izin admin.'));}
+ };
+ window.loadAlnumAffiliateApplications=async function(){
+  const body=$('alnumAffiliateRows');if(!body)return;
+  if(!supabaseClient||!alnumCloudUser){body.innerHTML='<tr><td colspan="5" class="empty">Masuk sebagai pengelola untuk melihat pendaftar.</td></tr>';return;}
+  body.innerHTML='<tr><td colspan="5" class="empty">Memuat pendaftar…</td></tr>';
+  try{
+   const {data,error}=await supabaseClient.from('alnum_shop_affiliates')
+    .select('user_id,affiliate_code,full_name,whatsapp,status,created_at')
+    .order('created_at',{ascending:false}).limit(100);
+   if(error)throw error;
+   if(!data||!data.length){body.innerHTML='<tr><td colspan="5" class="empty">Belum ada pendaftaran affiliate.</td></tr>';return;}
+   body.innerHTML=data.map(a=>{
+    const date=a.created_at?new Date(a.created_at).toLocaleString('id-ID'):'-';
+    const action=a.status==='pending'
+      ?'<button type="button" class="btn primary small" onclick="setAlnumAffiliateStatus(\''+a.user_id+'\',\'approved\')">Setujui</button> <button type="button" class="btn small" style="background:#a33434" onclick="setAlnumAffiliateStatus(\''+a.user_id+'\',\'rejected\')">Tolak</button>'
+      :a.status==='approved'?'<button type="button" class="btn small" style="background:#a33434" onclick="setAlnumAffiliateStatus(\''+a.user_id+'\',\'suspended\')">Nonaktifkan</button>':'<button type="button" class="btn primary small" onclick="setAlnumAffiliateStatus(\''+a.user_id+'\',\'approved\')">Aktifkan</button>';
+    return '<tr><td><b>'+esc(a.full_name)+'</b><br><small>'+esc(a.whatsapp)+'</small></td><td>'+esc(a.affiliate_code)+'</td><td><small>'+esc(date)+'</small></td><td>'+esc(a.status)+'</td><td>'+action+'</td></tr>';
+   }).join('');
+  }catch(e){console.error('Pendaftaran affiliate:',e);body.innerHTML='<tr><td colspan="5" class="empty">Data pendaftar belum dapat dimuat: '+esc(e.message||'Periksa izin admin.')+'</td></tr>';}
+ };
  window.loadAlnumShopOrders=async function(){
   const body=$('alnumShopOrderRows');if(!body)return;
   if(!supabaseClient||!alnumCloudUser){body.innerHTML='<tr><td colspan="6" class="empty">Masuk sebagai pengelola untuk melihat pesanan.</td></tr>';return;}
