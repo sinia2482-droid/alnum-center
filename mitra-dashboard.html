@@ -23,7 +23,7 @@ async function load(){
  const {data:{user}}=await db.auth.getUser();currentUser=user;if(!user){show(false);return;}
  show(true);const {data,error}=await db.from('alnum_shop_stores').select('id,store_name,status,city').eq('owner_user_id',user.id).order('created_at',{ascending:false});
  if(error)throw error;stores=data||[];
- $('storeList').innerHTML=stores.length?stores.map(s=>'<div class="status"><b>'+esc(s.store_name)+'</b> · '+esc(s.city)+' · '+esc(s.status)+'</div>').join(''):'<p class="muted">Belum ada toko yang disetujui. Pengajuan Anda masih dalam pemeriksaan ALNUM CENTER.</p>';
+ $('storeList').innerHTML=stores.length?stores.map(s=>'<div class="status"><b>'+esc(s.store_name)+'</b> · '+esc(s.city)+' · '+esc(s.status)+'</div>').join(''):'<p class="muted">Belum ada toko yang terhubung ke akun ini. Jika Anda sudah mengirim formulir pendaftaran, tunggu proses verifikasi ALNUM CENTER. Jika belum, silakan daftar sebagai mitra terlebih dahulu.</p>';
  const approved=stores.filter(s=>s.status==='approved');$('storeId').innerHTML=approved.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.store_name)+'</option>').join('');
  $('productCard').hidden=!approved.length;$('myProductsCard').hidden=!stores.length;
  if(!stores.length){$('myProducts').innerHTML='<p class="muted">Produk akan muncul di sini setelah toko disetujui.</p>';return;}
