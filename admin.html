@@ -5793,7 +5793,7 @@ async function loadDigitalRequests(force=false){
   const {data:sessionData,error:sessionError}=await supabaseClient.auth.getSession();
   if(sessionError)throw sessionError;
   if(!sessionData?.session){if(status)status.textContent='Silakan login sebagai pengelola untuk melihat pesanan.';body.innerHTML='<tr><td colspan="6" class="empty">Login pengelola diperlukan.</td></tr>';return;}
-  const {data,error}=await supabaseClient.from('pesanan_wa').select('id,created_at,no_pesanan,pelanggan,item,total,status,nomor_wa,catatan').order('created_at',{ascending:false}).limit(100);
+  const {data,error}=await supabaseClient.from('pesanan_wa').select('id,created_at,no_pesanan,pelanggan,item,total,status,nomor_wa,catatan').ilike('item','Layanan:%').order('created_at',{ascending:false}).limit(100);
   if(error)throw error;
   const rows=Array.isArray(data)?data:[];
   body.innerHTML=rows.map(x=>{
