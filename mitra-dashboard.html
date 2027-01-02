@@ -26,6 +26,7 @@ async function load(){
  $('storeList').innerHTML=stores.length?stores.map(s=>'<div class="status"><b>'+esc(s.store_name)+'</b> · '+esc(s.city)+' · '+esc(s.status)+'</div>').join(''):'<p class="muted">Belum ada toko yang disetujui. Pengajuan Anda masih dalam pemeriksaan ALNUM CENTER.</p>';
  const approved=stores.filter(s=>s.status==='approved');$('storeId').innerHTML=approved.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.store_name)+'</option>').join('');
  $('productCard').hidden=!approved.length;$('myProductsCard').hidden=!stores.length;
+ if(!stores.length){$('myProducts').innerHTML='<p class="muted">Produk akan muncul di sini setelah toko disetujui.</p>';return;}
  const {data:products,error:pe}=await db.from('alnum_shop_products').select('id,name,price,stock,status,is_active,store_id').in('store_id',stores.map(s=>s.id)).order('created_at',{ascending:false});
  if(pe)throw pe;$('myProducts').innerHTML=(products||[]).map(p=>'<div class="item"><b>'+esc(p.name)+'</b> · Rp'+Number(p.price).toLocaleString('id-ID')+' · Stok '+esc(p.stock)+'<p class="muted">Status: '+esc(p.status)+(p.is_active?' · Tampil':' · Belum tampil')+'</p></div>').join('')||'<p class="muted">Belum ada produk.</p>';
 }
@@ -33,4 +34,5 @@ $('loginBtn').onclick=async()=>{const b=$('loginBtn');b.disabled=true;$('loginMs
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();show(false);};
 $('productForm').onsubmit=async e=>{e.preventDefault();const b=$('saveProduct');b.disabled=true;$('productMsg').textContent='Mengirim produk…';try{const row={store_id:$('storeId').value,name:$('productName').value.trim(),description:$('productDescription').value.trim(),category:$('productCategory').value.trim()||'Lainnya',price:Number($('productPrice').value),stock:Number($('productStock').value),image_url:$('productImage').value.trim(),status:'pending',is_active:false};const {error}=await db.from('alnum_shop_products').insert(row);if(error)throw error;$('productForm').reset();$('productStock').value='1';$('productMsg').textContent='Produk berhasil dikirim dan menunggu pemeriksaan admin.';await load();}catch(e){$('productMsg').textContent='Belum berhasil: '+e.message;}finally{b.disabled=false;}};
 db.auth.getSession().then(({data})=>{if(data.session)load().catch(e=>{$('loginMsg').textContent=e.message;show(false);});});
+db.auth.onAuthStateChange((_event,session)=>{if(session)load().catch(e=>{$('loginMsg').textContent=e.message;});else{currentUser=null;stores=[];show(false);}});
 </script></body></html>
