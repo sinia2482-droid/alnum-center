@@ -20635,10 +20635,18 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
   }catch(e){alert('Verifikasi belum berhasil: '+(e.message||'Periksa izin admin dan koneksi.'));}
  };
  function boot(){
-  if($('alnumShopProductReviewRows'))window.loadAlnumShopProductReviews();
+  if(!$('alnumShopProductReviewRows'))return;
+  if(typeof supabaseClient==='undefined'||typeof alnumCloudUser==='undefined'||!supabaseClient||!alnumCloudUser)return;
+  window.loadAlnumShopProductReviews();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
- window.addEventListener('load',()=>setTimeout(boot,700));
+ window.addEventListener('load',()=>{
+  let tries=0;
+  const timer=setInterval(()=>{boot();if((typeof supabaseClient!=='undefined'&&supabaseClient)&&(typeof alnumCloudUser!=='undefined'&&alnumCloudUser)||++tries>=30)clearInterval(timer);},500);
+ });
+ if(typeof supabaseClient!=='undefined'&&supabaseClient?.auth?.onAuthStateChange){
+  supabaseClient.auth.onAuthStateChange(()=>setTimeout(boot,300));
+ }
 })();
 </script>
 </body>
