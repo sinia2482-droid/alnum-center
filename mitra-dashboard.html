@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b78"><title>Dashboard Mitra | ALNUM SHOP</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#17243b;font:15px Arial,sans-serif}.top{background:#123b78;color:#fff;padding:22px 16px;text-align:center}.wrap{max-width:900px;margin:22px auto;padding:0 14px}.card{background:#fff;border:1px solid #dce5f2;border-radius:16px;padding:20px;margin-bottom:15px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}label{display:block;font-size:13px;font-weight:700;margin:10px 0 6px}input,textarea,select{width:100%;padding:12px;border:1px solid #cbd7e8;border-radius:9px;font:inherit}textarea{min-height:75px}button,.btn{border:0;border-radius:9px;padding:12px 16px;background:#174f9f;color:#fff;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block;margin-top:12px}button:disabled{opacity:.5}.muted{color:#64748b;font-size:13px;line-height:1.5}.status{padding:10px;background:#eef4ff;border-radius:9px;margin:10px 0}.item{border-top:1px solid #e5eaf1;padding:12px 0}.price{font-weight:800;color:#94620a}@media(max-width:600px){.grid{grid-template-columns:1fr}.card{padding:15px}}
+</style></head><body>
+<header class="top"><b>ALNUM CENTER · ALNUM SHOP</b><h1>Dashboard Toko Mitra</h1><p>Kelola produk, harga, dan stok toko Anda.</p></header>
+<main class="wrap">
+<section class="card" id="loginCard"><h2>Masuk akun pemilik toko</h2><p class="muted">Gunakan email dan kata sandi yang dipakai saat mendaftar sebagai mitra.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Kata sandi</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Masuk</button><p class="muted" id="loginMsg" aria-live="polite"></p></section>
+<section class="card" id="storeCard" hidden><div style="display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap"><h2>Toko saya</h2><button id="logoutBtn" type="button">Keluar</button></div><div id="storeList"></div></section>
+<section class="card" id="productCard" hidden><h2>Tambah produk</h2><p class="muted">Produk baru akan diperiksa ALNUM CENTER sebelum tampil di etalase publik.</p><form id="productForm">
+<label>Pilih toko</label><select id="storeId" required></select>
+<div class="grid"><div><label>Nama produk *</label><input id="productName" required maxlength="160"></div><div><label>Kategori</label><input id="productCategory" maxlength="100" placeholder="Misalnya: Fashion"></div><div><label>Harga (Rp) *</label><input id="productPrice" type="number" min="1" step="1" required></div><div><label>Stok *</label><input id="productStock" type="number" min="0" step="1" required value="1"></div></div>
+<label>Deskripsi</label><textarea id="productDescription" maxlength="2000"></textarea><label>URL foto produk (opsional)</label><input id="productImage" type="url" maxlength="1000" placeholder="https://..."><button id="saveProduct">Kirim produk untuk diperiksa</button><p class="muted" id="productMsg" aria-live="polite"></p></form></section>
+<section class="card" id="myProductsCard" hidden><h2>Produk saya</h2><div id="myProducts"></div></section>
+<p class="muted"><a href="shop.html">← Kembali ke etalase ALNUM SHOP</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const db=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
+const $=id=>document.getElementById(id),esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let currentUser=null,stores=[];
+function show(yes){$('loginCard').hidden=yes;$('storeCard').hidden=!yes;$('productCard').hidden=!yes;$('myProductsCard').hidden=!yes;}
+async function load(){
+ const {data:{user}}=await db.auth.getUser();currentUser=user;if(!user){show(false);return;}
+ show(true);const {data,error}=await db.from('alnum_shop_stores').select('id,store_name,status,city').eq('owner_user_id',user.id).order('created_at',{ascending:false});
+ if(error)throw error;stores=data||[];
+ $('storeList').innerHTML=stores.length?stores.map(s=>'<div class="status"><b>'+esc(s.store_name)+'</b> · '+esc(s.city)+' · '+esc(s.status)+'</div>').join(''):'<p class="muted">Belum ada toko yang disetujui. Pengajuan Anda masih dalam pemeriksaan ALNUM CENTER.</p>';
+ const approved=stores.filter(s=>s.status==='approved');$('storeId').innerHTML=approved.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.store_name)+'</option>').join('');
+ $('productCard').hidden=!approved.length;$('myProductsCard').hidden=!stores.length;
+ const {data:products,error:pe}=await db.from('alnum_shop_products').select('id,name,price,stock,status,is_active,store_id').in('store_id',stores.map(s=>s.id)).order('created_at',{ascending:false});
+ if(pe)throw pe;$('myProducts').innerHTML=(products||[]).map(p=>'<div class="item"><b>'+esc(p.name)+'</b> · Rp'+Number(p.price).toLocaleString('id-ID')+' · Stok '+esc(p.stock)+'<p class="muted">Status: '+esc(p.status)+(p.is_active?' · Tampil':' · Belum tampil')+'</p></div>').join('')||'<p class="muted">Belum ada produk.</p>';
+}
+$('loginBtn').onclick=async()=>{const b=$('loginBtn');b.disabled=true;$('loginMsg').textContent='Memeriksa akun…';try{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await load();}catch(e){$('loginMsg').textContent='Tidak dapat masuk: '+e.message;}finally{b.disabled=false;}};
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();show(false);};
+$('productForm').onsubmit=async e=>{e.preventDefault();const b=$('saveProduct');b.disabled=true;$('productMsg').textContent='Mengirim produk…';try{const row={store_id:$('storeId').value,name:$('productName').value.trim(),description:$('productDescription').value.trim(),category:$('productCategory').value.trim()||'Lainnya',price:Number($('productPrice').value),stock:Number($('productStock').value),image_url:$('productImage').value.trim(),status:'pending',is_active:false};const {error}=await db.from('alnum_shop_products').insert(row);if(error)throw error;$('productForm').reset();$('productStock').value='1';$('productMsg').textContent='Produk berhasil dikirim dan menunggu pemeriksaan admin.';await load();}catch(e){$('productMsg').textContent='Belum berhasil: '+e.message;}finally{b.disabled=false;}};
+db.auth.getSession().then(({data})=>{if(data.session)load().catch(e=>{$('loginMsg').textContent=e.message;show(false);});});
+</script></body></html>
