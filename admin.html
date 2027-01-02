@@ -5773,7 +5773,7 @@ const orderRef='nutrition:'+String(order.id);
 const {data:existing,error:readError}=await supabaseClient.from('alnum_nutrition_affiliate_commissions').select('status,paid_amount').eq('order_ref',orderRef).maybeSingle();
 if(readError)throw readError;
 const paidAmount=Math.max(0,Number(existing?.paid_amount)||0);
-const commissionAmount=Math.round(saleBasis*5/100);
+const commissionAmount=Math.max(paidAmount,Math.round(saleBasis*5/100));
 const status=existing?.status==='cancelled'?'cancelled':(paidAmount>=commissionAmount&&commissionAmount>0?'paid':(existing?.status==='approved'||existing?.status==='paid'?'approved':'pending'));
 const partner=(DB.nutritionPartners||[]).find(x=>String(x.id)===String(order.partnerId));
 const row={order_ref:orderRef,affiliate_user_id:String(order.affiliateUserId),affiliate_code:String(order.affiliateCode||''),partner_ref:String(order.partnerId),partner_name:String(partner?.businessName||partner?.name||order.partnerName||''),sale_basis:saleBasis,commission_rate:5,commission_amount:commissionAmount,paid_amount:Math.min(paidAmount,commissionAmount),status,updated_at:new Date().toISOString()};
