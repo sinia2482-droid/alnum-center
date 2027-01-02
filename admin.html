@@ -20602,11 +20602,12 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
   try{
    const {data,error}=await supabaseClient.from('alnum_shop_products')
     .select('id,name,category,price,stock,image_url,status,is_active,created_at,store:alnum_shop_stores(id,store_name,whatsapp,city,province)')
-    .eq('status','pending').order('created_at',{ascending:false}).limit(200);
+    .order('created_at',{ascending:false}).limit(500);
    if(error)throw error;
-   const rows=Array.isArray(data)?data:[];
+   const allRows=Array.isArray(data)?data:[];
+   const rows=allRows.filter(p=>p.status==='pending');
    const stats=$('alnumShopProductReviewStats');
-   if(stats)stats.innerHTML=[['Menunggu Pemeriksaan',rows.length],['Siap Ditampilkan',0],['Ditolak',0]].map(x=>'<div class="card"><div class="metric">'+x[0]+'</div><div class="value">'+x[1]+'</div></div>').join('');
+   if(stats)stats.innerHTML=[['Menunggu Pemeriksaan',rows.length],['Disetujui & Aktif',allRows.filter(p=>p.status==='approved'&&p.is_active).length],['Ditolak',allRows.filter(p=>p.status==='rejected').length]].map(x=>'<div class="card"><div class="metric">'+x[0]+'</div><div class="value">'+x[1]+'</div></div>').join('');
    body.innerHTML=rows.length?rows.map(p=>{
     const st=p.store||{};
     const photo=p.image_url?'<a href="'+esc(p.image_url)+'" target="_blank" rel="noopener">Lihat foto ↗</a>':'<span class="muted">Tanpa foto</span>';
