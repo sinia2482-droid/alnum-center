@@ -4795,6 +4795,16 @@ html.alnum-auth-checking body::after{
  <h3 style="margin:18px 0 8px">Daftar Pengajuan yang Perlu Diperiksa</h3>
  <div class="tablewrap"><table><thead><tr><th>Unit</th><th>Nama Pengajuan</th><th>Jenis / Informasi</th><th>Status</th><th>Aksi</th></tr></thead><tbody id="alnumPartnerPendingRows"><tr><td colspan="5" class="empty">Belum ada pengajuan yang menunggu pemeriksaan.</td></tr></tbody></table></div>
  <p class="muted" style="margin:12px 0 0">Daftar pengajuan dibaca dari database ALNUM CENTER. Persetujuan toko ALNUM SHOP akan membuat toko yang terhubung ke akun pemilik; pengajuan lama yang belum memiliki akun perlu didaftarkan ulang melalui formulir terbaru.</p>
+
+ <div id="alnumShopProductReview" style="margin-top:22px;padding-top:18px;border-top:1px solid #e2eaf5">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+   <div><span style="font-size:11px;font-weight:800;letter-spacing:1px;color:#075bd6">MODERASI ETALASE</span><h3 style="margin:5px 0">🛍️ Verifikasi Produk Mitra ALNUM SHOP</h3><p class="sub" style="margin:0">Produk dari toko yang telah disetujui akan diperiksa di sini sebelum tampil di etalase publik.</p></div>
+   <button type="button" class="btn primary small" onclick="loadAlnumShopProductReviews(true)">Muat ulang produk ↻</button>
+  </div>
+  <div class="cards" id="alnumShopProductReviewStats" style="margin:14px 0"></div>
+  <div class="tablewrap"><table><thead><tr><th>Produk</th><th>Toko / Mitra</th><th>Harga</th><th>Stok</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="alnumShopProductReviewRows"><tr><td colspan="6" class="empty">Memuat produk mitra…</td></tr></tbody></table></div>
+  <p class="muted" style="margin:10px 0 0">Persetujuan akan mengaktifkan produk di etalase ALNUM SHOP. Penolakan tidak menghapus data produk.</p>
+ </div>
 </section>
 
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
@@ -20577,6 +20587,59 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
 })();
 </script>
 
+
+<script id="alnum-shop-product-moderation-v1">
+(function(){
+ if(window.__alnumShopProductModerationV1)return;
+ window.__alnumShopProductModerationV1=true;
+ const $=id=>document.getElementById(id);
+ const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const money=v=>'Rp'+Number(v||0).toLocaleString('id-ID');
+ window.loadAlnumShopProductReviews=async function(force){
+  const body=$('alnumShopProductReviewRows');if(!body)return;
+  if(!window.supabaseClient||!window.alnumCloudUser){body.innerHTML='<tr><td colspan="6" class="empty">Masuk sebagai pengelola ALNUM CENTER untuk memeriksa produk.</td></tr>';return;}
+  body.innerHTML='<tr><td colspan="6" class="empty">Memuat pengajuan produk…</td></tr>';
+  try{
+   const {data,error}=await window.supabaseClient.from('alnum_shop_products')
+    .select('id,name,category,price,stock,image_url,status,is_active,created_at,store:alnum_shop_stores(id,store_name,whatsapp,city,province)')
+    .eq('status','pending').order('created_at',{ascending:false}).limit(200);
+   if(error)throw error;
+   const rows=Array.isArray(data)?data:[];
+   const stats=$('alnumShopProductReviewStats');
+   if(stats)stats.innerHTML=[['Menunggu Pemeriksaan',rows.length],['Siap Ditampilkan',0],['Ditolak',0]].map(x=>'<div class="card"><div class="metric">'+x[0]+'</div><div class="value">'+x[1]+'</div></div>').join('');
+   body.innerHTML=rows.length?rows.map(p=>{
+    const st=p.store||{};
+    const photo=p.image_url?'<a href="'+esc(p.image_url)+'" target="_blank" rel="noopener">Lihat foto ↗</a>':'<span class="muted">Tanpa foto</span>';
+    return '<tr><td><b>'+esc(p.name)+'</b><br><small>'+esc(p.category||'Lainnya')+' · '+photo+'</small></td><td><b>'+esc(st.store_name||'Toko tidak ditemukan')+'</b><br><small>'+esc(st.city||st.province||'')+' · '+esc(st.whatsapp||'')+'</small></td><td>'+money(p.price)+'</td><td>'+Number(p.stock||0)+'</td><td>'+esc(p.status)+'</td><td><button type="button" class="btn primary small" onclick="reviewAlnumShopProduct(\''+esc(p.id)+'\',\'approved\')">Setujui & tampilkan</button> <button type="button" class="btn small" onclick="reviewAlnumShopProduct(\''+esc(p.id)+'\',\'rejected\')">Tolak</button></td></tr>';
+   }).join(''):'<tr><td colspan="6" class="empty">Belum ada produk mitra yang menunggu pemeriksaan.</td></tr>';
+  }catch(e){
+   console.error('Verifikasi produk mitra:',e);
+   body.innerHTML='<tr><td colspan="6" class="empty">Gagal memuat produk: '+esc(e.message||'Periksa koneksi dan izin admin.')+'</td></tr>';
+  }
+ };
+ window.reviewAlnumShopProduct=async function(productId,nextStatus){
+  if(!window.supabaseClient||!window.alnumCloudUser)return alert('Silakan masuk sebagai pengelola ALNUM CENTER.');
+  if(!['approved','rejected'].includes(nextStatus))return;
+  const action=nextStatus==='approved'?'menyetujui dan menampilkan':'menolak';
+  if(!confirm('Anda akan '+action+' produk mitra ini. Lanjutkan?'))return;
+  try{
+   const {data,error}=await window.supabaseClient.from('alnum_shop_products')
+    .update({status:nextStatus,is_active:nextStatus==='approved',updated_at:new Date().toISOString()})
+    .eq('id',productId).eq('status','pending')
+    .select('id,name,status').maybeSingle();
+   if(error)throw error;
+   if(!data)throw new Error('Produk tidak ditemukan atau sudah diperiksa.');
+   alert(nextStatus==='approved'?'Produk disetujui dan diaktifkan. Produk akan tampil di ALNUM SHOP jika stok tersedia.':'Produk ditolak. Data produk tetap tersimpan.');
+   await window.loadAlnumShopProductReviews(true);
+  }catch(e){alert('Verifikasi belum berhasil: '+(e.message||'Periksa izin admin dan koneksi.'));}
+ };
+ function boot(){
+  if($('alnumShopProductReviewRows'))window.loadAlnumShopProductReviews();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
+ window.addEventListener('load',()=>setTimeout(boot,700));
+})();
+</script>
 </body>
 </html>
 
