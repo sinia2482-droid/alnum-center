@@ -4814,6 +4814,14 @@ html.alnum-auth-checking body::after{
    <div class="tablewrap"><table><thead><tr><th>Jenis</th><th>Order</th><th>Dasar</th><th>Tarif</th><th>Komisi</th><th>Status</th></tr></thead><tbody id="alnumShopCommissionRows"><tr><td colspan="6" class="empty">Memuat data komisi…</td></tr></tbody></table></div>
    <p class="muted" style="margin:10px 0 0">Nilai di sini adalah catatan komisi di database. Penagihan/pembayaran komisi dan pencairan affiliate belum otomatis aktif.</p>
   </div>
+  <div id="alnumShopOrdersPanel" style="margin-top:22px;padding-top:18px;border-top:1px solid #e2eaf5">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><span style="font-size:11px;font-weight:800;letter-spacing:1px;color:#075bd6">TRANSAKSI TOKO MITRA</span><h3 style="margin:5px 0">📦 Pesanan ALNUM SHOP</h3><p class="sub" style="margin:0">Daftar pesanan pembeli, termasuk pembeli tanpa akun. Konfirmasi pembayaran dan pengiriman tetap mengikuti bukti dari toko.</p></div>
+    <button type="button" class="btn primary small" onclick="loadAlnumShopOrders()">Muat ulang pesanan ↻</button>
+   </div>
+   <div class="tablewrap" style="margin-top:14px"><table><thead><tr><th>Kode / Tanggal</th><th>Pembeli</th><th>Produk</th><th>Subtotal</th><th>Pembayaran</th><th>Status</th></tr></thead><tbody id="alnumShopOrderRows"><tr><td colspan="6" class="empty">Tekan muat ulang untuk melihat pesanan.</td></tr></tbody></table></div>
+   <p class="muted" style="margin:10px 0 0">Pesanan baru belum berarti sudah dibayar. Jangan mengubah status menjadi lunas sebelum pembayaran benar-benar diverifikasi.</p>
+  </div>
 </section>
 
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
@@ -20636,6 +20644,31 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
   }
  };
 
+ window.loadAlnumShopOrders=async function(){
+  const body=$('alnumShopOrderRows');if(!body)return;
+  if(!supabaseClient||!alnumCloudUser){body.innerHTML='<tr><td colspan="6" class="empty">Masuk sebagai pengelola untuk melihat pesanan.</td></tr>';return;}
+  body.innerHTML='<tr><td colspan="6" class="empty">Memuat pesanan…</td></tr>';
+  try{
+   const {data:orders,error}=await supabaseClient.from('alnum_shop_orders')
+    .select('id,order_code,store_id,buyer_name,buyer_whatsapp,subtotal,total,payment_status,order_status,created_at')
+    .order('created_at',{ascending:false}).limit(100);
+   if(error)throw error;
+   if(!orders||!orders.length){body.innerHTML='<tr><td colspan="6" class="empty">Belum ada pesanan ALNUM SHOP.</td></tr>';return;}
+   const ids=orders.map(x=>x.id);
+   const {data:items,error:itemError}=await supabaseClient.from('alnum_shop_order_items')
+    .select('order_id,product_name,quantity,line_total').in('order_id',ids);
+   if(itemError)throw itemError;
+   const grouped={};(items||[]).forEach(x=>{(grouped[x.order_id]??=[]).push(x);});
+   body.innerHTML=orders.map(o=>{
+    const details=(grouped[o.id]||[]).map(x=>esc(x.product_name)+' × '+Number(x.quantity)+' ('+money(x.line_total)+')').join('<br>')||'Rincian belum tersedia';
+    const date=o.created_at?new Date(o.created_at).toLocaleString('id-ID'):'-';
+    return '<tr><td><b>'+esc(o.order_code)+'</b><br><small>'+esc(date)+'</small></td><td>'+esc(o.buyer_name)+'<br><small>'+esc(o.buyer_whatsapp)+'</small></td><td>'+details+'</td><td><b>'+money(o.subtotal)+'</b></td><td>'+esc(o.payment_status)+'</td><td>'+esc(o.order_status)+'</td></tr>';
+   }).join('');
+  }catch(e){
+   console.error('Pesanan ALNUM SHOP:',e);
+   body.innerHTML='<tr><td colspan="6" class="empty">Pesanan belum dapat dimuat: '+esc(e.message||'Periksa koneksi dan izin admin.')+'</td></tr>';
+  }
+ };
  window.loadAlnumShopProductReviews=async function(force){
   const body=$('alnumShopProductReviewRows');if(!body)return;
   if(!supabaseClient||!alnumCloudUser){body.innerHTML='<tr><td colspan="6" class="empty">Masuk sebagai pengelola ALNUM CENTER untuk memeriksa produk.</td></tr>';return;}
