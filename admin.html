@@ -5770,8 +5770,10 @@ const saleBasis=Math.min(Math.max(0,Number(order.paidAmount)||0),Math.max(0,Numb
 if(saleBasis<=0)return;
 try{
 const orderRef='nutrition:'+String(order.id);
-const {data:existing,error:readError}=await supabaseClient.from('alnum_nutrition_affiliate_commissions').select('status,paid_amount').eq('order_ref',orderRef).maybeSingle();
+const {data:existing,error:readError}=await supabaseClient.from('alnum_nutrition_affiliate_commissions').select('status,paid_amount,affiliate_user_id').eq('order_ref',orderRef).maybeSingle();
 if(readError)throw readError;
+if(existing?.affiliate_user_id&&String(existing.affiliate_user_id)!==String(order.affiliateUserId))throw new Error('Affiliate pemilik komisi berbeda dari catatan awal. Perlu pemeriksaan admin; komisi tidak dipindahkan otomatis.');
+if(existing?.status==='cancelled'){cloudStatus('Komisi Nutrition berstatus dibatalkan dan tidak diubah otomatis. Periksa catatan sebelum mengaktifkan kembali.',true);return;}
 const paidAmount=Math.max(0,Number(existing?.paid_amount)||0);
 const commissionAmount=Math.max(paidAmount,Math.round(saleBasis*5/100));
 const status=existing?.status==='cancelled'?'cancelled':(paidAmount>=commissionAmount&&commissionAmount>0?'paid':(existing?.status==='approved'||existing?.status==='paid'?'approved':'pending'));
