@@ -5854,7 +5854,7 @@ function renderFinance(){let income=alnumNetOrderIncome('shopOrders',DB.shopOrde
 function renderReports(){
  const received=arr=>(arr||[]).reduce((a,o)=>a+(+o.paidAmount||0),0);
  const completed=arr=>(arr||[]).reduce((a,o)=>a+(['Selesai','Lunas'].includes(String(o.status||''))?(+o.total||0):0),0);
- const outstanding=arr=>(arr||[]).reduce((a,o)=>a+Math.max(0,(+o.total||0)-(+o.paidAmount||0)),0);
+ const outstanding=(arr,excludePartnerNutrition=false)=>(arr||[]).reduce((a,o)=>a+(excludePartnerNutrition&&!!o.partnerId?0:Math.max(0,(+o.total||0)-(+o.paidAmount||0))),0);
  const expenseFor=business=>(DB.expenses||[]).filter(e=>(e.business||'Operasional Umum')===business).reduce((a,e)=>a+(+e.amount||0),0);
  const allOrders=[...(DB.shopOrders||[]),...(DB.serviceOrders||[]),...(DB.nutritionOrders||[])];
  const kidsPaid=(DB.payments||[]).reduce((a,p)=>a+(+p.amount||0),0);
@@ -5862,13 +5862,13 @@ function renderReports(){
  const partnerCommissionReceived=(DB.digitalPartnerTransactions||[]).filter(x=>x.status==='Berhasil').reduce((a,x)=>a+(+x.alnumCommission||0),0);
  const income=kidsPaid+orderReceived+legacyReceived+partnerCommissionReceived;
  const expenses=(DB.expenses||[]).reduce((a,e)=>a+(+e.amount||0),0);
- const receivable=outstanding(allOrders);
+ const receivable=outstanding(DB.shopOrders)+outstanding(DB.serviceOrders)+outstanding(DB.nutritionOrders,true);
  const groups=[
   ['ALNUM KIDS',DB.students.length,kidsPaid,kidsPaid,0,expenseFor('ALNUM KIDS')],
   ['ALNUM SHOP',DB.shopOrders.length,completed(DB.shopOrders),alnumNetOrderIncome('shopOrders',DB.shopOrders),outstanding(DB.shopOrders),expenseFor('ALNUM SHOP')],
   ['ALNUM DIGITAL',DB.serviceOrders.length,completed(DB.serviceOrders),received(DB.serviceOrders),outstanding(DB.serviceOrders),expenseFor('ALNUM DIGITAL')],
   ['ALNUM DIGITAL · Komisi Mitra',(DB.digitalPartnerTransactions||[]).length,(DB.digitalPartnerTransactions||[]).filter(x=>x.status==='Berhasil').reduce((a,x)=>a+(+x.alnumCommission||0),0),(DB.digitalPartnerTransactions||[]).filter(x=>x.status==='Berhasil').reduce((a,x)=>a+(+x.alnumCommission||0),0),0,expenseFor('ALNUM DIGITAL')],
-  ['ALNUM NUTRITION',DB.nutritionOrders.length,completed(DB.nutritionOrders),alnumNetOrderIncome('nutritionOrders',DB.nutritionOrders),outstanding(DB.nutritionOrders),expenseFor('ALNUM NUTRITION')],
+  ['ALNUM NUTRITION',DB.nutritionOrders.length,completed(DB.nutritionOrders),alnumNetOrderIncome('nutritionOrders',DB.nutritionOrders),outstanding(DB.nutritionOrders,true),expenseFor('ALNUM NUTRITION')],
   ['Transaksi Lama',DB.legacyTransactions.length,completed(DB.legacyTransactions),legacyReceived,0,0],
   ['Operasional Umum',0,0,0,0,expenseFor('Operasional Umum')]
  ];
@@ -5883,7 +5883,7 @@ function showReportDetail(business){
   rows=(DB.payments||[]).map(p=>({date:p.date||'-',kind:'Pembayaran Siswa · '+(p.kind||'-'),detail:(p.student||'-')+(p.month?' · '+p.month:''),total:+p.amount||0,received:+p.amount||0,remaining:0,orderStatus:'Tercatat',paymentStatus:'Diterima',expense:0}));
  } else if(business==='ALNUM SHOP'||business==='ALNUM DIGITAL'||business==='ALNUM NUTRITION'){
   const arr=business==='ALNUM SHOP'?DB.shopOrders:business==='ALNUM DIGITAL'?DB.serviceOrders:DB.nutritionOrders;
-  rows=(arr||[]).map(o=>{const total=+o.total||0,paid=+o.paidAmount||0,isPartner=(business==='ALNUM SHOP'&&!!o.partnerStoreId)||(business==='ALNUM NUTRITION'&&!!o.partnerId);const recognized=isPartner?partnerCommissionForOrder(business==='ALNUM SHOP'?'shopOrders':'nutritionOrders',o):paid;return {date:o.date||'-',kind:'Pesanan · '+(o.no||'-'),detail:(o.customer||'-')+' · '+(o.detail||o.service||o.product||'-')+(isPartner?' · Mitra: '+(o.partnerName||'-')+' · Bagian mitra: '+money(Math.max(0,paid-recognized)):''),total,received:recognized,remaining:Math.max(0,total-paid),orderStatus:o.status||'Belum ditentukan',paymentStatus:isPartner?'Pendapatan ALNUM berupa komisi saja · '+orderPaymentLabel(o):orderPaymentLabel(o),expense:0};});
+  rows=(arr||[]).map(o=>{const total=+o.total||0,paid=+o.paidAmount||0,isPartner=(business==='ALNUM SHOP'&&!!o.partnerStoreId)||(business==='ALNUM NUTRITION'&&!!o.partnerId);const recognized=isPartner?partnerCommissionForOrder(business==='ALNUM SHOP'?'shopOrders':'nutritionOrders',o):paid;return {date:o.date||'-',kind:'Pesanan · '+(o.no||'-'),detail:(o.customer||'-')+' · '+(o.detail||o.service||o.product||'-')+(isPartner?' · Mitra: '+(o.partnerName||'-')+' · Bagian mitra: '+money(Math.max(0,paid-recognized)):''),total,received:recognized,remaining:isPartner?0:Math.max(0,total-paid),orderStatus:o.status||'Belum ditentukan',paymentStatus:isPartner?'Pendapatan ALNUM berupa komisi saja · '+orderPaymentLabel(o):orderPaymentLabel(o),expense:0};});
  } else if(business==='ALNUM DIGITAL · Komisi Mitra'){
   rows=(DB.digitalPartnerTransactions||[]).map(o=>({date:o.date||'-',kind:'Transaksi Mitra · '+(o.id||'-'),detail:(o.customer||'-')+' · '+(o.serviceName||'-')+' · '+(o.partnerName||'-')+' · Bagian mitra '+money(o.partnerShare),total:+o.total||0,received:o.status==='Berhasil'?(+o.alnumCommission||0):0,remaining:0,orderStatus:o.status||'Menunggu Mitra',paymentStatus:'Komisi ALNUM hanya dihitung saat berhasil',expense:0}));
  } else if(business==='Transaksi Lama'){
