@@ -19,7 +19,7 @@ const $=id=>document.getElementById(id);let user=null;
 async function loadAffiliate(){
  const {data:{user:u}}=await db.auth.getUser();user=u;
  if(!u){$('loginCard').classList.remove('hidden');$('applyCard').classList.add('hidden');return;}
- $('loginCard').classList.add('hidden');$('applyCard').classList.remove('hidden');$('profileState').textContent='Memeriksa pendaftaran…';$('applyForm').classList.add('hidden');$('approvedBox').classList.add('hidden');
+ $('loginCard').classList.add('hidden');$('applyCard').classList.remove('hidden');$('profileState').textContent='Memeriksa pendaftaran…';$('applyForm').classList.add('hidden');$('approvedBox').classList.add('hidden');$('affiliateEarnings').classList.add('hidden');
  const {data,error}=await db.from('alnum_shop_affiliates').select('affiliate_code,full_name,whatsapp,status,created_at').eq('user_id',u.id).maybeSingle();
  if(error)throw error;
  if(!data){$('profileState').textContent='Anda belum mendaftar sebagai afiliator. Isi formulir berikut untuk mengajukan pendaftaran.';$('applyForm').classList.remove('hidden');$('fullName').value=u.user_metadata?.full_name||'';return;}
