@@ -6364,31 +6364,57 @@ async function reviewAlnumPartnerApplication(applicationId,nextStatus){
  const label=nextStatus==='approved'?'menyetujui':'menolak';
  if(!confirm('Anda akan '+label+' pengajuan mitra ini. Lanjutkan?'))return;
  try{
-  const result=await supabaseClient.from('alnum_partner_applications').update({status:nextStatus,reviewed_at:new Date().toISOString(),reviewed_by:alnumCloudUser.id}).eq('id',applicationId).eq('status','pending').select('id').maybeSingle();
-  if(result.error)throw result.error;
-  if(!result.data)return alert('Pengajuan tidak berubah. Pastikan akun Anda terdaftar sebagai pengelola ALNUM.');
-  if(nextStatus==='approved'){
-   const {data:application,error:readError}=await supabaseClient.from('alnum_partner_applications').select('id,unit,business_name,owner_name,whatsapp,region,category,details').eq('id',applicationId).maybeSingle();
-   if(readError)throw readError;
-   if(application){
-    const d=application.details||{};
-    if(application.unit==='kids'){
-     DB.tutors=Array.isArray(DB.tutors)?DB.tutors:[];
-     if(!DB.tutors.some(x=>x.sourceApplicationId===application.id))DB.tutors.push({id:id(),sourceApplicationId:application.id,name:application.owner_name,program:d.subject||'ALNUM KIDS',wa:application.whatsapp,schedule:d.schedule||'',mode:d.mode||'',experience:d.experience||'',region:application.region||'',status:'Menunggu Penjadwalan',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
-    }else if(application.unit==='shop'){
-     DB.merchantStores=Array.isArray(DB.merchantStores)?DB.merchantStores:[];
-     if(!DB.merchantStores.some(x=>x.sourceApplicationId===application.id))DB.merchantStores.push({id:id(),sourceApplicationId:application.id,name:application.business_name,owner:application.owner_name,wa:application.whatsapp,city:application.region,category:application.category||'Umum',catalog:d.catalog_url||'',commissionRate:20,status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
-    }else if(application.unit==='digital'){
-     DB.digitalPartners=Array.isArray(DB.digitalPartners)?DB.digitalPartners:[];
-     if(!DB.digitalPartners.some(x=>x.sourceApplicationId===application.id))DB.digitalPartners.push({id:id(),sourceApplicationId:application.id,name:application.business_name,contact:application.whatsapp,serviceTypes:d.services||'',note:application.region||'',status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
-    }else if(application.unit==='nutrition'){
-     DB.nutritionPartners=Array.isArray(DB.nutritionPartners)?DB.nutritionPartners:[];
-     if(!DB.nutritionPartners.some(x=>x.sourceApplicationId===application.id))DB.nutritionPartners.push({id:id(),sourceApplicationId:application.id,name:application.business_name,owner:application.owner_name,wa:application.whatsapp,type:d.partner_type||'Mitra nutrisi',license:d.license||'',licenseProof:d.proof_url||'',commissionRate:20,status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
-    }
-    persist();
+  const {data:application,error:readError}=await supabaseClient.from('alnum_partner_applications')
+   .select('id,unit,applicant_user_id,business_name,owner_name,whatsapp,region,category,details,status,created_at')
+   .eq('id',applicationId).eq('status','pending').maybeSingle();
+  if(readError)throw readError;
+  if(!application)return alert('Pengajuan tidak ditemukan atau sudah ditinjau.');
+  if(nextStatus==='approved'&&application.unit==='shop'){
+   if(!application.applicant_user_id)throw new Error('Pengajuan lama ini belum terhubung ke akun pemilik. Minta calon mitra mendaftar ulang melalui formulir terbaru agar toko dapat dimiliki dan dikelola dengan aman.');
+   const {data:existingStore,error:storeReadError}=await supabaseClient.from('alnum_shop_stores')
+    .select('id').eq('source_application_id',application.id).maybeSingle();
+   if(storeReadError)throw storeReadError;
+   if(!existingStore){
+    const region=String(application.region||'').split('·').map(x=>x.trim());
+    const storeRow={
+     owner_user_id:application.applicant_user_id,
+     source_application_id:application.id,
+     store_name:application.business_name,
+     description:String((application.details||{}).products||''),
+     whatsapp:application.whatsapp,
+     province:region[0]||'',
+     city:region.slice(1).join(' · ')||region[0]||'',
+     status:'approved',
+     commission_rate:20,
+     updated_at:new Date().toISOString()
+    };
+    const {error:createStoreError}=await supabaseClient.from('alnum_shop_stores').insert(storeRow);
+    if(createStoreError)throw createStoreError;
    }
   }
-  alert(nextStatus==='approved'?'Pengajuan disetujui dan dicatat ke modul mitra terkait. Lanjutkan pemeriksaan produk/layanan sebelum dipublikasikan.':'Pengajuan ditolak.');
+  const result=await supabaseClient.from('alnum_partner_applications')
+   .update({status:nextStatus,reviewed_at:new Date().toISOString(),reviewed_by:alnumCloudUser.id})
+   .eq('id',applicationId).eq('status','pending').select('id').maybeSingle();
+  if(result.error)throw result.error;
+  if(!result.data)return alert('Status belum berubah. Muat ulang daftar pengajuan dan periksa kembali.');
+  if(nextStatus==='approved'){
+   const d=application.details||{};
+   if(application.unit==='kids'){
+    DB.tutors=Array.isArray(DB.tutors)?DB.tutors:[];
+    if(!DB.tutors.some(x=>x.sourceApplicationId===application.id))DB.tutors.push({id:id(),sourceApplicationId:application.id,name:application.owner_name,program:d.subject||'ALNUM KIDS',wa:application.whatsapp,schedule:d.schedule||'',mode:d.mode||'',experience:d.experience||'',region:application.region||'',status:'Menunggu Penjadwalan',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
+   }else if(application.unit==='shop'){
+    DB.merchantStores=Array.isArray(DB.merchantStores)?DB.merchantStores:[];
+    if(!DB.merchantStores.some(x=>x.sourceApplicationId===application.id))DB.merchantStores.push({id:id(),sourceApplicationId:application.id,name:application.business_name,owner:application.owner_name,wa:application.whatsapp,city:application.region,category:application.category||'Umum',catalog:d.catalog_url||'',commissionRate:20,status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
+   }else if(application.unit==='digital'){
+    DB.digitalPartners=Array.isArray(DB.digitalPartners)?DB.digitalPartners:[];
+    if(!DB.digitalPartners.some(x=>x.sourceApplicationId===application.id))DB.digitalPartners.push({id:id(),sourceApplicationId:application.id,name:application.business_name,contact:application.whatsapp,serviceTypes:d.services||'',note:application.region||'',status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
+   }else if(application.unit==='nutrition'){
+    DB.nutritionPartners=Array.isArray(DB.nutritionPartners)?DB.nutritionPartners:[];
+    if(!DB.nutritionPartners.some(x=>x.sourceApplicationId===application.id))DB.nutritionPartners.push({id:id(),sourceApplicationId:application.id,name:application.business_name,owner:application.owner_name,wa:application.whatsapp,type:d.partner_type||'Mitra nutrisi',license:d.license||'',licenseProof:d.proof_url||'',commissionRate:20,status:'Disetujui',createdAt:application.created_at||new Date().toISOString(),reviewedAt:new Date().toISOString()});
+   }
+   persist();
+  }
+  alert(nextStatus==='approved'?(application.unit==='shop'?'Pengajuan disetujui. Toko mitra sudah dibuat dan terhubung ke akun pemilik. Produk dapat ditambahkan melalui pengelolaan toko.':'Pengajuan disetujui dan dicatat ke modul mitra terkait.'):'Pengajuan ditolak.');
   renderMerchantStores();renderServices();renderNutritionPartners();renderAlnumPartnerPipeline();
  }catch(err){alert('Status belum berubah: '+(err.message||'periksa izin admin dan database.'));}
 }
