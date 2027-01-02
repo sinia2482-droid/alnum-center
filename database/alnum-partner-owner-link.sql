@@ -12,17 +12,22 @@ create unique index if not exists alnum_shop_stores_source_application_uidx
 
 drop policy if exists "Public submits pending ALNUM partner applications"
   on public.alnum_partner_applications;
+drop policy if exists "Signed-in applicants submit their own pending application"
+  on public.alnum_partner_applications;
 
-create policy "Signed-in applicants submit their own pending application"
+create policy "Applicants submit pending ALNUM partner applications"
 on public.alnum_partner_applications
-for insert to authenticated
+for insert to anon, authenticated
 with check (
-  applicant_user_id = (select auth.uid())
-  and status = 'pending'
+  status = 'pending'
   and reviewed_at is null
   and reviewed_by is null
   and unit in ('shop','digital','nutrition')
   and length(trim(business_name)) between 2 and 100
   and length(trim(owner_name)) between 2 and 100
   and length(trim(whatsapp)) between 8 and 24
+  and (
+    applicant_user_id = (select auth.uid())
+    or (unit in ('digital','nutrition') and applicant_user_id is null)
+  )
 );
