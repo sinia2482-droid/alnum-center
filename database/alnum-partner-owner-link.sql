@@ -31,3 +31,7 @@ with check (
     or (unit in ('digital','nutrition') and applicant_user_id is null)
   )
 );
+
+-- Public store-listing policies call this boolean-only security-definer helper.
+-- It reveals no user data; anon receives false because auth.uid() is NULL.
+grant execute on function public.alnum_shop_is_admin() to anon, authenticated;
