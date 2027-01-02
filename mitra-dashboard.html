@@ -51,7 +51,7 @@ async function loadOrders(){
   }).join('');
  }catch(e){target.innerHTML='<p class="muted">Pesanan belum dapat dimuat: '+esc(e.message||'Periksa koneksi dan izin akun.')+'</p>';}
 }
-function show(yes){$('loginCard').hidden=yes;$('storeCard').hidden=!yes;$('productCard').hidden=!yes;$('myProductsCard').hidden=!yes;}
+function show(yes){$('loginCard').hidden=yes;$('storeCard').hidden=!yes;$('productCard').hidden=!yes;$('myProductsCard').hidden=!yes;$('ordersCard').hidden=true;}
 async function load(){
  const {data:{user}}=await db.auth.getUser();currentUser=user;if(!user){show(false);return;}
  show(true);const {data,error}=await db.from('alnum_shop_stores').select('id,store_name,status,city').eq('owner_user_id',user.id).order('created_at',{ascending:false});
