@@ -8428,6 +8428,15 @@ async function bootAlnumAuth(){
   }
   /* Klien harus dibuat setelah pustaka CDN siap, sebelum pemeriksaan sesi. */
   if(!initSupabaseAuth())throw new Error('Klien autentikasi Supabase belum dapat dibuat. Periksa koneksi lalu muat ulang halaman.');
+  /* Tunggu Supabase selesai memulihkan sesi dari penyimpanan lokal sebelum
+     memutuskan bahwa pengelola harus melihat halaman Login. Ini mencegah
+     sesi sah yang terlambat terbaca dianggap sebagai sesi kosong. */
+  if(typeof supabaseClient.auth.authStateReady==='function'){
+   await Promise.race([
+    supabaseClient.auth.authStateReady(),
+    new Promise((_,reject)=>setTimeout(()=>reject(new Error('Waktu pemulihan sesi habis. Periksa koneksi lalu muat ulang halaman.')),10000))
+   ]);
+  }
   if(!alnumAuthSubscription){
    const result=supabaseClient.auth.onAuthStateChange((event,session)=>{
     if(event==='PASSWORD_RECOVERY'){
