@@ -28,7 +28,13 @@ with check (
   and length(trim(whatsapp)) between 8 and 24
   and (
     applicant_user_id = (select auth.uid())
-    or (unit in ('digital','nutrition') and applicant_user_id is null)
+    or (
+      applicant_user_id is null
+      and (
+        unit in ('digital','nutrition')
+        or (unit = 'shop' and (select auth.uid()) is null)
+      )
+    )
   )
 );
 
