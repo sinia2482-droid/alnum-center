@@ -4805,6 +4805,15 @@ html.alnum-auth-checking body::after{
   <div class="tablewrap"><table><thead><tr><th>Produk</th><th>Toko / Mitra</th><th>Harga</th><th>Stok</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="alnumShopProductReviewRows"><tr><td colspan="6" class="empty">Memuat produk mitra…</td></tr></tbody></table></div>
   <p class="muted" style="margin:10px 0 0">Persetujuan akan mengaktifkan produk di etalase ALNUM SHOP. Penolakan tidak menghapus data produk.</p>
  </div>
+  <div id="alnumShopCommissionPanel" style="margin-top:22px;padding-top:18px;border-top:1px solid #e2eaf5">
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><span style="font-size:11px;font-weight:800;letter-spacing:1px;color:#075bd6">PENDAPATAN & BAGI HASIL</span><h3 style="margin:5px 0">💰 Komisi ALNUM SHOP</h3><p class="sub" style="margin:0">Aturan terbaru: ALNUM CENTER 10% dan affiliate 5% bila transaksi memakai affiliate. Dasar hitung: subtotal produk, tidak termasuk ongkir.</p></div>
+    <button type="button" class="btn primary small" onclick="loadAlnumShopCommissions()">Muat ulang komisi ↻</button>
+   </div>
+   <div class="cards" id="alnumShopCommissionStats" style="margin:14px 0"><div class="card">Memuat ringkasan komisi…</div></div>
+   <div class="tablewrap"><table><thead><tr><th>Jenis</th><th>Order</th><th>Dasar</th><th>Tarif</th><th>Komisi</th><th>Status</th></tr></thead><tbody id="alnumShopCommissionRows"><tr><td colspan="6" class="empty">Memuat data komisi…</td></tr></tbody></table></div>
+   <p class="muted" style="margin:10px 0 0">Nilai di sini adalah catatan komisi di database. Penagihan/pembayaran komisi dan pencairan affiliate belum otomatis aktif.</p>
+  </div>
 </section>
 
 <section class="home-info-card"><h3>🔔 Pemberitahuan Penting</h3><div id="homeNotifications" class="home-card-content"></div></section>
@@ -20596,6 +20605,37 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
  const $=id=>document.getElementById(id);
  const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
  const money=v=>'Rp'+Number(v||0).toLocaleString('id-ID');
+ window.loadAlnumShopCommissions=async function(){
+  const stats=$('alnumShopCommissionStats'),body=$('alnumShopCommissionRows');
+  if(!stats||!body)return;
+  if(!supabaseClient||!alnumCloudUser){body.innerHTML='<tr><td colspan="6" class="empty">Masuk sebagai pengelola untuk melihat komisi.</td></tr>';return;}
+  body.innerHTML='<tr><td colspan="6" class="empty">Memuat data komisi…</td></tr>';
+  try{
+   const [settingsRes,platformRes,affiliateRes]=await Promise.all([
+    supabaseClient.from('alnum_shop_commission_settings').select('platform_rate,affiliate_rate').eq('id',true).maybeSingle(),
+    supabaseClient.from('alnum_shop_commissions').select('order_id,sale_basis,commission_rate,commission_amount,status,created_at').order('created_at',{ascending:false}).limit(200),
+    supabaseClient.from('alnum_shop_affiliate_commissions').select('order_id,sale_basis,commission_rate,commission_amount,status,created_at').order('created_at',{ascending:false}).limit(200)
+   ]);
+   if(settingsRes.error)throw settingsRes.error;if(platformRes.error)throw platformRes.error;if(affiliateRes.error)throw affiliateRes.error;
+   const settings=settingsRes.data||{platform_rate:10,affiliate_rate:5};
+   const platform=platformRes.data||[],affiliate=affiliateRes.data||[];
+   const sum=(arr,status)=>arr.filter(x=>!status||x.status===status).reduce((n,x)=>n+Number(x.commission_amount||0),0);
+   const cards=[
+    ['Tarif ALNUM CENTER',Number(settings.platform_rate)+'%'],
+    ['Tarif Affiliate',Number(settings.affiliate_rate)+'%'],
+    ['Komisi ALNUM tercatat',money(sum(platform))],
+    ['Komisi Affiliate tercatat',money(sum(affiliate))]
+   ];
+   stats.innerHTML=cards.map(x=>'<div class="card"><div class="metric">'+esc(x[0])+'</div><div class="value">'+esc(x[1])+'</div></div>').join('');
+   const rows=[...platform.map(x=>({...x,kind:'ALNUM CENTER'})),...affiliate.map(x=>({...x,kind:'Affiliate'}))].sort((a,b)=>new Date(b.created_at||0)-new Date(a.created_at||0));
+   body.innerHTML=rows.length?rows.slice(0,200).map(x=>'<tr><td>'+x.kind+'</td><td><small>'+esc(String(x.order_id||'').slice(0,12))+'</small></td><td>'+money(x.sale_basis)+'</td><td>'+Number(x.commission_rate||0)+'%</td><td><b>'+money(x.commission_amount)+'</b></td><td>'+esc(x.status||'pending')+'</td></tr>').join(''):'<tr><td colspan="6" class="empty">Belum ada transaksi atau catatan komisi. Angka pendapatan saat ini Rp0.</td></tr>';
+  }catch(e){
+   console.error('Ringkasan komisi ALNUM SHOP:',e);
+   body.innerHTML='<tr><td colspan="6" class="empty">Data komisi belum dapat dimuat: '+esc(e.message||'Periksa koneksi dan izin admin.')+'</td></tr>';
+   stats.innerHTML='<div class="card">Ringkasan belum tersedia.</div>';
+  }
+ };
+
  window.loadAlnumShopProductReviews=async function(force){
   const body=$('alnumShopProductReviewRows');if(!body)return;
   if(!supabaseClient||!alnumCloudUser){body.innerHTML='<tr><td colspan="6" class="empty">Masuk sebagai pengelola ALNUM CENTER untuk memeriksa produk.</td></tr>';return;}
@@ -20639,6 +20679,7 @@ html body #loginScreen .login-card{background:#fff!important;transform:none!impo
   if(!$('alnumShopProductReviewRows'))return;
   if(typeof supabaseClient==='undefined'||typeof alnumCloudUser==='undefined'||!supabaseClient||!alnumCloudUser)return;
   window.loadAlnumShopProductReviews();
+  window.loadAlnumShopCommissions();
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();
  window.addEventListener('load',()=>{
