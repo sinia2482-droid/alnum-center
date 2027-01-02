@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#123b78"><title>Program Affiliate | ALNUM CENTER</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6fc;color:#17243b;font:15px Arial,sans-serif}.top{background:#123b78;color:white;text-align:center;padding:26px 16px}.wrap{max-width:760px;margin:24px auto;padding:0 14px}.card{background:white;border:1px solid #dce5f2;border-radius:16px;padding:22px;margin-bottom:15px}h1{font-size:26px;margin:8px 0}.muted{color:#64748b;font-size:13px;line-height:1.6}label{display:block;font-weight:700;font-size:13px;margin:13px 0 6px}input{width:100%;padding:13px;border:1px solid #cbd7e8;border-radius:9px;font:inherit}button,.btn{display:inline-block;background:#174f9f;color:white;border:0;border-radius:9px;padding:13px 17px;font-weight:700;text-decoration:none;cursor:pointer;margin-top:13px}button:disabled{opacity:.55}.hidden{display:none}.status{padding:14px;background:#eef4ff;border-radius:10px;margin-top:12px;line-height:1.6}.code{font-size:25px;font-weight:800;letter-spacing:2px;color:#075bd6}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1}@media(max-width:540px){.card{padding:17px}}
+</style></head><body>
+<header class="top"><b>ALNUM CENTER · BELAJAR • BERKEMBANG • BERSAMA</b><h1>Program Affiliate ALNUM SHOP</h1><p>Bagikan produk mitra dan dapatkan komisi sesuai transaksi yang memenuhi syarat.</p></header>
+<main class="wrap">
+<section class="card" id="intro"><h2>Ketentuan komisi</h2><p>Affiliate memperoleh <b>5%</b> dari subtotal produk untuk pesanan yang menggunakan kode affiliate yang telah disetujui. Komisi ALNUM CENTER sebesar 10%. Ongkir tidak dihitung sebagai dasar komisi.</p><p class="muted">Komisi dicatat setelah pembayaran dan penyelesaian pesanan dikonfirmasi. Pencairan komisi masih melalui proses administrasi, belum otomatis.</p></section>
+<section class="card" id="loginCard"><h2>Masuk akun ALNUM CENTER</h2><p class="muted">Gunakan akun ALNUM CENTER yang sudah Anda daftarkan. Jika belum memiliki akun, daftar sebagai mitra terlebih dahulu atau hubungi admin.</p><label>Email</label><input id="email" type="email" autocomplete="username"><label>Kata sandi</label><input id="password" type="password" autocomplete="current-password"><button id="loginBtn">Masuk</button><p id="loginMsg" class="muted" aria-live="polite"></p></section>
+<section class="card hidden" id="applyCard"><div class="row" style="align-items:center"><h2 style="flex:2">Pendaftaran afiliator</h2><button id="logoutBtn" type="button" style="background:#64748b">Keluar</button></div><div id="profileState" class="status">Memeriksa status pendaftaran…</div>
+<form id="applyForm" class="hidden"><label>Nama lengkap</label><input id="fullName" maxlength="120" required autocomplete="name"><label>Nomor WhatsApp</label><input id="whatsapp" maxlength="24" required inputmode="tel" autocomplete="tel" placeholder="08xxxxxxxxxx"><button id="applyBtn">Ajukan pendaftaran affiliate</button></form><p id="applyMsg" class="muted" aria-live="polite"></p>
+<div id="approvedBox" class="hidden status"><p>Status: <b>AFILIATE AKTIF</b></p><p>Kode referral Anda:</p><div class="code" id="affiliateCode"></div><button id="copyCode" type="button">Salin kode</button><p class="muted">Berikan kode ini kepada pembeli. Pembeli memasukkannya saat checkout produk ALNUM SHOP.</p></div>
+</section><p class="muted"><a href="shop.html">← Kembali ke ALNUM SHOP</a></p>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const db=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
+const $=id=>document.getElementById(id);let user=null;
+async function loadAffiliate(){
+ const {data:{user:u}}=await db.auth.getUser();user=u;
+ if(!u){$('loginCard').classList.remove('hidden');$('applyCard').classList.add('hidden');return;}
+ $('loginCard').classList.add('hidden');$('applyCard').classList.remove('hidden');$('profileState').textContent='Memeriksa pendaftaran…';$('applyForm').classList.add('hidden');$('approvedBox').classList.add('hidden');
+ const {data,error}=await db.from('alnum_shop_affiliates').select('affiliate_code,full_name,whatsapp,status,created_at').eq('user_id',u.id).maybeSingle();
+ if(error)throw error;
+ if(!data){$('profileState').textContent='Anda belum mendaftar sebagai afiliator. Isi formulir berikut untuk mengajukan pendaftaran.';$('applyForm').classList.remove('hidden');$('fullName').value=u.user_metadata?.full_name||'';return;}
+ $('profileState').textContent=data.status==='pending'?'Pendaftaran diterima dan sedang menunggu persetujuan admin.':data.status==='rejected'?'Pendaftaran belum disetujui. Hubungi admin ALNUM CENTER untuk informasi lebih lanjut.':data.status==='suspended'?'Status affiliate sedang dinonaktifkan. Hubungi admin.':'Pendaftaran disetujui. Anda sudah dapat membagikan kode referral.';
+ if(data.status==='approved'){$('approvedBox').classList.remove('hidden');$('affiliateCode').textContent=data.affiliate_code;}
+}
+$('loginBtn').onclick=async()=>{const b=$('loginBtn');b.disabled=true;$('loginMsg').textContent='Memeriksa akun…';try{const {error}=await db.auth.signInWithPassword({email:$('email').value.trim(),password:$('password').value});if(error)throw error;await loadAffiliate();}catch(e){$('loginMsg').textContent='Tidak dapat masuk: '+e.message;}finally{b.disabled=false;}};
+$('logoutBtn').onclick=async()=>{await db.auth.signOut();user=null;loadAffiliate();};
+$('applyForm').onsubmit=async e=>{e.preventDefault();const b=$('applyBtn');b.disabled=true;$('applyMsg').textContent='Mengirim pendaftaran…';try{const row={user_id:user.id,full_name:$('fullName').value.trim(),whatsapp:$('whatsapp').value.trim(),status:'pending'};const {error}=await db.from('alnum_shop_affiliates').insert(row);if(error)throw error;$('applyMsg').textContent='Pendaftaran berhasil dikirim. Tunggu persetujuan admin.';await loadAffiliate();}catch(e){$('applyMsg').textContent='Pendaftaran belum berhasil: '+e.message;}finally{b.disabled=false;}};
+$('copyCode').onclick=async()=>{await navigator.clipboard.writeText($('affiliateCode').textContent);$('copyCode').textContent='Kode tersalin';};
+db.auth.getSession().then(({data})=>{if(data.session)loadAffiliate().catch(e=>{$('profileState').textContent='Tidak dapat memuat status: '+e.message;});});
+db.auth.onAuthStateChange((_event,session)=>{if(session)loadAffiliate().catch(e=>{$('profileState').textContent=e.message;});else{user=null;$('loginCard').classList.remove('hidden');$('applyCard').classList.add('hidden');}});
+</script></body></html>
