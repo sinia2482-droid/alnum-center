@@ -6405,7 +6405,7 @@ async function reviewAlnumPartnerApplication(applicationId,nextStatus){
      province:(country.toLowerCase()==='indonesia'?region[0]:(country+' · '+(region[0]||''))),
      city:region.slice(1).join(' · ')||region[1]||'',
      status:'approved',
-     commission_rate:20,
+     commission_rate:10,
      updated_at:new Date().toISOString()
     };
     const {error:createStoreError}=await supabaseClient.from('alnum_shop_stores').insert(storeRow);
