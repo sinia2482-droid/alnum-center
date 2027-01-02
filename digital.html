@@ -196,14 +196,28 @@ body > main{
 </form>
 <div class="callout" style="margin-top:16px">Layanan mitra diproses oleh penyedia terkait. Ketersediaan, biaya, dan waktu penyelesaian dikonfirmasi sebelum transaksi. Tidak semua layanan tersedia otomatis.</div><div class="share"><a href="https://wa.me/6285242684224?text=Halo%20ALNUM%20CENTER%2C%20saya%20ingin%20mendaftar%20sebagai%20mitra%20ALNUM%20DIGITAL.%20Jenis%20layanan%3A%20">DAFTAR MITRA DIGITAL VIA WHATSAPP</a><a href="https://wa.me/?text=Kenalan%20dengan%20ALNUM%20DIGITAL%2C%20layanan%20print%20dokumen%2C%20cetak%20foto%2C%20pengetikan%2C%20pulsa%2C%20paket%20data%20dan%20layanan%20mitra%3A%20https%3A%2F%2Fsinia2482-droid.github.io%2Falnum-center%2Fdigital.html">BAGIKAN INFO</a></div></section>
 <section class="panel"><h2>Terhubung dengan ALNUM CENTER</h2><p class="lead">ALNUM DIGITAL merupakan bagian dari ekosistem ALNUM CENTER. Hubungi admin untuk menanyakan layanan, harga, dan ketersediaan.</p><div class="share"><a href="https://sinia2482-droid.github.io/alnum-center/">BUKA APLIKASI ALNUM CENTER</a><a href="nutrition.html">JELAJAHI ALNUM NUTRITION →</a><a href="shop.html">KUNJUNGI ALNUM SHOP →</a></div></section></main><footer>ALNUM DIGITAL · Bagian dari ALNUM CENTER · <a href="public.html">Kembali ke aplikasi</a></footer><script>
-document.getElementById('alnumDigitalOrderForm').addEventListener('submit',function(e){
+document.getElementById('alnumDigitalOrderForm').addEventListener('submit',async function(e){
  e.preventDefault();
  const f=this,fd=new FormData(f),v=k=>String(fd.get(k)||'').trim();
  const phone=v('customer_whatsapp').replace(/[^0-9+]/g,'');
- if(phone.replace(/[^0-9]/g,'').length<8){document.getElementById('alnumDigitalOrderStatus').textContent='Periksa kembali nomor WhatsApp Anda.';return;}
- const msg=['PERMINTAAN LAYANAN ALNUM DIGITAL','Nama: '+v('customer_name'),'WhatsApp pelanggan: '+phone,'Layanan: '+v('service'),'Rincian: '+v('order_details'),'Catatan: '+(v('order_note')||'-'),'Mohon konfirmasi ketersediaan, harga, dan cara pembayaran sebelum diproses.'].join('\\n');
- document.getElementById('alnumDigitalOrderStatus').textContent='Membuka WhatsApp admin. Pesanan baru diproses setelah admin mengonfirmasi.';
- window.open('https://wa.me/6285242684224?text='+encodeURIComponent(msg),'_blank','noopener');
+ const note=document.getElementById('alnumDigitalOrderStatus');
+ const btn=f.querySelector('button[type="submit"]');
+ if(phone.replace(/[^0-9]/g,'').length<8){note.textContent='Periksa kembali nomor WhatsApp Anda.';return;}
+ const orderNo='ALD-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+ const detail='Layanan: '+v('service')+' | Rincian: '+v('order_details');
+ const msg=['PERMINTAAN LAYANAN ALNUM DIGITAL','Nomor pesanan: '+orderNo,'Nama: '+v('customer_name'),'WhatsApp pelanggan: '+phone,detail,'Catatan: '+(v('order_note')||'-'),'Mohon konfirmasi ketersediaan, harga, dan cara pembayaran sebelum diproses.'].join('\\n');
+ btn.disabled=true;btn.textContent='MENCATAT PESANAN…';
+ let saved=false;
+ try{
+  if(!window.supabase?.createClient)throw new Error('Layanan pencatatan belum siap');
+  const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
+  const {error}=await client.from('pesanan_wa').insert({no_pesanan:orderNo,pelanggan:v('customer_name'),item:detail,total:0,status:'Menunggu Konfirmasi',nomor_wa:phone,catatan:v('order_note')||'Permintaan melalui ALNUM DIGITAL',no_wa:phone,whatsapp:phone});
+  if(error)throw error;
+  saved=true;
+ }catch(err){console.warn('Pencatatan pesanan digital belum berhasil:',err);}
+ note.textContent=saved?'Pesanan tercatat dengan nomor '+orderNo+'. WhatsApp akan dibuka untuk konfirmasi admin.':'WhatsApp akan dibuka untuk meneruskan permintaan. Pencatatan otomatis belum berhasil; admin perlu mencatat pesanan setelah menerima pesan.';
+ btn.textContent='MEMBUKA WHATSAPP…';
+ window.location.href='https://wa.me/6285242684224?text='+encodeURIComponent(msg);
 });
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
