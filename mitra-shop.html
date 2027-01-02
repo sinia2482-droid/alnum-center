@@ -75,6 +75,7 @@ document.getElementById('merchantForm').addEventListener('submit',async function
   const client=window.supabase.createClient('https://pqjfnridfyhxrysqcywz.supabase.co','sb_publishable__0W9ewBDjc4K9kk92cFatQ_O8s2ARYv');
   let auth=await client.auth.getSession();
   let user=auth.data?.session?.user||null;
+  if(user&&String(user.email||'').toLowerCase()!==email){await client.auth.signOut();user=null;}
   if(!user){
    let signIn=await client.auth.signInWithPassword({email,password});
    if(signIn.error){
