@@ -29,6 +29,7 @@ $('loginBtn').onclick=async()=>{const b=$('loginBtn');b.disabled=true;$('loginMs
 $('logoutBtn').onclick=async()=>{await db.auth.signOut();user=null;loadAffiliate();};
 $('applyForm').onsubmit=async e=>{e.preventDefault();const b=$('applyBtn');b.disabled=true;$('applyMsg').textContent='Mengirim pendaftaran…';try{const row={user_id:user.id,full_name:$('fullName').value.trim(),whatsapp:$('whatsapp').value.trim(),status:'pending'};const {error}=await db.from('alnum_shop_affiliates').insert(row);if(error)throw error;$('applyMsg').textContent='Pendaftaran berhasil dikirim. Tunggu persetujuan admin.';await loadAffiliate();}catch(e){$('applyMsg').textContent='Pendaftaran belum berhasil: '+e.message;}finally{b.disabled=false;}};
 $('copyCode').onclick=async()=>{await navigator.clipboard.writeText($('affiliateCode').textContent);$('copyCode').textContent='Kode tersalin';};
+$('copyLink').onclick=async()=>{const link='https://sinia2482-droid.github.io/alnum-center/shop.html?ref='+encodeURIComponent($('affiliateCode').textContent);await navigator.clipboard.writeText(link);$('copyLink').textContent='Tautan tersalin';};
 db.auth.getSession().then(({data})=>{if(data.session)loadAffiliate().catch(e=>{$('profileState').textContent='Tidak dapat memuat status: '+e.message;});});
 db.auth.onAuthStateChange((_event,session)=>{if(session)loadAffiliate().catch(e=>{$('profileState').textContent=e.message;});else{user=null;$('loginCard').classList.remove('hidden');$('applyCard').classList.add('hidden');}});
 </script></body></html>
