@@ -43,10 +43,10 @@ async function loadOrders(){
   target.innerHTML=orders.map(o=>{
    const details=(grouped[o.id]||[]).map(x=>esc(x.product_name)+' × '+Number(x.quantity)+' — Rp'+Number(x.line_total).toLocaleString('id-ID')).join('<br>');
    let actions='';
-   if(o.payment_status==='awaiting_payment'&&['new','processing'].includes(o.order_status))actions+='<button type="button" onclick="updateOrderStatus(\' '+o.id+' \',\'confirm_payment\')">Konfirmasi pembayaran diterima</button> ';
-   if(o.payment_status==='paid'&&['processing','new'].includes(o.order_status))actions+='<button type="button" onclick="updateOrderStatus(\' '+o.id+' \',\'mark_shipped\')">Tandai dikirim</button> ';
-   if(o.payment_status==='paid'&&o.order_status==='shipped')actions+='<button type="button" onclick="updateOrderStatus(\' '+o.id+' \',\'mark_delivered\')">Tandai diterima</button> ';
-   if(o.payment_status==='awaiting_payment'&&!['cancelled','canceled','delivered'].includes(o.order_status))actions+='<button type="button" style="background:#a33434" onclick="updateOrderStatus(\' '+o.id+' \',\'cancel\')">Batalkan</button>';
+   if(o.payment_status==='awaiting_payment'&&['new','processing'].includes(o.order_status))actions+='<button type="button" onclick="updateOrderStatus(\''+o.id+'\',\'confirm_payment\')">Konfirmasi pembayaran diterima</button> ';
+   if(o.payment_status==='paid'&&['processing','new'].includes(o.order_status))actions+='<button type="button" onclick="updateOrderStatus(\''+o.id+'\',\'mark_shipped\')">Tandai dikirim</button> ';
+   if(o.payment_status==='paid'&&o.order_status==='shipped')actions+='<button type="button" onclick="updateOrderStatus(\''+o.id+'\',\'mark_delivered\')">Tandai diterima</button> ';
+   if(o.payment_status==='awaiting_payment'&&!['cancelled','canceled','delivered'].includes(o.order_status))actions+='<button type="button" style="background:#a33434" onclick="updateOrderStatus(\''+o.id+'\',\'cancel\')">Batalkan</button>';
    return '<div class="item"><b>'+esc(o.order_code)+'</b> · '+esc(new Date(o.created_at).toLocaleString('id-ID'))+'<p>'+esc(o.buyer_name)+' · '+esc(o.buyer_whatsapp)+'</p><p>'+details+'</p><p><b>Subtotal: Rp'+Number(o.subtotal).toLocaleString('id-ID')+'</b><br>Status bayar: '+esc(o.payment_status)+' · Status pesanan: '+esc(o.order_status)+'</p>'+(o.courier||o.tracking_number?'<p class="muted">Kurir: '+esc(o.courier)+' · Resi: '+esc(o.tracking_number)+'</p>':'')+actions+'</div>';
   }).join('');
  }catch(e){target.innerHTML='<p class="muted">Pesanan belum dapat dimuat: '+esc(e.message||'Periksa koneksi dan izin akun.')+'</p>';}
