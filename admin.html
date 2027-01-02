@@ -6386,14 +6386,15 @@ async function reviewAlnumPartnerApplication(applicationId,nextStatus){
    if(storeReadError)throw storeReadError;
    if(!existingStore){
     const region=String(application.region||'').split('·').map(x=>x.trim());
+    const country=String((application.details||{}).country||'Indonesia').trim();
     const storeRow={
      owner_user_id:application.applicant_user_id,
      source_application_id:application.id,
      store_name:application.business_name,
      description:String((application.details||{}).products||''),
      whatsapp:application.whatsapp,
-     province:region[0]||'',
-     city:region.slice(1).join(' · ')||region[0]||'',
+     province:(country.toLowerCase()==='indonesia'?region[0]:(country+' · '+(region[0]||''))),
+     city:region.slice(1).join(' · ')||region[1]||'',
      status:'approved',
      commission_rate:20,
      updated_at:new Date().toISOString()
