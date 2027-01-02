@@ -92,7 +92,7 @@ document.getElementById('merchantForm').addEventListener('submit',async function
   btn.textContent='Mengirim pendaftaran…';
   const {error}=await client.from('alnum_partner_applications').insert(row);
   if(error)throw error;
-  note.textContent='Pendaftaran berhasil dikirim dan terhubung dengan akun pemilik toko. Status: menunggu verifikasi ALNUM CENTER. Simpan email dan kata sandi akun Anda untuk mengelola toko setelah disetujui.';
+  note.innerHTML='Pendaftaran berhasil dikirim dan terhubung dengan akun pemilik toko. Status: menunggu verifikasi ALNUM CENTER. Setelah toko disetujui, masuk ke <a href="mitra-dashboard.html">Dashboard Toko Mitra</a> menggunakan email dan kata sandi akun Anda.';
   note.style.color='#166534';this.reset();btn.textContent='PENDAFTARAN TERKIRIM';return;
  }catch(err){
   note.textContent='Pendaftaran belum terkirim: '+(err.message||'periksa koneksi dan akun Anda.')+' Anda dapat menghubungi admin melalui tombol bantuan WhatsApp.';
